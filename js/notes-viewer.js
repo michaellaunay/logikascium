@@ -784,7 +784,7 @@
     cours: "Cours", informatique: "Informatique", sciences: "Sciences",
     "réflexions": "Réflexions", "Idées et concepts": "Idées et concepts",
     meetup: "Meetups", templates: "Modèles", "Livres de cours": "Livres de cours",
-    kunereti: "Kunereti",
+    projets: "Projets",
   };
 
   function trierNotes(a, b) {
@@ -891,6 +891,16 @@
     }
   }
 
+  /** Rend le dossier demandé, ou celui qui porte aujourd'hui son nom s'il a
+   *  été déplacé : « kunereti » mène ainsi à « projets/Kunereti ». */
+  function retrouverDossier(demande) {
+    const dossiers = [...new Set(INDEX.map((n) => n.dossier))];
+    if (dossiers.some((d) => d === demande || d.startsWith(demande + "/"))) return demande;
+    const fin = demande.split("/").pop().toLowerCase();
+    return dossiers.filter((d) => d.split("/").pop().toLowerCase() === fin)
+      .sort((a, b) => a.length - b.length)[0] || demande;
+  }
+
   async function routerInterne() {
     const p = new URLSearchParams(location.search);
     const note = p.get("note") || p.get("file");
@@ -902,9 +912,11 @@
     }
     if (note) {
       const chemin = estNote(note) ? note : note + ".md";
-      await afficherNote(resoudre(chemin, "") || chemin);
+      // Un dossier déplacé (kunereti/ devenu projets/Kunereti/) ne doit pas
+      // casser les liens déjà diffusés : à défaut du chemin, on cherche le nom.
+      await afficherNote(resoudre(chemin, "") || resoudre(chemin.split("/").pop(), "") || chemin);
     } else if (p.get("dossier")) {
-      await afficherIndex(p.get("dossier"));
+      await afficherIndex(retrouverDossier(p.get("dossier")));
     } else {
       // L'accueil est le listing construit depuis le dépôt, et non
       // « _INDEX PRINCIPAL.md ». Cet index est généré à partir du coffre privé :
