@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent), réponses de Michaël Launay"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # Journal d'élicitation
@@ -127,3 +127,29 @@ Trois contre-lecteurs ont attaqué la spécification ([contre-lecture](../contre
 | Les constats C1, C2, C5 et C6 ont pour source des fichiers du coffre, alors que la consigne proposée aux agents interdit de lire le coffre | Oui, en partie | Seuls des fichiers d'outillage du coffre ont été lus : son `Makefile`, la présentation de ses programmes, le programme de publication, celui de traduction et le schéma des en-têtes. Aucune note privée n'a été lue. La consigne proposée dans la [mise en place](../mise-en-place.md) a été corrigée pour le dire : l'outillage se lit, les notes non |
 
 Aucune réponse du porteur du projet n'est modifiée par cette entrée.
+
+## Entrée 8, 17 décembre 2026 : ce qu'un autre modèle a dit des huit étoiles
+
+La méthode demande que le contre-lecteur soit, si possible, un autre modèle que l'auteur. Le 17 décembre 2026, Codex a lu la spécification enregistrée la veille, sans rien y changer, et rendu un [rapport](../contre-lecture/rapport-codex.md). Ce qui en a été fait est dans la [contre-lecture](../contre-lecture/README.md). Sa section 6 donne un avis sur chacune des huit hypothèses à étoile.
+
+**Ce sont les avis d'un contre-lecteur. Ils ne tiennent pas lieu de réponse** : ils sont consignés ici pour que la troisième série de questions se pose avec deux avis sous les yeux, celui de l'auteur de la spécification et celui de son contre-lecteur.
+
+| Hypothèse | Ce que la spécification suppose | L'avis du contre-lecteur | Ce qui a été repris sans attendre la réponse |
+| --- | --- | --- | --- |
+| H01, les brouillons | Toutes les notes du périmètre ont une copie, et toutes sont proposées aux moteurs de recherche | Garder toutes les copies, avec leur statut visible. Ne pas proposer les brouillons aux moteurs de recherche, sauf exceptions nommées. Il resterait 93 notes proposées, dont 3 projets : si le but est de faire connaître Kunereti, choisir les pages de présentation à proposer | Les nombres : 57 brouillons, dont 56 dans `projets/`. H01 et la décision D07 disent ce que ce choix changerait |
+| H04, les diagrammes sans JavaScript | Ils se lisent en texte ; les tracer à l'avance est une évolution | Décider après la mesure du lot 0. Préférer des tracés faits à l'avance, rangés sur le site, refaits seulement quand le diagramme change ; garder le texte en repli | La mesure du lot 0 est précisée : un premier tracé complet, puis une mise à jour où trois diagrammes ont changé. Le nombre est corrigé : 972 diagrammes, et non 983 |
+| H09, la forme des adresses | `/note/fr/cours/docker.html` | La garder, en anglais aussi. Régler les deux notes de Kunereti par une exception déclarée | L'exception est écrite comme seconde option dans la décision D02 (H11) |
+| H15, le bandeau après le remplacement | Il change de texte et ne disparaît jamais | Le garder, avec le jour de la copie et l'heure réelle de la vérification | L'heure affichée est celle où GitHub a répondu, pas celle où la page s'ouvre (H53) |
+| H16, la note retirée ou renommée | La page cherche l'original par son nom ; faute de le trouver, elle masque le texte | Suivre l'identifiant. Ne masquer qu'après un constat sûr ; une panne laisse la copie lisible, « non vérifiée » | La page ne conclut plus rien d'une liste gardée ou incomplète, et n'affiche jamais une autre note à la place (H20, H97). Faire publier par la chaîne la liste des notes publiques est une question nouvelle |
+| H26, écrire sur le site sans relecture | La mise à jour écrit sur la branche servie | Garder la commande unique de la réponse Q1. Relire les changements du générateur plutôt que chaque publication. Le compte rendu vient après l'envoi : il n'empêche pas une erreur | H26 n'a pas bougé. Une seule mise à jour à la fois, aucun envoi forcé, et une commande qui dit si l'hébergeur a suivi (H95, H96) |
+| H28, le lecteur conduit à la copie | Oui, d'office | Oui, en cherchant d'abord dans le registre des copies, que le site sert ; garder le lecteur pour le reste | C'est écrit (H103) : un ancien lien conduit à sa copie même quand GitHub ne répond pas |
+| H35, l'anglais dans le lecteur | Le lecteur apprend à lire les traductions | Livrer ensemble, sur les copies, les sommaires, les avis et la vérification dans les deux langues ; le reste du lecteur peut suivre | L'anglais passe avant la mise en service si une note du périmètre est traduite d'ici là (H104) |
+
+Ce que cette contre-lecture change à l'élicitation :
+
+- **Aucune réponse du porteur du projet n'est modifiée.** Les réponses Q1 à Q6 sont celles des entrées 3 et 4.
+- Douze hypothèses sont nées (H94 à H105) et quatorze ont été reprises : il y en a 105, dont toujours huit à étoile. La phrase de l'entrée 7 qui en compte 93 était juste ce jour-là.
+- **La troisième série reste à poser.** Elle porte sur les huit étoiles, auxquelles la contre-lecture ajoute cinq questions : ce sont les questions 14 à 18 de [besoin.md](besoin.md).
+- Deux remarques bloquantes montraient que la réponse Q2 n'était pas tenue dans deux enchaînements : une note retirée restait lisible, ou revenait en ligne. La réponse n'a pas changé ; ce sont les règles qui la servent qui ont été corrigées (H94, H95).
+
+Pour vérifier ce que le rapport dit de la chaîne de publication, l'agent a relu `scripts/publier.sh`, `scripts/traduire.sh`, `scripts/osia/traduction.py` et `scripts/osia/schema.yaml`, et lu des passages de `scripts/osia/normaliser.py`, `scripts/osia/publication.py`, `scripts/osia/cli.py` et `scripts/fill_dates_from_git.py`. Ce sont des fichiers d'outillage du coffre. Aucune note du coffre n'a été lue, et rien n'y a été modifié.

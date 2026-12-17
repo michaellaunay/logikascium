@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 crud:
   Périmètre:
@@ -56,6 +56,7 @@ Le premier jour, le site n'a aucune copie froide, ni plan du site, ni consignes 
 - Le périmètre compte 148 notes et 16 dessins qui portent un en-tête de note. Aucune note n'y a de traduction.
 - Le site n'a ni plan du site, ni consignes aux robots, ni page introuvable.
 - Dans son coffre, Michaël a renommé la note d'index de l'analyse de Kunereti : sous son ancien nom, elle aurait reçu la même adresse qu'une autre note.
+- Il a noté ce que le moteur de recherche sait aujourd'hui des dix notes qu'il suivra (scénario 20).
 
 ## Étapes du scénario
 1. Michaël fixe le périmètre : `cours` et `projets`.
@@ -65,7 +66,7 @@ Le premier jour, le site n'a aucune copie froide, ni plan du site, ni consignes 
 5. Il ajoute au site les deux fichiers écrits pour l'occasion : les consignes aux robots et la page introuvable.
 6. Il corrige la page d'accueil : ses liens vers des notes du périmètre visent maintenant les copies froides, ses liens vers les dossiers `cours` et `projets` visent les sommaires, et le message qu'elle affiche sans JavaScript donne les liens vers les sommaires.
 7. Sur son poste, il ouvre trois copies froides dans son navigateur, sans JavaScript puis avec, et parcourt les sommaires.
-8. Il enregistre le tout et l'envoie à GitHub. L'hébergeur met le site en ligne.
+8. Il enregistre le tout et l'envoie à GitHub. L'hébergeur met le site en ligne. Michaël tape `make copies EN_LIGNE=1` : la commande lui dit que le site sert bien ce qu'il a envoyé.
 9. Sur le site en ligne, il ouvre un ancien lien vers le lecteur de notes. Le lecteur de notes lit le registre des copies et le conduit à la copie froide.
 10. Dans les réglages de l'hébergeur, il impose HTTPS : toute adresse du site demandée sans chiffrement est désormais renvoyée à son adresse chiffrée.
 11. Il soumet le site et son plan aux moteurs de recherche, dans les outils qu'ils fournissent pour cela.

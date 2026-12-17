@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # Croquis 01 : une copie froide, sans JavaScript
@@ -54,7 +54,7 @@ Quatre de ces cas existent déjà dans le lecteur de notes. La copie froide affi
 
 Deux cas ne donnent aucune page :
 
-- la note entière ne peut pas être mise en forme : sa copie précédente est gardée, et le compte rendu le dit ([croquis 05](05-compte-rendu.md), hypothèse H63) ;
+- la note entière ne peut pas être mise en forme : sa copie précédente est gardée, et le compte rendu le dit ([croquis 05](05-compte-rendu.md), hypothèse H63). Si cette copie montrait une note qui n'est plus publique, elle est supprimée (hypothèse H94) ;
 - l'en-tête de la note manque ou ne se lit pas : la note est écartée, aucune copie n'en est faite, et le compte rendu la nomme (hypothèse H81, scénario 22).
 
 ## La copie d'un dessin

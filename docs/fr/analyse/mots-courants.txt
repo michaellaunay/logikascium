@@ -43,3 +43,9 @@ langue partie office mise
 # Employés dans un sens précis, mais défini sous un autre terme du glossaire
 couleurs   # « mettre le code en couleurs » : voir « JavaScript » et l'hypothèse H78
 retenue    # ce que fait un moteur de recherche d'une page : voir « Moteur de recherche »
+
+# --- Relus le 17 décembre 2026, après la contre-lecture d'un autre modèle ---
+
+# Verbes et noms ordinaires, que les étapes reprises ont multipliés
+# (« pour savoir si l'hébergeur a suivi », « elle aurait été refaite », « quelques minutes plus tard »)
+savoir aurait minutes

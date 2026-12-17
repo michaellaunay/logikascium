@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 crud:
   Note publique:
@@ -72,6 +72,6 @@ sequenceDiagram
     Gen-->>M: Compte rendu, fait
 ```
 
-La chaîne de publication traite déjà ainsi une traduction qui échoue : ce qui est fait reste fait, et le défaut est dit. Annuler une publication parce que le site n'a pas suivi ferait plus de mal que le retard. Ce retard, justement, est ce que le brief appelle « une copie non forcément à jour » : le bandeau de copie existe pour ce jour-là. La même commande, lancée sans envoi depuis le dépôt du site, sert aux scénarios 15 et 19.
+La chaîne de publication traite déjà ainsi une traduction qui échoue : ce qui est fait reste fait, et le défaut est dit. Annuler une publication parce que le site n'a pas suivi ferait plus de mal que le retard. Ce retard, justement, est ce que le brief appelle « une copie non forcément à jour » : le bandeau de copie existe pour ce jour-là. La même commande, lancée sans envoi depuis le dépôt du site, sert aux scénarios 15 et 19. La reprise part du dépôt public tel que GitHub le donne ce jour-là, et non des notes de la veille : une note retirée entre-temps ne reviendrait pas sur le site. Pour la même raison, toute mise à jour des copies redemande à GitHub où en sont les deux dépôts avant son envoi (hypothèse H95).
 
 Cas d'utilisation : « Mettre à jour les copies ». Retour à l'analyse : [analyse.md](../analyse.md).

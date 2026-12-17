@@ -6,31 +6,38 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # Contre-lecture
 
 La méthode veut un auteur et un contre-lecteur hostile, en lecture seule, qui rend une liste et ne corrige rien. Le 16 décembre 2026, trois contre-lecteurs ont lu chacun une partie de la spécification, sans se concerter et sans avoir assisté à la conversation. Ils ont rendu **90 remarques : 4 bloquantes, 47 importantes, 39 mineures**.
 
+Le 17 décembre 2026, un autre modèle, Codex, a lu la spécification enregistrée ce jour-là, à la demande du porteur du projet. Son rapport ne numérote pas ses remarques : ce fichier en compte **41, dont deux qu'il dit bloquantes et une importante**. Les deux bloquantes montraient qu'une note retirée pouvait rester lisible, ou revenir en ligne, alors que tous les essais prévus réussissaient.
+
 | Rapport | Ce qui a été lu |
 | --- | --- |
 | [L'analyse](rapport-analyse.md) | Brief, élicitation, glossaire, scénarios, fiches, objets, tableaux |
 | [Les décisions](rapport-decisions.md) | Les douze fiches, l'état des lieux, les croquis, confrontés au code du site et au dépôt public |
 | [La méthode](rapport-methode.md) | Les neuf notes de méthode, la recette, les lots, la mise en place, les quatre programmes |
+| [Codex](rapport-codex.md) | Toute la spécification enregistrée, le lecteur du site, les 536 fichiers du dépôt public, la méthode, l'outillage de publication et de traduction du coffre |
 
-Chaque rapport donne la demande faite à son contre-lecteur, puis son texte tel qu'il a été rendu.
+Chacun des trois premiers rapports donne la demande faite à son contre-lecteur, puis son texte tel qu'il a été rendu. Celui de Codex est tel qu'il a été rendu ; la demande qui lui a été faite n'y figure pas.
 
 ## Limites
 
-- **Les trois contre-lecteurs sont de la même famille de modèle que l'auteur.** La méthode recommande un autre modèle : cette lecture-là reste à faire. Les demandes sont prêtes dans la [mise en place](../mise-en-place.md).
-- **Ce qui a été réécrit après les rapports n'a pas été contre-lu** : les vingt-deux scénarios, la recette, les lots, la fiche D11, vingt et une hypothèses. Seuls l'auteur et les programmes de contrôle les ont relus.
-- Chaque contre-lecteur devait s'en tenir à trente remarques : il peut en rester.
-- Aucun n'a rien vérifié en ligne : chaque rapport liste ce qui reste à revérifier.
+- **Les trois premiers contre-lecteurs sont de la même famille de modèle que l'auteur.** La méthode recommande un autre modèle : cette lecture-là a été faite le 17 décembre 2026, par Codex. Elle a trouvé ce que les trois premiers n'avaient pas vu.
+- **Ce que le rapport de Codex a fait réécrire n'a pas été contre-lu** : douze hypothèses nouvelles et quatorze reprises, onze décisions, sept essais nouveaux et vingt-sept repris, seize scénarios, douze fiches, le croquis 05, le vérificateur. Seuls l'auteur et les programmes de contrôle les ont relus. Une demande est prête pour cela dans la [mise en place](../mise-en-place.md).
+- Chacun des trois premiers contre-lecteurs devait s'en tenir à trente remarques : il peut en rester.
+- Les trois premiers n'ont rien vérifié en ligne. Codex cite la documentation de GitHub, de Google et de schema.org ; l'auteur en a relu deux pages le 17 décembre 2026, celle de GitHub sur la publication d'un site depuis une branche et celle de Google sur le plan d'un site. Les autres restent à revérifier.
+- Les mesures de Codex portent sur la mise en forme avant nettoyage ; l'auteur les a refaites de la même façon, et retrouvées. Ni l'un ni l'autre n'a mesuré une page finale dans un navigateur.
+- Personne n'a exécuté de commande de publication ou de traduction. Ce que le rapport dit de l'outillage du coffre a été vérifié en lisant les programmes, sans provoquer les pannes.
 
 ## Ce qui a été fait de chaque remarque
 
-Aucune remarque n'a été écartée. Vingt hypothèses en sont nées (H73 à H92), une vingt et unième en réécrivant la recette (H93), et deux hypothèses ont reçu une étoile (H16, H26). Dix remarques restent ouvertes en tout ou en partie : elles portent les mots « laissé », « en partie », « reconnu », « dit tel quel » ou « refait ».
+**Des trois premiers rapports**, aucune remarque n'a été écartée. Vingt hypothèses en sont nées (H73 à H92), une vingt et unième en réécrivant la recette (H93), et deux hypothèses ont reçu une étoile (H16, H26). Dix remarques restent ouvertes en tout ou en partie : elles portent les mots « laissé », « en partie », « reconnu », « dit tel quel » ou « refait ».
+
+**Du rapport de Codex**, douze hypothèses sont nées (H94 à H105) et quatorze ont été reprises. Trois propositions n'ont pas été suivies telles quelles (remarques 2, 5 et 32) ; quatre choix sont laissés au porteur du projet (remarques 14, 17, 23 et 38) ; une remarque porte sur un programme du coffre, que ce projet ne modifie pas (remarque 34).
 
 ### Rapport sur l'analyse
 
@@ -137,11 +144,70 @@ Aucune remarque n'a été écartée. Vingt hypothèses en sont nées (H73 à H92
 | 29 | Mineur | Un terme en deux sens ; des mots hors glossaire | **Corrigé** | glossaire.md, S16, recette.md |
 | 30 | Mineur | Scénarios 8 et 18 : une chronologie et une commande qui ne se suivent pas | **Corrigé** | S08, S18 |
 
-## Ce qu'il reste à faire après cette contre-lecture
+### Rapport de Codex
+
+Le rapport ne numérote pas ses remarques : elles le sont ici, dans l'ordre où il les donne. La gravité est celle qu'il indique lui-même ; un tiret quand il n'en donne pas. **Chaque remarque a été vérifiée avant d'être reprise** : sur le dépôt public, dans le code du site, dans l'outillage du coffre ou dans la documentation d'un tiers. La colonne « Ce qui en a été fait » dit ce que la vérification a donné.
+
+| N° | Section du rapport | Gravité | Remarque | Ce qui en a été fait | Où |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | 1.1 | Bloquant | Une copie gardée faute de pouvoir être refaite continue de montrer le texte d'une note retirée, quand elle en inclut une partie | **Exact : les règles H63 et D12 se contredisaient. Corrigé.** Le retrait passe avant la conservation : la copie est supprimée, et le compte rendu le dit. Un essai le joue avec un mot témoin dans la partie incluse ; T11 reste l'essai du cas où tout est resté public | H94, H63, D04, D12, T26, T11 |
+| 2 | 1.1, 2 | — | Remplacer la partie incluse par une mention générique, sans nom : D12 réserve le nom d'une note refusée à l'écran de l'auteur, puis l'affiche dans la copie | **En partie.** La mention garde le nom tel que la note qui inclut l'a écrit : ce nom-là est déjà public, dans cette note. Rien n'y vient de l'en-tête de la note refusée, ni son titre, ni un autre nom. D12 le dit maintenant | D12, T26 |
+| 3 | 1.1 | — | Quand toute la mise à jour est arrêtée, dire que le retrait n'est pas fait | **Corrigé** : le compte rendu d'un arrêt commence par « ALERTE : 1 retrait attend » | H94, T13, croquis 05 |
+| 4 | 1.2 | Bloquant | Une publication lente, reprise après un envoi refusé, remet en ligne la copie d'une note qu'une publication plus récente vient de retirer | **Exact : D04 reprenait avec les notes dont la mise à jour était partie. Corrigé.** Une mise à jour note d'où elle part, redemande à GitHub avant d'envoyer, et repart de l'état du moment ; une seule à la fois sur un poste ; aucun envoi forcé. **Laissé, et dit** : entre deux postes, seule la vérification faite avant l'envoi protège | H95, D04, T27 |
+| 5 | 1.2 | — | Confirmer une suppression massive par le nombre et par une empreinte de la liste | **Autrement.** La commande reste `SUPPRIMER=73` : un nombre se lit, une empreinte se recopie sans se lire. Mais la confirmation ne vaut que pour la liste annoncée, que le générateur retient : même nombre et autre liste, il s'arrête de nouveau. La proposition du rapport est rangée parmi les options écartées | H72, D05, R21 |
+| 6 | 1.2 | — | Distinguer « envoyé » de « en ligne » ; pouvoir relancer une mise en ligne qui a échoué sans changer un fichier | **Corrigé.** Le compte rendu dit « envoyé » ; une commande dit si l'hébergeur a suivi. La relance se fait chez l'hébergeur, sans rien changer aux fichiers : sa documentation le prévoit (relevée le 17 décembre 2026) | H96, D04, D11, R12, R19, croquis 05, mise-en-place.md |
+| 7 | 1.3 | Important | Une liste gardée, plus vieille que la copie, fait annoncer un retrait pour une note qui vient d'être publiée | **Exact : D06 concluait dès l'étape 2. Corrigé.** Hors le cas où tout est identique, la page ne conclut rien d'une liste gardée : elle en demande une fraîche avant de masquer, de déplacer ou de remplacer. Une liste incomplète vaut une absence de réponse | H20, D06, T28 |
+| 8 | 1.3 | — | L'heure du bandeau doit être celle de la vérification, pas celle où la page se rouvre | **Corrigé** | H53, R05, croquis 02 |
+| 9 | 1.3 | — | Ne jamais afficher, à la place d'une copie, une autre note qui a repris son chemin | **Corrigé** : un autre identifiant au même chemin est traité comme un retrait | H97, D06, T28 |
+| 10 | 1.3 | — | Après un remplacement, contrôler aussi le titre, la description, les dates déclarées et le lien vers l'original | **Corrigé** : D06 dit ce que la page met à jour, lien vers l'original compris quand la note a changé de place | D06, R06, R08 |
+| 11 | 2 | — | Un seul garde-fou pour le générateur, les sommaires et le lecteur : en-tête lisible, identifiant, liste dont un élément est exactement le mot attendu ; appliqué aux dessins, et avant d'écrire un nom ou un titre | **Vérifié dans le code du lecteur : exact.** Il trace un dessin sans lire son en-tête, et se contente d'un texte qui contient le mot attendu. **Corrigé** : la règle est la même partout ; le sommaire qui se corrige lit l'en-tête avant d'écrire une ligne | H98, D12, D06, croquis 04, T18, T31, T32 |
+| 12 | 2 | — | Nettoyer la sortie finale, dessin seul compris ; neutraliser ce qui vient d'une note dans les attributs et dans la déclaration ; tenir à jour la bibliothèque qui simule une page | **Corrigé** ; un essai le joue avec un titre, un résumé et un autre nom piégés | D12, D03, T29, T15 |
+| 13 | 2 | — | Le registre peut changer sans qu'aucune copie change : « rien n'a changé » doit se juger sur toute la sortie | **Corrigé** | D05, D04, T30 |
+| 14 | 2 | — | Option : faire publier par la chaîne de publication un catalogue des notes publiques (92 ko pour 472 entrées), que la page lirait à la même publication que les notes | **Consigné, non retenu d'office.** C'est un travail dans le coffre : D06 l'examine avec la mesure du rapport, et la question est posée au porteur du projet. La page lit déjà la liste et les notes à une même publication | D06, besoin.md |
+| 15 | 2 | — | L'empreinte que retient une traduction n'est pas celle que GitHub donne du fichier : la règle de D08 laissait un cas sans réponse | **Vérifié sur les dix traductions publiques : exact. Corrigé.** Le générateur refait le calcul du traducteur automatique ; la page le refait dès qu'un des deux fichiers a changé, et dit quand elle n'a pas pu. L'essai joue aussi le retour au texte d'avant | H83, D08, glossaire.md, R11 |
+| 16 | 2 | — | Apparier une traduction à sa note source par l'identifiant, même quand les chemins concordent | **Corrigé** | H102, D08, T31 |
+| 17 | 3 | — | Bandeau : le garder dans le fichier, au-dessus du titre, avec de vrais liens ; des textes plus courts ; le retour à la ligne sur téléphone ; l'annonce à un lecteur d'écran | **En partie.** Les trois premiers points étaient acquis. L'annonce et le téléphone sont ajoutés. **Laissé au porteur du projet** : la rédaction courte est posée à côté de la première, avec ce que chacune gagne et perd | croquis 02, D06, R05, besoin.md |
+| 18 | 3 | — | L'anglais dès la première traduction, avant la mise en service ; le parcours sans JavaScript ; une page d'accueil d'essai qui porte un lien vers une note traduite | **Corrigé** : si une note du périmètre est traduite avant la fin du lot 7, l'anglais passe avant la mise en service ; un essai joue le parcours sans JavaScript ; le site d'essai a sa page d'accueil | H104, lots.md, R10, T16, recette.md |
+| 19 | 3 | — | La cause de l'absence de référencement n'est pas établie : Google sait exécuter JavaScript. Ce qui se constate, c'est une page lisible sans programme, atteinte par des liens ordinaires, même quand GitHub ne répond pas | **Corrigé** : D07 dit ce qui se constate sans moteur de recherche, et ce qui ne se promet pas | D07, besoin.md |
+| 20 | 3 | — | Déclarations : le même ensemble de langues sur les deux pages d'une paire ; la marque d'extrait sur un bloc que Google reconnaît, pied de page compris ; dans le plan du site, une date seulement pour un changement notable | **Vérifié dans la documentation de Google pour la date. Corrigé** : la date du plan du site est celle de la note, pas celle de la copie | H105, H101, D07, D08, T4, R04 |
+| 21 | 3 | — | Constat à un et à trois mois : un relevé de départ ; des projets et une note traduite dans l'échantillon ; quatre états par adresse | **Corrigé** | H92, S20, R20 |
+| 22 | 4 | — | 166 copies pour 165 adresses ; le lot 0 en attendait 167 | **Vérifié : exact. Corrigé** | lots.md, etat-des-lieux.md |
+| 23 | 4 | — | Les deux notes de Kunereti : une exception déclarée plutôt qu'un renommage ; refuser un nom vide, et le nom `index` | **En partie.** Les deux refus sont ajoutés. L'exception est écrite comme seconde option : renommer une note ou déclarer une exception, c'est au porteur du projet de choisir | H11, D02, besoin.md |
+| 24 | 4 | — | 57 brouillons, et non 56 ; les 88 notes non relues forment un autre ensemble ; séparer le droit de publier, le statut et la proposition aux moteurs de recherche | **Vérifié : exact. Corrigé** dans H01, qui garde son étoile : sans les brouillons, il resterait 93 notes proposées, dont 3 projets | H01, D07, besoin.md |
+| 25 | 4 | — | 473 fichiers Markdown, dont 472 passent le garde-fou ; quatorze dessins sans titre, résumé, langue ni date : ne rien inventer | **Vérifié : exact. Corrigé** : une copie ne déclare que ce que sa note porte | H101, D03, D07, T4 |
+| 26 | 4 | — | Liens grisés : 53, dont 43 retrouvables, et non 56 et 44 | **Vérifié en exécutant le programme du lecteur : exact.** L'écart vient de quatre exemples écrits dans du code, et d'un lien vers une image. **Corrigé** partout ; le lien vers une image a sa règle | H47, H100, etat-des-lieux.md, D03, T18 |
+| 27 | 4 | — | 268 liens vers une partie de la même note restent tels quels ; des titres de partie se répètent | **Vérifié : exact.** 31 notes ont des titres répétés, toutes des cours. **Corrigé** | H99, D03, D09, T3, T18 |
+| 28 | 4 | — | 972 diagrammes dans 94 notes, et non 983 dans 96 ; mesurer le temps et le poids d'un premier tracé, puis d'une mise à jour | **Vérifié : exact. Corrigé** ; la mesure du lot 0 est précisée | H04, D09, etat-des-lieux.md, lots.md |
+| 29 | 4 | — | Les dates sont lues comme des objets ; la coloration du code n'est jamais appelée | **Déjà relevé** par la première contre-lecture (H78, H79) : la mesure du rapport le confirme. Rien à changer | T18 |
+| 30 | 4 | — | Poids : mesurer la page finale, sans compression ; résumé et table des matières en tête | **Corrigé** pour la mesure. Le résumé et la table des matières étaient déjà en tête : D09 le dit | D09, H08 |
+| 31 | 4 | — | Anciennes adresses : retenir les chemins qu'une note a portés ; chercher dans le registre avant de s'adresser à GitHub | **Corrigé** ; l'essai se joue avec un GitHub muet et la mémoire du navigateur vidée | H103, D05, D10, S03, T17 |
+| 32 | 4 | — | Une note qui reprend une adresse déjà diffusée : réserver l'adresse, ou faire trancher l'auteur | **Non retenu, et dit.** H66 garde la règle simple : la nouvelle note prend l'adresse, et le compte rendu le signale. La préférence du rapport est consignée dans D10 ; H66 reste à trancher | H66, D10, T20 |
+| 33 | 5 | — | Les deux CV du site sont des liens symboliques ; l'hébergeur demande une fabrique pour un dépôt qui en contient ; D11 promet trop du fichier `.nojekyll` et des consignes aux robots | **Vérifié dans le dépôt et dans la documentation de l'hébergeur : exact. Corrigé** : l'essai compare les deux CV octet pour octet, d'abord sur une copie du dépôt. Le dossier publiable que le rapport propose devient la bonne voie si cet essai échoue | D11, H91, T10, lots.md |
+| 34 | 5 | — | Programme de publication du coffre : si la lecture de la branche publiée échoue, il conclut qu'il n'y avait aucune traduction, et l'envoi en force qui suit peut les perdre | **Vérifié en lisant le programme : exact.** La panne n'a pas été provoquée. Ce programme n'est pas dans ce dépôt, et rien n'a été modifié dans le coffre : **signalé au porteur du projet**, à corriger que ce projet se fasse ou non | mise-en-place.md |
+| 35 | 5 | — | Programme de traduction du coffre : la commande peut se terminer en erreur après un envoi réussi | **Vérifié : exact. Corrigé** : la mise à jour des copies suit l'envoi réussi, quel que soit le résultat de la commande | H24, D04, R18, mise-en-place.md |
+| 36 | 5 | — | En simulation, le traducteur automatique ne traduit rien ; `POUSSER=0` fait envoyer | **Vérifié : exact. Corrigé** : l'essai de la vraie chaîne distingue les copies comptées des traductions à venir ; seule la valeur 1 fait envoyer les copies | D04, T19, R13, mise-en-place.md |
+| 37 | 5 | — | Scénario 18 : la commande citée ne désigne pas forcément « Docker ». Scénario 21 : le coffre doit connaître le nouveau dossier avant le site | **Vérifié : exact. Corrigé** : le scénario 18 désigne la note par son chemin ; le scénario 21 dit l'ordre | S18, S21, mise-en-place.md |
+| 38 | 6 | — | Huit avis, un par hypothèse à étoile | **Consignés** dans le journal, entrée 8, à côté de ce que la spécification suppose. Aucun ne tient lieu de réponse : la troisième série de questions reste à poser | journal.md |
+| 39 | 7 | — | Le vérificateur accepte une ligne d'essai écrite deux fois, un essai rattaché au mauvais scénario, une recette vide | **Vérifié : exact. Corrigé** : trois contrôles ajoutés ; un programme rejoue dix spécifications faussées et s'assure que chacune est refusée | controles.md, mise-en-place.md |
+| 40 | 7 | — | Glossaire : trois empreintes sous un seul mot. Matrice : deux lettres à revoir, aux scénarios 7 et 11 | **Corrigé** | glossaire.md, S07, S11, controles.md |
+| 41 | 7 | — | Cinq incohérences : la fiche 11 contre le scénario 11 ; la fiche 14, qui renvoyait à H64 au lieu de H81 ; « CR–D » contre CRUD ; la règle des images renvoyée à T11 ; T18, qui dépend d'un registre livré au lot 3 | **Corrigé**, les cinq. Pour T18 : un registre d'essai au lot 2 ; en ligne, retrouver une note par un autre nom attend la mise en service | qqoqcp, controles.md, T18, lots.md |
+
+Ce que l'auteur a trouvé en reprenant, et que le rapport ne disait pas :
+
+| Constat | Ce qui en a été fait | Où |
+| --- | --- | --- |
+| Dans la documentation de l'hébergeur, relue pour la remarque 33 : un envoi ne déclenche la mise en ligne que s'il vient d'un compte qui administre le dépôt ; un envoi fait par une fabrique de GitHub avec le jeton qu'on lui prête ne la déclenche pas | Consigné ; à constater à la mise en service | etat-des-lieux.md, D04, R19 |
+| Le fichier des contrôles annonçait 154 mots courants : il y en avait 121 | Corrigé | controles.md |
+| Le vérificateur ne lisait que les numéros d'hypothèse à deux chiffres : un renvoi à H100 ou au-delà n'était contrôlé par rien | Corrigé ; l'un des dix essais du vérificateur le rejoue | controles.md |
+| L'index des fiches QQOQCP, tenu à la main, comptait mal : deux nombres faux dès le premier enregistrement (fiches 11 et 22), quatre fiches en désaccord après la reprise | Index corrigé ; `make verifier` le recompte dans les fiches, et un dixième essai du vérificateur le rejoue. Six fiches que la reprise de leur scénario avait laissées en arrière ont été alignées (03, 12, 16, 18, 19, 21), ainsi que le croquis 03 sur l'hypothèse H83 | qqoqcp/, croquis 03, controles.md |
+| Le scénario 16 et le croquis du compte rendu ne montraient ni la commande qui dit si l'hébergeur a suivi, ni un arrêt pendant lequel un retrait attend | Scénarios 14 et 16 repris ; croquis 05 redessiné, avec deux exemples de plus | S14, S16, croquis 05 |
+
+## Ce qu'il reste à faire après ces contre-lectures
 
 | Quoi | Qui |
 | --- | --- |
-| Poser la troisième série de questions, sur les huit hypothèses à étoile | L'agent pose, le porteur du projet répond |
+| Poser la troisième série de questions : les huit hypothèses à étoile, et les cinq questions que le rapport de Codex a ajoutées (questions 14 à 18 du [besoin](../elicitation/besoin.md)) | L'agent pose, le porteur du projet répond |
 | Recompter trois termes à la main, relire les listes du glossaire et les deux listes « à relire » de la matrice | Le porteur du projet ([controles.md](../analyse/controles.md)) |
-| Faire contre-lire par un autre modèle, en commençant par ce qui a été réécrit | Le porteur du projet |
+| Faire contre-lire ce que le rapport de Codex a fait réécrire, avec la sixième demande de la [mise en place](../mise-en-place.md) | Le porteur du projet |
+| Corriger le programme de publication du coffre, qui peut perdre des traductions (remarque 34 du rapport de Codex) | Le porteur du projet |
 | Revérifier en ligne ce que les rapports listent sur GitHub, Google, Bing et schema.org | Avant le lot 4 |

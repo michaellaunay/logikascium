@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 crud:
   Note publique:
@@ -51,7 +51,7 @@ Michaël range son coffre : le dossier `projets` devient `chantiers`. Il publie.
 - Dans cet exemple, aucun cours ne cite une note de projet.
 
 ## Étapes du scénario
-1. Dans son coffre, Michaël renomme le dossier `projets` en `chantiers`, puis tape `make publier POUSSER=1`.
+1. Dans son coffre, Michaël renomme le dossier `projets` en `chantiers`. Il met ce nom à la place de l'ancien dans la liste des dossiers que la chaîne de publication publie, puis tape `make publier POUSSER=1`.
 2. La chaîne de publication construit le dépôt public et l'envoie à GitHub : les 58 notes y sont maintenant sous `chantiers`, avec les mêmes identifiants.
 3. Elle lance la mise à jour des copies. Le générateur de copies lit le périmètre, `cours` et `projets`, et ne trouve plus de dossier `projets` dans le dépôt public.
 4. Il compare ce qu'il trouve au registre des copies : 73 copies froides sur 166 n'ont plus d'original dans le périmètre. C'est plus du quart : il s'arrête avant d'avoir rien écrit.
@@ -80,6 +80,6 @@ sequenceDiagram
     Gen-->>M: Compte rendu, 0 supprimée
 ```
 
-Une suppression en masse est plus souvent une erreur qu'une volonté : un dossier renommé, un périmètre mal écrit, un dépôt public construit à moitié. Le générateur de copies ne sait pas faire la différence ; il sait seulement compter, et s'arrêter quand le compte est invraisemblable (hypothèse H72). Si la suppression est voulue, l'auteur la confirme en répétant le nombre qu'il a lu : on ne confirme pas ce qu'on n'a pas regardé. L'étape 6 montre que l'arrêt ne coûte rien aux visiteurs : en attendant, chacun lit encore. Il en irait autrement de notes renommées une à une, que la page ne saurait pas retrouver (scénario 8, hypothèse H16).
+Une suppression en masse est plus souvent une erreur qu'une volonté : un dossier renommé, un périmètre mal écrit, un dépôt public construit à moitié. Le générateur de copies ne sait pas faire la différence ; il sait seulement compter, et s'arrêter quand le compte est invraisemblable (hypothèse H72). Si la suppression est voulue, l'auteur la confirme en répétant le nombre qu'il a lu : on ne confirme pas ce qu'on n'a pas regardé. Et la confirmation ne vaut que pour la liste annoncée : si elle a changé entre-temps, le générateur de copies s'arrête de nouveau. L'étape 6 montre que l'arrêt ne coûte rien aux visiteurs : en attendant, chacun lit encore. Il en irait autrement de notes renommées une à une, que la page ne saurait pas retrouver (scénario 8, hypothèse H16).
 
 Cas d'utilisation : « Retirer ou renommer une note ». Retour à l'analyse : [analyse.md](../analyse.md).

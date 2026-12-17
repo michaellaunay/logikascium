@@ -28,7 +28,7 @@ Un mois après la mise en service, Michaël veut savoir si le premier enjeu du b
 - **Hébergeur** : sert les copies froides.
 
 ## Prérequis
-- Nous sommes le 4 janvier 2027, un mois après la mise en service (scénario 19). Michaël a soumis le site et son plan au moteur de recherche.
+- Nous sommes le 4 janvier 2027, un mois après la mise en service (scénario 19). Michaël a soumis le site et son plan au moteur de recherche. Avant la mise en service, il avait noté ce que le moteur savait de dix notes choisies d'avance : sept cours et trois notes de projets.
 - Le robot du moteur a visité les copies froides (scénario 4).
 - Chaque note du périmètre se lit aussi sur GitHub, à l'adresse de son original.
 
@@ -38,7 +38,7 @@ Un mois après la mise en service, Michaël veut savoir si le premier enjeu du b
 3. Il cherche le titre du cours dans le moteur de recherche. Le moteur propose l'adresse du site, sous le titre « SEO », avec un extrait tiré du résumé. Le texte du bandeau de copie n'est pas dans l'extrait.
 4. Il demande ce que le moteur sait de l'adresse `/note/fr/cours/docker.html`. L'outil répond que la page est connue mais écartée comme un double : pour adresse de référence, le moteur a choisi celle de la note sur GitHub.
 5. Michaël vérifie ce que le site dit de cette page. La copie froide déclare bien sa propre adresse comme adresse de référence, et elle figure dans le plan du site.
-6. Il note le constat : la date, l'adresse, l'adresse retenue. Il ne change rien au site, et regardera de nouveau deux mois plus tard.
+6. Il note le constat à côté de son relevé de départ : la date, l'adresse, ce que le moteur en sait, l'adresse retenue. Il ne change rien au site, et regardera de nouveau deux mois plus tard.
 
 ## Diagramme de séquence Mermaid
 ```mermaid

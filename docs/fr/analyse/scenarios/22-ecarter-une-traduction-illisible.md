@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 crud:
   Traduction:
@@ -76,6 +76,6 @@ sequenceDiagram
     Note over S: Dix cours en anglais, « Git » n'y est pas
 ```
 
-Une traduction est écrite par un modèle : c'est le seul texte du dépôt public que personne n'a relu. Le générateur de copies ne répare rien et ne devine rien. Un en-tête qui ne se lit pas ne prouve pas que la note est privée ; il empêche seulement de prouver qu'elle est publique, et cela suffit pour ne pas la copier (hypothèse H81). La même règle écarte une traduction dont la note source n'est plus publique (scénario 14). Le nom du fichier écarté ne s'affiche qu'à l'écran de l'auteur : le message de l'enregistrement, public, dit seulement « 1 note écartée ».
+Une traduction est écrite par un modèle : c'est le seul texte du dépôt public que personne n'a relu. Le générateur de copies ne répare rien et ne devine rien. Un en-tête qui ne se lit pas ne prouve pas que la note est privée ; il empêche seulement de prouver qu'elle est publique, et cela suffit pour ne pas la copier (hypothèse H81). La même règle écarte une traduction dont la note source n'est plus publique (scénario 14), et une traduction qui ne désigne pas la note française de son chemin (hypothèse H102). Le sommaire anglais ne montre le cours « Git » à aucun visiteur, que son navigateur exécute JavaScript ou non : un sommaire qui se corrige applique le même garde-fou de publication avant d'écrire une ligne (hypothèse H98). Le nom du fichier écarté ne s'affiche qu'à l'écran de l'auteur : le message de l'enregistrement, public, dit seulement « 1 note écartée ».
 
 Cas d'utilisation : « Publier une traduction ». Retour à l'analyse : [analyse.md](../analyse.md).

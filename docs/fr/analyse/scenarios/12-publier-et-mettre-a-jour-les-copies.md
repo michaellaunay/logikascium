@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 crud:
   Note publique:
@@ -62,7 +62,7 @@ Michaël a écrit deux nouveaux cours et corrigé cinq notes. Il publie, d'une s
 6. Il écrit les 7 copies, avec pour date de copie le 6 décembre 2026. Il ne touche pas aux 159 autres : elles gardent leur date, le 1er décembre.
 7. Il pose sur le site les images des deux nouveaux cours, refait le sommaire des cours et le plan du site, et met à jour le registre des copies.
 8. Il contrôle son travail : chaque copie froide porte son bandeau de copie et son adresse de référence, et aucun lien d'une copie ne mène à une page qui n'existe pas.
-9. Il enregistre le tout dans le dépôt du site, sous un message qui ne donne que des nombres, et l'envoie à GitHub. L'hébergeur met le site en ligne dans les minutes qui suivent.
+9. Il s'assure auprès de GitHub que ni le dépôt public ni le dépôt du site n'ont bougé pendant son travail. Il enregistre le tout dans le dépôt du site, sous un message qui ne donne que des nombres, et l'envoie à GitHub. L'hébergeur met le site en ligne dans les minutes qui suivent.
 10. Le générateur de copies écrit le compte rendu, que Michaël lit : « Copies froides : 2 créées, 5 refaites, 0 supprimée, 159 inchangées. Pages nouvelles : cours/Podman.md, cours/Buildah.md. Anglais : aucune traduction dans le périmètre. 1 copie dépasse 2 Mo : cours/Obsidian OSIA… Envoi au dépôt du site : fait. »
 
 ## Diagramme de séquence Mermaid

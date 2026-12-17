@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 crud:
   Copie froide:
@@ -64,6 +64,6 @@ sequenceDiagram
     H-->>I: Copie froide d'un dessin, tracé dans la page
 ```
 
-Le texte d'un diagramme n'est pas son dessin : c'est ce que le scénario concède, et l'hypothèse H04 en discute. Les deux dossiers comptent 983 diagrammes, dont 722 dans trois cours. Un dessin, lui, est tracé avant d'arriver sur le site. Ce qu'il perd sans JavaScript, c'est le panneau d'agrandissement du lecteur de notes : Inès agrandit avec son navigateur (hypothèse H76).
+Le texte d'un diagramme n'est pas son dessin : c'est ce que le scénario concède, et l'hypothèse H04 en discute. Les deux dossiers comptent 972 diagrammes, dont 722 dans trois cours. Un dessin, lui, est tracé avant d'arriver sur le site. Ce qu'il perd sans JavaScript, c'est le panneau d'agrandissement du lecteur de notes : Inès agrandit avec son navigateur (hypothèse H76). La copie d'un dessin ne déclare que ce que son dessin porte : sans résumé ni date dans son en-tête, elle n'en invente pas (hypothèse H101). Un lien vers une image, enfin, mène à cette image, que le site sert (hypothèse H100).
 
 Cas d'utilisation : « Lire une note sans JavaScript ». Retour à l'analyse : [analyse.md](../analyse.md).

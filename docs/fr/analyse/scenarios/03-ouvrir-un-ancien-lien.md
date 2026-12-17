@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 crud:
   Sommaire:
@@ -39,7 +39,7 @@ Avant les copies froides, on partageait une note par l'adresse du lecteur de not
 3. Elle lit, à la place : « Cette page a besoin de JavaScript pour afficher une note. Les cours et les projets se lisent sans JavaScript : **sommaire des cours**, **sommaire des projets**. Les autres notes se lisent sur GitHub. » Le même texte suit en anglais.
 4. Elle clique sur « sommaire des cours ». L'hébergeur lui sert le sommaire.
 5. Elle y retrouve « Docker » et ouvre sa copie froide (la suite est celle du scénario 1).
-6. Le lendemain, à la bibliothèque, elle rouvre le lien du message sur un poste où JavaScript fonctionne. Le lecteur de notes consulte le registre des copies : la note demandée a une copie froide.
+6. Le lendemain, à la bibliothèque, elle rouvre le lien du message sur un poste où JavaScript fonctionne. Le lecteur de notes consulte le registre des copies, que le site sert : la note demandée a une copie froide. Il n'a rien eu à demander à GitHub.
 7. Il la conduit d'office à l'adresse de cette copie, `/note/fr/cours/docker.html`. L'ancien lien n'apparaît plus dans la barre d'adresse. Si le lien avait visé une partie du cours, elle serait arrivée à cette partie.
 
 ## Diagramme de séquence Mermaid
@@ -60,6 +60,6 @@ sequenceDiagram
     L-->>I: Conduit à /note/fr/cours/docker.html
 ```
 
-C'est un scénario d'échec : sans JavaScript, la page ne peut pas lire sa propre adresse, donc pas deviner la note voulue. Le mieux qu'elle puisse faire est de ne pas laisser Inès dans une impasse. Avec JavaScript, un même cours n'a plus qu'une adresse (hypothèse H28).
+C'est un scénario d'échec : sans JavaScript, la page ne peut pas lire sa propre adresse, donc pas deviner la note voulue. Le mieux qu'elle puisse faire est de ne pas laisser Inès dans une impasse. Avec JavaScript, un même cours n'a plus qu'une adresse (hypothèse H28), et l'ancien lien y conduit même quand GitHub ne répond pas (hypothèse H103).
 
 Cas d'utilisation : « Lire une note sans JavaScript ». Retour à l'analyse : [analyse.md](../analyse.md).

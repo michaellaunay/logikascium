@@ -283,7 +283,7 @@ Aucun de ces points n'était dans le brief ni dans les réponses aux six questio
 | **Sans JavaScript, un lien vers une note hors périmètre serait une impasse** | Scénario 1 | Il mène à GitHub (H31) |
 | **Le bandeau doit donner le jour et l'heure de la vérification.** Sans eux, « vérifié » ne veut rien dire sur une page restée ouverte | Scénario 5 | Jour et heure du poste du visiteur (H53) |
 | **Il faut deux commandes de plus** : une pour reprendre après un échec, une pour qui travaille sur le site sans publier | Scénarios 13 et 15 | `make copies POUSSER=1` dans le coffre, `make copies` dans le dépôt du site (H23, H25) |
-| **Le lecteur d'aujourd'hui grise à tort 44 liens** sur 56, dont 31 sont le même : il ne retrouve une note ni par ses autres noms, ni sans tenir compte des majuscules. Une copie figerait ces faux liens morts et les donnerait tels quels aux moteurs de recherche | Scénario 2, en cherchant un exemple de lien mort | Retrouver une note comme Obsidian le fait (H47) |
+| **Le lecteur d'aujourd'hui grise à tort 44 liens** sur 53, dont 30 sont le même : il ne retrouve une note ni par ses autres noms, ni sans tenir compte des majuscules, et il prend un lien vers une image pour un lien vers une note. Une copie figerait ces faux liens morts et les donnerait tels quels aux moteurs de recherche | Scénario 2, en cherchant un exemple de lien mort | Retrouver une note comme Obsidian le fait (H47) ; mener à l'image (H100) |
 | **Le premier jour est un scénario.** Personne ne créait le registre des copies, le plan du site, les consignes aux robots ni la page introuvable | Matrice CRUD | Scénario 19 |
 | **Le compte rendu est un écran**, le seul de l'auteur. Les scénarios le citaient sous des formes différentes | Croquis 05 | Un ordre fixe, ce qui demande d'agir en tête (H70) |
 | **Les pages écrites à la main ne savent pas ce qui existe en anglais** | Croquis 06 | Elles lisent le registre des copies (H69) |
@@ -303,6 +303,19 @@ Trois relecteurs hostiles ont rendu quatre-vingt-dix remarques : voir la [contre
 | **Le lecteur de notes a cinq défauts que les copies auraient figés** : des dates illisibles, un code jamais mis en couleurs, une note sans en-tête affichée quand même, des dessins tracés sans précaution, deux services tiers appelés avant tout programme | [État des lieux](../etat-des-lieux.md) | H77, H78, H79, H81 |
 | **Un grand dessin ne se lit pas sans le panneau d'agrandissement**, qui demande JavaScript | Scénario 2 | Chaque dessin s'ouvre seul, à sa taille (H76) |
 | **Une note déplacée était masquée comme une note retirée**, alors que le lecteur de notes sait déjà la retrouver par son nom | Scénarios 8 et 21 | La page la cherche avant de masquer (H16) |
+
+Un quatrième relecteur, d'un autre modèle, a lu la spécification une fois enregistrée. Il a trouvé ce que les trois premiers, et les contrôles, avaient laissé passer :
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **Garder une copie que l'on n'a pas pu refaire, c'était parfois garder le texte d'une note retirée** : celui qu'elle inclut | Scénario 14, essai T11 | Le retrait passe avant la conservation (H94) |
+| **Deux publications pouvaient se croiser**, et la plus lente refaire la copie d'une note que la plus récente venait de retirer | Scénario 13, [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | Une mise à jour repart de GitHub dès que quelque chose a bougé (H95) |
+| **Une liste gardée pouvait faire masquer une copie toute neuve** : la règle était écrite, le tableau des étapes ne la suivait pas | Scénario 5, [D06](../decisions/D06-verification-et-remplacement.md) | Hors « identique », aucune conclusion sans liste fraîche (H20) |
+| **Un sommaire qui se corrige écrivait le nom d'une note sans l'avoir vérifiée** | [Croquis 04](croquis/04-sommaire.md) | Le garde-fou d'abord, et le même partout (H98) |
+| **Une traduction en retard ne pouvait plus cesser de l'être** aux yeux de la page, quand la note française revenait à son texte d'avant | Scénario 11 | La page refait le calcul du traducteur automatique (H83) |
+| **Le lecteur de notes a quatre défauts de plus** : les liens vers une partie de la même note laissés tels quels, les parties de même titre confondues, un lien vers une image grisé, un dessin tracé sans garde-fou | [État des lieux](../etat-des-lieux.md) | H98, H99, H100 |
+| **Le plan du site aurait daté toutes les pages du même jour** à chaque changement de présentation | Scénario 4 | Il donne le jour où la note a changé (H105) |
+| **Trois mesures étaient fausses** : 53 liens grisés et non 56, 972 diagrammes et non 983, dans 94 notes et non 96 | [État des lieux](../etat-des-lieux.md) | Mesures refaites avec le programme du lecteur, et non en comptant des lignes |
 
 # Contrôles
 

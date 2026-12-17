@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # Besoin
@@ -52,7 +52,7 @@ Le brief ne le dit pas, et la question n'a pas été posée. Les critères ci-de
 - Après `make publier POUSSER=1`, aucune copie n'est en retard sur le dépôt public, et l'auteur n'a rien eu à faire d'autre.
 - Une note retirée n'a plus de copie sur le site après la mise à jour suivante.
 - Une note traduite a sa copie anglaise ; une note non traduite n'en a pas.
-- Un mois puis trois mois après la mise en service, un moteur de recherche propose l'adresse du site pour le titre de cours choisis d'avance (hypothèse H92).
+- Un mois puis trois mois après la mise en service, un moteur de recherche propose l'adresse du site pour le titre de notes choisies d'avance (hypothèse H92).
 
 Le dernier critère ne dépend pas que du site : un moteur de recherche décide seul de ce qu'il retient. On peut le rendre possible, pas le garantir.
 
@@ -72,7 +72,7 @@ Le dernier critère ne dépend pas que du site : un moteur de recherche décide 
 
 Elles sont classées de la plus structurante à la moins structurante. Chacune a une réponse par défaut dans [hypotheses.md](hypotheses.md) : l'analyse a donc pu continuer, mais ces réponses ne sont pas les vôtres. Les huit premières sont celles que le fichier des hypothèses marque d'une étoile : tant qu'elles ne sont pas tranchées, une partie de l'analyse peut tomber.
 
-1. **Les brouillons.** 56 des 59 notes de `projets/` ont le statut « brouillon ». Les copier, c'est aussi les proposer aux moteurs de recherche. Est-ce voulu ? (H01)
+1. **Les brouillons.** 57 notes ont le statut « brouillon » : 56 des 59 notes de `projets/`, et un cours. Les copier, c'est aussi les proposer aux moteurs de recherche. Est-ce voulu ? (H01)
 2. **Les diagrammes sans JavaScript.** Près d'un millier de diagrammes ne se dessinent que dans le navigateur. Sans JavaScript, accepte-t-on de les lire sous forme de texte ? (H04)
 3. **La forme des adresses.** Une adresse donnée à un moteur de recherche se change mal. Celle qui est proposée vous convient-elle ? (H09)
 4. **Le bandeau après le remplacement.** Quand la page affiche la note du jour, elle n'est plus une copie. Que doit dire le bandeau ? (H15)
@@ -83,5 +83,10 @@ Elles sont classées de la plus structurante à la moins structurante. Chacune a
 9. **Une note sensible retirée.** La réponse Q2 accepte que le texte d'une copie retirée reste dans l'historique du site. Faut-il prévoir, pour le jour où ce ne serait pas acceptable, une façon de l'en effacer ? (H87)
 10. **Les robots des assistants.** Les robots qui lisent le site pour alimenter des assistants doivent-ils être reçus comme ceux des moteurs de recherche ? (H40)
 11. **Le plus long des cours.** Une copie dépasse ce qu'un robot lit d'une page. Faut-il découper ce cours, ou accepter que sa fin ne soit pas lue ? (H08)
-12. **Les corrections du lecteur de notes.** L'analyse propose six corrections qui changent ce que le lecteur affiche aujourd'hui, pour toutes les notes : liens retrouvés, dates en clair, code en couleurs, note sans en-tête refusée, dessins nettoyés, table des matières renommée. Aucune n'est dans le brief. Les voulez-vous ? (H47, H78, H79, H81, H90)
+12. **Les corrections du lecteur de notes.** L'analyse propose neuf corrections qui changent ce que le lecteur affiche aujourd'hui, pour toutes les notes : liens retrouvés, dates en clair, code en couleurs, note sans en-tête refusée, dessins nettoyés, table des matières renommée, garde-fou étendu aux dessins, liens vers une partie de la même note, lien vers une image. Aucune n'est dans le brief. Les voulez-vous ? (H47, H78, H79, H81, H90, H98, H99, H100)
 13. **L'outil de l'hébergeur.** Le site peut demander à être servi tel quel, sans l'outil qui transforme aujourd'hui ses fichiers. Une page que rien ne lie au site disparaîtrait. Le voulez-vous ? (H91)
+14. **Le retrait d'abord.** Une copie qui montre le texte d'une note retirée, et que la mise à jour ne parvient pas à refaire, est supprimée au lieu d'être gardée. Elle manque alors jusqu'à la mise à jour suivante. D'accord ? (H94)
+15. **Les deux notes qui recevraient la même adresse.** Renommer l'une d'elles dans le coffre, ou déclarer une exception dans le réglage du site ? (H11)
+16. **L'anglais avant la mise en service.** Si une note du périmètre est traduite avant que le site soit prêt, l'anglais doit-il être en ligne dès le premier jour ? (H104)
+17. **Le texte du bandeau.** La contre-lecture en propose une rédaction plus courte : laquelle retenir ? ([croquis 02](../analyse/croquis/02-bandeau.md))
+18. **La liste publiée par la chaîne.** La contre-lecture recommande que la chaîne de publication publie elle-même la liste des notes publiques : la page reconnaîtrait une note renommée au lieu de la masquer. C'est un travail dans le coffre. Le voulez-vous ? (H16, [D06](../decisions/D06-verification-et-remplacement.md))

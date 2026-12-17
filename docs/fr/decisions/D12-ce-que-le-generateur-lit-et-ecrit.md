@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # D12 : ce que le générateur a le droit de lire et d'écrire
 
-**Statut** : proposée. **Fonde** : scénarios 12, 14, 16, 18, 21, 22 ; hypothèses H27, H60, H61, H64, H72, H73, H77, H81, H82, H85, H87 ; réponse Q2.
+**Statut** : proposée. **Fonde** : scénarios 12, 14, 16, 18, 21, 22 ; hypothèses H27, H60, H61, H64, H72, H73, H77, H81, H82, H85, H87, H94, H98 ; réponse Q2.
 
 ## Contexte
 
@@ -28,14 +28,16 @@ Ce qu'il lit :
 | Règle | Détail |
 | --- | --- |
 | Le dépôt public, et lui seul | Tel que la publication vient de le construire, ou tel qu'il est sur GitHub. **Jamais le coffre** (H27) |
-| Le garde-fou de publication, une seconde fois | Chaque note doit porter `confidentialite: publique` et `publication` contenant `notes-publiques`. Une note dont l'en-tête manque ou ne se lit pas est écartée, et le compte rendu la nomme (H81). Le lecteur de notes applique un garde-fou voisin (constat C3), mais affiche aujourd'hui une note sans en-tête : il est durci de la même façon |
+| Le garde-fou de publication, une seconde fois | Chaque note doit porter un identifiant, `confidentialite: publique`, et une propriété `publication` qui soit une liste dont un élément est exactement `notes-publiques` (H98). Une note dont l'en-tête manque ou ne se lit pas est écartée, et le compte rendu la nomme (H81). Un dessin qui porte un en-tête suit la même règle, qu'il soit montré seul ou inclus. Le lecteur de notes applique un garde-fou voisin (constat C3), mais il affiche aujourd'hui une note sans en-tête, trace un dessin sans lire le sien, et se contente d'un texte qui contient les mots attendus : il est durci de la même façon |
 | Ce que ce contrôle ne voit pas | Une note déclarée publique par erreur. Il lit la même déclaration que la chaîne de publication : il protège d'une panne de la chaîne, pas d'une erreur de l'auteur. Contre elle, il n'y a que le compte rendu, qui nomme chaque page nouvelle (H73) |
-| Une note non publique trouvée dans le dépôt public | Pas de copie ; la copie qui existait est supprimée ; **alerte** en tête du compte rendu, qui rappelle que la note est encore lisible sur GitHub, et son ancienne copie dans l'historique du dépôt du site ; fin de commande en erreur (scénario 14). Le nom de la note ne s'affiche qu'à l'écran de l'auteur : le message de l'enregistrement, public, dit seulement « 1 alerte » (H61) |
+| Une note non publique trouvée dans le dépôt public | Pas de copie ; la copie qui existait est supprimée ; **alerte** en tête du compte rendu, qui rappelle que la note est encore lisible sur GitHub, et son ancienne copie dans l'historique du dépôt du site ; fin de commande en erreur (scénario 14). Le nom de la note ne s'affiche qu'à l'écran de l'auteur : le message de l'enregistrement, public, dit seulement « 1 alerte » (H61). La note n'entre ni dans un sommaire, ni dans le registre des copies, ni dans le plan du site |
 | Une traduction | Le garde-fou s'applique à elle et à sa note source. Une traduction dont la note source n'est pas publique donne la même alerte |
-| Une note incluse dans une autre | Le garde-fou s'applique à elle aussi. Si elle n'est pas publique, la copie affiche « (note non publiée : nom) », jamais son texte |
+| Une note incluse dans une autre | Le garde-fou s'applique à elle aussi. Si elle n'est pas publique, la copie affiche « (note non publiée : nom) », jamais son texte. Le nom est celui que la note qui l'inclut écrit elle-même, dans son propre texte, qui est public : rien n'est lu dans la note refusée, ni titre, ni autre nom |
+| Une copie que l'on ne peut pas refaire | Elle n'est gardée que si tout ce qu'elle montre passe encore le garde-fou. Sinon elle est supprimée : le retrait passe avant la conservation (H94) |
 | Un fichier sans en-tête : image, dessin brut | Posé sur le site seulement si une note publique du périmètre le montre (H64) |
-| Un dessin | Nettoyé avant d'être tracé dans une page : rien de ce qu'il contient ne doit pouvoir agir sur elle. Le traceur actuel écrit telles quelles des valeurs du dessin dans la page, et le lecteur de notes pose le résultat sans le nettoyer (H81) |
-| Le HTML écrit dans une note | Nettoyé comme le fait le lecteur de notes, avec les mêmes réglages : une copie est servie sous le nom du site |
+| Un dessin | Nettoyé avant d'être tracé dans une page, **et avant d'être écrit dans un fichier à lui** (H76) : ouvert seul, ce fichier est exécuté par le navigateur comme une page du site. Rien de ce qu'un dessin contient ne doit pouvoir agir. Le traceur actuel écrit telles quelles des valeurs du dessin dans la page, et le lecteur de notes pose le résultat sans le nettoyer (H81) |
+| Le HTML écrit dans une note | Nettoyé comme le fait le lecteur de notes, avec les mêmes réglages : une copie est servie sous le nom du site. Après le nettoyage, rien de ce qui vient d'une note n'est remis dans la page sans être neutralisé |
+| Ce qui vient d'une note et s'écrit ailleurs que dans le texte | Son titre, son résumé, ses autres noms entrent dans des attributs, dans l'en-tête de la page, dans ce qui est déclaré aux moteurs de recherche, dans le registre. Ils y sont écrits comme du texte, neutralisés pour cet endroit-là : une balise dans un titre ne doit pas pouvoir en sortir |
 
 Ce qu'il écrit :
 
@@ -68,6 +70,7 @@ Ce dont il n'a pas besoin :
 - Une copie retirée peut aussi rester un temps chez les moteurs de recherche et dans les archives du web : cela ne dépend pas du site.
 - Sans JavaScript, le navigateur du visiteur ne s'adresse qu'au site. **C'est une règle nouvelle** (H77) : la page du lecteur de notes demande aujourd'hui ses caractères et deux feuilles de style à deux services tiers, avant d'exécuter le moindre programme. Avec JavaScript, il s'adresse à GitHub, comme aujourd'hui, et à lui seul si les bibliothèques sont servies par le site ([D03](D03-un-seul-programme-de-mise-en-forme.md)).
 - Une alerte n'empêche pas l'envoi du reste : les autres copies ne sont pas retenues par l'erreur d'une note.
+- Sous Node, le nettoyage demande une bibliothèque qui imite un navigateur. Elle est à tenir à jour comme les autres ([D03](D03-un-seul-programme-de-mise-en-forme.md)).
 
 ## Ce qui la ferait changer
 

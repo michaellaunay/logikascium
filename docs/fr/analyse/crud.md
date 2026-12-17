@@ -29,7 +29,7 @@ langue: fr
 | Compte rendu | · | · | · | · | · | · | · | · | · | · | · | CR | CR | CR | CR | CR | CR | CR | CR | · | CR | CR | CR–– |
 | Image | · | · | · | · | · | · | · | · | · | · | · | C | · | · | · | D | · | · | · | · | · | · | C––D |
 | Dessin | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | R | · | · | · | –R–– |
-| Diagramme | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | –R–– |
+| Diagramme | · | R | · | · | · | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | –R–– |
 | Lien mort | · | R | · | · | · | · | · | · | · | · | · | · | · | C | · | C | · | · | · | · | · | · | CR–– |
 | Périmètre | · | · | · | · | · | · | · | · | · | · | · | R | · | · | · | · | · | · | C | · | RU | · | CRU– |
 | Langue d'affichage | · | · | · | · | · | · | · | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | –R–– |
@@ -103,7 +103,7 @@ elles disent où une relecture est utile.
 - Scénario 06, étape 4 : Note publique (R)
 - Scénario 08, étape 3 : Note publique (R)
 - Scénario 09, étape 7 : Copie froide (R)
-- Scénario 11, étape 5 : Note publique (R)
+- Scénario 11, étape 7 : Note publique (R)
 - Scénario 12, étape 2 : Note publique (C)
 - Scénario 12, étape 2 : Note publique (U)
 - Scénario 12, étape 4 : Note publique (R)
@@ -137,7 +137,6 @@ elles disent où une relecture est utile.
 - Scénario 04, Page d'accueil : étape(s) 2
 - Scénario 05, Copie froide : étape(s) 5
 - Scénario 06, Copie froide : étape(s) 5, 6
-- Scénario 07, Diagramme : étape(s) 5
 - Scénario 08, Sommaire : étape(s) 4
 - Scénario 09, Traduction : étape(s) 6, 9
 - Scénario 09, Sommaire : étape(s) 2
@@ -151,7 +150,8 @@ elles disent où une relecture est utile.
 - Scénario 12, Périmètre : étape(s) 10
 - Scénario 13, Copie froide : étape(s) 5, 6, 7, 9
 - Scénario 14, Note publique : étape(s) 6
-- Scénario 14, Copie froide : étape(s) 1, 2, 3, 6
+- Scénario 14, Copie froide : étape(s) 1, 2, 3, 6, 7
+- Scénario 14, Compte rendu : étape(s) 7
 - Scénario 15, Copie froide : étape(s) 1, 2, 4, 5, 8, 9
 - Scénario 15, Modèle de page : étape(s) 4
 - Scénario 16, Copie froide : étape(s) 3, 6, 7
@@ -162,7 +162,7 @@ elles disent où une relecture est utile.
 - Scénario 18, Copie froide : étape(s) 3, 4, 7, 8, 9, 10
 - Scénario 18, Sommaire : étape(s) 10
 - Scénario 19, Traduction : étape(s) 4
-- Scénario 19, Copie froide : étape(s) 2, 4, 6, 12, 13
+- Scénario 19, Copie froide : étape(s) 2, 4, 6, 8, 12, 13
 - Scénario 19, Sommaire : étape(s) 6
 - Scénario 19, Registre des copies : étape(s) 4
 - Scénario 19, Périmètre : étape(s) 4, 6
@@ -218,7 +218,7 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 - Page relais : « La nouvelle adresse, déclarée comme adresse de référence » (scénario 17)
 - Page relais : « Le titre de la note et sa langue » (scénario 17)
 - Page relais : « La note à laquelle elle appartient » (scénario 16)
-- Plan du site : « Pour chaque adresse, le jour de son dernier changement, qui est la date de copie » (scénario 04)
+- Plan du site : « Pour chaque copie, le jour du dernier changement de sa note (hypothèse H105) » (scénario 04)
 - Plan du site : « Pour chaque copie, l'adresse de son autre langue » (scénario 18)
 - Page introuvable : « Un texte dans les deux langues » (scénario 10)
 - Compte rendu : « La raison d'une réfection générale » (scénario 15)

@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 crud:
   Note publique:
@@ -48,13 +48,13 @@ Michaël fait traduire ses cours en anglais. Le traducteur automatique livre la 
 ## Prérequis
 - Nous sommes le 20 décembre 2026. Aucune note du périmètre n'a de traduction : le site n'a aucune copie froide anglaise.
 - Le cours « Docker » est une note publique.
-- Michaël ouvre le dossier `cours` à la traduction. Pour ce premier essai, il la limite à une note.
+- Pour ce premier essai, Michaël ne fait traduire qu'une note : le cours « Docker ».
 
 ## Étapes du scénario
-1. Michaël tape `make traduire=anglais DOSSIER=cours LIMITE=1 POUSSER=1` dans son coffre.
-2. Le traducteur automatique traduit un cours, « Docker ». Il range la traduction sous le même chemin et le même nom de fichier que la note source, dans le dossier des traductions anglaises. L'en-tête de la traduction porte son propre identifiant, la langue anglaise, l'identifiant et l'empreinte de sa note source, et dit qu'elle n'est pas relue.
-3. La chaîne de publication envoie la traduction au dépôt public, puis lance la mise à jour des copies.
-4. Le générateur de copies trouve une traduction qui n'a pas de copie froide. Il applique le garde-fou de publication à la traduction et à sa note source.
+1. Michaël tape `make traduire=anglais DOSSIER=cours/Docker.md POUSSER=1` dans son coffre.
+2. Le traducteur automatique traduit ce cours. Il range la traduction sous le même chemin et le même nom de fichier que la note source, dans le dossier des traductions anglaises. L'en-tête de la traduction porte son propre identifiant, la langue anglaise, l'identifiant et l'empreinte de sa note source, et dit qu'elle n'est pas relue.
+3. La chaîne de publication envoie la traduction au dépôt public. L'envoi fait, elle lance la mise à jour des copies.
+4. Le générateur de copies trouve une traduction qui n'a pas de copie froide. Il applique le garde-fou de publication à la traduction et à sa note source, qui est la note française du même chemin : elle porte bien l'identifiant que la traduction désigne.
 5. Il crée la copie froide anglaise, à l'adresse `/note/en/cours/docker.html` : même nom que la copie française, sous la racine anglaise. Elle porte le bandeau de copie en anglais et l'avis de traduction.
 6. Il refait la copie froide française du cours « Docker » : elle reçoit un lien « English ». Chacune des deux copies déclare l'autre langue aux moteurs de recherche.
 7. Il crée le sommaire anglais des cours et le sommaire général anglais, ajoute les adresses anglaises au plan du site, et met à jour le registre des copies.
@@ -70,7 +70,7 @@ sequenceDiagram
     participant C as Chaîne de publication
     participant Gen as Générateur de copies
     participant G as GitHub
-    M->>T: make traduire=anglais DOSSIER=cours POUSSER=1
+    M->>T: make traduire=anglais DOSSIER=cours/Docker.md POUSSER=1
     T->>T: Traduit « Docker », retient l'empreinte de la note source
     T->>C: Remet la traduction
     C->>G: Envoie au dépôt public
@@ -81,6 +81,6 @@ sequenceDiagram
     Gen-->>M: Compte rendu, anglais 1 des 91 cours
 ```
 
-L'adresse anglaise reprend le nom français du fichier : le titre d'une traduction est retraduit par un modèle et peut changer d'une fois sur l'autre, le nom du fichier non (hypothèse H10). Les deux copies se déclarent l'une l'autre : un moteur de recherche qui ne lit qu'un sens de la déclaration n'en tient pas compte. Si la commande de traduction n'enchaînait pas sur la mise à jour des copies (hypothèse H24), la copie anglaise n'apparaîtrait qu'à la publication suivante.
+L'adresse anglaise reprend le nom français du fichier : le titre d'une traduction est retraduit par un modèle et peut changer d'une fois sur l'autre, le nom du fichier non (hypothèse H10). Les deux copies se déclarent l'une l'autre : un moteur de recherche qui ne lit qu'un sens de la déclaration n'en tient pas compte. Si la commande de traduction n'enchaînait pas sur la mise à jour des copies (hypothèse H24), la copie anglaise n'apparaîtrait qu'à la publication suivante. Une traduction qui désignerait une autre note que la note française de son chemin n'aurait pas de copie froide : le générateur de copies l'écarterait (hypothèse H102).
 
 Cas d'utilisation : « Publier une traduction ». Retour à l'analyse : [analyse.md](../analyse.md).

@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # Objets
@@ -70,7 +70,7 @@ Sa note source.
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
 | Son chemin, le même que celui de sa note source sous le dossier des traductions | Lui donner l'adresse de la copie française, sous la racine anglaise | 18 |
-| L'identifiant de sa note source | Relier les deux langues | 18 |
+| L'identifiant de sa note source | Relier les deux langues ; écarter une traduction qui ne désigne pas la note de son chemin (hypothèse H102) | 18 |
 | L'empreinte de sa note source au moment où elle a été produite | Savoir si elle est en retard | 11 |
 | Ses deux propriétés de publication, dans un en-tête qui se lit | Appliquer le garde-fou de publication | 22 |
 | Sa langue, son titre et son résumé traduits | Sommaire anglais, titre de la copie | 09, 18 |
@@ -88,7 +88,7 @@ Son original ; pour une copie anglaise, sa traduction ; la copie de son autre la
 | Son adresse, qui est aussi son adresse de référence | Une note, une adresse | 01, 04, 20 |
 | Sa langue | Racine française ou anglaise ; bandeau dans la bonne langue | 09 |
 | L'adresse de son original sur GitHub | Le lien du bandeau ; la déclaration | 01, 04 |
-| Sa date de copie | Le bandeau ; le plan du site | 01, 04, 12 |
+| Sa date de copie | Le bandeau ; la déclaration | 01, 04, 12 |
 | Le titre, la description, le fil d'Ariane, la fiche de la note, la table des matières, le texte mis en forme, où chaque titre de partie garde son repère | Ce que lisent le visiteur et le robot ; arriver à une partie par un ancien lien | 01, 03, 04 |
 | Son bandeau de copie, avec un texte par cas : copie ; identique ; remplacée ; non vérifiée ; plus publiée à cette adresse | Dire ce qu'elle est, sans jamais prétendre | 01, 05, 06, 07, 08 |
 | La marque qui écarte des extraits le bandeau, la mention d'un diagramme et le pied de page | Réponse Q4 | 04 |
@@ -96,7 +96,7 @@ Son original ; pour une copie anglaise, sa traduction ; la copie de son autre la
 | Les empreintes qu'elle a retenues : sa note, ce qu'elle inclut, ses dessins ; la liste des notes que visent ses liens | La vérification | 05, 06 |
 | Le chemin et l'identifiant de sa note dans le dépôt public | Constater un retrait ; reconnaître un déplacement | 08, 21 |
 | L'adresse de son autre langue, si elle existe | Lien « English » ou « Français » ; déclaration réciproque | 09, 10, 18 |
-| Pour une copie anglaise : l'avis de traduction ; si la traduction est en retard ; l'empreinte de la note française dont elle a été tirée | Réponse Q6 ; ajouter la troisième phrase sans attendre la mise à jour des copies | 09, 11 |
+| Pour une copie anglaise : l'avis de traduction ; si la traduction est en retard ; l'empreinte que le dépôt public donnait ce jour-là de la note française | Réponse Q6 ; savoir quand refaire le calcul du retard, sans attendre la mise à jour des copies (hypothèse H83) | 09, 11 |
 | Son poids | Signaler celles qui dépassent ce qu'un robot lit | 04, 12, 19 |
 
 ### Sommaire
@@ -123,7 +123,7 @@ Il doit pouvoir être lu par une page du site.
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| Pour chaque copie : l'identifiant de sa note, sa langue, le chemin de la note, son adresse | Reconnaître une note renommée ou déplacée, une copie orpheline ; conduire un ancien lien à la copie | 03, 16, 17, 21 |
+| Pour chaque copie : l'identifiant de sa note, sa langue, le chemin de la note et ceux qu'elle a portés, son adresse | Reconnaître une note renommée ou déplacée, une copie orpheline ; conduire un ancien lien à la copie sans interroger GitHub (hypothèse H103) | 03, 16, 17, 21 |
 | Pour chaque copie : ses anciennes adresses | Poser et entretenir les pages relais | 17 |
 | Pour chaque copie : sa date de copie, et de quoi savoir sans la refaire si elle a changé | Ne pas réécrire une copie identique | 12, 15 |
 | Pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identifiant, ses autres noms | Résoudre les liens d'une note à jour comme le générateur les a résolus (hypothèse H80) | — |
@@ -152,7 +152,7 @@ La copie, ou le sommaire, qui a changé d'adresse.
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
 | Chaque adresse proposée aux robots : page d'accueil, sommaires, copies de notes ; pas les copies de dessins | Ce que le site demande de visiter | 04, 20 |
-| Pour chaque adresse, le jour de son dernier changement, qui est la date de copie | Dire au robot ce qu'il n'a pas à relire | 04 |
+| Pour chaque copie, le jour du dernier changement de sa note (hypothèse H105) | Dire au robot ce qu'il n'a pas à relire | 04 |
 | Pour chaque copie, l'adresse de son autre langue | Relier les deux langues | 18 |
 
 ### Consignes aux robots

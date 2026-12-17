@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 crud:
   Copie froide:
@@ -20,7 +20,7 @@ crud:
     R: [3, 6]
     U: [7]
   Note publique:
-    R: [5]
+    R: [7]
 ---
 # **Lire une traduction en retard sur sa note source**
 ## Résumé
@@ -69,6 +69,6 @@ sequenceDiagram
     H-->>S: Avis de traduction sans la phrase de retard
 ```
 
-« À jour » et « en retard » ne parlent pas de la même chose, et la page doit pouvoir dire les deux à la fois : cette copie est identique à ce qui est publié, et ce qui est publié est une traduction que sa note source a dépassée. Le retard se constate sans rien demander à personne : la traduction retient l'empreinte de sa note source. La copie anglaise a été refaite le 5 janvier alors que la traduction n'avait pas bougé, parce que son avis de traduction devait changer. Si la mise à jour des copies avait échoué ce jour-là, la copie anglaise serait restée celle du 20 décembre, sans la troisième phrase. Avec JavaScript, la page l'aurait ajoutée elle-même : elle sait de quel état de la note source elle a été tirée, et voit dans le dépôt public que cette note a changé (hypothèse H83).
+« À jour » et « en retard » ne parlent pas de la même chose, et la page doit pouvoir dire les deux à la fois : cette copie est identique à ce qui est publié, et ce qui est publié est une traduction que sa note source a dépassée. Le retard se constate sans rien demander à personne : la traduction retient l'empreinte de sa note source. La copie anglaise a été refaite le 5 janvier alors que la traduction n'avait pas bougé, parce que son avis de traduction devait changer. Si la mise à jour des copies avait échoué ce jour-là, la copie anglaise serait restée celle du 20 décembre, sans la troisième phrase. Avec JavaScript, la page l'aurait ajoutée elle-même : elle voit dans le dépôt public que la note source a changé, la relit, et refait le calcul du traducteur automatique. Elle retirerait la phrase de la même façon si la note source revenait à son texte d'avant (hypothèse H83).
 
 Cas d'utilisation : « Lire en anglais ». Retour à l'analyse : [analyse.md](../analyse.md).

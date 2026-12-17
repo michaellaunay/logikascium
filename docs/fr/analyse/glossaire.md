@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # Glossaire métier
@@ -83,7 +83,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Note publique** : Note que l'auteur a décidé de montrer. Elle satisfait le garde-fou de publication et se trouve dans le dépôt public. Variantes : publique.
 
-- **Garde-fou de publication** : Règle qui dit qu'une note n'est publique que si son en-tête porte `confidentialite: publique` et si sa propriété `publication` contient `notes-publiques`. Elle s'applique note par note, à chaque endroit où une note est donnée à lire. Variantes : garde-fou.
+- **Garde-fou de publication** : Règle qui dit qu'une note n'est publique que si son en-tête se lit, porte un identifiant et `confidentialite: publique`, et si sa propriété `publication` est une liste dont un élément est exactement `notes-publiques`. Elle s'applique note par note, et à un dessin qui porte un en-tête comme à une note, à chaque endroit où l'un ou l'autre est donné à lire. Variantes : garde-fou.
 
 - **Dépôt public** : Le dépôt `NotesPubliques`, sur GitHub, où la publication range les notes publiques et leurs traductions. Il est reconstruit en entier à chaque publication.
 
@@ -93,7 +93,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Identifiant** : Propriété `uid` de l'en-tête d'une note. Il ne change jamais, même si la note est renommée ou déplacée : c'est par lui qu'on reconnaît une note d'une publication à l'autre.
 
-- **Empreinte** : Suite de caractères calculée à partir du contenu d'un fichier. Deux fichiers de même contenu ont la même empreinte ; elle sert à savoir, sans tout relire, si quelque chose a changé.
+- **Empreinte** : Suite de caractères calculée à partir du contenu d'un fichier. Deux fichiers de même contenu ont la même empreinte ; elle sert à savoir, sans tout relire, si quelque chose a changé. Il y en a trois, qui ne se comparent pas entre elles : celle que GitHub donne d'un fichier du dépôt public, et que la vérification compare ; celle que le traducteur automatique calcule sur une note source, et que la traduction retient ; celle que le générateur de copies calcule sur une copie sans sa date, pour ne pas la réécrire.
 
 - **Fiche de la note** : Encadré placé sous le titre d'une note affichée. Il reprend son résumé et les propriétés de son en-tête : type, statut, niveau, langue, dates, thèmes, auteur, licence. Variantes : fiche.
 
@@ -107,7 +107,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Lien** : Dans une copie froide, un lien vers une note mène à la copie froide de cette note quand elle en a une. Sinon il mène à la note sur GitHub ou, avec JavaScript, au lecteur de notes. S'il vise une note qui n'est pas publique, c'est un lien mort.
 
-- **Lien mort** : Lien d'une note vers une note qui n'est pas publique. Il est affiché en grisé, avec la mention « note non publiée » ; on ne peut pas le suivre. Variantes : liens morts.
+- **Lien mort** : Lien d'une note vers une note qui n'est pas publique, ou vers un fichier qui manque. Il est affiché en grisé, avec la mention « note non publiée » ; on ne peut pas le suivre. Variantes : liens morts.
 
 ## Les copies
 
@@ -119,7 +119,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Bandeau de copie** : Mention placée en tête d'une copie froide. Elle dit que la page est une copie, donne la date de copie et le lien vers l'original. Elle ne disparaît jamais ; son texte change selon ce que la vérification a montré. Variantes : bandeau.
 
-- **Vérification** : Ce que fait la page, quand JavaScript fonctionne, pour savoir si elle est identique à l'original : elle compare les empreintes qu'elle a retenues (sa note, ce qu'elle inclut, ses dessins) à celles du dépôt public, et regarde si les notes que visent ses liens y sont toujours. Variantes : vérifie, vérifier, vérifié, vérifiée.
+- **Vérification** : Ce que fait la page, quand JavaScript fonctionne, pour savoir si elle est identique à l'original : elle compare les empreintes qu'elle a retenues (sa note, ce qu'elle inclut, ses dessins) à celles du dépôt public, et regarde si les notes que visent ses liens y sont toujours. Hors le cas où tout est identique, elle ne conclut rien d'une liste qu'elle a gardée : elle en demande une fraîche. Variantes : vérifie, vérifier, vérifié, vérifiée.
 
 - **Remplacement** : Quand la vérification montre que l'original a changé, la page met la note à jour à la place du texte de la copie, sans changer d'adresse. Variantes : remplace, remplacé, remplacée.
 
@@ -129,7 +129,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Modèle de page** : Ce qui entoure le texte d'une note dans toute copie froide : l'en-tête de la page, l'emplacement du bandeau de copie, le pied de page. Le changer refait toutes les copies et leur donne la date du jour. Les couleurs et les caractères n'en font pas partie : ils sont dans une feuille de style, que l'on change sans refaire une copie.
 
-- **Registre des copies** : Fichier du site où la mise à jour des copies note, pour chaque copie froide, l'identifiant de sa note, son adresse, ses anciennes adresses, sa date de copie et ses empreintes. Variantes : registre.
+- **Registre des copies** : Fichier du site où la mise à jour des copies note, pour chaque copie froide, l'identifiant de sa note, son chemin et ceux qu'elle a portés, son adresse, ses anciennes adresses, sa date de copie et ses empreintes. Variantes : registre.
 
 ## Les adresses
 
@@ -145,7 +145,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Déclaration** : Ce qu'une page dit d'elle-même aux moteurs de recherche, en plus de son texte : son titre, sa description, sa langue, son adresse de référence, son autre langue, son auteur, sa licence, son original, sa date de copie. Variantes : déclare, déclarer, déclaré.
 
-- **Plan du site** : Liste des adresses que le site demande aux robots de visiter, avec le jour du dernier changement de chacune.
+- **Plan du site** : Liste des adresses que le site demande aux robots de visiter, avec, pour chaque copie, le jour du dernier changement de sa note.
 
 - **Consignes aux robots** : Fichier du site qui dit aux robots ce qu'ils peuvent visiter et où se trouve le plan du site.
 

@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # Décisions proposées
@@ -21,8 +21,8 @@ Une fiche se lit en deux minutes : le contexte, la décision, les options écart
 | --- | --- | --- | --- |
 | [D01](D01-une-note-une-adresse.md) | Une note, une adresse | La copie froide est la page de la note ; avec JavaScript, la même page se vérifie et se remplace | H15 ★, H28 ★ |
 | [D02](D02-adresses.md) | Où vivent les copies | Tout sous `/note/`, avec la langue puis le dossier ; nom tiré du nom du fichier | H09 ★ |
-| [D03](D03-un-seul-programme-de-mise-en-forme.md) | Un seul programme de mise en forme | Le même JavaScript et les mêmes bibliothèques dans le navigateur et dans le générateur ; six corrections du lecteur actuel | — |
-| [D04](D04-mise-a-jour-a-la-publication.md) | La mise à jour suit la publication | Dernière étape de `make publier POUSSER=1`, dans un exemplaire réservé du dépôt du site ; un compte rendu qui nomme chaque page nouvelle | H26 ★ |
+| [D03](D03-un-seul-programme-de-mise-en-forme.md) | Un seul programme de mise en forme | Le même JavaScript et les mêmes bibliothèques dans le navigateur et dans le générateur ; neuf corrections du lecteur actuel | — |
+| [D04](D04-mise-a-jour-a-la-publication.md) | La mise à jour suit la publication | Dernière étape de `make publier POUSSER=1`, dans un exemplaire réservé du dépôt du site ; une seule à la fois, qui repart de GitHub dès que quelque chose a bougé ; un compte rendu qui nomme chaque page nouvelle | H26 ★ |
 | [D05](D05-ne-reecrire-que-ce-qui-change.md) | Ne réécrire que ce qui change | Mêmes entrées, mêmes octets ; registre des copies ; copies orphelines supprimées | — |
 | [D06](D06-verification-et-remplacement.md) | Vérification et remplacement | La copie retient des empreintes ; le lecteur les compare à la liste des fichiers du dépôt public ; une liste gardée ne sert qu'à confirmer | H15 ★, H16 ★ |
 | [D07](D07-moteurs-de-recherche.md) | Ce que la copie dit aux moteurs de recherche | Sa propre adresse pour référence ; d'où elle vient et de quand elle date, dans la page et dans ses déclarations | H01 ★ |
@@ -30,7 +30,7 @@ Une fiche se lit en deux minutes : le contexte, la décision, les options écart
 | [D09](D09-ce-qui-est-trace-a-l-avance.md) | Ce qui est tracé à l'avance | Dessins, formules et images dans la copie ; diagrammes en texte ; code sans couleurs ; rien n'est demandé à un tiers sans JavaScript | H04 ★ |
 | [D10](D10-anciennes-adresses.md) | Les anciennes adresses | Pages relais, page introuvable, lecteur qui conduit à la copie | H28 ★ |
 | [D11](D11-servir-le-site-tel-quel.md) | Servir le site tel quel | Demander à l'hébergeur de ne plus transformer les fichiers ; l'autre voie, garder son outil, reste décrite | — |
-| [D12](D12-ce-que-le-generateur-lit-et-ecrit.md) | Ce que le générateur lit et écrit | Le dépôt public seulement ; garde-fou refait et durci ; une zone réservée ; alertes ; rien de nominatif dans l'historique public | — |
+| [D12](D12-ce-que-le-generateur-lit-et-ecrit.md) | Ce que le générateur lit et écrit | Le dépôt public seulement ; garde-fou refait et durci, le même partout ; le retrait passe avant la conservation ; une zone réservée ; alertes ; rien de nominatif dans l'historique public | — |
 
 La dernière colonne renvoie aux huit [hypothèses](../elicitation/hypotheses.md) marquées d'une étoile : tant qu'elles ne sont pas tranchées, la fiche peut tomber.
 

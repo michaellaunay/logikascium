@@ -10,11 +10,13 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 crud:
   Copie froide:
     R: [2, 4, 6]
+  Diagramme:
+    R: [5]
 ---
 # **Lire une copie quand GitHub ne répond pas**
 ## Résumé

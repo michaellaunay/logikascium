@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # Croquis 03 : une copie froide anglaise
@@ -31,7 +31,7 @@ Elle porte deux mentions, l'une sous l'autre, qui ne disent pas la même chose :
 | 1 | En-tête du site | "Home", "Services", "Notes", "Contact". À droite, « Français » | « Français » mène à la copie froide française de la même note. "Notes" mène au sommaire général anglais, `/note/en/` |
 | 2 | Bandeau de copie | "**Copy made on 20 December 2026.** This page is a copy of the note “Docker”, which its author publishes on GitHub. It may be out of date: the latest version is on GitHub." | Les mots "on GitHub" de la dernière phrase mènent à la traduction, dans le dépôt public. Avec JavaScript, le texte change comme au [croquis 02](02-bandeau.md) |
 | 3 | Avis de traduction | "**Machine translation, not reviewed.** The French original is the reference." | Les mots "French original" mènent à la copie froide française (scénario 9, étape 9). L'avis reste quand le bandeau change |
-| 4 | Avis de traduction, quand la traduction est en retard | "**Machine translation, not reviewed.** The French original is the reference. The French note has changed since this translation was made." | La troisième phrase est écrite par la mise à jour des copies, qui compare l'empreinte que la traduction a retenue à celle de sa note source (scénario 11). Avec JavaScript, la page refait elle-même cette comparaison et ajoute la phrase s'il le faut : une mise à jour qui a échoué ne laisse pas une traduction en retard se dire à jour (hypothèse H83). La phrase disparaît quand la traduction est refaite |
+| 4 | Avis de traduction, quand la traduction est en retard | "**Machine translation, not reviewed.** The French original is the reference. The French note has changed since this translation was made." | La troisième phrase est écrite par la mise à jour des copies, qui compare l'empreinte que la traduction a retenue à celle de sa note source (scénario 11). Avec JavaScript, la page ne s'en tient à ce que dit la copie que si la note française n'a pas changé depuis. Sinon elle la relit, refait le calcul du traducteur automatique, et ajoute la phrase ou la retire : une mise à jour qui a échoué ne laisse pas une traduction en retard se dire à jour (hypothèse H83). La phrase disparaît quand la traduction est refaite |
 | 5 | Fiche de la note | Le résumé traduit, puis "Type", "Status", "Level", "Language", "Created", "Modified", les thèmes, "Author:", "Licence:" | Les libellés sont en anglais. Les valeurs sont celles que porte la traduction : « cours », « actif », « intermediaire » restent en français, parce que le traducteur automatique ne traduit que le titre et le résumé (hypothèse H56). Les dates sont écrites en clair, à l'anglaise (hypothèse H79) |
 | 6 | Lien vers une note sans traduction | « Les namespaces Linux », suivi de "(in French)" | Le lien mène à la copie froide française (scénario 10). Son texte est celui que porte la traduction. La page française ainsi atteinte ne porte aucune mention en anglais : le visiteur a été prévenu avant de cliquer (hypothèse H88) |
 | 7 | Pied de page | "Copy made on 20 December 2026 · Note on GitHub · Courses index · Licence CC BY-SA 4.0" | "Courses index" mène au sommaire anglais des cours |

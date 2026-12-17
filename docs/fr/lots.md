@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # Lots de réalisation
@@ -19,16 +19,16 @@ Chaque lot est petit, se termine par quelque chose que l'on peut montrer, et dit
 
 | Lot | Ce qu'il livre | Scénarios | Essais | Décisions |
 | --- | --- | --- | --- | --- |
-| 0 | Les préalables : les huit hypothèses étoilées tranchées ; le site servi tel quel ; la note en double renommée ; les dépôts d'essai, le faux GitHub et la publication d'essai ; les consignes des agents ; trois mesures | Aucun | T10 | D11 |
+| 0 | Les préalables : les huit hypothèses étoilées tranchées ; le site servi tel quel, ses deux CV compris ; la note en double renommée, ou son exception déclarée ; les dépôts d'essai, le faux GitHub et la publication d'essai ; les consignes des agents ; trois mesures | Aucun | T10 | D11 |
 | 1 | La mise en forme sortie du lecteur de notes, **sans rien changer à ce qu'elle produit** ; les bibliothèques rangées dans le dépôt du site | Aucun | T1 | D03 |
-| 2 | Les corrections du lecteur de notes, une par une : liens retrouvés, dates en clair, code en couleurs, note sans en-tête refusée, dessins nettoyés, table des matières renommée | Aucun en entier | T18 | D03 |
-| 3 | Les copies françaises, lisibles sans JavaScript ; les sommaires à chaque niveau ; le registre des copies ; le compte rendu ; `make copies`, sans envoi | 1, 2, 15 | R01, R02, R15, T2, T3, T5, T6, T7, T9, T11, T13, T14, T15, T21 | D01, D02, D05, D09, D12 |
-| 4 | Ce que le site dit aux moteurs de recherche : déclarations, plan du site, consignes aux robots, page introuvable, liens de la page d'accueil | 4 | R04, T4, T16 | D07 |
-| 5 | La vérification et le remplacement ; les cinq textes du bandeau ; le sommaire qui se corrige | 5, 6, 7, 8 | R05, R06, R07, R08, T12 | D06 |
+| 2 | Les corrections du lecteur de notes, une par une : liens retrouvés, dates en clair, code en couleurs, note sans en-tête refusée, dessins nettoyés, table des matières renommée, garde-fou étendu aux dessins, liens vers une partie de la même note, lien vers une image | Aucun en entier | T18 | D03 |
+| 3 | Les copies françaises, lisibles sans JavaScript ; les sommaires à chaque niveau ; le registre des copies ; le compte rendu ; `make copies`, sans envoi | 1, 2, 15 | R01, R02, R15, T2, T3, T5, T6, T7, T9, T11, T13, T14, T15, T21, T26 | D01, D02, D05, D09, D12 |
+| 4 | Ce que le site dit aux moteurs de recherche : déclarations, plan du site, consignes aux robots, page introuvable, liens de la page d'accueil | 4 | R04, T4, T16, T29 | D07, D12 |
+| 5 | La vérification et le remplacement ; les cinq textes du bandeau ; le sommaire qui se corrige | 5, 6, 7, 8 | R05, R06, R07, R08, T12, T28, T32 | D06 |
 | 6 | Les anciennes adresses : le lecteur qui conduit à la copie, les pages relais, le dossier renommé | 3, 17 | R03, R17, T17, T20 | D10 |
-| 7 | La mise à jour enchaînée à la publication : l'exemplaire réservé, l'envoi, le message public, l'échec et la reprise, l'alerte, le retrait, l'arrêt | 12, 13, 14, 16, 21 | R12, R13, R14, R16, R21, T8, T19 | D04, D12 |
-| 8 | La mise en service, puis le constat à un mois et à trois mois | 19, 20 | R19, R20, T23 | D07, D11 |
-| 9 | L'anglais : copies, avis de traduction, sommaires, lecteur bilingue, liens de la page d'accueil, traduction écartée | 9, 10, 11, 18, 22 | R09, R10, R11, R18, R22, T22, T24, T25 | D08 |
+| 7 | La mise à jour enchaînée à la publication : l'exemplaire réservé, l'envoi, le message public, l'échec et la reprise, l'alerte, le retrait, l'arrêt, deux publications qui se croisent, le contrôle de ce que le site sert | 12, 13, 14, 16, 21 | R12, R13, R14, R16, R21, T8, T19, T27, T30 | D04, D05, D12 |
+| 8 | Le relevé de départ, la mise en service, puis le constat à un mois et à trois mois | 19, 20 | R19, R20, T23 | D07, D11 |
+| 9 | L'anglais : copies, avis de traduction, sommaires, lecteur bilingue, liens de la page d'accueil, traduction écartée | 9, 10, 11, 18, 22 | R09, R10, R11, R18, R22, T22, T24, T25, T31 | D08 |
 
 Les essais T3 à T7 et T21 se rejouent après chaque mise à jour des copies, dans tous les lots suivants : ils sont comptés dans le lot où ils passent pour la première fois.
 
@@ -37,10 +37,10 @@ Les essais T3 à T7 et T21 se rejouent après chaque mise à jour des copies, da
 | Étape | Ce que le visiteur voit changer |
 | --- | --- |
 | Lot 0 | Rien, sinon qu'une page que rien ne liait au site ne répond plus |
-| Lots 1 et 2 | Le lecteur de notes est mis en ligne après chacun. Le lot 1 ne change rien à l'écran. Le lot 2 change six choses, annoncées une par une |
+| Lots 1 et 2 | Le lecteur de notes est mis en ligne après chacun. Le lot 1 ne change rien à l'écran. Le lot 2 change neuf choses, annoncées une par une. Une seule attend en partie : retrouver une note par un de ses autres noms demande le registre des copies, qui n'est en ligne qu'à la mise en service. D'ici là, le lecteur retrouve les notes sans tenir compte des majuscules, ce qui rend 5 liens sur 43 |
 | Lots 3 à 7 | **Rien.** Les copies sont fabriquées et montrées sur le site d'essai, pas sur le site réel |
 | Lot 8 | La mise en service : les copies, les sommaires, le plan du site, les liens de la page d'accueil, le lecteur qui conduit aux copies. Tout arrive le même jour |
-| Lot 9 | Les pages anglaises, à la première traduction publiée |
+| Lot 9 | Les pages anglaises, à la première traduction publiée. Si une note du périmètre est traduite avant la fin du lot 7, ce lot passe avant le lot 8 : l'anglais est alors en ligne dès la mise en service (H104) |
 
 La première version de ce plan mettait les copies en ligne dès le lot 3, avant que la page sache se remplacer : un visiteur conduit vers une copie aurait perdu la note du jour qu'il lit aujourd'hui.
 
@@ -48,23 +48,23 @@ La première version de ce plan mettait les copies en ligne dès le lot 3, avant
 
 - **Le lot 0 avant tout le reste**, parce qu'il coûte peu et lève trois doutes : ce que le porteur du projet veut vraiment (les étoiles), ce que l'hébergeur fait d'un site servi tel quel, et si les essais peuvent se jouer.
 - **Le lot 1 ensuite**, parce que c'est le seul qui touche à un programme qui marche. S'il se passe mal, tout le reste est à repenser ([D03](decisions/D03-un-seul-programme-de-mise-en-forme.md) dit par quoi). Il ne change rien pour le visiteur : il peut être mis en ligne seul.
-- **Le lot 2 à part**, parce qu'il change ce que le lecteur affiche aujourd'hui. Un changement visible se relit seul, et chacune des six corrections peut être refusée sans toucher aux autres.
+- **Le lot 2 à part**, parce qu'il change ce que le lecteur affiche aujourd'hui. Un changement visible se relit seul, et chacune des neuf corrections peut être refusée sans toucher aux autres.
 - **Le compte rendu dès le lot 3**, parce que trois essais du lot 3 le lisent. La première version le livrait au lot 7.
 - **Le lot 6 ne vient pas avant le lot 5.** Tant que la page ne sait pas se remplacer, conduire les visiteurs du lecteur vers les copies leur ferait perdre la note du jour.
 - **La mise en service après le lot 7**, pas avant : le premier jour, les copies doivent déjà suivre la publication. Sinon elles vieilliraient dès le lendemain.
-- **L'anglais en dernier**, parce qu'aucune note du périmètre n'est traduite aujourd'hui : rien n'attend ce lot pour être mis en ligne. D'ici là, une traduction publiée n'a simplement pas de copie : le générateur ne lit que les dossiers du périmètre.
+- **L'anglais en dernier, sauf si une traduction arrive.** Aucune note du périmètre n'est traduite le 17 décembre 2026 : rien n'attend ce lot pour être mis en ligne. Mais les traductions sont en cours, et la chaîne de publication peut en produire une à tout moment. Si une note du périmètre est traduite avant la fin du lot 7, le lot 9 passe avant la mise en service : les copies anglaises, leurs avis de traduction et leurs sommaires sont en ligne dès le premier jour (H104). Dans l'ordre prévu, une traduction publiée entre la mise en service et le lot 9 n'a pas de copie : le générateur ne lit encore que les dossiers du périmètre.
 
 ## Le lot 0, en détail
 
 | Tâche | Qui | Ce que l'on doit pouvoir montrer |
 | --- | --- | --- |
 | Trancher les huit hypothèses étoilées : H01, H04, H09, H15, H16, H26, H28, H35 | Le porteur du projet | La colonne « Tranché » remplie, et les fichiers de la colonne « Pèse sur » repris si une réponse déplace quelque chose |
-| Poser `.nojekyll` à la racine du site ([D11](decisions/D11-servir-le-site-tel-quel.md)) | Le porteur du projet | L'essai T10 : la liste des adresses du site, avec leur réponse avant et après |
-| Renommer l'une des deux notes qui recevraient la même adresse ([D02](decisions/D02-adresses.md)) | Le porteur du projet, dans son coffre | Le comptage refait : 167 fichiers, 167 adresses |
+| Poser `.nojekyll` à la racine du site ([D11](decisions/D11-servir-le-site-tel-quel.md)) | Le porteur du projet | L'essai T10, joué d'abord sur une copie du dépôt : la liste des adresses du site, avec leur réponse avant et après, et les deux CV comparés octet par octet |
+| Renommer l'une des deux notes qui recevraient la même adresse, ou déclarer son exception ([D02](decisions/D02-adresses.md)) | Le porteur du projet | Le comptage refait : 166 copies, 166 adresses |
 | Fabriquer les dépôts d'essai, le faux GitHub et la publication d'essai ([recette](recette.md)) | Un agent, relu | L'état A mis en place par une commande ; le faux GitHub rendu muet par une autre |
 | Créer les consignes des agents ([mise en place](mise-en-place.md)) | Le porteur du projet | Le fichier, relu |
 | Mesurer le poids des bibliothèques à ranger dans le dépôt du site | Un agent | Un tableau : bibliothèque, version, poids, pages qui la chargent |
-| Essayer de tracer à l'avance les diagrammes de trois cours ([D09](decisions/D09-ce-qui-est-trace-a-l-avance.md)) | Un agent | Une mesure, pas un livrable : le temps, le poids, ce qu'il faut installer. Elle nourrit la réponse à H04 |
+| Essayer de tracer à l'avance les diagrammes de trois cours ([D09](decisions/D09-ce-qui-est-trace-a-l-avance.md)) | Un agent | Une mesure, pas un livrable, faite sur les blocs que le programme de mise en forme reconnaît comme des diagrammes : le temps et le poids d'un premier tracé, puis d'une mise à jour où trois diagrammes ont changé ; ce qu'il faut installer. Elle nourrit la réponse à H04 |
 | Demander à GitHub, depuis un robot qui exécute JavaScript, la liste des fichiers du dépôt public | Un agent | Une réponse ou un refus : on saura ce que lit un tel robot (H74) |
 
 ## Ce que chaque lot doit montrer avant d'être accepté
@@ -72,14 +72,14 @@ La première version de ce plan mettait les copies en ligne dès le lot 3, avant
 | Lot | Démonstration |
 | --- | --- |
 | 0 | Le tableau ci-dessus, rempli |
-| 1 | Le rapport de comparaison à trois : 473 notes, aucune différence hors la liste fixée d'avance. Une note affichée dans le lecteur avant et après. Le navigateur ne demande plus rien à un service tiers |
+| 1 | Le rapport de comparaison à trois : 473 fichiers Markdown, aucune différence hors la liste fixée d'avance. Une note affichée dans le lecteur avant et après. Le navigateur ne demande plus rien à un service tiers |
 | 2 | Pour chaque correction : la liste de ce qu'elle change sur le dépôt public réel, et une note avant et après |
 | 3 | Un navigateur sans JavaScript, le sommaire des cours, trois copies, sur le site d'essai. Deux mises à jour à deux jours imposés : la seconde ne touche à rien |
 | 4 | Le plan du site et une copie passés dans un contrôleur de données structurées |
 | 5 | Les cinq textes du bandeau, provoqués un par un avec le faux GitHub |
 | 6 | Un ancien lien, avec et sans JavaScript ; une note renommée deux fois |
-| 7 | Une publication d'essai complète, puis une dont l'envoi échoue, puis une avec une note devenue non publique. L'historique du dépôt du site d'essai : des nombres, aucun nom |
-| 8 | Le scénario 19, joué pour de bon. Puis, à un mois et à trois mois, le constat du scénario 20 |
+| 7 | Une publication d'essai complète, puis une dont l'envoi échoue, puis une avec une note devenue non publique, puis deux qui se croisent. L'historique du dépôt du site d'essai : des nombres, aucun nom |
+| 8 | Le relevé de départ. Le scénario 19, joué pour de bon. Puis, à un mois et à trois mois, le constat du scénario 20 |
 | 9 | Le parcours de Sarah, du sommaire anglais à la copie française et retour |
 
 ## Règles de travail pour la réalisation
@@ -94,8 +94,10 @@ Elles reprennent celles de la méthode ; le texte proposé pour les agents est d
 ## Ce qui n'est dans aucun lot
 
 - Tracer les diagrammes à l'avance ([D09](decisions/D09-ce-qui-est-trace-a-l-avance.md)) : évolution possible, à décider après la réponse à H04 et la mesure du lot 0.
-- Faire publier la liste des fichiers par la chaîne de publication ([D06](decisions/D06-verification-et-remplacement.md)) : première évolution à envisager si les bandeaux « non vérifiée » sont fréquents.
+- Faire publier la liste des fichiers par la chaîne de publication ([D06](decisions/D06-verification-et-remplacement.md)) : première évolution à envisager si les bandeaux « non vérifiée » sont fréquents. La contre-lecture du 17 décembre 2026 la recommande sans attendre, et l'a mesurée : 92 ko pour 472 notes et traductions.
 - Servir les copies depuis un dépôt à part, sans historique ([D12](decisions/D12-ce-que-le-generateur-lit-et-ecrit.md), hypothèse H87).
 - Rendre la page d'accueil lisible sans JavaScript : hors périmètre.
 - Les autres dossiers publics : le périmètre est un réglage, mais chaque dossier ajouté demande de relire ses notes comme on l'a fait pour ces deux-là.
 - Retirer les restes de la première visionneuse du site ([D11](decisions/D11-servir-le-site-tel-quel.md)) : au porteur du projet de le décider.
+- Servir un dossier publiable plutôt que la branche ([D11](decisions/D11-servir-le-site-tel-quel.md)) : à reprendre si l'essai T10 montre que les deux CV ne passent pas.
+- Ce que la contre-lecture a relevé dans l'outillage du coffre ([mise en place](mise-en-place.md)) : c'est au porteur du projet d'y toucher.

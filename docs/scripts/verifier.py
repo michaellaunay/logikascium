@@ -21,7 +21,18 @@ Verifie :
 5. que chaque scenario a sa fiche QQOQCP, son essai dans la recette, et figure
    dans analyse.md ;
 6. que chaque essai de la recette est cite dans un lot de lots.md, et un seul
-   (colonne << Essais >> du tableau d'ensemble).
+   (colonne << Essais >> du tableau d'ensemble) ;
+7. que la recette n'est pas vide, et qu'aucun essai n'y a deux lignes ;
+8. que chaque essai R porte, dans sa deuxieme colonne, le numero du scenario
+   dont il tire son nom (R02 : scenario 2) ;
+9. que l'index des fiches QQOQCP (analyse/qqoqcp/README.md) annonce, pour chaque
+   fiche, autant de << non dit >> que son tableau en porte, et autant de points
+   repris que sa section << Non dit >> en compte.
+
+Les controles 4 a 8 ne dependent plus de la presence d'essais : une recette
+vide, ou un tableau qui ne se lit plus, est une faute et non un silence. Le
+programme eprouver_verifier.py (make eprouver) rejoue dix specifications
+faussees expres et s'assure que chacune est refusee.
 
 Ce que le programme ne verifie pas : qu'un renvoi est pertinent. Il dit que
 << S02 >> existe, pas que l'hypothese qui le cite pese vraiment sur lui.
@@ -112,7 +123,21 @@ def main():
     scenarios = sorted((base / "analyse" / "scenarios").glob("[0-9]*.md"))
     num_scenarios = {s.name[:2] for s in scenarios}
     recette = textes.get(base / "recette.md", "")
-    essais = set(re.findall(r"^\| ([RT]\d+) \|", recette, re.M))
+    lignes_essais = re.findall(r"^\| ([RT]\d+) \|", recette, re.M)
+    essais = set(lignes_essais)
+
+    # 7. une recette vide est une faute ; un essai n'a qu'une ligne
+    if not essais:
+        fautes.append("recette.md : aucun essai, ni ligne R ni ligne T")
+    for e in sorted(essais, key=lambda x: (x[0], int(x[1:]))):
+        if lignes_essais.count(e) > 1:
+            fautes.append(f"essai {e} : {lignes_essais.count(e)} lignes dans la recette")
+
+    # 8. un essai R porte le numero de son scenario
+    for m in re.finditer(r"^\| R(\d+) \|([^|]*)\|", recette, re.M):
+        cellule = m.group(2).strip()
+        if not cellule.isdigit() or int(cellule) != int(m.group(1)):
+            fautes.append(f"essai R{m.group(1)} : rattaché au scénario « {cellule} », attendu {int(m.group(1))}")
     for f, brut in textes.items():
         if f.name.endswith(".excalidraw.md"):
             continue
@@ -120,7 +145,7 @@ def main():
         # Les rapports des contre-lecteurs sont cites tels qu'ils ont ete rendus : on n'y controle pas les renvois.
         if "contre-lecture" in f.parts and f.name.startswith("rapport"):
             continue
-        for h in sorted(set(re.findall(r"\bH(\d{2})\b", brut))):
+        for h in sorted(set(re.findall(r"\bH(\d{2,3})\b", brut))):
             if int(h) not in numeros:
                 fautes.append(f"{rel} : cite H{h}, qui n'existe pas")
         for d in sorted(set(re.findall(r"\bD(\d{2})\b", brut))):
@@ -129,10 +154,9 @@ def main():
         for s in sorted(set(re.findall(r"\bS(\d{2})\b", brut))):
             if s not in num_scenarios:
                 fautes.append(f"{rel} : cite S{s}, qui n'existe pas")
-        if essais:
-            for e in sorted(set(re.findall(r"\b([RT]\d{1,2})\b", brut))):
-                if e not in essais and re.match(r"^(R\d\d|T\d{1,2})$", e):
-                    fautes.append(f"{rel} : cite l'essai {e}, qui n'est pas dans la recette")
+        for e in sorted(set(re.findall(r"\b([RT]\d{1,2})\b", brut))):
+            if e not in essais and re.match(r"^(R\d\d|T\d{1,2})$", e):
+                fautes.append(f"{rel} : cite l'essai {e}, qui n'est pas dans la recette")
 
     # 5. scenarios
     analyse = textes.get(base / "analyse" / "analyse.md", "")
@@ -142,27 +166,48 @@ def main():
             fautes.append(f"scénario {n} : pas de fiche QQOQCP")
         if "scenarios/" + s.name not in analyse:
             fautes.append(f"scénario {n} : absent de analyse.md")
-        if essais and "R" + n not in essais:
+        if "R" + n not in essais:
             fautes.append(f"scénario {n} : pas d'essai R{n} dans la recette")
 
     # 6. chaque essai est dans un lot, et un seul
     lots = textes.get(base / "lots.md", "")
-    if essais and lots:
-        vus = {}
-        for ligne in lots.splitlines():
-            m = re.match(r"^\| (\d+) \|", ligne)
-            if not m:
-                continue
-            cellules = [c.strip() for c in ligne.strip().strip("|").split("|")]
-            if len(cellules) < 5:
-                continue
-            for e in re.findall(r"\b([RT]\d{1,2})\b", cellules[3]):
-                vus.setdefault(e, []).append(m.group(1))
-        for e in sorted(essais, key=lambda x: (x[0], int(x[1:]))):
-            if e not in vus:
-                fautes.append(f"essai {e} : dans aucun lot de lots.md")
-            elif len(vus[e]) > 1:
-                fautes.append(f"essai {e} : dans plusieurs lots ({', '.join(vus[e])})")
+    vus = {}
+    for ligne in lots.splitlines():
+        m = re.match(r"^\| (\d+) \|", ligne)
+        if not m:
+            continue
+        cellules = [c.strip() for c in ligne.strip().strip("|").split("|")]
+        if len(cellules) < 5:
+            continue
+        for e in re.findall(r"\b([RT]\d{1,2})\b", cellules[3]):
+            vus.setdefault(e, []).append(m.group(1))
+    if not vus:
+        fautes.append("lots.md : aucun essai dans la colonne « Essais » du tableau d'ensemble")
+    for e in sorted(essais, key=lambda x: (x[0], int(x[1:]))):
+        if e not in vus:
+            fautes.append(f"essai {e} : dans aucun lot de lots.md")
+        elif len(vus[e]) > 1:
+            fautes.append(f"essai {e} : dans plusieurs lots ({', '.join(vus[e])})")
+
+    # 9. l'index des fiches QQOQCP compte juste
+    index = textes.get(base / "analyse" / "qqoqcp" / "README.md", "")
+    annonces = {m.group(1): (int(m.group(2)), int(m.group(3)))
+                for m in re.finditer(r"^\| \[(\d\d)\]\(\d\d\.md\) \|[^|]*\| *(\d+) *\| *(\d+) *\|", index, re.M)}
+    for s in scenarios:
+        n = s.name[:2]
+        fiche = textes.get(base / "analyse" / "qqoqcp" / f"{n}.md")
+        if fiche is None:
+            continue  # deja signale au controle 5
+        if n not in annonces:
+            fautes.append(f"fiche {n} : absente de l'index des fiches (qqoqcp/README.md)")
+            continue
+        tableau = "\n".join(l for l in fiche.splitlines() if l.startswith("| **"))
+        dans_tableau = len(re.findall(r"\*\*non dit", tableau, re.I))
+        m = re.search(r"^## Non dit[^\n]*\n(.*?)(?=^## |\Z)", fiche, re.M | re.S)
+        repris = len(re.findall(r"^- ", m.group(1), re.M)) if m else 0
+        if (dans_tableau, repris) != annonces[n]:
+            fautes.append(f"fiche {n} : l'index annonce {annonces[n][0]} « non dit » dans le tableau et "
+                          f"{annonces[n][1]} point(s) repris ; la fiche en a {dans_tableau} et {repris}")
 
     print(f"{langue}/ : {len(fichiers)} fichiers Markdown, {len(numeros)} hypothèses, "
           f"{len(decisions)} décisions, {len(scenarios)} scénarios, {len(essais)} essais ; "

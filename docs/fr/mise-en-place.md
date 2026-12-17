@@ -17,12 +17,13 @@ Ce fichier dit comment cette spécification est rangée, comment on la contrôle
 
 ```text
 docs/
-├── Makefile                    make controle : les quatre contrôles
+├── Makefile                    make controle : les cinq contrôles
 ├── scripts/
 │   ├── suivi_glossaire.py      fabrique fr/analyse/suivi.md
 │   ├── crud.py                 fabrique fr/analyse/crud.md
 │   ├── croquis_svg.js          trace les croquis, vérifie qu'aucun texte ne déborde
-│   └── verifier.py             en-têtes, liens, numéros, caractères réservés
+│   ├── verifier.py             en-têtes, liens, numéros, caractères réservés
+│   └── eprouver_verifier.py    fausse dix fois une copie : le vérificateur doit refuser chacune
 └── fr/
     ├── README.md               par où commencer
     ├── brief.md                la demande, mot pour mot ; ne se modifie pas
@@ -58,10 +59,10 @@ La première version de ce tableau avait trois lignes, toutes de rangement. La [
 | `docs/brief.md`, `docs/analyse/…` | `docs/fr/brief.md`, `docs/fr/analyse/…` | La demande était de ranger la spécification dans `docs/fr/`. Un dossier `docs/en/` pourra suivre : les programmes prennent le dossier de langue en paramètre. Leurs mots-clés (« Étapes du scénario », « Variantes », « Se reconnaît à ») et les textes qu'ils fabriquent sont en français : ils seront à traduire ce jour-là |
 | `scripts/` et `Makefile` à la racine | `docs/scripts/` et `docs/Makefile` | La racine de ce dépôt est le site publié (hypothèse H46) |
 | `AGENTS.md` et `CLAUDE.md` à la racine | Proposés ci-dessous, pas créés | Ce sont des consignes, donc une décision du porteur du projet |
-| Une élicitation menée jusqu'à son critère d'arrêt, sans que l'analyste propose de solution | Deux séries, six questions, posées sous forme de choix. Le reste est devenu 93 hypothèses | L'agent a préféré avancer sur des réponses par défaut plutôt que multiplier les questions. **À faire** : une troisième série, sur les huit hypothèses étoilées ([journal](elicitation/journal.md), entrée 7) |
+| Une élicitation menée jusqu'à son critère d'arrêt, sans que l'analyste propose de solution | Deux séries, six questions, posées sous forme de choix. Le reste est devenu 105 hypothèses | L'agent a préféré avancer sur des réponses par défaut plutôt que multiplier les questions. **À faire** : une troisième série, sur les huit hypothèses étoilées et les cinq questions que la seconde contre-lecture a ajoutées ([journal](elicitation/journal.md), entrées 7 et 8) |
 | L'humain vérifie trois termes du glossaire à la main, et coche les fusions de synonymes avant que l'agent les applique | L'agent a dressé les listes et les a appliquées lui-même | Personne n'était là pour cocher. **À faire** : relire le tableau des synonymes et celui des mots à deux sens du [glossaire](analyse/glossaire.md), et trois termes au choix dans le [tableau de suivi](analyse/suivi.md) |
-| Un contre-lecteur d'un autre modèle que l'auteur | Trois contre-lecteurs de la même famille que l'auteur, en lecture seule | Envoyer la spécification à un autre service n'a pas été demandé. **À faire** : la contre-lecture par un autre modèle, avec les demandes ci-dessous |
-| Des enregistrements petits, sur une branche, jamais sur la branche principale | **Un seul enregistrement**, fait à la fin, le 17 décembre 2026, sur la branche `spec/copies-froides`, sans envoi | L'enregistrement n'a été demandé qu'une fois le travail fini. Les étapes ne sont donc pas dans l'historique du dépôt : elles sont dans le [journal](elicitation/journal.md), dans les [contrôles](analyse/controles.md) et dans la [contre-lecture](contre-lecture/README.md). **À faire** par le porteur du projet : relire, envoyer la branche, la fusionner |
+| Un contre-lecteur d'un autre modèle que l'auteur | Le 16 décembre 2026, trois contre-lecteurs de la même famille que l'auteur, en lecture seule. Le 17, un autre modèle, Codex, à qui le porteur du projet a confié la spécification enregistrée | La seconde lecture a trouvé ce que la première n'avait pas vu : deux enchaînements qui remettaient en ligne un texte retiré. **À faire** : faire contre-lire ce qu'elle a fait réécrire, avec la sixième demande ci-dessous |
+| Des enregistrements petits, sur une branche, jamais sur la branche principale | La spécification a été enregistrée en une fois, le 17 décembre 2026, sur la branche `spec/copies-froides`, sans envoi. Les corrections de la seconde contre-lecture ont été enregistrées à part, le même jour et toujours sans envoi, en deux fois : le rapport du contre-lecteur, tel qu'il l'a rendu, puis la spécification reprise et ses programmes de contrôle | L'enregistrement n'a été demandé qu'une fois le travail fini. Les étapes ne sont donc pas dans l'historique du dépôt : elles sont dans le [journal](elicitation/journal.md), dans les [contrôles](analyse/controles.md) et dans la [contre-lecture](contre-lecture/README.md). **À faire** par le porteur du projet : relire, envoyer la branche, la fusionner |
 | Chaque fichier écrit par un agent porte `metadata_verifiees: false` jusqu'à ce qu'un humain l'ait relu | C'est le cas de tous | Aucun n'a été relu : c'est l'état normal d'une proposition |
 | Le gabarit des scénarios est dans `analyse.md` | Il y est | Il manquait dans la première version |
 
@@ -74,8 +75,9 @@ Depuis le dossier `docs/` :
 | `make suivi` | Refait le tableau glossaire × scénarios | Après toute retouche d'un scénario ou du glossaire |
 | `make crud` | Refait la matrice objets × scénarios ; s'arrête en erreur si une lettre cite une étape absente | Après toute retouche d'un scénario ou des objets |
 | `make croquis` | Retrace les images des croquis ; s'arrête en erreur si un texte déborde de son cadre | Après toute retouche d'un croquis |
-| `make verifier` | En-têtes lisibles, liens entre fichiers, numéros d'hypothèses, de décisions, de scénarios et d'essais ; un essai par scénario ; chaque essai dans un lot, et un seul ; caractères que l'outil de l'hébergeur prendrait pour des instructions | Avant chaque enregistrement |
-| `make controle` | Les quatre | Avant chaque enregistrement |
+| `make verifier` | En-têtes lisibles, liens entre fichiers, numéros d'hypothèses, de décisions, de scénarios et d'essais ; une recette qui n'est pas vide ; un essai par scénario, rattaché au bon scénario, et une seule ligne par essai ; chaque essai dans un lot, et un seul ; les nombres de l'index des fiches QQOQCP, recomptés dans les fiches ; caractères que l'outil de l'hébergeur prendrait pour des instructions | Avant chaque enregistrement |
+| `make eprouver` | Fausse dix fois une copie de la spécification, dans un dossier provisoire, et s'assure que `make verifier` refuse chacune. Un contrôle qui ne refuse rien ne prouve rien : la seconde contre-lecture avait faussé la recette de trois façons sans que le vérificateur le voie | Après toute retouche du vérificateur ; avant chaque enregistrement |
+| `make controle` | Les cinq | Avant chaque enregistrement |
 
 Il faut Python 3 avec PyYAML, et Node pour les croquis.
 
@@ -140,9 +142,9 @@ les huit hypothèses marquées d'une étoile, on ne réalise rien.
 
 ## Faire contre-lire
 
-Le contre-lecteur n'a pas assisté à la conversation, et c'est voulu : il juge ce qui est écrit, pas ce qu'on voulait dire. La méthode recommande un autre modèle que celui qui a écrit. Une première contre-lecture a été faite par trois agents de la même famille que l'auteur, chacun sur une partie : leurs rapports, ce qui en a été fait et leurs limites sont dans [contre-lecture/](contre-lecture/README.md). **Celle d'un autre modèle reste à faire.**
+Le contre-lecteur n'a pas assisté à la conversation, et c'est voulu : il juge ce qui est écrit, pas ce qu'on voulait dire. La méthode recommande un autre modèle que celui qui a écrit. Une première contre-lecture a été faite par trois agents de la même famille que l'auteur, chacun sur une partie : leurs rapports, ce qui en a été fait et leurs limites sont dans [contre-lecture/](contre-lecture/README.md). Celle d'un autre modèle a été faite le 17 décembre 2026 : le porteur du projet l'a confiée à Codex, dont le rapport est dans le même dossier. **Ce qu'elle a fait réécrire n'a pas été contre-lu à son tour.**
 
-Cinq demandes prêtes à l'emploi, à donner l'une après l'autre.
+Six demandes prêtes à l'emploi, à donner l'une après l'autre. La sixième sert à faire relire les corrections d'une contre-lecture.
 
 ```text
 Lis docs/fr/brief.md, docs/fr/elicitation/journal.md et besoin.md.
@@ -192,6 +194,18 @@ Pour chaque essai, dis ce qu'un programme faux pourrait faire tout en
 le faisant passer. Rends une liste.
 ```
 
+```text
+Lis docs/fr/contre-lecture/rapport-codex.md, puis le tableau « Rapport de
+Codex » de docs/fr/contre-lecture/README.md, puis les hypothèses H94 à H105,
+les décisions D04, D06 et D12 et les essais T26 à T32 de la recette.
+Pour chaque remarque du rapport :
+- la correction annoncée est-elle écrite là où le tableau le dit ?
+- règle-t-elle le cas, ou seulement l'exemple donné ?
+- contredit-elle un scénario, une autre décision ou une réponse du journal ?
+Cherche ensuite un troisième enchaînement qui remettrait en ligne un texte
+retiré. Rends une liste, sans rien corriger.
+```
+
 ## Ce qu'il faudra installer pour réaliser
 
 Proposition, cohérente avec les [décisions](decisions/README.md). Rien n'existe encore.
@@ -234,13 +248,28 @@ Dans le coffre, ce que le projet demande à l'auteur :
 
 | Dans le coffre | Ce qu'il faut |
 | --- | --- |
-| La commande de publication | Une dernière étape : lancer la mise à jour des copies, en lui donnant le dépôt public qui vient d'être construit. Sans `POUSSER`, la mise à jour se fait sans envoi |
-| La commande de traduction | La même étape, quand elle publie (`POUSSER=1`) : c'est ainsi qu'une traduction livrée reçoit sa copie (scénarios 18 et 22) |
+| La commande de publication | Une dernière étape : lancer la mise à jour des copies, en lui donnant le dépôt public qui vient d'être construit, et en lui disant si elle a envoyé. Sans envoi des notes, pas d'envoi des copies. **À corriger au passage** : la commande envoie aujourd'hui dès que `POUSSER` n'est pas vide, `POUSSER=0` compris (`scripts/publier.sh`) |
+| La commande de traduction | La même étape, quand elle publie (`POUSSER=1`) : c'est ainsi qu'une traduction livrée reçoit sa copie (scénarios 18 et 22). Elle se place juste après l'envoi réussi, avant que la commande rende son résultat : quand une traduction est incomplète, la commande se termine aujourd'hui en erreur après avoir envoyé (`scripts/traduire.sh`, hypothèse H24) |
+| Une publication à la fois | Un verrou commun à `make publier` et à `make traduire`. La mise à jour des copies a le sien (hypothèse H95), mais la publication envoie le dépôt public en force : deux publications qui se croisent peuvent s'écraser avant même que les copies entrent en jeu |
+| Le programme de publication, quand il ne peut pas relire ce qui est publié | **À corriger, que ce projet se fasse ou non.** Si le dépôt public répond, puis que la lecture de sa branche échoue, le programme écrit « aucune traduction publiée jusqu'ici » et continue : l'envoi en force qui suit peut retirer du dépôt public les traductions qui s'y trouvaient (`scripts/publier.sh`, vers la ligne 250). Relevé par la contre-lecture, vérifié en lisant le programme le 17 décembre 2026 ; la panne n'a pas été provoquée |
+| Un dossier que l'on renomme | Le déclarer d'abord dans la liste des dossiers que la chaîne publie (`perimetre_public`, dans `scripts/osia/schema.yaml`), puis dans le périmètre du site : dans cet ordre (scénario 21) |
 | Les réglages de la publication | L'emplacement de l'exemplaire du dépôt du site réservé à la mise à jour (scénario 19, étape 12) |
-| La règle de calcul de l'empreinte d'une note source | À reprendre telle quelle du programme de traduction, au lot 9 : la page et le générateur doivent calculer la même ([décision D08](decisions/D08-anglais.md)) |
-| La note en double | Renommer l'une des deux notes qui recevraient la même adresse ([décision D02](decisions/D02-adresses.md)) |
+| La règle de calcul de l'empreinte d'une note source | À reprendre telle quelle du programme de traduction, au lot 9 : les 32 premiers caractères du SHA-256 du fichier français entier. La page et le générateur doivent calculer la même ([décision D08](decisions/D08-anglais.md)) |
+| La note en double | Renommer l'une des deux notes qui recevraient la même adresse, ou déclarer une exception dans les réglages du générateur : à trancher ([décision D02](decisions/D02-adresses.md), hypothèse H11) |
 
 Sur le poste de l'auteur : Node, déjà installé, et ce que le générateur demande à Node, à installer une fois.
+
+## Quand l'hébergeur ne suit pas
+
+`make copies EN_LIGNE=1` dit si le site sert ce que la dernière mise à jour a envoyé (hypothèse H96). Quand ce n'est pas le cas au bout de dix minutes, la commande ne répare rien : c'est chez l'hébergeur que cela se passe. Ce qui suit vient de sa documentation, relevée le 17 décembre 2026 (« Configuring a publishing source for your GitHub Pages site ») ; rien n'en a été essayé.
+
+| Ce que dit la documentation | Ce que cela veut dire ici |
+| --- | --- |
+| Un site publié depuis une branche est toujours mis en ligne par une exécution que l'on retrouve dans l'historique des exécutions du dépôt | C'est là que se lit la raison d'un échec |
+| Relancer cette exécution met en ligne le dernier enregistrement de la branche servie, et non celui de l'exécution d'origine | **On relance sans rien changer aux fichiers** : pas besoin d'un enregistrement vide |
+| Un envoi ne déclenche la mise en ligne que s'il est fait par un compte qui administre le dépôt et dont l'adresse de courriel est vérifiée | L'exemplaire réservé à la mise à jour des copies doit envoyer au nom d'un tel compte. À constater à la mise en service (essai R19) |
+| Un enregistrement envoyé par une fabrique de GitHub avec le jeton qui lui est prêté ne déclenche pas la mise en ligne | Une raison de plus de ne pas confier la mise à jour à une telle fabrique ([décision D04](decisions/D04-mise-a-jour-a-la-publication.md)) |
+| Un dépôt qui contient des liens symboliques doit être publié par une fabrique | Les deux CV du site sont de tels liens ([décision D11](decisions/D11-servir-le-site-tel-quel.md)) |
 
 ## Ce que l'hébergeur fait de ce dossier
 

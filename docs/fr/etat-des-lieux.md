@@ -6,12 +6,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # État des lieux
 
-Ce fichier ne contient que des constats : ce qui a été lu ou mesuré le **16 décembre 2026**, et comment. Aucun choix n'y est fait. Les fichiers d'analyse y renvoient quand ils citent un chiffre.
+Ce fichier ne contient que des constats : ce qui a été lu ou mesuré le **16 décembre 2026**, et comment. Les constats ajoutés ou corrigés le 17, après la contre-lecture d'un autre modèle, portent leur date. Aucun choix n'y est fait. Les fichiers d'analyse y renvoient quand ils citent un chiffre.
 
 Un constat vieillit. Chaque tableau dit sur quoi il porte : pour le dépôt public, c'est le commit `aa8cec8` (« Traductions », 6 décembre 2026), le dernier publié ce jour-là.
 
@@ -29,6 +29,7 @@ Un constat vieillit. Chaque tableau dit sur quoi il porte : pour le dépôt publ
 | Le dépôt du site suit 35 fichiers, pour 37,7 Mo : 31,1 Mo de photographies (neuf fichiers JPEG), 3,3 Mo de documents ODT, 2,3 Mo de PDF. Son historique pèse 48 Mo | `git ls-files`, `du -b` par type de fichier, `du -sh .git` |
 | Le fichier d'exclusions du dépôt (`.gitignore`) est un modèle fait pour le langage Python. Il écarte, à n'importe quelle profondeur, les dossiers nommés `build`, `dist`, `lib`, `var`, `env`, `target`, entre autres | Lecture du fichier |
 | Le site n'a pas d'outillage : pas de `Makefile`, pas de `package.json`, pas de fichier d'instructions pour agents. `scripts/` ne contient qu'un convertisseur de 2023, inachevé | Lecture du dépôt |
+| `CV.pdf` et `CV_en.pdf` ne sont pas des fichiers mais des liens, vers `CV20261117.pdf` et `CV_en_20261117.pdf`. Ils sont servis aujourd'hui, avec la taille des fichiers visés (150 666 et 154 252 octets). La documentation de l'hébergeur dit qu'un dépôt qui contient de tels liens doit être publié par une fabrique, et non depuis une branche | Constat du 17 décembre 2026 : `git ls-files --stage` (mode 120000) ; en-têtes de réponse du site ; documentation GitHub, « Configuring a publishing source for your GitHub Pages site » |
 
 ## 2. Le lecteur de notes
 
@@ -45,7 +46,11 @@ Un constat vieillit. Chaque tableau dit sur quoi il porte : pour le dépôt publ
 | Il trace un dessin dans la page sans le nettoyer, alors qu'il nettoie le texte d'une note | `js/notes-viewer.js`, ligne 679 ; `js/excalidraw-svg.js` |
 | Il borne la hauteur d'un dessin à celle de l'écran, et offre un panneau pour agrandir un grand dessin : ce panneau demande JavaScript | Feuille de style de `notes.html` ; `js/notes-viewer.js`, lignes 704 à 712 |
 | Un lien vers une note non publiée est affiché en grisé, avec la mention « note non publiée » | Idem |
-| Il ne retrouve une note que par son chemin ou par son nom de fichier exact. Obsidian, lui, ne tient pas compte des majuscules et connaît les autres noms d'une note (`aliases`). **Conséquence mesurée** : sur les 56 liens des deux dossiers que le lecteur affiche en grisé, 39 passent par un autre nom de la note et 5 ne diffèrent que par une majuscule. Ces 44 liens mènent à des notes publiques ; seuls 12 visent une note réellement absente. Le nombre impressionne plus que le mal : 31 des 44 sont le même lien, d'un cours vers lui-même | Fonction `resoudre` de `js/notes-viewer.js` ; comptage du 16 décembre 2026 |
+| Il ne retrouve une note que par son chemin ou par son nom de fichier exact. Obsidian, lui, ne tient pas compte des majuscules et connaît les autres noms d'une note (`aliases`). **Conséquence mesurée** : des 53 liens des deux dossiers que le lecteur affiche en grisé, 38 passent par un autre nom de la note et 5 ne diffèrent que par une majuscule. Ces 43 liens mènent à des notes publiques ; un autre mène à une image qui existe ; seuls 9 visent une note réellement absente. Le nombre impressionne plus que le mal : 30 des 43 sont le même lien, d'un cours vers lui-même | Fonction `resoudre` de `js/notes-viewer.js` ; mesure du 17 décembre 2026, faite en exécutant le programme du lecteur. Le comptage du 16 donnait 56 et 44 : il prenait pour des liens quatre exemples écrits dans du code |
+| **Il laisse tels quels les liens vers une partie de la même note** (`[[#Titre]]`), crochets compris : il attend un nom de note devant le signe `#`. Il y en a 268, dans 12 cours, où ils tiennent lieu de table des matières | Fonction `transformerLiensObsidian` ; mesure du 17 décembre 2026 |
+| **Deux parties de même titre reçoivent la même adresse dans la page** : chaque ligne de la table des matières mène alors à la première. C'est le cas de 31 cours ; l'un d'eux a 22 parties intitulées « Intention » | Fonction `sommaire` ; mesure du 17 décembre 2026 |
+| **Il affiche en grisé un lien vers une image**, comme un lien vers une note non publiée. Un cas, dans `cours/Systèmes numériques.md` : l'image existe, dans un autre dossier | Mesure du 17 décembre 2026 |
+| **Il trace un dessin demandé par son adresse sans lire son en-tête** : le garde-fou ne s'applique qu'aux notes. Et, pour la propriété `publication`, il se contente d'un texte où figurent les mots attendus, là où il faudrait une liste | Fonction `afficherNote` ; lecture du programme, le 17 décembre 2026 |
 | Ses adresses ont la forme `notes.html?note=cours/Docker.md` et `notes.html?dossier=cours`. Il accepte aussi `?file=` à la place de `?note=`, et `#partie` pour viser une partie. Quand le chemin demandé n'existe pas, il cherche une note du même nom de fichier ailleurs dans le dépôt public | `js/notes-viewer.js`, lignes 906 à 917 |
 | Il n'existe qu'en français | `notes.html` |
 | Sans JavaScript, il affiche une phrase qui renvoie à GitHub | Balise `noscript` de `notes.html` |
@@ -89,27 +94,29 @@ Un constat vieillit. Chaque tableau dit sur quoi il porte : pour le dépôt publ
 | Notes au statut « brouillon » | 1 | 56 | 57 |
 | Notes non relues (`metadata_verifiees: false`) | 31 | 57 | 88 |
 | Notes en anglais | 0 | 0 | 0 |
-| Diagrammes Mermaid | 922, dans 40 notes | 61, dans 56 notes | 983, dans 96 notes |
+| Diagrammes Mermaid | 911, dans 38 notes | 61, dans 56 notes | 972, dans 94 notes |
 | Notes avec encadrés | 74 | 5 | 79 |
 | Notes avec formules | 7 | 1 | 8 |
 | Liens vers une note du même périmètre | 965 | 257 | 1 222 |
 | Liens vers une note publique d'un autre dossier | 94 | 9 | 103 |
-| Liens affichés en grisé par le lecteur | 56, vers 16 noms | 0 | 56 |
-| … dont liens vers une note réellement absente | 12, vers 10 noms | 0 | 12 |
+| Liens affichés en grisé par le lecteur | 53, vers 15 noms | 0 | 53 |
+| … dont liens vers une note réellement absente | 9, vers 8 noms | 0 | 9 |
+| Liens vers une partie de la même note, laissés tels quels | 268, dans 12 notes | 0 | 268 |
+| Notes où deux parties portent le même titre | 31 | 0 | 31 |
 | Dessins inclus dans une note | 0 | 14 | 14 |
 
 Autres mesures :
 
 - **Poids.** Les 150 notes font 9,5 Mo de Markdown, et environ 11,8 Mo une fois mises en forme sans coloration du code. La moitié des notes fait moins de 57 ko. Deux dépassent 1 Mo ; une seule dépasse 2 Mo (le cours sur OSIA, environ 2,3 Mo).
-- **Diagrammes.** Trois cours portent 722 des 922 diagrammes des cours : « Open Spec » (361), « Les transformers » (220), « Les CNN et RNN » (141).
-- **Images.** Les notes des deux dossiers citent dix images : neuf sont des exemples de syntaxe, dans deux cours qui expliquent comment en montrer une ; la dixième, dans `cours/GNULinux.md`, vise un fichier absent du dépôt public. Aucune note ne montre donc aujourd'hui une image qui existe. Les balises d'image que l'on trouve dans trois cours sont toutes dans des blocs de code. Le dessin `cours/CoursInformatique.excalidraw`, lui, porte ses quatorze images en lui-même : c'est ce qui fait son poids (6,3 Mo dans le dépôt public).
+- **Diagrammes.** Trois cours portent 722 des 911 diagrammes des cours : « Open Spec » (361), « Les transformers » (220), « Les CNN et RNN » (141).
+- **Images.** Les notes des deux dossiers citent dix images : neuf sont des exemples de syntaxe, dans deux cours qui expliquent comment en montrer une ; la dixième, dans `cours/GNULinux.md`, vise un fichier absent du dépôt public. Aucune note ne montre donc aujourd'hui une image qui existe. Une seule image est visée par un lien simple, dans `cours/Systèmes numériques.md` : elle existe, et pèse 61 ko. Les balises d'image que l'on trouve dans trois cours sont toutes dans des blocs de code. Le dessin `cours/CoursInformatique.excalidraw`, lui, porte ses quatorze images en lui-même : c'est ce qui fait son poids (6,3 Mo dans le dépôt public).
 - **Dessins.** Dix-sept fichiers. Deux portent un en-tête complet et un titre : les cartes des deux dossiers (« Carte cours », « Carte projets »). Quatorze sont les croquis d'écran de Kunereti : leur en-tête, réduit aux propriétés de publication, n'a pas de titre. Le dix-septième, `cours/CoursInformatique.excalidraw`, n'a pas d'en-tête. Tracés, les seize premiers pèsent de 5 à 41 ko ; le dix-septième pèse 4,1 Mo.
 - **Noms de fichiers.** On y trouve des espaces, des accents, des apostrophes, un deux-points, des parenthèses, une ligature (« œ »), et `C++.md`. Quatre fichiers ont un nom qui commence par un tiret bas : les deux index de dossier (`_INDEX_cours.md`, `_INDEX_projets.md`) et leurs deux cartes. Il n'y a pas deux notes de même nom dans les deux dossiers.
 - **Texte qui ressemble à un gabarit.** Douze cours contiennent des suites de deux accolades ou d'une accolade suivie d'un pour-cent. Ce sont des exemples de code ; un outil qui traite les gabarits les prendrait pour des ordres.
 
-Méthode : un programme de comptage écrit pour l'occasion, vérifié par `grep` sur les diagrammes, les liens et les dessins inclus. Le poids une fois mis en forme est une estimation (bibliothèque Markdown de Python, sans coloration ni habillage de page).
+Méthode : un programme de comptage écrit pour l'occasion, vérifié par `grep` sur les diagrammes, les liens et les dessins inclus. **Les diagrammes, les liens grisés et les liens vers une partie ont été mesurés de nouveau le 17 décembre 2026**, en exécutant le programme du lecteur lui-même avec sa bibliothèque de mise en forme (marked 12.0.2) : le contre-lecteur avait obtenu d'autres nombres, et les siens étaient les bons. Compter des lignes donnait 983 diagrammes dans 96 notes : douze de ces lignes étaient des exemples écrits dans du code, et un diagramme avait échappé au comptage. Le poids une fois mis en forme est une estimation (bibliothèque Markdown de Python, sans coloration ni habillage de page).
 
-**Deux notes pour un même nom.** Dans `projets/Kunereti/Analyse/`, les fichiers `KR Analyse.md` (l'analyse) et `KR _Analyse.md` (son index) ne diffèrent que par un tiret bas. Une règle d'adresse qui ne garde que les lettres et les chiffres leur donne la même adresse. C'est le seul cas dans les deux dossiers : recompté avec la règle complète de la décision D02, 167 fichiers reçoivent 166 adresses. Conséquence dans la [décision D02](decisions/D02-adresses.md).
+**Deux notes pour un même nom.** Dans `projets/Kunereti/Analyse/`, les fichiers `KR Analyse.md` (l'analyse) et `KR _Analyse.md` (son index) ne diffèrent que par un tiret bas. Une règle d'adresse qui ne garde que les lettres et les chiffres leur donne la même adresse. C'est le seul cas dans les deux dossiers : recompté avec la règle complète de la décision D02, les 166 fichiers qui reçoivent une copie reçoivent 165 adresses. Aucun fichier ne donne un nom vide, ni le nom `index`. Conséquence dans la [décision D02](decisions/D02-adresses.md).
 
 ## 6. Les traductions
 
@@ -124,6 +131,11 @@ Méthode : un programme de comptage écrit pour l'occasion, vérifié par `grep`
 | `make publier` met aussi les traductions à jour, sauf avec `SANS_TRADUCTION=1`. Si le traducteur échoue, la publication se fait quand même | Idem |
 | Une traduction est à jour tant que son `uid_source` et son `empreinte_source` correspondent à sa note source | Idem |
 | `locale/en/` contient 10 notes, toutes du dossier `Idées et concepts` | Liste des fichiers du commit `aa8cec8` |
+| Sur ces dix traductions, `uid_source` est bien l'identifiant de la note française du même chemin, et `empreinte_source` se recalcule à l'identique : SHA-256 du fichier français entier, en-tête compris, lu en UTF-8, fins de ligne ramenées à une seule forme. Ce n'est pas l'empreinte que GitHub donne du même fichier | Calcul refait le 17 décembre 2026 ; `scripts/osia/traduction.py` |
+| `DOSSIER=` accepte aussi le chemin d'une seule note. `LIMITE=1` prend la première note à traduire dans l'ordre des chemins, qui n'est pas forcément celle que l'on croit | `scripts/osia/traduction.py`, lu le 17 décembre 2026 |
+| En simulation, le traducteur automatique ne traduit rien : il annonce ce qu'il ferait. Après un envoi réussi, `make traduire` peut se terminer en erreur, quand une traduction est incomplète | `scripts/publier.sh`, `scripts/traduire.sh`, lus le 17 décembre 2026 |
+| La chaîne de publication envoie dès que `POUSSER` n'est pas vide, `POUSSER=0` compris. Elle envoie le dépôt public en force ; `make traduire`, lui, n'y force pas son envoi | Idem |
+| La date de modification d'une note est tenue par l'outillage du coffre, qui la définit comme celle de la dernière modification significative | `scripts/osia/normaliser.py`, lu le 17 décembre 2026 |
 
 ## 7. Ce que les moteurs de recherche documentent
 
@@ -138,6 +150,10 @@ Vérifié le 16 décembre 2026. Ces règles appartiennent à des tiers et change
 | Google recommande de séparer les mots d'une adresse par des tirets plutôt que par des tirets bas | Documentation Google Search Central, « URL structure best practices », rappelé en octobre 2026 |
 | Chez GitHub Pages, un fichier Markdown est converti en page même s'il n'a pas d'en-tête : le greffon qui le permet est actif d'office et ne se désactive pas | Documentation GitHub, « About GitHub Pages and Jekyll » |
 | Quand un fichier `x.html` et un dossier `x/` coexistent, `/x` sert le fichier et `/x/` le dossier. Ce comportement est observé, pas documenté | Essai publié par Simon Willison, « GitHub Pages: The Missing Manual » |
+| Dans un plan de site, Google ne tient compte de la date de dernier changement que si elle se vérifie, par exemple dans la page. Elle doit être celle du dernier changement notable de la page | Documentation Google Search Central, « Build and submit a sitemap », relevée le 17 décembre 2026 |
+| Un dépôt qui contient des liens symboliques doit être publié par un workflow GitHub Actions | Documentation GitHub, « Configuring a publishing source for your GitHub Pages site », relevée le 17 décembre 2026 |
+| Un site publié depuis une branche est toujours mis en ligne par une exécution visible dans l'historique du dépôt. La relancer met en ligne le dernier enregistrement de la branche, et non celui de l'exécution d'origine. Quand la branche porte un fichier `.nojekyll`, l'exécution ne construit rien : elle ne fait que mettre en ligne | Idem |
+| Un envoi ne déclenche la mise en ligne que s'il vient d'un compte qui administre le dépôt et dont l'adresse de courriel est vérifiée. Un enregistrement envoyé par un workflow avec le jeton que GitHub lui prête ne la déclenche pas | Idem |
 
 ## 8. Le poste de l'auteur
 

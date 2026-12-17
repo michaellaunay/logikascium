@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # D05 : une copie n'est réécrite que si elle a changé
 
-**Statut** : proposée. **Fonde** : scénarios 12, 13, 15, 16, 17, 21 ; hypothèses H17, H65, H72, H79, H80, H86, H89.
+**Statut** : proposée. **Fonde** : scénarios 12, 13, 15, 16, 17, 21 ; hypothèses H17, H65, H72, H79, H80, H86, H89, H103.
 
 ## Contexte
 
@@ -36,7 +36,7 @@ Le **registre des copies** est un fichier du site, `/note/registre.json`. Il por
 
 | Pour chaque copie | À quoi cela sert |
 | --- | --- |
-| L'identifiant de la note, sa langue, son chemin dans le dépôt public | Reconnaître une note renommée ; trouver les copies orphelines |
+| L'identifiant de la note, sa langue, son chemin dans le dépôt public, et les chemins qu'elle y a portés | Reconnaître une note renommée ; trouver les copies orphelines ; conduire un ancien lien du lecteur de notes à sa copie sans interroger GitHub (H103) |
 | Son adresse et ses anciennes adresses | Pages relais ; conduire un ancien lien à la copie |
 | Sa date de copie et son empreinte hors date | Ne pas la réécrire |
 | Son poids | Le compte rendu |
@@ -46,11 +46,11 @@ Il porte aussi :
 - pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identifiant et ses autres noms, pour que le navigateur résolve les liens comme le générateur (H80) ;
 - l'empreinte du modèle de page, et celle du programme avec ses bibliothèques.
 
-Il ne porte **aucune date qui change d'elle-même** : une mise à jour qui ne change aucune copie ne change pas le registre, et n'enregistre donc rien. Il ne garde rien d'une note retirée. Le lecteur de notes, la page d'accueil et la page introuvable le lisent ([D10](D10-anciennes-adresses.md), H69).
+Il ne porte **aucune date qui change d'elle-même** : relancer une mise à jour quand rien n'a changé ne le modifie pas. **Mais il peut changer seul** : un autre nom donné à une note hors périmètre le modifie sans toucher à une seule copie. La règle « rien n'a changé, rien n'est enregistré » porte donc sur tout ce que la mise à jour écrit, registre et plan du site compris, et non sur les seules copies. La première version de cette fiche disait l'inverse (contre-lecture du 17 décembre 2026). Il ne garde rien d'une note retirée, anciens chemins compris. Le lecteur de notes, la page d'accueil et la page introuvable le lisent ([D10](D10-anciennes-adresses.md), H69).
 
 **Les copies orphelines** : à la fin d'une mise à jour, tout fichier du préfixe `/note/` que la mise à jour n'a ni écrit ni gardé est supprimé. Cela vaut pour les copies, les sommaires vides, les pages relais sans objet, les images que plus aucune copie ne montre.
 
-**Un garde-fou sur le volume** (H72) : si plus du quart des copies n'ont plus d'original dans le périmètre, la mise à jour s'arrête avant d'avoir rien écrit et le dit. Si la suppression est voulue, l'auteur relance en répétant le nombre que le compte rendu lui a donné (`SUPPRIMER=73`) : on ne confirme pas ce qu'on n'a pas lu. Un dépôt public mal lu, ou un périmètre qui n'a pas suivi le renommage d'un dossier, ne doit pas vider le site (scénario 21).
+**Un garde-fou sur le volume** (H72) : si plus du quart des copies n'ont plus d'original dans le périmètre, la mise à jour s'arrête avant d'avoir rien écrit et le dit. Si la suppression est voulue, l'auteur relance en répétant le nombre que le compte rendu lui a donné (`SUPPRIMER=73`) : on ne confirme pas ce qu'on n'a pas lu. **La confirmation ne vaut que pour la liste annoncée** : le générateur retient cette liste sur le poste de l'auteur et, à la relance, la compare à ce qu'il s'apprête à supprimer. Même nombre mais autre liste : il s'arrête de nouveau et montre la nouvelle. Un dépôt public mal lu, ou un périmètre qui n'a pas suivi le renommage d'un dossier, ne doit pas vider le site (scénario 21).
 
 **Deux notes pour un identifiant** (H86) : la mise à jour s'arrête de la même façon et les nomme. Elle reconnaît une note par son identifiant ; avec deux candidates, elle prendrait l'une pour l'ancien nom de l'autre.
 
@@ -62,11 +62,12 @@ Il ne porte **aucune date qui change d'elle-même** : une mise à jour qui ne ch
 | Dater la copie du jour de modification de la note | Cette date est tenue par l'auteur, à la main ou par ses outils : elle ne dit pas quand la copie a été faite, et une note incluse peut changer sans que la date bouge |
 | Se fier au numéro d'enregistrement du dépôt public | Le dépôt public est reconstruit et poussé en force à chaque publication : ses numéros ne survivent pas (constat C1). Les empreintes des fichiers, elles, ne dépendent que de leur contenu |
 | Ne pas écrire la date dans la page, seulement dans le registre | Sans JavaScript, le bandeau ne pourrait plus dire de quand date la copie : c'est le cœur du brief |
+| Faire répéter, avec le nombre, une empreinte de la liste à supprimer (proposé par la contre-lecture) | Rien à retenir sur le poste. Mais l'auteur recopierait une suite de caractères qu'il ne peut pas lire. Le générateur fait lui-même la comparaison ; s'il a perdu la liste annoncée, il s'arrête et l'annonce de nouveau |
 
 ## Conséquences
 
 - Un changement du modèle de page refait toutes les copies, et leur donne à toutes la date du jour (scénario 15). C'est exact : toutes ont bien été refaites ce jour-là.
-- Le registre est public, comme le reste du site. Il ne dit rien que les copies ne disent déjà.
+- Le registre est public, comme le reste du site. Il ne dit rien que les copies ne disent déjà, à une réserve près : il garde les chemins qu'une note a portés. Un ancien nom de fichier reste donc lisible tant que la note est publique ; c'était déjà vrai de son ancienne adresse, que garde la page relais ([D10](D10-anciennes-adresses.md)). Pour faire oublier un ancien nom, il faut retirer la note le temps d'une mise à jour.
 - La recette vérifie la règle « mêmes entrées, mêmes octets » en lançant deux fois la mise à jour, puis une troisième fois sous un autre fuseau horaire et une autre langue de poste.
 - Une retouche du programme ou une bibliothèque mise à jour peut redater beaucoup de copies d'un coup. C'est exact, et annoncé ; mais cela veut dire qu'une date de copie récente ne prouve pas que la note a changé.
 

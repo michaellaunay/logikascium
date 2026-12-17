@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # Croquis
@@ -30,7 +30,7 @@ Les libellés sont des **propositions**. Ce sont eux que le porteur du projet re
 
 - Les sources sont des fichiers Excalidraw au format du greffon Obsidian : elles s'ouvrent et se retouchent dans le coffre.
 - Les images sont tracées par `make croquis` (dossier `docs/`), avec le traceur du site, `js/excalidraw-svg.js`, exécuté hors d'un navigateur. C'est le même traceur que la [décision D03](../../decisions/D03-un-seul-programme-de-mise-en-forme.md) propose de faire tourner dans le générateur de copies : ces six images en sont un premier essai.
-- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 16 décembre 2026 : six croquis, 254 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
+- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 17 décembre 2026 : six croquis, 277 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
 - Les croquis montrent la disposition et les textes. Ils ne décident ni des couleurs ni des caractères : la présentation reste celle du lecteur de notes.
 
 ## Tableau croquis × scénarios
@@ -52,12 +52,12 @@ Chaque scénario a-t-il ses écrans ? Trois réponses possibles : dessiné, écr
 | 11 | Copie anglaise, avis de traduction à trois phrases | [03](03-copie-anglaise.md) | Dessiné |
 | 12 | Compte rendu | [05](05-compte-rendu.md) A, G | Dessiné |
 | 13 | Compte rendu d'échec, puis de reprise | [05](05-compte-rendu.md) B | Dessiné |
-| 14 | Compte rendu avec alerte ; message public de l'enregistrement | [05](05-compte-rendu.md) C, G | Dessiné |
+| 14 | Compte rendu avec alerte ; message public de l'enregistrement | [05](05-compte-rendu.md) C, G, I | Dessiné. L'exemple I montre le cas où la mise à jour s'arrête avant d'avoir supprimé la copie |
 | 15 | Compte rendu ; copies relues dans le navigateur | [05](05-compte-rendu.md) F, [01](01-copie-froide.md) | Écrans réutilisés |
-| 16 | Compte rendu ; page introuvable | [05](05-compte-rendu.md), [06](06-pages-de-secours.md) B | Écrans réutilisés |
+| 16 | Compte rendu ; réponse de la commande qui dit si l'hébergeur a suivi ; page introuvable | [05](05-compte-rendu.md) H, [06](06-pages-de-secours.md) B | Dessiné pour la commande ; écrans réutilisés pour le reste |
 | 17 | Compte rendu ; page relais | [05](05-compte-rendu.md) F, [06](06-pages-de-secours.md) A | Dessiné |
 | 18 | Compte rendu ; copie anglaise ; sommaire anglais ; page d'accueil | [05](05-compte-rendu.md) F, [03](03-copie-anglaise.md), [04](04-sommaire.md) | Écrans réutilisés. Page d'accueil : écran existant, retouché |
-| 19 | Compte rendu ; réglages de l'hébergeur ; outils des moteurs de recherche | [05](05-compte-rendu.md) | Écran réutilisé. Les deux autres sont des écrans de tiers : rien à dessiner |
+| 19 | Compte rendu ; réponse de la commande qui dit si l'hébergeur a suivi ; réglages de l'hébergeur ; outils des moteurs de recherche | [05](05-compte-rendu.md) H | Dessiné pour la commande. Les deux derniers sont des écrans de tiers : rien à dessiner |
 | 20 | Outil d'un moteur de recherche | — | Rien à voir : c'est l'écran d'un tiers |
 | 21 | Compte rendu d'arrêt, puis de reprise ; bandeau, état 3 ; page relais d'un sommaire | [05](05-compte-rendu.md) D, [02](02-bandeau.md), [06](06-pages-de-secours.md) A | Dessiné. La page relais d'un sommaire réutilise l'écran 06 A |
 | 22 | Compte rendu avec note écartée ; sommaire anglais | [05](05-compte-rendu.md) E, G, [04](04-sommaire.md) | Dessiné |
@@ -126,3 +126,16 @@ Les croquis ont été repris le 16 décembre 2026, après la [contre-lecture](..
 | « Sommaire » nommait deux choses | « Table des matières » pour la liste des titres d'une note (croquis 01, zone 6) |
 | Le scénario 13 plaçait l'échec de l'envoi après les nombres, contre la règle d'ordre | Scénario 13 repris en dessinant l'exemple B |
 | Le scénario 22 nommait un dossier que le scénario 21 venait de renommer | Scénario 22 repris en dessinant l'exemple E |
+
+## Ce que la contre-lecture d'un autre modèle a changé
+
+Le 17 décembre 2026, après le [rapport de Codex](../../contre-lecture/rapport-codex.md). Seul le croquis 05 a été redessiné ; les descriptions des croquis 02 et 04 ont été reprises sans que leur dessin change.
+
+| Constat de la contre-lecture | Ce qui a changé dans les croquis |
+| --- | --- |
+| Le compte rendu disait « fait » d'un envoi, et le lecteur comprenait « en ligne » | Une commande dit si l'hébergeur a suivi ; le compte rendu la rappelle après une alerte ou une suppression (croquis 05, exemples C et H) |
+| Une mise à jour arrêtée pour une autre raison laissait en ligne la copie d'une note qui n'est plus publique, sans le dire | Le compte rendu commence par dire qu'un retrait attend (croquis 05, exemple I) |
+| Une copie gardée faute de pouvoir être refaite pouvait montrer une note retirée | Elle est supprimée, et le compte rendu le dit (croquis 05, exemple F) |
+| Le sommaire qui se corrige ajoutait une ligne d'après le seul nom d'un fichier | Il lit l'en-tête et applique le garde-fou de publication avant d'écrire (croquis 04, description) |
+| Une liste gardée pouvait faire dire au bandeau une heure qui n'était pas celle de la vérification ; une autre note au même chemin pouvait s'afficher sous la date d'une copie | L'heure est celle de la réponse de GitHub ; une note d'un autre identifiant est traitée comme un retrait (croquis 02, description) |
+| Les textes du bandeau sont longs | Une rédaction plus courte est proposée à côté de la première, sans être dessinée : le choix revient au porteur du projet (croquis 02) |

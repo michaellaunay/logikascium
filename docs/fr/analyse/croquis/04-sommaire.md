@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-17
 metadata_verifiees: false
 ---
 # Croquis 04 : les sommaires, en français et en anglais
@@ -71,13 +71,14 @@ Un sommaire suit la règle des copies (hypothèse H32) : le lecteur de notes fai
 | --- | --- | --- |
 | Rien n'a changé | « **Sommaire du 6 décembre 2026, à jour.** Vérifié le 8 décembre 2026 à 15 h 32. » En anglais : "**Index of 20 December 2026, up to date.** Checked on 22 December 2026 at 3:32 pm." | Inchangée |
 | Une note a été retirée | « **Sommaire à jour.** Liste relue sur GitHub le 18 janvier 2027 à 14 h 05. Le sommaire de cette page datait du 12 janvier 2027. » En anglais : "**Up to date.** List read from GitHub on … at …. The index on this page was compiled on …." | Sa ligne est enlevée (scénario 8, étape 6) |
-| Une note du dossier n'a pas encore de copie froide | La même | Une ligne est ajoutée, sous le nom de son fichier : la page n'a pas lu son en-tête. Elle mène au lecteur de notes, qui applique le garde-fou de publication avant d'afficher la note |
+| Une note du dossier n'a pas encore de copie froide | La même | La page lit l'en-tête de la note et lui applique le garde-fou de publication. Si elle le passe, une ligne est ajoutée, sous son titre : elle mène au lecteur de notes. Sinon, rien n'est ajouté, pas même son nom (hypothèse H98). Sur un sommaire anglais, la page vérifie aussi que la traduction désigne bien la note française de son chemin (hypothèse H102) |
 | La vérification n'a pas abouti | « **Sommaire du 6 décembre 2026, non vérifié.** Cette page n'a pas pu vérifier qu'il est à jour. » En anglais : "**Index of 20 December 2026, not checked.** This page could not check that it is up to date." | Inchangée |
 
 ## Ce qui n'existe pas
 
 - Un dossier dont aucune note n'est traduite n'a pas de sommaire anglais (hypothèse H33). Le dernier jour où il en a un, c'est le scénario 16 : la seule traduction du dossier disparaît, et le sommaire avec elle.
 - Sans JavaScript, on ne cherche pas dans un sommaire, et on ne le filtre pas.
+- Un sommaire n'écrit jamais le nom d'un fichier qu'il n'a pas vérifié. La première version de ce croquis ajoutait une ligne d'après le seul nom du fichier, et laissait le lecteur de notes faire le contrôle : le nom d'une note refusée, ou d'une traduction écartée, se serait lu dans le sommaire (contre-lecture du 17 décembre 2026).
 - Les copies de dessins sont dans les sommaires, mais pas dans le plan du site (scénario 4, étape 2).
 
 ## Scénarios
