@@ -1,0 +1,61 @@
+---
+titre: "CF Croquis 03 : copie froide anglaise"
+type: croquis
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+---
+# Croquis 03 : une copie froide anglaise
+
+![Croquis de la copie froide anglaise du cours « Docker »](03-copie-anglaise.svg)
+
+Source du dessin : [03-copie-anglaise.excalidraw.md](03-copie-anglaise.excalidraw.md). L'image est refaite par `make croquis`.
+
+## Ce que montre l'écran
+
+La copie froide anglaise du cours « Docker », à l'adresse `/note/en/cours/docker.html`, telle que Sarah la lit à son arrivée (scénario 9). Elle n'existe que parce que la note a une traduction (réponse Q5).
+
+Elle porte deux mentions, l'une sous l'autre, qui ne disent pas la même chose :
+
+- le **bandeau de copie** dit que la page est une copie, et de quand ;
+- l'**avis de traduction** dit que le texte est une traduction automatique, et où est la note qui fait foi (réponse Q6).
+
+## Zones
+
+| N° | Zone | Texte exact | Ce qui se passe |
+| --- | --- | --- | --- |
+| 1 | En-tête du site | "Home", "Services", "Notes", "Contact". À droite, « Français » | « Français » mène à la copie froide française de la même note. "Notes" mène au sommaire général anglais, `/note/en/` |
+| 2 | Bandeau de copie | "**Copy made on 20 December 2026.** This page is a copy of the note “Docker”, which its author publishes on GitHub. It may be out of date: the latest version is on GitHub." | Les mots "on GitHub" de la dernière phrase mènent à la traduction, dans le dépôt public. Avec JavaScript, le texte change comme au [croquis 02](02-bandeau.md) |
+| 3 | Avis de traduction | "**Machine translation, not reviewed.** The French original is the reference." | Les mots "French original" mènent à la copie froide française (scénario 9, étape 9). L'avis reste quand le bandeau change |
+| 4 | Avis de traduction, quand la traduction est en retard | "**Machine translation, not reviewed.** The French original is the reference. The French note has changed since this translation was made." | La troisième phrase est écrite par la mise à jour des copies, qui compare l'empreinte que la traduction a retenue à celle de sa note source (scénario 11). Avec JavaScript, la page refait elle-même cette comparaison et ajoute la phrase s'il le faut : une mise à jour qui a échoué ne laisse pas une traduction en retard se dire à jour (hypothèse H83). La phrase disparaît quand la traduction est refaite |
+| 5 | Fiche de la note | Le résumé traduit, puis "Type", "Status", "Level", "Language", "Created", "Modified", les thèmes, "Author:", "Licence:" | Les libellés sont en anglais. Les valeurs sont celles que porte la traduction : « cours », « actif », « intermediaire » restent en français, parce que le traducteur automatique ne traduit que le titre et le résumé (hypothèse H56). Les dates sont écrites en clair, à l'anglaise (hypothèse H79) |
+| 6 | Lien vers une note sans traduction | « Les namespaces Linux », suivi de "(in French)" | Le lien mène à la copie froide française (scénario 10). Son texte est celui que porte la traduction. La page française ainsi atteinte ne porte aucune mention en anglais : le visiteur a été prévenu avant de cliquer (hypothèse H88) |
+| 7 | Pied de page | "Copy made on 20 December 2026 · Note on GitHub · Courses index · Licence CC BY-SA 4.0" | "Courses index" mène au sommaire anglais des cours |
+
+Le fil d'Ariane, "Notes > Courses > Docker", suit la règle du [croquis 01](01-copie-froide.md) : chaque niveau mène au sommaire anglais de ce niveau.
+
+## Les autres libellés, en anglais
+
+| En français | En anglais |
+| --- | --- |
+| « Table des matières » | "Contents" (hypothèse H90) |
+| « **Diagramme** : son tracé demande JavaScript. En voici le texte. » | "**Diagram**: drawing it requires JavaScript. Here is its text." |
+| « (dessin, 4,1 Mo) » | "(drawing, 4.1 MB)" |
+| Info-bulle « note non publiée » | "unpublished note" |
+| « (image introuvable) », « (dessin introuvable : nom) », « Dessin illisible : », « (note non publiée : nom) » | "(image not found)", "(drawing not found: name)", "Unreadable drawing:", "(unpublished note: name)" |
+| « Vérifiée le », « Support », « Source : » | "Checked", "Medium", "Source:" |
+
+## Ce qui n'existe pas en anglais
+
+- Une note sans traduction n'a pas de copie anglaise, et sa copie française ne porte pas de lien « English » (scénario 10, étape 2).
+- Une traduction dont l'en-tête ne se lit pas n'a pas de copie non plus : dans le doute, elle est écartée (scénario 22).
+- Une adresse anglaise tapée à la main pour une note sans traduction mène à la page introuvable ([croquis 06](06-pages-de-secours.md)).
+- La page ne retient pas la langue du visiteur : sur une copie, la langue est celle de l'adresse (hypothèse H57).
+
+## Scénarios
+
+9 (étapes 4 à 9), 10 (étapes 1 et 2), 11 (toutes), 18 (étapes 5, 6 et 8), 22 (étape 7).

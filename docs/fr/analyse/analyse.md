@@ -1,0 +1,319 @@
+---
+titre: "CF Analyse"
+type: analyse
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-17
+metadata_verifiees: false
+---
+# Remarque générale
+
+Cette analyse applique au projet des copies froides la phase d'analyse de la méthode 2TUP, telle que la décrivent les notes « MU26 00 » à « MU26 08 » : on identifie les acteurs, on fixe un glossaire métier, puis on écrit des scénarios d'usage concrets, que l'on regroupe en cas d'utilisation. Chaque étape contrôle les précédentes.
+
+Elle a été rédigée par un agent (Claude) à partir du [brief](../brief.md), du [journal d'élicitation](../elicitation/journal.md) et de la lecture de l'existant. Tous les fichiers portent `metadata_verifiees: false` : ils attendent leur relecture.
+
+> [!WARNING]
+> **Rien n'est réalisé.** Les scénarios décrivent le comportement attendu, pas un logiciel existant. Les personnages (Inès, Karim, Sarah) et les faits qu'on leur prête sont inventés. Les dates sont celles d'un calendrier d'exemple : on y fait comme si les copies froides étaient en service depuis le 1er décembre 2026, avec le dépôt public tel qu'il était le 6 décembre 2026. Les notes citées, elles, existent dans le dépôt public, sauf celle du scénario 14, inventée pour ne prêter de fuite à aucune note réelle. Les textes entre guillemets sont des propositions de libellés. Dans un compte rendu cité, « […] » tient la place des lignes qui ne changent rien au scénario : le compte rendu entier est décrit au [croquis 05](croquis/05-compte-rendu.md).
+
+# Cahier des charges
+
+- [Le brief](../brief.md) : la demande, mot pour mot.
+- [Le besoin](../elicitation/besoin.md) : sa reformulation en dix lignes, après six questions.
+- [Les hypothèses](../elicitation/hypotheses.md) : ce qu'il a fallu supposer pour écrire la suite.
+
+En une phrase : chaque note des cours et des projets reçoit sur le site une page qui se lit sans JavaScript, que les moteurs de recherche peuvent retenir, qui dit qu'elle est une copie et de quand elle date, et qui s'efface devant la note du jour dès que le navigateur le permet.
+
+# Glossaire métier
+
+Voir le [glossaire](glossaire.md). Les scénarios n'emploient que ses mots.
+
+# Acteurs
+
+| Acteur | Nature | Ce qu'il fait |
+| --- | --- | --- |
+| Auteur | Humain | Écrit les notes, décide de ce qui est public, publie, retire, renomme. Lit le compte rendu |
+| Visiteur | Humain | Lit une copie froide, un sommaire ; suit des liens ; passe d'une langue à l'autre par un lien |
+| Robot | Automatique, extérieur | Visite les pages pour le compte d'un moteur de recherche. On ne suppose pas qu'il exécute JavaScript |
+| Moteur de recherche | Service extérieur | Retient ou non une page, et la propose à ceux qui cherchent |
+| Générateur de copies | Automatique, **à réaliser** | Fabrique les copies froides, les sommaires, les pages relais et le plan du site ; tient le registre des copies ; écrit le compte rendu |
+| Lecteur de notes | Automatique, **à faire évoluer** | Dans le navigateur : fait la vérification et le remplacement ; affiche les notes hors périmètre, comme aujourd'hui |
+| Chaîne de publication | Automatique, existante | Construit le dépôt public, lance le traducteur automatique, envoie le tout à GitHub, puis lance la mise à jour des copies |
+| Traducteur automatique | Automatique, existant | Produit les traductions et les range dans le dépôt public |
+| GitHub | Service extérieur | Héberge le dépôt public ; répond, ou non, au lecteur de notes |
+| Hébergeur | Service extérieur | Sert les fichiers du dépôt du site, sans rien exécuter |
+
+Les personnages gardent leur nom d'un scénario à l'autre :
+
+| Personnage | Qui | Situation |
+| --- | --- | --- |
+| **Michaël** | L'auteur | Publie depuis son coffre, sur son poste |
+| **Inès** | Visiteuse, étudiante en informatique | A coupé JavaScript dans son navigateur |
+| **Karim** | Visiteur, administrateur système | Arrive par un moteur de recherche ou par ses marque-pages ; JavaScript fonctionne |
+| **Sarah** | Visiteuse, développeuse à Dublin | Navigateur réglé en anglais ; JavaScript fonctionne |
+
+# Cas d'utilisation
+
+```mermaid
+flowchart LR
+    Ines([Visiteur sans JavaScript])
+    Karim([Visiteur avec JavaScript])
+    Sarah([Visiteur anglophone])
+    Robot([Robot])
+    Michael([Auteur])
+    Trad([Traducteur automatique])
+
+    UC1[1. Lire une note sans JavaScript]
+    UC2[2. Faire retenir une note par un moteur de recherche]
+    UC3[3. Lire la note à jour]
+    UC4[4. Lire en anglais]
+    UC5[5. Mettre à jour les copies]
+    UC6[6. Retirer ou renommer une note]
+    UC7[7. Publier une traduction]
+
+    Ines --> UC1
+    Robot --> UC2
+    Karim --> UC3
+    Sarah --> UC4
+    Michael --> UC5
+    Michael --> UC6
+    Trad --> UC7
+    UC5 -. alimente .-> UC1
+    UC5 -. alimente .-> UC2
+    UC6 -. passe par .-> UC5
+    UC7 -. passe par .-> UC5
+    UC4 -. s'appuie sur .-> UC3
+```
+
+Chaque cas d'utilisation a au moins un scénario où tout se passe bien et au moins un où quelque chose manque, casse ou se conteste : c'est la règle de la méthode. La première version de cette analyse n'en avait pas pour les cas 2, 6 et 7. La [contre-lecture](../contre-lecture/README.md) l'a relevé ; les scénarios 20, 21 et 22 ont été ajoutés.
+
+| Cas d'utilisation | Où tout se passe bien | Où quelque chose manque, casse ou se conteste |
+| --- | --- | --- |
+| 1. Lire une note sans JavaScript | 1, 2 | 3 (le lecteur de notes ne peut rien afficher) |
+| 2. Faire retenir une note par un moteur de recherche | 4 | 20 (le moteur retient une autre adresse) |
+| 3. Lire la note à jour | 5, 6 | 7 (GitHub ne répond pas), 8 (la note a été retirée) |
+| 4. Lire en anglais | 9, 10 | 11 (la traduction est en retard) |
+| 5. Mettre à jour les copies | 12, 15, 19 | 13 (l'envoi est refusé), 14 (une note n'est pas publique) |
+| 6. Retirer ou renommer une note | 16, 17 | 21 (la mise à jour supprimerait trop de copies) |
+| 7. Publier une traduction | 18 | 22 (une traduction ne se lit pas) |
+
+Cinq scénarios ont pour acteur principal un programme : le robot (4), le générateur de copies (14, 21, 22), le traducteur automatique (18).
+
+## Gabarit d'un scénario
+
+Tous les scénarios suivent la même forme. Le scénario 2 a servi de modèle aux autres.
+
+| Partie | Ce qu'on y met |
+| --- | --- |
+| En-tête | `titre` (« CF Scénario NN : » suivi du titre), `numero`, `cas_utilisation`, `acteur_principal`, `nature` (nominal, panne, contestation, garde-fou, acteur automatique), `metadata_verifiees: false`, et le champ `crud` : pour chaque objet touché, les lettres C, R, U, D et les numéros des étapes qui les justifient |
+| Titre | À l'infinitif, du point de vue de l'acteur principal |
+| Résumé | Trois à cinq lignes : qui, ce qu'il veut, ce qui se passe |
+| Acteurs en jeu | Un par ligne, par son nom du glossaire ou son nom de personnage, avec son rôle dans ce scénario |
+| Prérequis | La date de l'exemple, l'état du site et du dépôt public, ce qui s'est passé avant |
+| Étapes du scénario | Numérotées. Une étape, un acteur, une action. Les mots sont ceux du [glossaire](glossaire.md) ; les textes affichés sont entre guillemets |
+| Diagramme de séquence Mermaid | Les mêmes échanges, acteur par acteur |
+| Commentaire | Pourquoi ce scénario ; la réponse ou l'hypothèse qu'il joue ; ce qu'il concède |
+| Dernière ligne | Le cas d'utilisation, et le lien de retour vers cette page |
+
+# Liste des scénarios concrets
+
+## Cas d'utilisation 1 : Lire une note sans JavaScript
+
+### 1. **Lire un cours sans JavaScript**
+- **Acteur** : Visiteur
+- **Scénario** : Inès ouvre le sommaire des cours, lit le cours « Docker », suit un lien vers un autre cours puis vers une note hors périmètre. À chaque page, le bandeau de copie lui dit ce qu'elle lit.
+- **Fiche** : [scénario 01](scenarios/01-lire-un-cours-sans-javascript.md)
+
+### 2. **Lire une note illustrée sans JavaScript**
+- **Acteur** : Visiteur
+- **Scénario** : Dessins tracés à l'avance, diagramme donné sous forme de texte, dessin trop lourd ouvert à part, lien mort : ce que devient, sans JavaScript, tout ce qui n'est pas du texte.
+- **Fiche** : [scénario 02](scenarios/02-lire-une-note-illustree.md)
+
+### 3. **Ouvrir un ancien lien vers le lecteur de notes**
+- **Acteur** : Visiteur
+- **Scénario** : Un lien diffusé avant les copies froides mène au lecteur de notes, qui ne peut rien afficher sans JavaScript. Il le dit et montre le chemin des sommaires. Avec JavaScript, il conduit à la copie.
+- **Fiche** : [scénario 03](scenarios/03-ouvrir-un-ancien-lien.md)
+
+## Cas d'utilisation 2 : Faire retenir une note par un moteur de recherche
+
+### 4. **Retenir la copie d'un cours**
+- **Acteur** : Robot
+- **Scénario** : Le robot lit les consignes, le plan du site, puis la copie du cours « SEO » : son texte, son adresse de référence, ce qu'elle déclare de son original. Le moteur de recherche la propose ensuite sous le titre de la note.
+- **Fiche** : [scénario 04](scenarios/04-retenir-la-copie-d-un-cours.md)
+
+### 20. **Constater quelle adresse un moteur de recherche a retenue**
+- **Acteur** : Auteur
+- **Scénario** : Un mois après la mise en service, Michaël interroge le moteur de recherche. Pour un cours, il a retenu l'adresse du site ; pour un autre, celle de la note sur GitHub. Le site a dit ce qu'il avait à dire : rien ne peut obliger le moteur à le suivre.
+- **Fiche** : [scénario 20](scenarios/20-constater-l-adresse-retenue.md)
+
+## Cas d'utilisation 3 : Lire la note à jour
+
+### 5. **Lire une copie identique à l'original**
+- **Acteur** : Visiteur
+- **Scénario** : Karim arrive d'un moteur de recherche. La page fait sa vérification, constate qu'elle est identique à l'original, et le dit. Rien ne bouge à l'écran.
+- **Fiche** : [scénario 05](scenarios/05-lire-une-copie-identique.md)
+
+### 6. **Lire une note modifiée depuis sa copie**
+- **Acteur** : Visiteur
+- **Scénario** : L'original a changé depuis la date de copie. La page fait le remplacement : Karim lit la note à jour, à la même adresse, sans perdre sa place.
+- **Fiche** : [scénario 06](scenarios/06-lire-une-note-modifiee.md)
+
+### 7. **Lire une copie quand GitHub ne répond pas**
+- **Acteur** : Visiteur
+- **Scénario** : La vérification est impossible. La copie reste, et son bandeau dit qu'elle n'a pas pu être vérifiée.
+- **Fiche** : [scénario 07](scenarios/07-lire-sans-github.md)
+
+### 8. **Ouvrir la copie d'une note retirée entre-temps**
+- **Acteur** : Visiteur
+- **Scénario** : La note a été retirée, mais la mise à jour des copies n'a pas encore abouti. La page constate que l'original n'existe plus, masque le texte et le dit.
+- **Fiche** : [scénario 08](scenarios/08-ouvrir-une-note-retiree.md)
+
+## Cas d'utilisation 4 : Lire en anglais
+
+### 9. **Lire un cours en anglais**
+- **Acteur** : Visiteur
+- **Scénario** : Depuis la page d'accueil en anglais, Sarah atteint la copie anglaise du cours « Docker ». Elle y lit le bandeau de copie, l'avis de traduction, et passe à la note française.
+- **Fiche** : [scénario 09](scenarios/09-lire-un-cours-en-anglais.md)
+
+### 10. **Suivre un lien vers une note non traduite**
+- **Acteur** : Visiteur
+- **Scénario** : Le lien est signalé « (in French) » et mène à la copie française. Le sommaire anglais ne liste que ce qui est traduit, et dit combien il en manque.
+- **Fiche** : [scénario 10](scenarios/10-suivre-un-lien-non-traduit.md)
+
+### 11. **Lire une traduction en retard sur sa note source**
+- **Acteur** : Visiteur
+- **Scénario** : La note française a changé, la traduction pas encore. L'avis de traduction le dit ; Sarah doute d'un passage et le vérifie dans la note source.
+- **Fiche** : [scénario 11](scenarios/11-lire-une-traduction-en-retard.md)
+
+## Cas d'utilisation 5 : Mettre à jour les copies
+
+### 12. **Publier des notes et mettre à jour leurs copies**
+- **Acteur** : Auteur
+- **Scénario** : Une seule commande. Après l'envoi des notes, le générateur de copies crée, refait, laisse en l'état ou supprime chaque copie, puis envoie le tout au dépôt du site. Michaël lit le compte rendu.
+- **Fiche** : [scénario 12](scenarios/12-publier-et-mettre-a-jour-les-copies.md)
+
+### 13. **Reprendre une mise à jour des copies qui a échoué**
+- **Acteur** : Auteur
+- **Scénario** : Les notes sont publiées, les copies n'ont pas suivi. Le compte rendu le dit sans détour ; la publication reste acquise ; une commande reprend la mise à jour seule.
+- **Fiche** : [scénario 13](scenarios/13-reprendre-apres-un-echec.md)
+
+### 14. **Refuser une note qui n'est pas publique**
+- **Acteur** : Générateur de copies
+- **Scénario** : Une note qui ne satisfait pas le garde-fou de publication se trouve dans le dépôt public. Le générateur n'en fait pas de copie, supprime celle qui existait, et alerte.
+- **Fiche** : [scénario 14](scenarios/14-refuser-une-note-non-publique.md)
+
+### 15. **Changer la présentation des copies**
+- **Acteur** : Auteur
+- **Scénario** : Michaël modifie le modèle de page et refait toutes les copies, sans publier. Relancée aussitôt, la commande ne change plus rien.
+- **Fiche** : [scénario 15](scenarios/15-changer-la-presentation.md)
+
+### 19. **Mettre les copies froides en service**
+- **Acteur** : Auteur
+- **Scénario** : Le premier jour : régler le périmètre, créer toutes les copies, le registre, le plan du site, les consignes aux robots et la page introuvable, corriger la page d'accueil, imposer HTTPS, soumettre le site aux moteurs de recherche. Ce scénario a été ajouté après coup : c'est la matrice CRUD qui l'a réclamé.
+- **Fiche** : [scénario 19](scenarios/19-mettre-en-service.md)
+
+## Cas d'utilisation 6 : Retirer ou renommer une note
+
+### 16. **Retirer une note du domaine public**
+- **Acteur** : Auteur
+- **Scénario** : La note quitte le dépôt public ; sa copie froide, celle de sa traduction, leurs lignes dans les sommaires et dans le plan du site disparaissent à la mise à jour. Son adresse répond « introuvable ».
+- **Fiche** : [scénario 16](scenarios/16-retirer-une-note.md)
+
+### 17. **Renommer une note déjà copiée**
+- **Acteur** : Auteur
+- **Scénario** : La copie change d'adresse. À l'ancienne adresse, une page relais conduit à la nouvelle : le marque-page de Karim marche toujours.
+- **Fiche** : [scénario 17](scenarios/17-renommer-une-note.md)
+
+### 21. **Arrêter une mise à jour qui supprimerait trop de copies**
+- **Acteur** : Générateur de copies
+- **Scénario** : Un dossier du périmètre est renommé dans le coffre, et le périmètre n'a pas suivi : près de la moitié des copies seraient supprimées. Le générateur s'arrête avant d'avoir rien écrit et le dit. Le périmètre corrigé, les copies changent d'adresse au lieu de disparaître.
+- **Fiche** : [scénario 21](scenarios/21-arreter-une-suppression-massive.md)
+
+## Cas d'utilisation 7 : Publier une traduction
+
+### 18. **Livrer la traduction d'un cours**
+- **Acteur** : Traducteur automatique
+- **Scénario** : La traduction arrive dans le dépôt public. Le générateur crée la copie anglaise, relie les deux langues, et ouvre le sommaire anglais des cours.
+- **Fiche** : [scénario 18](scenarios/18-livrer-une-traduction.md)
+
+### 22. **Écarter une traduction dont l'en-tête ne se lit pas**
+- **Acteur** : Générateur de copies
+- **Scénario** : Dix traductions arrivent ; l'en-tête de l'une est abîmé. Faute de pouvoir prouver qu'elle est publique, le générateur n'en fait pas de copie, traite les neuf autres et le dit.
+- **Fiche** : [scénario 22](scenarios/22-ecarter-une-traduction-illisible.md)
+
+# Scénarios hésitants, scénarios écartés
+
+La méthode demande de signaler les scénarios que l'on hésite à inclure. Quatre ont été gardés avec un doute :
+
+| Scénario | Le doute | Pourquoi il reste |
+| --- | --- | --- |
+| 3. Ouvrir un ancien lien | Il décrit une page d'avant le projet, pas une copie froide | Les liens déjà diffusés sont la seule chose que le projet peut casser chez des tiers |
+| 15. Changer la présentation des copies | C'est un geste de maintenance, que l'auteur fera rarement | C'est le seul qui refait tout, puis ne refait rien : il montre que la mise à jour retrouve chaque fois les mêmes fichiers |
+| 19. Mettre les copies froides en service | Il ne se joue qu'une fois | Sans lui, personne ne crée le registre des copies, le plan du site, les consignes aux robots ni la page introuvable |
+| 20. Constater quelle adresse un moteur a retenue | Aucun programme du projet n'y agit | C'est le critère de réussite du premier enjeu, et le seul échec possible du cas 2 |
+
+Neuf situations n'ont pas de scénario. Chacune a une règle, et la plupart un essai dans la [recette](../recette.md) :
+
+| Situation | Où elle est traitée | Pourquoi pas un scénario |
+| --- | --- | --- |
+| Une note qui ne se met pas en forme | H63, recette | Même déroulement que le scénario 22, à une règle près |
+| Deux notes pour un même identifiant | H86, recette | Un arrêt et un message : rien à dérouler |
+| Deux notes pour une même adresse | H11, D02 | Le cas existe aujourd'hui ; il se règle avant la mise en service |
+| Une note qui sort du périmètre, ou y entre | H75 | Variante des scénarios 16 et 12 |
+| Un dossier ajouté au périmètre | H03 | Variante du scénario 19 |
+| Une suppression massive voulue | H72, recette | Le scénario 21 donne la commande ; la jouer n'apprend rien de plus |
+| Un robot qui exécute JavaScript | H74 | Il voit ce que voit Karim aux scénarios 5 à 8 |
+| Une classe entière derrière une seule connexion | Scénario 7, D06 | C'est le scénario 7, trente fois |
+| Une fraude | H81, D12 | Tout le contenu vient de l'auteur. Le cas voisin, un dessin qui porterait de quoi agir sur la page, est une règle et un essai |
+
+# Ce que l'écriture des scénarios a fait apparaître
+
+Aucun de ces points n'était dans le brief ni dans les réponses aux six questions. On ne les voit qu'en déroulant les étapes une à une. Chacun a reçu une réponse par défaut dans les [hypothèses](../elicitation/hypotheses.md) ; aucun n'est tranché.
+
+| Ce qui est apparu | En écrivant | Réponse par défaut |
+| --- | --- | --- |
+| **Deux retards différents sur une même page.** Une copie peut être en retard sur son original ; une traduction peut être en retard sur sa note source. Ce ne sont pas les mêmes, et ils ne se corrigent pas au même moment | Scénario 11 | Deux mentions distinctes : le bandeau de copie et l'avis de traduction (H36) |
+| **Un sommaire est lui aussi une copie.** Il date, il peut citer une note retirée ou ignorer une note récente | Scénarios 1 et 8 | Il dit sa date et se corrige comme une copie (H32) |
+| **Un retrait n'est pas respecté à la même vitesse pour tous.** Avec JavaScript, la page masque le texte dès que la note quitte le dépôt public ; sans JavaScript, la copie se lit jusqu'à la mise à jour suivante | Scénario 8 | C'est le délai accepté par la réponse Q2 (H16) |
+| **La page ne sait pas distinguer une note retirée d'une note renommée.** Dans les deux cas, la note n'est plus à sa place | Fiche QQOQCP 08 | Le bandeau dit « retirée ou renommée » (H16) |
+| **Le lecteur de notes doit apprendre l'anglais.** Sans cela, une copie anglaise ne peut ni se vérifier ni se remplacer | Scénario 9 | Le lecteur devient bilingue (H35 ★) |
+| **Un dessin peut être une note.** Seize des dix-sept dessins portent un en-tête, et la page d'accueil pointe sur l'un d'eux | Scénario 2 | Un dessin qui porte un en-tête a sa copie (H02) |
+| **Sans JavaScript, un lien vers une note hors périmètre serait une impasse** | Scénario 1 | Il mène à GitHub (H31) |
+| **Le bandeau doit donner le jour et l'heure de la vérification.** Sans eux, « vérifié » ne veut rien dire sur une page restée ouverte | Scénario 5 | Jour et heure du poste du visiteur (H53) |
+| **Il faut deux commandes de plus** : une pour reprendre après un échec, une pour qui travaille sur le site sans publier | Scénarios 13 et 15 | `make copies POUSSER=1` dans le coffre, `make copies` dans le dépôt du site (H23, H25) |
+| **Le lecteur d'aujourd'hui grise à tort 44 liens** sur 56, dont 31 sont le même : il ne retrouve une note ni par ses autres noms, ni sans tenir compte des majuscules. Une copie figerait ces faux liens morts et les donnerait tels quels aux moteurs de recherche | Scénario 2, en cherchant un exemple de lien mort | Retrouver une note comme Obsidian le fait (H47) |
+| **Le premier jour est un scénario.** Personne ne créait le registre des copies, le plan du site, les consignes aux robots ni la page introuvable | Matrice CRUD | Scénario 19 |
+| **Le compte rendu est un écran**, le seul de l'auteur. Les scénarios le citaient sous des formes différentes | Croquis 05 | Un ordre fixe, ce qui demande d'agir en tête (H70) |
+| **Les pages écrites à la main ne savent pas ce qui existe en anglais** | Croquis 06 | Elles lisent le registre des copies (H69) |
+| **Deux notes réelles recevraient la même adresse** | En appliquant la règle d'adresse aux 166 fichiers | Renommer l'une d'elles avant la mise en service ([D02](../decisions/D02-adresses.md)) |
+
+# Ce que la contre-lecture a fait apparaître
+
+Trois relecteurs hostiles ont rendu quatre-vingt-dix remarques : voir la [contre-lecture](../contre-lecture/README.md). Les plus lourdes ont changé l'analyse :
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **Le garde-fou ne protège pas l'auteur de lui-même.** Une note déclarée publique par erreur passe tous les contrôles, puisqu'ils lisent la même déclaration | Scénario 14 | Le compte rendu nomme chaque page nouvelle (H73) |
+| **Le message d'un enregistrement est public.** Y écrire le nom d'une note que le garde-fou vient de refuser, c'était publier ce qu'il fallait taire | Scénarios 12 et 14 | Ce message ne donne plus que des nombres (H61) |
+| **La date affichée contredisait sa propre règle.** Une copie inchangée garde sa date : les exemples montraient pourtant partout la date de la dernière publication | Scénarios 1 à 9 | Calendrier repris : une copie de la mise en service est datée du 1er décembre |
+| **Une liste gardée cinq minutes peut être plus vieille que la copie.** S'y fier ferait remplacer une copie récente par un texte plus ancien | Scénario 5 | Une liste gardée ne sert qu'à confirmer (H20) |
+| **Trois cas d'utilisation n'avaient pas de scénario d'échec** | Cas 2, 6 et 7 | Scénarios 20, 21 et 22 |
+| **Le lecteur de notes a cinq défauts que les copies auraient figés** : des dates illisibles, un code jamais mis en couleurs, une note sans en-tête affichée quand même, des dessins tracés sans précaution, deux services tiers appelés avant tout programme | [État des lieux](../etat-des-lieux.md) | H77, H78, H79, H81 |
+| **Un grand dessin ne se lit pas sans le panneau d'agrandissement**, qui demande JavaScript | Scénario 2 | Chaque dessin s'ouvre seul, à sa taille (H76) |
+| **Une note déplacée était masquée comme une note retirée**, alors que le lecteur de notes sait déjà la retrouver par son nom | Scénarios 8 et 21 | La page la cherche avant de masquer (H16) |
+
+# Contrôles
+
+Ces fichiers contrôlent les scénarios. Deux sont fabriqués par un programme et ne s'éditent pas à la main.
+
+| Contrôle | Fichier | Fabriqué par |
+| --- | --- | --- |
+| Chaque terme du glossaire est-il employé, et où ? | [suivi.md](suivi.md) | `make suivi` |
+| Chaque scénario dit-il qui, quoi, où, quand, comment, combien, pourquoi ? | [qqoqcp/](qqoqcp/README.md) | un agent, à relire |
+| Chaque objet est-il créé, lu, modifié et supprimé quelque part ? | [crud.md](crud.md) | `make crud` |
+| Chaque scénario a-t-il un écran ? Un texte déborde-t-il d'un croquis ? | [croquis/](croquis/README.md) | un agent, à relire ; `make croquis` pour les débordements |
+| Les liens, les numéros et les en-têtes sont-ils cohérents ? | Tous | `make verifier` |
+
+Ce que ces contrôles ont montré, et ce qui en a été fait, est consigné dans [controles.md](controles.md).

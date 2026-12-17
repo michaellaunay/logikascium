@@ -1,0 +1,173 @@
+---
+titre: "CF Contrôles : ce que les tableaux ont montré"
+type: controle
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+---
+# Contrôles : ce que les tableaux ont montré, et ce qui en a été fait
+
+Les fichiers [suivi.md](suivi.md) et [crud.md](crud.md) sont fabriqués par un programme : ils ne s'éditent pas, et ils ne gardent pas la trace de leurs versions passées. Ce fichier-ci est écrit à la main. Il consigne ce que chaque passage a montré et ce qui en a été fait ; quand rien n'a été fait, il le dit.
+
+Tout ce qui suit s'est passé le 16 décembre 2026, dans l'ordre. **Rien de ce qui suit n'a été relu par le porteur du projet** : la section 6 dit ce qu'il lui reste à faire.
+
+La première version de ce fichier affirmait « une action pour chaque anomalie ». C'était faux, et la [contre-lecture](../contre-lecture/README.md) l'a montré : la section 1 dit où.
+
+## Où en sont les contrôles
+
+| Contrôle | Dernier résultat |
+| --- | --- |
+| `make suivi` | 66 termes, 22 scénarios. Aucun terme inemployé. Aucun mot fréquent absent du glossaire |
+| `make crud` | 18 objets, 22 scénarios. Aucune alerte, aucune erreur. À relire : 27 citations par un mot voisin, 49 mentions sans lettre |
+| `make croquis` | 6 croquis, 254 textes, dont 63 hors de tout cadre. Aucun débordement |
+| `make verifier` | 87 fichiers, 93 hypothèses, 12 décisions, 22 scénarios, 47 essais. Aucune faute |
+
+## 1. Tableau de suivi glossaire × scénarios
+
+### Premier passage : 54 termes, 18 scénarios
+
+Aucun terme du glossaire n'était inemployé. Le tableau a montré autre chose.
+
+| Anomalie | Action | Résultat |
+| --- | --- | --- |
+| « Diagramme » employé dans 18 scénarios sur 18. Douze mots en tête de la liste des mots manquants, tous présents partout : « acteurs », « prérequis », « étapes », « séquence », « mermaid »… | **Corriger le programme.** Ce sont les mots du gabarit des scénarios, les mêmes dans chaque fichier. Les titres et la ligne finale ne sont plus lus | « Diagramme » : 2 scénarios. C'est le même piège que le mot-clé `participant` des diagrammes |
+| Le verbe « vérifier » compté pour le terme **Vérification** dans les scénarios 12, 14 et 18, où c'est le générateur qui vérifie le garde-fou, et dans le scénario 11, où c'est Sarah qui vérifie une phrase | **Reformuler.** « Vérification » est ce que fait la page, et rien d'autre. Le générateur « applique » le garde-fou ; Sarah « relit » | Le terme n'est plus compté que là où la page vérifie |
+| Le verbe « retirer » compté pour **Retrait** quand le générateur retire une ligne d'un sommaire (scénarios 8, 14, 16) | **Reformuler.** L'auteur retire une note ; le générateur « enlève » une ligne | Un mot, un sens |
+| Le verbe « remplacer » compté pour **Remplacement** quand un moteur de recherche remplace une adresse par une autre (scénario 17) | **Reformuler** : le moteur « oublie l'ancienne au profit de la nouvelle » | « Remplacement » n'est plus employé qu'au scénario 6 |
+| « cours » (14 scénarios), « lien » (14), « site » (14), « envoi » et « envoie » (5 et 7) absents du glossaire | **Ajouter cinq entrées** pour ces quatre mots : Cours, Lien, Site, Envoi, et Projet, pour que chacun des deux dossiers du périmètre ait son terme. « Lien » porte une vraie règle : où mène un lien selon que la note visée a une copie, est hors périmètre ou n'est pas publique | 59 termes |
+| « Dessin » employé dans un seul scénario | **Compléter le scénario 2.** L'hypothèse H02 donne une copie aux dessins qui portent un en-tête, et aucun scénario ne le montrait. Étape 7 ajoutée : la carte des cours | La règle est jouée |
+| « page », « texte », « navigateur », « commande », les mois, les prénoms… : 70 mots présents dans quatre scénarios ou plus | **Ne rien faire**, et l'écrire : ces mots sont rangés dans [mots-courants.txt](mots-courants.txt), chacun dans un groupe qui dit pourquoi. S'il prend un sens précis, un mot sort de ce fichier et entre au glossaire | Liste des mots manquants : vide, ce jour-là |
+
+### Deuxième passage, après l'ajout du scénario 19 : 62 termes, 19 scénarios
+
+| Anomalie | Action | Résultat |
+| --- | --- | --- |
+| « en-tête », « enregistre », « déclare » présents dans quatre scénarios | **Ajouter trois entrées** : En-tête, Enregistrement, Déclaration | 62 termes |
+| « Déclarer » employé dans deux sens : ce qu'une page déclare d'elle-même, et le fait de déclarer le site à un moteur de recherche | **Reformuler** : l'auteur « soumet » le site ; une page « déclare » | Scénario 19, hypothèse H42 |
+| Dix mots courants de plus | **Ne rien faire** : ajoutés à `mots-courants.txt` | 80 mots courants |
+| **« index » et « renvoie » : présents dans quatre scénarios, absents du glossaire** | **Rien, à tort.** Le tableau les listait, et ce fichier disait la liste vide. « Index » était de surcroît le mot que le glossaire écarte au profit de « sommaire » | Relevé par la contre-lecture ; corrigé au troisième passage |
+
+### Troisième passage, après la contre-lecture : 66 termes, 22 scénarios
+
+Les vingt-deux scénarios ont été repris, et trois ont été ajoutés (20, 21, 22). Le premier tableau refait donnait 65 termes et **44 mots fréquents absents du glossaire**.
+
+| Anomalie | Action | Résultat |
+| --- | --- | --- |
+| « index » employé dans quatre scénarios, alors que le glossaire demande d'éviter le mot. Il n'y désignait pas un sommaire, mais la note que le coffre fabrique pour lister un dossier | **Nommer la chose.** Les quatre phrases disent « note d'index » | **Note d'index** entre au glossaire |
+| « modèle », « HTTPS », « mise en service » : employés avec un sens précis, sans entrée | **Ajouter trois entrées** : Modèle de page, HTTPS, Mise en service | 66 termes, avec la précédente |
+| Le scénario 12 comptait pour **Projet** à cause de « comme avant ce projet » ; « Il copie les images » comptait pour **Copie froide** | **Reformuler** les deux phrases | Relevé par la contre-lecture |
+| Les 44 mots fréquents : pour la plupart, des mots ordinaires que la réécriture a multipliés | **Trier un par un.** Ceux qui portaient une règle ont été reformulés avec un terme du glossaire ; les autres sont rangés dans `mots-courants.txt`, chacun dans son groupe | 154 mots courants. Liste des mots manquants : vide |
+| **Projet** compté dans les scénarios 16 et 20 pour « hors de ce projet » et « n'est pas dans ce projet », où le mot désigne ce travail et non une note du dossier `projets` | **Reformuler** : « que cette spécification ne couvre pas », « sort de cette spécification ». Trouvé en recomptant le terme à la main (voir plus bas) | Projet : 13 occurrences, 8 scénarios |
+
+### Ce qui reste, et pourquoi on n'y touche pas
+
+| Constat | Décision |
+| --- | --- |
+| **Remplacement**, **Traduction en retard**, **Modèle de page** et **HTTPS** ne sont employés que dans un scénario chacun (6, 11, 15, 19) | Ne rien faire. Les trois premiers sont le sujet même de leur scénario ; HTTPS n'est imposé qu'une fois, à la mise en service |
+| **Copie froide** et **Note** sont employés dans les 22 scénarios ; **Cours**, **Adresse**, **Site**, **Mise à jour des copies**, **Visiteur**, **GitHub** et **Hébergeur** dans plus des trois quarts | Ne rien faire. Un terme partout peut être un terme trop vague ; ici c'est le sujet du projet, ou un acteur qui sert chaque page |
+| **Original** : 30 occurrences, dont 4 sont le mot anglais de l'avis de traduction (« French original », scénarios 9 et 11), qui désigne la note source | Ne rien faire, et le dire. Le texte de l'avis est celui de la réponse Q6. Le glossaire range l'exception parmi les mots à deux sens ; le bandeau anglais évite le mot pour que les deux sens ne se côtoient pas |
+
+### Trois termes recomptés à la main, par l'agent
+
+La méthode demande que **l'humain** recompte trois termes avant de se fier au programme. La première version de ce fichier présentait comme faite une vérification menée par l'agent, sur trois groupes de mots sans double sens, avec des chiffres périmés. Elle a été refaite, sur des termes choisis pour leurs pièges, en lisant chaque occurrence (`python3 scripts/suivi_glossaire.py fr --detail "Terme"`). **Elle ne remplace pas celle du porteur du projet.**
+
+| Terme | Programme | Au sens du glossaire | Écart |
+| --- | ---: | ---: | --- |
+| Projet | 15 | 13 | Deux fois « ce projet », pour dire ce travail. Les deux phrases ont été reformulées : le programme compte 13 |
+| Original | 30 | 26 | Quatre fois le mot anglais de l'avis de traduction. Laissé, et expliqué ci-dessus |
+| Page relais | 16 | 16 | Aucun, pluriel compris |
+
+Le programme ne se trompe pas dans ses comptes ; il ne sait pas quel sens porte un mot. C'est ce que la relecture d'un humain apporte.
+
+## 2. Fiches QQOQCP
+
+Vingt-deux fiches, une par scénario. Vingt-cinq « non dit » dans les tableaux, cinquante-huit points repris. Ce qu'elles ont fait changer est résumé dans [qqoqcp/README.md](qqoqcp/README.md) : 22 hypothèses nouvelles (H47 à H68), le texte d'un bandeau, une ligne du compte rendu. Cinq fiches ont été reprises après la contre-lecture, et trois ajoutées.
+
+## 3. Matrice CRUD objets × scénarios
+
+### Premier passage : 17 objets, 18 scénarios, 4 alertes
+
+| Anomalie | Action | Résultat |
+| --- | --- | --- |
+| **Registre des copies**, **Plan du site**, **Consignes aux robots**, **Page introuvable**, **Périmètre** : lus ou modifiés, jamais créés | **Écrire le scénario qui manquait.** Aucun scénario ne racontait le premier jour. Scénario 19, « Mettre les copies froides en service » | Les cinq objets ont leur C. Le scénario a fait apparaître deux gestes qu'aucun programme ne peut faire : imposer HTTPS, soumettre le site aux moteurs de recherche |
+| **Traduction** jamais modifiée | **Compléter le scénario 11** : la traduction en retard est refaite (étapes 7 et 8). Le scénario disait comment le retard se voit, pas comment il finit | Traduction : CRUD |
+| **Page relais** et **Sommaire** jamais supprimés | **Compléter le scénario 16** : la note retirée avait une page relais, et sa traduction était la seule d'un sommaire anglais. Les deux disparaissent avec elle | Page relais : CR–D. Sommaire : CRUD |
+| Quatre étapes citées ne nommaient pas l'objet (scénario 1 étape 6, scénario 3 étape 7, scénario 9 étapes 2 et 6) | **Corriger** : deux citations retirées, deux étapes reformulées pour nommer ce dont elles parlent | 0 alerte |
+
+### Deuxième passage : 17 objets, 19 scénarios
+
+Aucune alerte, aucune erreur. La contre-lecture a montré que ce résultat rassurait à tort : le programme vérifiait qu'une étape citée existe et nomme l'objet, pas que la lettre est juste, ni qu'une étape qui nomme un objet est citée.
+
+### Troisième passage, après la contre-lecture : 18 objets, 22 scénarios
+
+| Anomalie | Action | Résultat |
+| --- | --- | --- |
+| Des lettres manquaient ou étaient fausses : au scénario 14, une copie froide modifiée sans U ; au scénario 10, la page introuvable lue sous le nom d'une copie ; au scénario 18, une étape qui racontait un changement de la page d'accueil, notée R | **Relire les champs `crud` des vingt-deux scénarios**, étape par étape. Au scénario 18, c'est l'étape qui a été reprise : la page d'accueil ne change pas, elle lit le registre des copies (hypothèse H68) | Les lettres ont été reprises avec les scénarios |
+| « **Lien mort** : seulement lu ». Faux : les scénarios 14 et 16 en créent | **Corriger** les deux champs, et la phrase de ce fichier qui soutenait le contraire | Lien mort : CR–– |
+| Le modèle de page, que le scénario 15 modifie, n'était pas un objet | **Ajouter l'objet** | 18 objets |
+| Au premier tableau refait : 1 erreur (« Modèle de page » n'était pas un terme du glossaire) et 2 alertes (scénario 15 étape 3, scénario 19 étape 9 : l'étape citée ne nommait pas l'objet) | **Ajouter l'entrée** au glossaire ; **reformuler** les deux étapes | 0 alerte, 0 erreur |
+| Le programme ne disait rien d'une étape citée qui ne nomme l'objet que par « la page » ou « le texte » | **Compléter le programme** : il liste ces citations, et les étapes qui nomment un objet sans qu'aucune lettre les cite | 27 et 49 lignes à relire : voir plus bas |
+| La matrice ne disait rien de ce que portent les objets | **Compléter le programme** : il lit les fiches de [objets.md](objets.md) et liste les données qu'un seul scénario demande, celles qu'aucun ne demande, les objets à une seule donnée | 31, 2 et 5 lignes : voir plus bas |
+
+### Ce qui reste, et pourquoi on n'y touche pas
+
+| Constat | Décision |
+| --- | --- |
+| **Dessin**, **Diagramme** : seulement lus | Ne rien faire. Ils naissent et disparaissent avec la note, dans le coffre : le logiciel les trace et les montre |
+| **Langue d'affichage** : seulement lue | Ne rien faire. C'est la page d'accueil d'aujourd'hui qui la retient. Une copie ne retient rien (hypothèse H57) |
+| **Page d'accueil**, **Modèle de page** : jamais créés ni supprimés | Ne rien faire. La première existe ; le second est écrit pendant la réalisation, hors de tout scénario |
+| **Image** : créée et supprimée, jamais lue ni modifiée | Ne rien faire, et le dire : aucune note du périmètre ne montre aujourd'hui une image qui existe ([état des lieux](../etat-des-lieux.md)). La règle est écrite (H06) et essayée sur le dépôt d'essai (T11) ; aucun scénario ne la joue devant un visiteur |
+| **Périmètre** : jamais supprimé ; modifié au seul scénario 21 | Ne rien faire. Aucun scénario ne décrit l'ajout d'un dossier (H03) : le brief ne le demande pas |
+| **Compte rendu** : jamais modifié ni supprimé | Ne rien faire. C'est un message : il est écrit, lu, et gardé avec l'enregistrement |
+| **Registre des copies**, **Plan du site**, **Consignes aux robots**, **Page introuvable** : jamais supprimés | Ne rien faire. Ils durent autant que le site |
+| **Consignes aux robots**, **Page introuvable** : jamais modifiées | Ne rien faire. Elles sont écrites à la main, une fois |
+
+### Les listes « à relire » de la matrice
+
+Ces listes ne sont pas des fautes. Elles disent où la matrice est faible.
+
+| Liste | Ce qu'elle montre | Ce qui en a été fait |
+| --- | --- | --- |
+| 27 citations par un mot voisin | Vingt-deux concernent **Note publique**, que les étapes appellent « la note » ou « le cours » ; cinq, **Copie froide**, appelée « la page » ou « la copie » | Rien : écrire « note publique » à chaque étape alourdirait les scénarios. **À relire par un humain** : c'est là qu'une lettre fausse passerait |
+| 49 mentions sans lettre | Des étapes qui nomment un objet sans le créer, le lire, le modifier ni le supprimer : une explication, un constat, un rappel | L'agent les a relues une fois. **À relire par un humain** |
+| 31 données demandées par un seul scénario | Chacune est la règle propre à son scénario : l'empreinte de la note source pour la traduction en retard, les anciennes adresses pour le renommage | Rien. Une donnée qu'un seul scénario demande disparaît avec lui : la liste dit quoi retirer si un scénario est abandonné |
+| 2 données qu'aucun scénario ne demande | Dans le registre des copies, la liste de toutes les notes publiques, même hors périmètre : elle sert à résoudre les liens d'une note à jour comme le générateur (hypothèse H80). Pour un dessin, les copies qui le montrent : pour savoir quand supprimer son fichier | Rien. Les deux viennent d'une hypothèse ou d'une décision, pas d'une étape : si H80 est rejetée, la première tombe |
+| 5 objets à une seule donnée | Image, Diagramme, Lien mort, Périmètre, Langue d'affichage | Rien. Ce sont des objets que le logiciel montre ou lit, sans rien en retenir |
+
+## 4. Croquis
+
+`make croquis` retrace les six croquis avec le traceur du site et compare chaque texte au cadre qui le contient. Dernier passage : 254 textes, aucun débordement. Soixante-trois textes sont posés hors de tout cadre (titres, légendes, numéros de zones) : le programme ne les compare qu'au cadre d'ensemble.
+
+Le calcul est une estimation, pour une police à chasse fixe. Les six images ont aussi été regardées par l'agent après chaque retouche. Ce que le programme ne voit pas : deux textes qui se chevauchent, un texte lisible mais mal placé, un croquis qui ne dit pas ce que dit sa description.
+
+Les six croquis ont été refaits après la contre-lecture, pour reprendre mot pour mot les textes des scénarios : voir [croquis/README.md](croquis/README.md).
+
+## 5. Vérificateur
+
+`make verifier` contrôle la forme : en-têtes, liens, numéros, et les suites de caractères que l'outil de l'hébergeur prendrait pour des instructions.
+
+| Passage | Résultat | Ce qui en a été fait |
+| --- | --- | --- |
+| Avant la contre-lecture | 81 fichiers, 72 hypothèses, 19 scénarios, 29 essais : aucune faute | Rien. La contre-lecture a montré que le programme contrôlait moins que ce que la [mise en place](../mise-en-place.md) annonçait : il a été complété (scénarios et essais cités, un essai par scénario, fichiers autres que Markdown) |
+| Après la reprise des scénarios | 87 fichiers, 92 hypothèses, 22 scénarios : 7 fautes, puis 4, puis 5 | Un lien vers une décision renommée ; un essai cité qui n'existait pas encore ; les scénarios 20, 21 et 22 sans essai. La [recette](../recette.md) a été réécrite |
+| Après la reprise de la recette | 93 hypothèses, 47 essais : aucune faute | Un sixième contrôle a été ajouté : chaque essai est dans un lot de [lots.md](../lots.md), et un seul. Il a été essayé sur une copie faussée exprès : un essai dans deux lots, un essai dans aucun, un essai inconnu sont tous trois signalés |
+
+## 6. Ce que ces contrôles ne voient pas, et ce qu'il reste à faire
+
+- Le programme de suivi ne connaît que les formes qu'on lui déclare, plus un « s » ou un « x » final. Un verbe conjugué autrement lui échappe. Il ne sait pas quel sens porte un mot : deux des trois termes recomptés avaient des occurrences d'un autre sens.
+- La matrice CRUD vérifie que l'étape citée existe et nomme l'objet. Elle ne vérifie pas que la lettre est la bonne : cela reste une lecture.
+- Le vérificateur dit qu'un renvoi existe, pas qu'il est pertinent.
+- Les scénarios, les fiches, les lettres et ce fichier ont été écrits par le même agent. Les contrôles attrapent ses incohérences, pas ses erreurs de fond : la [contre-lecture](../contre-lecture/README.md) en a trouvé quatre-vingt-dix.
+
+Ce que la méthode confie à l'humain, et qui n'a pas été fait :
+
+| À faire par le porteur du projet | Où |
+| --- | --- |
+| Recompter trois termes à la main, de son choix | [suivi.md](suivi.md), avec l'option `--detail` |
+| Relire les synonymes fusionnés et les mots à deux sens : l'agent a dressé les listes et les a appliquées sans que personne les coche | [glossaire.md](glossaire.md) |
+| Relire les 27 citations par un mot voisin et les 49 mentions sans lettre | [crud.md](crud.md) |
+| Regarder les six croquis | [croquis/](croquis/README.md) |

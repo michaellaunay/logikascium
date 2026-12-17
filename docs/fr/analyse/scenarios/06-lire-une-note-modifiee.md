@@ -1,0 +1,64 @@
+---
+titre: "CF Scénario 06 : Lire une note modifiée depuis sa copie"
+type: scenario
+numero: 6
+cas_utilisation: 3
+acteur_principal: "Visiteur"
+nature: "nominal"
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+crud:
+  Copie froide:
+    R: [2, 3]
+  Note publique:
+    R: [3, 4]
+---
+# **Lire une note modifiée depuis sa copie**
+## Résumé
+Michaël a corrigé le cours « Docker » le 14 décembre, mais la mise à jour des copies a échoué ce jour-là. Le 15, Karim rouvre la page : la copie froide date du 1er décembre. La vérification montre que l'original a changé ; la page fait le remplacement. Karim lit la note à jour, à la même adresse, sans perdre l'endroit où il en était.
+
+## Acteurs en jeu
+- **Karim** : le visiteur.
+- **Hébergeur** : sert la copie froide du 1er décembre.
+- **Lecteur de notes** : fait la vérification, puis le remplacement.
+- **GitHub** : donne l'original.
+
+## Prérequis
+- Le 14 décembre 2026, Michaël a corrigé le cours « Docker » et l'a publié. La mise à jour des copies a échoué (scénario 13) : la copie froide est toujours celle du 1er décembre.
+
+## Étapes du scénario
+1. Le 15 décembre, Karim ouvre son marque-page, `/note/fr/cours/docker.html`.
+2. L'hébergeur lui sert la copie froide. Karim voit le bandeau de copie (« **Copie du 1er décembre 2026.** … ») et va à la partie sur les réseaux, qu'il commence à lire.
+3. Le lecteur de notes fait la vérification : l'empreinte de la note dans le dépôt public n'est plus celle que la copie froide a retenue.
+4. Il lit le texte de l'original sur GitHub et le met en forme, sans rien changer encore à l'écran.
+5. Il fait le remplacement : la note à jour prend la place du texte de la copie froide. La page reste sur la partie que Karim lisait, repérée par son titre.
+6. Le bandeau change de texte : « **Note à jour.** Vous lisez la note relue sur GitHub le 15 décembre 2026 à 9 h 12. La copie de cette page datait du 1er décembre 2026. »
+7. La fiche de la note indique maintenant « modifiée le 14 décembre 2026 ».
+8. Karim poursuit sa lecture. L'adresse de la page n'a pas changé.
+
+## Diagramme de séquence Mermaid
+```mermaid
+sequenceDiagram
+    participant K as Karim
+    participant H as Hébergeur
+    participant L as Lecteur de notes
+    participant G as GitHub
+    K->>H: Ouvre /note/fr/cours/docker.html
+    H-->>K: Copie froide du 1er décembre
+    L->>G: Liste des fichiers et de leurs empreintes
+    G-->>L: L'empreinte de la note a changé
+    L->>G: Lit le texte de l'original
+    G-->>L: Texte du 14 décembre
+    L->>L: Met la note en forme
+    L-->>K: Remplacement, à l'endroit où il lisait
+    L-->>K: Bandeau « Note à jour. La copie datait du 1er décembre »
+```
+
+C'est la réponse Q3 : la note à jour, d'office. Le remplacement ne se fait qu'une fois la note prête, pour que Karim ne voie jamais une page vide. La page ne propose pas de revenir à la copie froide (hypothèse H19). Une copie change aussi quand ce qu'elle inclut a changé, ou quand un de ses liens ne mène plus au même endroit : la vérification porte sur tout cela.
+
+Cas d'utilisation : « Lire la note à jour ». Retour à l'analyse : [analyse.md](../analyse.md).

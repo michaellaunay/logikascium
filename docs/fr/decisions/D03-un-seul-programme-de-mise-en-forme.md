@@ -1,0 +1,59 @@
+---
+titre: "CF Décision D03 : un seul programme de mise en forme"
+type: decision
+numero: 3
+statut_decision: proposee
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+---
+# D03 : un seul programme met les notes en forme
+
+**Statut** : proposée. **Fonde** : scénarios 2, 5, 6, 7, 12, 15 ; hypothèses H47, H60, H78, H79, H80, H81, H90.
+
+## Contexte
+
+Mettre une note en forme n'est pas seulement convertir du Markdown. Le lecteur de notes résout les liens entre notes, inclut les notes et les dessins cités, dessine les encadrés, trace les dessins Excalidraw, applique le garde-fou de publication : 945 lignes de JavaScript (constat C9), plus le traceur de dessins.
+
+La copie froide doit être ce que le lecteur afficherait. Sinon le remplacement ferait sauter la page, et deux programmes divergeraient un peu plus à chaque correction. « La même chose » se prouve, et la première version de cette décision promettait trop : un navigateur et le poste de l'auteur n'écrivent pas le HTML tout à fait de la même façon. On compare donc après une mise au propre commune (ordre des attributs, espaces, écriture des caractères spéciaux), et l'on dit d'avance ce qui a le droit de différer.
+
+## Décision proposée
+
+**La mise en forme est écrite une fois, en JavaScript, et exécutée à deux endroits : dans le navigateur par le lecteur de notes, sur le poste de l'auteur par le générateur de copies.**
+
+- La partie du lecteur qui transforme le texte d'une note en HTML est sortie dans un fichier à part, qui ne dépend ni du réseau ni de la page : on lui donne le texte, la liste des fichiers du dépôt public et de quoi lire un autre fichier ; il rend le HTML et la liste de ce dont la note dépend.
+- Le lecteur garde le reste : interroger GitHub, poser le résultat dans la page, tracer les diagrammes, colorer le code.
+- Le générateur de copies est un programme Node. Il charge ce même fichier, et les mêmes bibliothèques que le lecteur, dans les mêmes versions (marked 12.0.2, DOMPurify 3.1.5, js-yaml 4.1.0, KaTeX 0.16.11). Le nettoyage du HTML demande une page : le générateur lui en fournit une simulée.
+- **Les bibliothèques sont rangées dans le dépôt du site et servies par lui**, au lieu d'être demandées à un service tiers à chaque visite. Le lecteur et le générateur chargent ainsi les mêmes fichiers : leurs versions ne peuvent pas diverger, et la page ne dépend plus d'un tiers pour s'exécuter. Leur poids est à mesurer au lot 0 ; la plus lourde, celle des diagrammes, n'est chargée que par les pages qui en ont un.
+- **Les dates sont écrites par le programme commun**, en clair et dans la langue de la page (H79). Aujourd'hui le lecteur laisse le navigateur écrire 296 des 300 dates du périmètre sous une forme brute, qui dépend du poste : une copie fabriquée ailleurs ne lui ressemblerait pas.
+- **La coloration du code est réparée** (H78) : le lecteur la demande par un réglage que la bibliothèque, dans sa version actuelle, n'appelle plus (essai du 16 décembre 2026).
+- **Le garde-fou est durci et les dessins nettoyés** (H81) : une note dont l'en-tête manque ou ne se lit pas n'est pas affichée ; un dessin est débarrassé de ce qui pourrait agir sur la page avant d'y être tracé.
+- **La table des matières change de nom** (H90) : « Sommaire » désigne désormais la liste d'un dossier.
+- **Retrouver une note comme Obsidian le fait** : sans tenir compte des majuscules, et par ses autres noms (H47). Cette correction vaut pour le lecteur comme pour le générateur, puisque c'est le même programme. Dans le navigateur, les autres noms viennent du registre des copies, qui les porte pour toutes les notes publiques (H80) : le lecteur n'a pas à lire l'en-tête de chaque note.
+
+Essai du 16 décembre 2026 : le traceur de dessins du site, `js/excalidraw-svg.js`, s'exécute sous Node sans modification et trace les 17 dessins du périmètre. Les six croquis de cette spécification sont tracés de cette façon.
+
+## Options écartées
+
+| Option | Pourquoi |
+| --- | --- |
+| Réécrire la mise en forme en Python, langage des outils du coffre | Deux programmes à tenir d'accord. Chaque écart se verrait : la page changerait d'aspect au moment du remplacement |
+| Piloter un navigateur sans écran, qui exécuterait le lecteur tel quel | Aucun code à partager, et les diagrammes seraient tracés. Mais un navigateur de plus à installer et à tenir à jour sur le poste de l'auteur, et plusieurs minutes par mise à jour au lieu de quelques secondes (H60). Reste une voie possible pour les seuls diagrammes ([D09](D09-ce-qui-est-trace-a-l-avance.md)) |
+| Laisser l'hébergeur convertir le Markdown | Il sait convertir du Markdown, pas les liens entre notes, les inclusions, les encadrés ni les dessins. Et il n'accepte pas de programme ajouté |
+
+## Conséquences
+
+- **Le lecteur de notes est remanié avant tout le reste.** C'est le risque principal du projet : toucher à un programme qui marche. D'où le premier lot : sortir la mise en forme sans rien changer à ce qu'elle produit, et le prouver par une comparaison à trois, sur les 473 notes et traductions du dépôt public ([lots](../lots.md)) : le lecteur d'avant dans un vrai navigateur, le lecteur remanié dans le même navigateur, et le programme commun sous Node. Les trois résultats passent par la même mise au propre. Les corrections voulues viennent ensuite, une par une, chacune avec la liste de ce qu'elle change.
+- **Six corrections changent ce que le lecteur actuel affiche** : les liens retrouvés (H47), les dates (H79), le code en couleurs (H78), le garde-fou durci et les dessins nettoyés (H81), le nom de la table des matières (H90). Aucune n'est dans le brief : chacune est à valider.
+- Le dépôt du site reçoit un outil Node et la liste de ses bibliothèques. Jusqu'ici il n'avait aucune étape de fabrication.
+- Les 44 liens aujourd'hui grisés à tort redeviennent des liens, dans le lecteur comme dans les copies. C'est un changement visible du lecteur actuel, hors du brief : à valider.
+- Mettre une bibliothèque à jour, c'est remplacer un fichier du dépôt du site : le lecteur et le générateur suivent ensemble. Toutes les copies que ce changement touche sont refaites, et le compte rendu le dit ([D05](D05-ne-reecrire-que-ce-qui-change.md)).
+
+## Ce qui la ferait changer
+
+- Un remaniement du lecteur jugé trop risqué. Le repli est le navigateur sans écran : plus lent, mais sans code partagé.
+- Le rejet de H47 : les liens grisés à tort le resteraient, dans les copies aussi.

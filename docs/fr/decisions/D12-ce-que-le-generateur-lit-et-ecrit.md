@@ -1,0 +1,75 @@
+---
+titre: "CF Décision D12 : ce que le générateur a le droit de lire et d'écrire"
+type: decision
+numero: 12
+statut_decision: proposee
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+---
+# D12 : ce que le générateur a le droit de lire et d'écrire
+
+**Statut** : proposée. **Fonde** : scénarios 12, 14, 16, 18, 21, 22 ; hypothèses H27, H60, H61, H64, H72, H73, H77, H81, H82, H85, H87 ; réponse Q2.
+
+## Contexte
+
+Le générateur de copies recopie des notes sur un site public et y supprime des fichiers. Deux erreurs seraient graves : publier ce qui ne devait pas l'être, et effacer ce qu'il ne fallait pas. Le coffre contient des notes privées ; le dépôt public n'en contient pas, sauf erreur.
+
+## Décision proposée
+
+**Le générateur ne lit que le dépôt public, n'écrit que dans sa zone, et ne fait confiance ni à l'un ni à l'autre.**
+
+Ce qu'il lit :
+
+| Règle | Détail |
+| --- | --- |
+| Le dépôt public, et lui seul | Tel que la publication vient de le construire, ou tel qu'il est sur GitHub. **Jamais le coffre** (H27) |
+| Le garde-fou de publication, une seconde fois | Chaque note doit porter `confidentialite: publique` et `publication` contenant `notes-publiques`. Une note dont l'en-tête manque ou ne se lit pas est écartée, et le compte rendu la nomme (H81). Le lecteur de notes applique un garde-fou voisin (constat C3), mais affiche aujourd'hui une note sans en-tête : il est durci de la même façon |
+| Ce que ce contrôle ne voit pas | Une note déclarée publique par erreur. Il lit la même déclaration que la chaîne de publication : il protège d'une panne de la chaîne, pas d'une erreur de l'auteur. Contre elle, il n'y a que le compte rendu, qui nomme chaque page nouvelle (H73) |
+| Une note non publique trouvée dans le dépôt public | Pas de copie ; la copie qui existait est supprimée ; **alerte** en tête du compte rendu, qui rappelle que la note est encore lisible sur GitHub, et son ancienne copie dans l'historique du dépôt du site ; fin de commande en erreur (scénario 14). Le nom de la note ne s'affiche qu'à l'écran de l'auteur : le message de l'enregistrement, public, dit seulement « 1 alerte » (H61) |
+| Une traduction | Le garde-fou s'applique à elle et à sa note source. Une traduction dont la note source n'est pas publique donne la même alerte |
+| Une note incluse dans une autre | Le garde-fou s'applique à elle aussi. Si elle n'est pas publique, la copie affiche « (note non publiée : nom) », jamais son texte |
+| Un fichier sans en-tête : image, dessin brut | Posé sur le site seulement si une note publique du périmètre le montre (H64) |
+| Un dessin | Nettoyé avant d'être tracé dans une page : rien de ce qu'il contient ne doit pouvoir agir sur elle. Le traceur actuel écrit telles quelles des valeurs du dessin dans la page, et le lecteur de notes pose le résultat sans le nettoyer (H81) |
+| Le HTML écrit dans une note | Nettoyé comme le fait le lecteur de notes, avec les mêmes réglages : une copie est servie sous le nom du site |
+
+Ce qu'il écrit :
+
+| Règle | Détail |
+| --- | --- |
+| Une zone réservée | Le dossier `/note/` et le fichier `/sitemap.xml` ([D02](D02-adresses.md)). Rien d'autre |
+| Des suppressions bornées | Seulement dans `/note/`. Pas plus du quart des copies en une fois sans confirmation (H72, scénario 21) |
+| Sans égard pour les règles d'exclusion du dépôt | Le fichier d'exclusions du dépôt du site est un modèle fait pour un autre langage : il écarte, à n'importe quelle profondeur, les dossiers nommés `build`, `dist`, `lib`, `var`, `env` ou `target`. Le générateur ajoute ses fichiers quand même, puis vérifie que chacun est enregistré : une copie écrite et jamais mise en ligne serait une panne muette (H85). Ses propres dépendances, elles, sont exclues |
+| Un enregistrement signé comme tel | Au nom de l'auteur, avec un message qui dit qu'il est fabriqué ([D04](D04-mise-a-jour-a-la-publication.md)) |
+
+Ce dont il n'a pas besoin :
+
+- aucun secret : le dépôt public se lit sans compte, et l'envoi au dépôt du site emploie les accès que l'auteur a déjà ;
+- aucun modèle de langage, aucun service extérieur pendant la fabrication (H60) ;
+- aucun mouchard dans les copies : rien n'y est ajouté qui suive le visiteur.
+
+## Options écartées
+
+| Option | Pourquoi |
+| --- | --- |
+| Lire le coffre, plus riche que le dépôt public | Le contrôle de publication serait à refaire entièrement, et une erreur ferait fuir une note privée. Le dépôt public a déjà passé ce contrôle une fois |
+| Faire confiance au dépôt public sans revérifier | Le second contrôle ne coûte rien et protège d'une panne de la chaîne de publication. Il n'est pas indépendant du premier : tous deux lisent la même déclaration |
+| Servir les copies depuis un dépôt à part, reconstruit sans historique à chaque mise à jour, comme l'est le dépôt public | C'est la seule voie où le texte d'une note retirée ne reste nulle part. Mais elle met les copies sous un autre nom de site (un sous-domaine), change toutes les adresses ([D02](D02-adresses.md)) et sépare les notes du site qu'elles doivent faire connaître. La réponse Q2 accepte l'historique : l'option reste ouverte pour le jour où elle ne l'accepterait plus (H87) |
+| Copier quand même une note douteuse, en la signalant | Le doute doit profiter au secret |
+| Effacer aussi la note du dépôt public | Ce n'est pas le rôle du générateur : il n'écrit pas dans le dépôt public. Il alerte |
+
+## Conséquences
+
+- **Le texte d'une copie retirée reste dans l'historique du dépôt du site.** C'est accepté par la réponse Q2. Le jour où ce ne serait pas acceptable, il faudrait réécrire cet historique à la main : la question est ouverte dans le [besoin](../elicitation/besoin.md) (question 7), et aucune commande n'est prévue pour cela (H87).
+- Une copie retirée peut aussi rester un temps chez les moteurs de recherche et dans les archives du web : cela ne dépend pas du site.
+- Sans JavaScript, le navigateur du visiteur ne s'adresse qu'au site. **C'est une règle nouvelle** (H77) : la page du lecteur de notes demande aujourd'hui ses caractères et deux feuilles de style à deux services tiers, avant d'exécuter le moindre programme. Avec JavaScript, il s'adresse à GitHub, comme aujourd'hui, et à lui seul si les bibliothèques sont servies par le site ([D03](D03-un-seul-programme-de-mise-en-forme.md)).
+- Une alerte n'empêche pas l'envoi du reste : les autres copies ne sont pas retenues par l'erreur d'une note.
+
+## Ce qui la ferait changer
+
+- Une réponse à la question 7 du besoin : s'il faut pouvoir effacer une copie de l'historique, une commande de purge est à spécifier, avec ses risques.
+- Un périmètre élargi à des dossiers où des notes incluent des notes d'autres dossiers : la règle sur les notes incluses s'applique telle quelle, mais le nombre de dépendances à suivre augmente.

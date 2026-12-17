@@ -1,0 +1,283 @@
+---
+titre: "CF Objets"
+type: objets
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+---
+# Objets
+
+Un objet est une chose que le logiciel doit créer, lire, modifier ou supprimer. Chaque objet est un terme du [glossaire](glossaire.md). Ce qu'il doit porter vient de la troisième colonne des [fiches QQOQCP](qqoqcp/README.md).
+
+Ce fichier est lu par `make crud`, qui en tire la [matrice CRUD](crud.md) et quatre listes : les données qu'un seul scénario demande, celles qu'aucun ne demande, les objets qui ne portent qu'une donnée ou aucune, et les données rattachées à un scénario qui ne touche pas l'objet.
+
+## Liste des objets
+
+Dans cette liste, la phrase « Se reconnaît à » donne les mots auxquels le programme reconnaît que l'étape d'un scénario parle bien de l'objet.
+
+- **Note publique** : ce que l'auteur publie, et que tout le reste recopie. Se reconnaît à : note, original, cours, projet, dépôt public, texte de l'original.
+- **Traduction** : la note anglaise tirée d'une note française. Se reconnaît à : traduction, traduit.
+- **Copie froide** : la page du site qui donne une note à lire. Se reconnaît à : copie, bandeau, fiche de la note, texte, page.
+- **Sommaire** : la page qui liste les copies d'un dossier. Se reconnaît à : sommaire, ligne.
+- **Registre des copies** : la mémoire de la mise à jour. Se reconnaît à : registre, entrée.
+- **Page relais** : la page laissée à une ancienne adresse. Se reconnaît à : page relais, ancienne adresse.
+- **Plan du site** : la liste des adresses proposées aux robots. Se reconnaît à : plan du site.
+- **Consignes aux robots** : le fichier qui dit aux robots ce qu'ils peuvent visiter. Se reconnaît à : consignes.
+- **Page introuvable** : la page servie quand une adresse ne mène à rien. Se reconnaît à : introuvable.
+- **Compte rendu** : ce que la mise à jour dit à l'auteur. Se reconnaît à : compte rendu, alerte, arrêt.
+- **Image** : un fichier d'image montré par une note. Se reconnaît à : image, photo.
+- **Dessin** : un schéma Excalidraw. Se reconnaît à : dessin, croquis, carte.
+- **Diagramme** : un schéma décrit par un texte. Se reconnaît à : diagramme.
+- **Lien mort** : un lien vers une note qui n'est pas publique. Se reconnaît à : lien mort, grisé.
+- **Périmètre** : la liste des dossiers copiés. Se reconnaît à : périmètre.
+- **Langue d'affichage** : la langue dans laquelle une page se présente. Se reconnaît à : langue d'affichage, anglais.
+- **Page d'accueil** : la première page du site. Se reconnaît à : page d'accueil.
+- **Modèle de page** : ce qui entoure le texte d'une note dans toute copie. Se reconnaît à : modèle de page, pied de page.
+
+## Ce que chaque objet doit porter
+
+Pour chaque objet : qui le crée, les objets auxquels il renvoie, puis une ligne par donnée. La colonne « Scénarios » donne les numéros des scénarios qui exigent la donnée ; un tiret dit qu'aucun scénario ne la demande, et qu'elle vient d'ailleurs (une décision, une hypothèse).
+
+### Note publique
+
+- Créé par : l'auteur, par la publication.
+- Renvoie à : Note publique, Dessin, Image, Diagramme.
+
+Une note en cite ou en inclut d'autres ; elle montre des dessins, des images et des diagrammes.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Son chemin dans le dépôt public | Trouver son original ; savoir si elle est dans le périmètre | 08, 12, 21 |
+| Son identifiant | La reconnaître après un renommage ou un déplacement | 17, 21 |
+| Ses autres noms | Résoudre les liens qui la visent comme Obsidian le fait | 06 |
+| Ses deux propriétés de publication, dans un en-tête qui se lit | Appliquer le garde-fou de publication | 14, 22 |
+| Son titre, son résumé, sa langue, son auteur, ses dates, son type, son statut ; sa licence si elle en a une | Titre et description de la copie, fiche de la note, déclaration | 01, 12 |
+| Son texte | La copie | 01, 12 |
+| Son empreinte | Savoir si elle a changé | 05, 06, 11, 12 |
+| Des titres de parties identifiables | Garder la place du visiteur lors d'un remplacement | 06 |
+
+### Traduction
+
+- Créé par : le traducteur automatique.
+- Renvoie à : Note publique.
+
+Sa note source.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Son chemin, le même que celui de sa note source sous le dossier des traductions | Lui donner l'adresse de la copie française, sous la racine anglaise | 18 |
+| L'identifiant de sa note source | Relier les deux langues | 18 |
+| L'empreinte de sa note source au moment où elle a été produite | Savoir si elle est en retard | 11 |
+| Ses deux propriétés de publication, dans un en-tête qui se lit | Appliquer le garde-fou de publication | 22 |
+| Sa langue, son titre et son résumé traduits | Sommaire anglais, titre de la copie | 09, 18 |
+| Le fait qu'elle n'est pas relue | L'avis de traduction | 09 |
+
+### Copie froide
+
+- Créé par : le générateur de copies.
+- Renvoie à : Note publique, Traduction, Copie froide, Dessin, Image, Sommaire, Modèle de page.
+
+Son original ; pour une copie anglaise, sa traduction ; la copie de son autre langue et celles que visent ses liens ; les sommaires de son fil d'Ariane.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Son adresse, qui est aussi son adresse de référence | Une note, une adresse | 01, 04, 20 |
+| Sa langue | Racine française ou anglaise ; bandeau dans la bonne langue | 09 |
+| L'adresse de son original sur GitHub | Le lien du bandeau ; la déclaration | 01, 04 |
+| Sa date de copie | Le bandeau ; le plan du site | 01, 04, 12 |
+| Le titre, la description, le fil d'Ariane, la fiche de la note, la table des matières, le texte mis en forme, où chaque titre de partie garde son repère | Ce que lisent le visiteur et le robot ; arriver à une partie par un ancien lien | 01, 03, 04 |
+| Son bandeau de copie, avec un texte par cas : copie ; identique ; remplacée ; non vérifiée ; plus publiée à cette adresse | Dire ce qu'elle est, sans jamais prétendre | 01, 05, 06, 07, 08 |
+| La marque qui écarte des extraits le bandeau, la mention d'un diagramme et le pied de page | Réponse Q4 | 04 |
+| La déclaration : auteur, date de modification de la note, licence, original, date de copie | Situer la page par rapport à son original | 04 |
+| Les empreintes qu'elle a retenues : sa note, ce qu'elle inclut, ses dessins ; la liste des notes que visent ses liens | La vérification | 05, 06 |
+| Le chemin et l'identifiant de sa note dans le dépôt public | Constater un retrait ; reconnaître un déplacement | 08, 21 |
+| L'adresse de son autre langue, si elle existe | Lien « English » ou « Français » ; déclaration réciproque | 09, 10, 18 |
+| Pour une copie anglaise : l'avis de traduction ; si la traduction est en retard ; l'empreinte de la note française dont elle a été tirée | Réponse Q6 ; ajouter la troisième phrase sans attendre la mise à jour des copies | 09, 11 |
+| Son poids | Signaler celles qui dépassent ce qu'un robot lit | 04, 12, 19 |
+
+### Sommaire
+
+- Créé par : le générateur de copies.
+- Renvoie à : Copie froide, Sommaire, Note publique.
+
+Les copies qu'il liste ; les sommaires de ses sous-dossiers et celui de l'autre langue ; la note d'index du dossier.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Son dossier, son niveau et sa langue | Un sommaire par dossier, à chaque niveau, et par langue | 01, 09 |
+| Le jour où il a été établi | Dire de quand il date | 01, 08 |
+| Pour chaque note : titre, résumé, adresse de la copie, chemin de la note | Lister ; enlever la ligne d'une note retirée | 01, 08 |
+| En anglais : le nombre de notes traduites et le nombre de notes du dossier | « 1 of 91 » | 09, 22 |
+| Le lien vers le sommaire de l'autre langue | Passer du sommaire anglais au sommaire français | 10 |
+
+### Registre des copies
+
+- Créé par : le générateur de copies.
+- Renvoie à : Copie froide, Note publique, Page relais.
+
+Il doit pouvoir être lu par une page du site.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Pour chaque copie : l'identifiant de sa note, sa langue, le chemin de la note, son adresse | Reconnaître une note renommée ou déplacée, une copie orpheline ; conduire un ancien lien à la copie | 03, 16, 17, 21 |
+| Pour chaque copie : ses anciennes adresses | Poser et entretenir les pages relais | 17 |
+| Pour chaque copie : sa date de copie, et de quoi savoir sans la refaire si elle a changé | Ne pas réécrire une copie identique | 12, 15 |
+| Pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identifiant, ses autres noms | Résoudre les liens d'une note à jour comme le générateur les a résolus (hypothèse H80) | — |
+| Ce qui existe en anglais : copies et sommaires | Les liens de la page d'accueil et de la page introuvable | 18 |
+| Rien sur une note retirée | Son adresse en dirait le titre | 16 |
+
+### Page relais
+
+- Créé par : le générateur de copies.
+- Renvoie à : Copie froide, Sommaire.
+
+La copie, ou le sommaire, qui a changé d'adresse.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| L'ancienne adresse, où elle se trouve | Y laisser quelque chose | 17, 21 |
+| La nouvelle adresse, déclarée comme adresse de référence | Conduire le visiteur ; faire oublier l'ancienne au moteur de recherche | 17 |
+| Le titre de la note et sa langue | « Cette note a changé d'adresse : … » | 17 |
+| La note à laquelle elle appartient | La supprimer quand la note est retirée | 16 |
+
+### Plan du site
+
+- Créé par : le générateur de copies.
+- Renvoie à : Copie froide, Sommaire, Page d'accueil.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Chaque adresse proposée aux robots : page d'accueil, sommaires, copies de notes ; pas les copies de dessins | Ce que le site demande de visiter | 04, 20 |
+| Pour chaque adresse, le jour de son dernier changement, qui est la date de copie | Dire au robot ce qu'il n'a pas à relire | 04 |
+| Pour chaque copie, l'adresse de son autre langue | Relier les deux langues | 18 |
+
+### Consignes aux robots
+
+- Créé par : l'auteur, une fois, à la mise en service.
+- Renvoie à : Plan du site.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Ce qui est permis aux robots | Tous sont reçus de la même façon | 04, 19 |
+| L'adresse du plan du site | Qu'un robot le trouve sans qu'on le lui soumette | 04, 19 |
+
+### Page introuvable
+
+- Créé par : l'auteur, une fois, à la mise en service.
+- Renvoie à : Sommaire, Registre des copies.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Un texte dans les deux langues | Elle ne sait pas quelle langue attendait le visiteur | 10 |
+| Les liens vers les sommaires | Repartir de quelque part | 10, 16 |
+
+### Compte rendu
+
+- Créé par : le générateur de copies.
+- Renvoie à : Copie froide, Note publique, Registre des copies.
+
+Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en reprend que les nombres.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| En tête, ce qui demande à l'auteur d'agir : note non publique trouvée dans le dépôt public (son chemin, la propriété fautive) ; arrêt avant une suppression massive (le nombre, le total, la commande qui confirme) ; note écartée ; envoi refusé | Que l'auteur ne puisse pas ne pas le voir | 13, 14, 21, 22 |
+| Le nombre de copies créées, refaites, supprimées, inchangées | Ce que la mise à jour a fait | 12, 13, 15, 16, 17, 18, 19, 21, 22 |
+| Les pages nouvelles, par le chemin de leur note | Dernière occasion de voir une note mise en ligne par erreur | 12, 19 |
+| La raison d'une réfection générale | Que la nouvelle date de toutes les copies ne soit pas une surprise | 15 |
+| Par langue, le nombre de notes traduites et le nombre de notes ; le nombre de traductions en retard | Suivre l'avancement de l'anglais ; la fiche 11 a montré que personne ne disait le retard à l'auteur | 16, 18, 22 |
+| Les copies qui ont changé d'adresse | Savoir où des pages relais ont été posées | 17, 21 |
+| Les copies qui dépassent ce qu'un robot lit, avec leur poids | Décider d'alléger une note | 12, 19 |
+| Les notes qui n'ont pas pu être mises en forme | Les corriger | 13 |
+| L'état de l'envoi : fait, échec et sa cause, ou « rien n'a été envoyé » | Savoir si le site a suivi | 12, 13, 15 |
+| Après un échec : que le site n'a pas changé, et la commande de reprise | Reprendre sans chercher | 13 |
+
+### Image
+
+- Créé par : l'auteur ; le générateur de copies la pose sur le site.
+- Renvoie à : rien.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Son adresse sur le site ; les copies qui la montrent | La servir sans GitHub ; savoir quand la supprimer | 12, 16 |
+
+### Dessin
+
+- Créé par : l'auteur ; le générateur de copies le trace.
+- Renvoie à : Copie froide.
+
+Sa propre copie, s'il porte un en-tête de note.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Son tracé, dans un fichier à lui, écrit avec ses dimensions réelles | L'ouvrir seul, à sa taille | 02 |
+| Son poids une fois tracé | Le tracer dans la page, ou n'en donner que le lien | 02, 19 |
+| S'il porte un en-tête de note ; son titre ou, à défaut, le nom de son fichier | Lui donner sa copie | 02 |
+| Un texte qui le décrit | Qu'il existe pour qui ne voit pas l'écran, et pour un robot | 02 |
+| Les copies qui le montrent | Savoir quand supprimer son fichier, comme pour une image | — |
+
+### Diagramme
+
+- Créé par : l'auteur, dans le texte d'une note.
+- Renvoie à : rien.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Son texte ; la mention qui le précède | Le lire sans JavaScript | 02 |
+
+### Lien mort
+
+- Créé par : le générateur de copies ; la page, quand elle se remplace.
+- Renvoie à : rien.
+
+Par définition, il ne mène à rien.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Le nom de la note visée ; la mention « note non publiée » | Dire pourquoi le lien ne se suit pas | 02, 14, 16 |
+
+### Périmètre
+
+- Créé par : l'auteur.
+- Renvoie à : rien.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| La liste des dossiers copiés, dans un réglage du dépôt du site | Savoir quelles notes reçoivent une copie | 12, 19, 21 |
+
+### Langue d'affichage
+
+- Créé par : le visiteur : son navigateur la demande, ou il suit un lien.
+- Renvoie à : rien.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Français ou anglais ; d'où elle vient : ce que demande le navigateur pour la page d'accueil, l'adresse pour une copie | Écrire les libellés dans la bonne langue | 09 |
+
+### Page d'accueil
+
+- Créé par : l'auteur ; elle existe déjà.
+- Renvoie à : Copie froide, Sommaire, Registre des copies.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| Ses liens vers des notes et vers des sommaires, selon la langue d'affichage | Mener aux copies, que les moteurs de recherche découvrent par elle | 09, 10, 18, 19 |
+| Le message qu'elle affiche sans JavaScript, avec les liens vers les sommaires | Seul chemin vers les copies pour qui n'exécute rien | 19 |
+
+### Modèle de page
+
+- Créé par : l'auteur, pendant la réalisation.
+- Renvoie à : rien.
+
+| Donnée | Pourquoi | Scénarios |
+| --- | --- | --- |
+| L'en-tête de page, l'emplacement du bandeau et du fil d'Ariane, le pied de page | Changer la présentation en un seul endroit | 15 |
+| De quoi savoir qu'il a changé depuis la dernière mise à jour des copies | Refaire toutes les copies, et le dire | 15 |
+
+## Ce que ce fichier ne dit pas
+
+- **Comment les données sont rangées.** C'est l'affaire des [décisions](../decisions/README.md) : le registre des copies est un fichier, une copie froide porte ses empreintes dans sa page, etc.
+- **Les objets qui n'en sont peut-être pas.** Quatre objets ne portent qu'une donnée : le diagramme, le lien mort, le périmètre, la langue d'affichage. Ce sont plutôt des propriétés d'autre chose (d'une note, d'un lien, du dépôt du site, d'une visite). Ils restent ici parce que des scénarios les nomment et que la matrice CRUD les suit ; la [matrice](crud.md) les signale.

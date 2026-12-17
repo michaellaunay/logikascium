@@ -1,0 +1,76 @@
+---
+titre: "CF Décision D05 : ne réécrire que ce qui change"
+type: decision
+numero: 5
+statut_decision: proposee
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+---
+# D05 : une copie n'est réécrite que si elle a changé
+
+**Statut** : proposée. **Fonde** : scénarios 12, 13, 15, 16, 17, 21 ; hypothèses H17, H65, H72, H79, H80, H86, H89.
+
+## Contexte
+
+La date de copie doit rester vraie : « ce texte était celui de la note ce jour-là ». Si chaque mise à jour réécrivait toutes les copies, toutes porteraient la date du jour, l'historique du site grossirait de 166 fichiers à chaque publication, et un moteur de recherche croirait que tout a changé.
+
+Mais la date est écrite dans la copie. Comparer les fichiers ne suffit donc pas : deux copies du même texte faites à deux dates diffèrent.
+
+## Décision proposée
+
+**Le générateur produit toujours les mêmes octets à partir des mêmes entrées. Il compare ce qu'il vient de produire, date mise à part, à ce que le registre des copies a retenu, et ne réécrit que ce qui diffère.**
+
+- **Mêmes entrées, mêmes octets.** Les entrées sont : le dépôt public, le périmètre, le modèle de page, le programme et ses bibliothèques. Rien d'autre ne doit compter : pas d'heure, pas de nombre tiré au hasard, pas d'ordre ni d'écriture des dates qui dépende de la machine, de sa langue ou de son fuseau (H79). C'est ce que montre le scénario 15 : la seconde exécution répond « 168 inchangées ».
+- **Le jour est une entrée à part** : celui du poste de l'auteur, que la commande permet d'imposer (H89). Il n'entre que dans les copies réécrites.
+- **Comparaison hors date** : le générateur calcule l'empreinte de la page telle qu'elle serait sans sa date de copie. Si le registre a la même, la copie est inchangée : le fichier n'est pas touché et garde sa date. Sinon elle est réécrite, à la date du jour.
+- **Ce qui fait changer une copie** : le texte de la note ou son en-tête ; une note, un dessin ou une image qu'elle inclut ; la façon dont un de ses liens se résout (la note visée est publiée, retirée, renommée, traduite) ; son autre langue ; le retard de sa traduction ; le modèle de page ; le programme ou une de ses bibliothèques, s'ils changent ce qu'ils produisent.
+- **Quand tout change à la fois, le compte rendu dit pourquoi.** Le registre retient l'empreinte du modèle de page et celle du programme avec ses bibliothèques : si l'une a changé, le compte rendu l'annonce d'une ligne avant de compter les copies refaites (scénario 15).
+- **Ce qui ne la fait pas changer** : les couleurs et les caractères, rangés dans un fichier commun à toutes les copies (H65).
+
+Le **registre des copies** est un fichier du site, `/note/registre.json`. Il porte :
+
+| Pour chaque copie | À quoi cela sert |
+| --- | --- |
+| L'identifiant de la note, sa langue, son chemin dans le dépôt public | Reconnaître une note renommée ; trouver les copies orphelines |
+| Son adresse et ses anciennes adresses | Pages relais ; conduire un ancien lien à la copie |
+| Sa date de copie et son empreinte hors date | Ne pas la réécrire |
+| Son poids | Le compte rendu |
+
+Il porte aussi :
+
+- pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identifiant et ses autres noms, pour que le navigateur résolve les liens comme le générateur (H80) ;
+- l'empreinte du modèle de page, et celle du programme avec ses bibliothèques.
+
+Il ne porte **aucune date qui change d'elle-même** : une mise à jour qui ne change aucune copie ne change pas le registre, et n'enregistre donc rien. Il ne garde rien d'une note retirée. Le lecteur de notes, la page d'accueil et la page introuvable le lisent ([D10](D10-anciennes-adresses.md), H69).
+
+**Les copies orphelines** : à la fin d'une mise à jour, tout fichier du préfixe `/note/` que la mise à jour n'a ni écrit ni gardé est supprimé. Cela vaut pour les copies, les sommaires vides, les pages relais sans objet, les images que plus aucune copie ne montre.
+
+**Un garde-fou sur le volume** (H72) : si plus du quart des copies n'ont plus d'original dans le périmètre, la mise à jour s'arrête avant d'avoir rien écrit et le dit. Si la suppression est voulue, l'auteur relance en répétant le nombre que le compte rendu lui a donné (`SUPPRIMER=73`) : on ne confirme pas ce qu'on n'a pas lu. Un dépôt public mal lu, ou un périmètre qui n'a pas suivi le renommage d'un dossier, ne doit pas vider le site (scénario 21).
+
+**Deux notes pour un identifiant** (H86) : la mise à jour s'arrête de la même façon et les nomme. Elle reconnaît une note par son identifiant ; avec deux candidates, elle prendrait l'une pour l'ancien nom de l'autre.
+
+## Options écartées
+
+| Option | Pourquoi |
+| --- | --- |
+| Tout réécrire à chaque fois | Simple. Mais la date de copie ne dirait plus rien, et 166 fichiers changeraient à chaque publication |
+| Dater la copie du jour de modification de la note | Cette date est tenue par l'auteur, à la main ou par ses outils : elle ne dit pas quand la copie a été faite, et une note incluse peut changer sans que la date bouge |
+| Se fier au numéro d'enregistrement du dépôt public | Le dépôt public est reconstruit et poussé en force à chaque publication : ses numéros ne survivent pas (constat C1). Les empreintes des fichiers, elles, ne dépendent que de leur contenu |
+| Ne pas écrire la date dans la page, seulement dans le registre | Sans JavaScript, le bandeau ne pourrait plus dire de quand date la copie : c'est le cœur du brief |
+
+## Conséquences
+
+- Un changement du modèle de page refait toutes les copies, et leur donne à toutes la date du jour (scénario 15). C'est exact : toutes ont bien été refaites ce jour-là.
+- Le registre est public, comme le reste du site. Il ne dit rien que les copies ne disent déjà.
+- La recette vérifie la règle « mêmes entrées, mêmes octets » en lançant deux fois la mise à jour, puis une troisième fois sous un autre fuseau horaire et une autre langue de poste.
+- Une retouche du programme ou une bibliothèque mise à jour peut redater beaucoup de copies d'un coup. C'est exact, et annoncé ; mais cela veut dire qu'une date de copie récente ne prouve pas que la note a changé.
+
+## Ce qui la ferait changer
+
+- Un seuil d'un quart jugé trop bas ou trop haut : c'est un réglage.
+- Le rejet de H17 : si la date du bandeau doit être celle de la dernière mise à jour, et non celle de la dernière écriture, la comparaison hors date tombe et toutes les copies sont réécrites à chaque fois.

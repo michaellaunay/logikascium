@@ -1,0 +1,45 @@
+# Mots relus et jugés courants : ils ne portent pas de règle métier propre.
+# Le tableau de suivi (make suivi) ne les propose plus comme termes manquants.
+# Un mot par forme de base ; le « s » ou le « x » final est ignoré.
+# Si l'un d'eux prend un sens précis dans le projet, il sort d'ici et entre au glossaire.
+
+# Mots de la méthode, pas du métier
+scénario étape hypothèse réponse suite suivi
+
+# Personnages et exemples
+michaël karim docker french
+
+# Dates
+décembre janvier jour jour-là date
+
+# Objets de tous les jours, employés dans leur sens ordinaire
+page texte titre ligne liste fichier dossier code bloc commande navigateur mention place travail
+
+# Les quatre issues d'une copie dans le compte rendu : définies à l'entrée « Compte rendu »
+créée refaite refait supprimée inchangée
+
+# Langues
+anglais anglaise français française
+
+# Verbes et adjectifs ordinaires
+sert reste changé change porte lire réussi suit tape existe exécute montre mène trouve affiche
+affichée demande fonctionne identique lisible propre revient reçoit vient cite commence constate
+corrigé lance nouveau propose sommes conduit partir première applique corrige crée donne résultat
+trois était
+
+# --- Relus le 16 décembre 2026, après la contre-lecture et l'ajout des scénarios 20 à 22 ---
+
+# Personnages et exemples
+sarah linux namespaces english
+
+# Rubriques d'un scénario et mots de la méthode
+acteur principal besoin règle résumé
+
+# Verbes, adjectifs et noms ordinaires
+écrit écrite changer sait avait faite premier devient elle-même figure lendemain main maintenant
+manque cherche dernière nouvelle relit répond termine compte poste écran erreur message ancienne
+langue partie office mise
+
+# Employés dans un sens précis, mais défini sous un autre terme du glossaire
+couleurs   # « mettre le code en couleurs » : voir « JavaScript » et l'hypothèse H78
+retenue    # ce que fait un moteur de recherche d'une page : voir « Moteur de recherche »

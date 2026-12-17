@@ -1,0 +1,81 @@
+---
+titre: "CF D11 : demander à l'hébergeur de servir le site tel quel"
+type: decision
+numero: 11
+statut_decision: proposee
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+---
+# D11 : demander à l'hébergeur de servir le site tel quel
+
+**Statut** : proposée. **Fonde** : scénarios 12, 19 ; hypothèses H45, H46, H85, H91.
+
+## Contexte
+
+L'hébergeur ne sert pas le dépôt tel quel : il le fait d'abord passer par un outil de construction, Jekyll ([état des lieux](../etat-des-lieux.md), section 1). Trois de ses règles comptent ici :
+
+1. un fichier Markdown du dépôt devient une page du site. Constat du 16 décembre 2026 : `principal.md` est servi tel quel, et aussi sous la forme d'une page, `/principal.html`, que rien ne lie au site. Les fichiers `README.md` font exception : l'outil ne les transforme pas ;
+2. un fichier ou un dossier dont le nom commence par un tiret bas ou un point n'est pas servi ;
+3. dans une page qu'il fabrique, c'est-à-dire un fichier Markdown ou un fichier HTML qui porte un en-tête, certaines suites de caractères (deux accolades ouvrantes, une accolade suivie d'un signe pour cent) sont prises pour des instructions. Une instruction mal formée fait échouer la construction, donc la mise en ligne de **tout** le site.
+
+Douze cours contiennent de telles suites de caractères, dans des exemples de code.
+
+Le site, lui, n'emploie aucune fonction de cet outil : ses quatre pages sont écrites à la main, sans en-tête, et le dépôt n'a ni réglage ni modèle pour lui. Le dépôt public a déjà demandé à l'hébergeur de le servir tel quel ; sa présentation dit pourquoi : l'outil et des notes techniques sont « structurellement incompatibles ».
+
+## Décision proposée
+
+**Poser à la racine du dépôt du site le fichier vide `.nojekyll` : l'hébergeur sert alors chaque fichier tel qu'il est (H91).**
+
+La première version de cette fiche proposait l'inverse : garder l'outil, et fabriquer des fichiers faits pour le traverser. Elle écartait `.nojekyll` pour ne pas perdre `/principal.html`. La contre-lecture a jugé la raison faible : cette page n'est liée à rien, et son texte reste servi.
+
+| Ce qui change | Détail |
+| --- | --- |
+| Plus de règle 3 | Aucun fichier n'est plus interprété. Les douze cours passent sans risque, cette spécification aussi. Une mise en ligne ne peut plus échouer à cause d'un contenu |
+| Plus de règle 2 | Un fichier dont le nom commence par un tiret bas est servi. Les adresses des copies n'en portent pas quand même ([D02](D02-adresses.md)) |
+| Plus de règle 1 | `/principal.html` disparaît. `principal.md` reste servi tel quel, et la première visionneuse du site (`view_markdown.html`), qui le lit, continue de marcher. Les fichiers de `docs/` ne deviennent pas des pages : ils restent lisibles tels quels, à leur adresse (H45) |
+| La mise en ligne | L'hébergeur recopie, il ne construit plus : c'est plus rapide, et il n'y a plus de construction qui échoue loin des yeux de l'auteur |
+| Le générateur et ses essais | Rangés dans un dossier à eux. Ils sont servis comme le reste : ce sont les fichiers publics d'un dépôt public. Ses dépendances ne sont pas enregistrées (H85) |
+
+**À constater au lot 0, sur le site réel** : après la pose du fichier, chacune des adresses servies aujourd'hui l'est encore, à l'exception voulue de `/principal.html` ; une page qui contient les suites de caractères de la règle 3 est servie intacte.
+
+## L'autre voie : garder l'outil
+
+Si le propriétaire du site tient à `/principal.html`, ou préfère ne pas toucher au réglage, tout reste possible. Il faut alors respecter quatre règles pour toujours :
+
+| Règle | Raison |
+| --- | --- |
+| Les copies, les sommaires et les pages relais sont des fichiers HTML **sans en-tête** | L'outil recopie tel quel un fichier sans en-tête : les douze cours passent |
+| Aucun fichier ni dossier fabriqué ne commence par un tiret bas ou un point | Il ne serait pas servi |
+| Le générateur, ses bibliothèques et ses essais vivent dans un dossier dont le nom commence par un tiret bas | L'outil les ignore sans réglage |
+| Les fichiers de `docs/` sont écrits sans les suites de caractères de la règle 3, ou `docs/` est exclu par un réglage de l'outil | Sinon la spécification peut faire échouer la mise en ligne du site |
+
+Son prix : une règle d'un tiers à tenir, et une construction qui peut échouer sans que le terminal de l'auteur le dise.
+
+## Options écartées
+
+| Option | Pourquoi |
+| --- | --- |
+| Faire fabriquer les copies par l'outil de l'hébergeur | Il n'accepte pas de programme ajouté, et ne connaît ni les liens entre notes ni les dessins ([D03](D03-un-seul-programme-de-mise-en-forme.md)) |
+| Servir le site depuis une fabrique automatique plutôt que depuis la branche | Change la façon dont tout le site est mis en ligne, pour un gain nul ici |
+| Convertir `principal.md` en page à la main avant de poser le fichier | Cinq minutes, si la page compte encore. **À décider par le propriétaire du site** |
+
+## Cette spécification, en attendant
+
+Tant que le fichier n'est pas posé, l'outil ferait des pages des fichiers de `docs/` dès qu'ils seraient enregistrés et envoyés. Ils ont donc été écrits sans les suites de caractères de la règle 3, et un contrôle le vérifie ([mise en place](../mise-en-place.md)). Le dépôt est public : le texte de la spécification l'est de toute façon. Le montrer ou non sous le nom du site est une décision de son propriétaire.
+
+## Conséquences
+
+- Le dépôt du site grossit de 12 Mo environ pour les copies, puis de ce que chaque publication change. Il ne reçoit aucune image aujourd'hui (H06). L'hébergeur admet 1 Go.
+- Le compte rendu dit « envoi fait », pas « site en ligne » : la mise en ligne reste l'affaire de l'hébergeur, quelques minutes plus tard. La recette de mise en service comprend donc la lecture d'une copie sur le site réel.
+- Quatre fichiers du dépôt sont les restes de la première visionneuse du site : `view_markdown.html`, `md_to_html.js`, `template.html` et `principal.md`. Rien n'y mène. Les garder ou les retirer est hors du projet.
+- Rien n'est interdit aux robots (H40). Si le propriétaire ne veut pas que la spécification ou le générateur soient proposés par un moteur de recherche, une ligne dans les consignes aux robots y suffit.
+
+## Ce qui la ferait changer
+
+- Une page du site qui dépendrait de l'outil sans qu'on l'ait vu : le lot 0 le dira.
+- La décision du propriétaire sur `/principal.html` et sur la publication de `docs/`.

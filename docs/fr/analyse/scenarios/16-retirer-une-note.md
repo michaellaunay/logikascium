@@ -1,0 +1,91 @@
+---
+titre: "CF Scénario 16 : Retirer une note du domaine public"
+type: scenario
+numero: 16
+cas_utilisation: 6
+acteur_principal: "Auteur"
+nature: "nominal"
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+crud:
+  Note publique:
+    D: [2]
+  Traduction:
+    D: [2]
+  Registre des copies:
+    R: [3]
+    U: [4]
+  Copie froide:
+    D: [4]
+    U: [5]
+  Lien mort:
+    C: [5]
+  Image:
+    D: [4]
+  Sommaire:
+    U: [4]
+    D: [4]
+  Page relais:
+    D: [4]
+  Plan du site:
+    U: [4]
+  Compte rendu:
+    C: [6]
+    R: [6]
+  Page introuvable:
+    R: [7, 8]
+---
+# **Retirer une note du domaine public**
+## Résumé
+Le stage est pourvu : Michaël retire la note « Lulilo : sujet de stage ». Elle quitte le dépôt public à la publication. La mise à jour des copies qui suit supprime sa copie froide et celle de sa traduction, leurs lignes dans les sommaires et dans le plan du site. L'adresse répond désormais « introuvable ». Le texte, lui, reste dans l'historique du dépôt du site : c'est accepté.
+
+## Acteurs en jeu
+- **Michaël** : l'auteur.
+- **Chaîne de publication** : reconstruit le dépôt public sans la note.
+- **Générateur de copies** : supprime les copies orphelines.
+- **Hébergeur** : sert la page introuvable.
+- **Robot** : constate que la page n'existe plus.
+
+## Prérequis
+- Nous sommes le 18 janvier 2027. La note « Lulilo : sujet de stage » est publique ; elle a une traduction, une copie froide française et une copie froide anglaise.
+- Elle montre une photo du prototype, qu'aucune autre note n'utilise.
+- La note « Lulilo : note de présentation » la cite.
+- C'est le seul projet qui ait une traduction : le sommaire anglais des projets ne liste qu'elle.
+- Elle a été renommée une fois : une page relais conduit de son ancienne adresse à l'actuelle.
+
+## Étapes du scénario
+1. Michaël retire la note avec la commande `depublier` de son coffre, refait ses notes d'index et enregistre son travail.
+2. Il tape `make publier POUSSER=1`. La chaîne de publication reconstruit le dépôt public sans la note. Elle supprime aussi sa traduction, puisque sa note source a disparu. Le tout est envoyé à GitHub.
+3. La mise à jour des copies commence. Le générateur de copies trouve dans le registre des copies deux copies froides dont l'original n'existe plus : ce sont des copies orphelines.
+4. Il les supprime toutes les deux. Il enlève leurs lignes des sommaires français et anglais, leurs adresses du plan du site et leurs entrées du registre des copies. Il supprime du site l'image que seule cette note montrait, la page relais qui menait à la note, et le sommaire anglais des projets, qui n'a plus rien à lister.
+5. Il refait la copie froide de la note « Lulilo : note de présentation » : le lien vers la note retirée y devient un lien mort.
+6. Il envoie le tout au dépôt du site et écrit le compte rendu, que Michaël lit : « Copies froides : 0 créée, 1 refaite, 2 supprimées, 165 inchangées. Anglais : 1 des 91 cours, 0 des 58 projets. […] Envoi au dépôt du site : fait. »
+7. Un visiteur ouvre l'adresse qu'avait la copie, `/note/fr/projets/lulilo/lulilo-sujet-de-stage.html`. L'hébergeur lui sert la page introuvable, qui donne les liens vers les sommaires.
+8. Le robot d'un moteur de recherche revient sur cette adresse et reçoit la même réponse, « introuvable ». Le moteur de recherche cesse de proposer la page, dans un délai qui lui appartient.
+
+## Diagramme de séquence Mermaid
+```mermaid
+sequenceDiagram
+    participant M as Michaël
+    participant C as Chaîne de publication
+    participant Gen as Générateur de copies
+    participant G as GitHub
+    participant H as Hébergeur
+    M->>C: depublier, puis make publier POUSSER=1
+    C->>G: Dépôt public sans la note ni sa traduction
+    C->>Gen: Lance la mise à jour des copies
+    Gen->>Gen: Deux copies orphelines
+    Gen->>Gen: Supprime copies, lignes, adresses, entrées
+    Gen->>G: Envoie au dépôt du site
+    Gen-->>M: Compte rendu, 2 supprimées
+    Note over H: L'adresse de la copie supprimée répond « introuvable »
+```
+
+C'est la réponse Q2 : la copie froide disparaît à la mise à jour, et ici la mise à jour suit la publication dans la même commande. Le retrait ne laisse pas de page d'excuse à l'adresse de la copie supprimée : un moteur de recherche doit comprendre que la page n'existe plus. Le registre des copies ne garde rien de la note retirée, pas même son adresse, qui en dit le titre. Le texte de la copie reste lisible dans l'historique du dépôt du site : la réponse Q2 l'accepte. Le jour où la note à retirer sera sensible, il n'y aura qu'un moyen, que cette spécification ne couvre pas : réécrire l'historique du dépôt du site (hypothèse H87).
+
+Cas d'utilisation : « Retirer ou renommer une note ». Retour à l'analyse : [analyse.md](../analyse.md).

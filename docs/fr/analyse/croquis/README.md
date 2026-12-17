@@ -1,0 +1,128 @@
+---
+titre: "CF Croquis"
+type: croquis
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+---
+# Croquis
+
+Un croquis par écran. La méthode demande de **décrire l'écran avant de le dessiner** : ses zones, le texte exact de chaque libellé, l'effet de chaque lien, ce qui s'affiche quand quelque chose manque. Le dessin vient ensuite, et ne montre rien que la description ne dise.
+
+Les libellés sont des **propositions**. Ce sont eux que le porteur du projet relira le plus volontiers : un mot qui sonne faux se voit mieux sur un écran que dans un scénario.
+
+## Les six croquis
+
+| N° | Écran | Description | Dessin |
+| --- | --- | --- | --- |
+| 01 | Une copie froide, sans JavaScript | [01-copie-froide.md](01-copie-froide.md) | [source](01-copie-froide.excalidraw.md), [image](01-copie-froide.svg) |
+| 02 | Les cinq textes du bandeau de copie | [02-bandeau.md](02-bandeau.md) | [source](02-bandeau.excalidraw.md), [image](02-bandeau.svg) |
+| 03 | Une copie froide anglaise | [03-copie-anglaise.md](03-copie-anglaise.md) | [source](03-copie-anglaise.excalidraw.md), [image](03-copie-anglaise.svg) |
+| 04 | Les sommaires, en français et en anglais | [04-sommaire.md](04-sommaire.md) | [source](04-sommaire.excalidraw.md), [image](04-sommaire.svg) |
+| 05 | Le compte rendu | [05-compte-rendu.md](05-compte-rendu.md) | [source](05-compte-rendu.excalidraw.md), [image](05-compte-rendu.svg) |
+| 06 | Page relais, page introuvable, lecteur de notes sans JavaScript | [06-pages-de-secours.md](06-pages-de-secours.md) | [source](06-pages-de-secours.excalidraw.md), [image](06-pages-de-secours.svg) |
+
+## Comment ils sont faits
+
+- Les sources sont des fichiers Excalidraw au format du greffon Obsidian : elles s'ouvrent et se retouchent dans le coffre.
+- Les images sont tracées par `make croquis` (dossier `docs/`), avec le traceur du site, `js/excalidraw-svg.js`, exécuté hors d'un navigateur. C'est le même traceur que la [décision D03](../../decisions/D03-un-seul-programme-de-mise-en-forme.md) propose de faire tourner dans le générateur de copies : ces six images en sont un premier essai.
+- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 16 décembre 2026 : six croquis, 254 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
+- Les croquis montrent la disposition et les textes. Ils ne décident ni des couleurs ni des caractères : la présentation reste celle du lecteur de notes.
+
+## Tableau croquis × scénarios
+
+Chaque scénario a-t-il ses écrans ? Trois réponses possibles : dessiné, écran réutilisé, rien à voir. Une quatrième serait une anomalie : « écran manquant ». Il n'y en a pas.
+
+| Scénario | Écrans que le scénario fait voir | Croquis | Verdict |
+| ---: | --- | --- | --- |
+| 1 | Sommaire ; copie froide | [04](04-sommaire.md), [01](01-copie-froide.md) | Dessiné |
+| 2 | Copie froide : dessin, diagramme, lien mort, dessin trop lourd ; copie d'un dessin | [01](01-copie-froide.md) | Dessiné. La copie d'un dessin réutilise l'écran 01. Le dessin seul, à sa taille, est un fichier d'image : rien à dessiner |
+| 3 | Lecteur de notes sans JavaScript ; puis sommaire | [06](06-pages-de-secours.md) C, [04](04-sommaire.md) | Dessiné. Avec JavaScript, le visiteur est conduit ailleurs : rien à voir |
+| 4 | Aucun : le robot lit la page, il ne la regarde pas | — | Rien à voir. Ce que la page déclare est dans la [décision D07](../../decisions/D07-moteurs-de-recherche.md) |
+| 5 | Bandeau, état 2 | [02](02-bandeau.md) | Dessiné |
+| 6 | Bandeau, état 3 | [02](02-bandeau.md) | Dessiné |
+| 7 | Bandeau, état 4 | [02](02-bandeau.md) | Dessiné |
+| 8 | Bandeau, état 5 ; sommaire corrigé | [02](02-bandeau.md), [04](04-sommaire.md) | Dessiné |
+| 9 | Page d'accueil en anglais ; sommaire anglais ; copie anglaise | [04](04-sommaire.md), [03](03-copie-anglaise.md) | Dessiné. Page d'accueil : écran existant, retouché |
+| 10 | Copie anglaise ; copie française ; sommaire anglais ; page d'accueil ; page introuvable | [03](03-copie-anglaise.md), [01](01-copie-froide.md), [04](04-sommaire.md), [06](06-pages-de-secours.md) B | Dessiné. Page d'accueil : écran existant, retouché |
+| 11 | Copie anglaise, avis de traduction à trois phrases | [03](03-copie-anglaise.md) | Dessiné |
+| 12 | Compte rendu | [05](05-compte-rendu.md) A, G | Dessiné |
+| 13 | Compte rendu d'échec, puis de reprise | [05](05-compte-rendu.md) B | Dessiné |
+| 14 | Compte rendu avec alerte ; message public de l'enregistrement | [05](05-compte-rendu.md) C, G | Dessiné |
+| 15 | Compte rendu ; copies relues dans le navigateur | [05](05-compte-rendu.md) F, [01](01-copie-froide.md) | Écrans réutilisés |
+| 16 | Compte rendu ; page introuvable | [05](05-compte-rendu.md), [06](06-pages-de-secours.md) B | Écrans réutilisés |
+| 17 | Compte rendu ; page relais | [05](05-compte-rendu.md) F, [06](06-pages-de-secours.md) A | Dessiné |
+| 18 | Compte rendu ; copie anglaise ; sommaire anglais ; page d'accueil | [05](05-compte-rendu.md) F, [03](03-copie-anglaise.md), [04](04-sommaire.md) | Écrans réutilisés. Page d'accueil : écran existant, retouché |
+| 19 | Compte rendu ; réglages de l'hébergeur ; outils des moteurs de recherche | [05](05-compte-rendu.md) | Écran réutilisé. Les deux autres sont des écrans de tiers : rien à dessiner |
+| 20 | Outil d'un moteur de recherche | — | Rien à voir : c'est l'écran d'un tiers |
+| 21 | Compte rendu d'arrêt, puis de reprise ; bandeau, état 3 ; page relais d'un sommaire | [05](05-compte-rendu.md) D, [02](02-bandeau.md), [06](06-pages-de-secours.md) A | Dessiné. La page relais d'un sommaire réutilise l'écran 06 A |
+| 22 | Compte rendu avec note écartée ; sommaire anglais | [05](05-compte-rendu.md) E, G, [04](04-sommaire.md) | Dessiné |
+
+## Écrans existants, retouchés sans croquis
+
+Deux écrans existent déjà. Le projet n'en change pas la disposition : il n'y a rien à dessiner, mais il y a des textes et des liens à fixer.
+
+### La page d'accueil
+
+Elle porte aujourd'hui dix-sept liens vers le lecteur de notes ([état des lieux](../../etat-des-lieux.md)).
+
+| Ce qui change | Avant | Après |
+| --- | --- | --- |
+| Les neuf liens vers des notes du périmètre | Visent le lecteur de notes | Visent les copies froides (hypothèse H30) |
+| Les deux liens vers les dossiers `cours` et `projets` | Visent le lecteur de notes | Visent les sommaires (hypothèse H51) |
+| Les quatre liens vers d'autres dossiers | Visent le lecteur de notes | Inchangés : ces dossiers sont hors périmètre |
+| Les deux liens nus vers le lecteur de notes | Visent le lecteur de notes | Inchangés (hypothèse H30) |
+| En affichage anglais, un lien vers une note traduite | N'existe pas | Vise la copie anglaise, dès que le registre des copies la connaît (hypothèse H68) |
+| En affichage anglais, un lien vers une note sans traduction | Porte déjà, par endroits, la mention « (in French) » | Porte toujours la mention « (in French) », et vise la copie française (scénario 10, étape 5) |
+| Le message affiché sans JavaScript | Renvoie à GitHub | Donne aussi les liens « sommaire des cours » et « sommaire des projets » (hypothèse H71) |
+
+### Le lecteur de notes, avec JavaScript
+
+| Ce qui change | Avant | Après |
+| --- | --- | --- |
+| Une note du périmètre est demandée | Il l'affiche | Il conduit d'office à sa copie froide, en gardant la partie visée (hypothèse H28) |
+| Un dossier du périmètre est demandé | Il en affiche la liste | Il conduit d'office à son sommaire (hypothèse H51) |
+| Une note hors périmètre est demandée | Il l'affiche | Inchangé |
+| Sur une copie froide | Sans objet | Il fait la vérification et, s'il le faut, le remplacement ; il change le texte du bandeau ; il met le code en couleurs et trace les diagrammes |
+| Sur une copie anglaise | Sans objet | Il relit la traduction dans le dépôt public, écrit ses libellés en anglais (hypothèse H35) et dit si la traduction est en retard (hypothèse H83) |
+| Un lien vers une note connue sous un autre nom, ou écrite avec d'autres majuscules | Affiché à tort comme un lien mort | Retrouvé (hypothèse H47) |
+| Une note sans en-tête, ou dont l'en-tête ne se lit pas | Il l'affiche | Il la refuse (hypothèse H81) |
+| Un dessin | Tracé tel quel | Nettoyé avant d'être tracé (hypothèse H81) |
+| Les dates de la fiche de la note | Écrites sous une forme brute, qui dépend du poste | Écrites en clair (hypothèse H79) |
+| Le code | Sans couleurs : la coloration prévue ne fonctionne pas | En couleurs (hypothèse H78) |
+| La liste des titres d'une note | Intitulée « Sommaire » | Intitulée « Table des matières » (hypothèse H90) |
+
+Les six dernières lignes changent ce que le lecteur de notes affiche aujourd'hui, pour toutes les notes et pas seulement pour celles du périmètre. Aucune n'est dans le brief : chacune est à valider ([décision D03](../../decisions/D03-un-seul-programme-de-mise-en-forme.md)).
+
+## Ce que les croquis ont fait apparaître
+
+| Constat | Ce qui a été fait |
+| --- | --- |
+| Sur une copie anglaise, le bandeau disait « the original on GitHub is the reference » et l'avis de traduction, deux lignes plus bas, « The French original is the reference ». Deux originaux, deux références | Le bandeau anglais ne dit plus ni l'un ni l'autre : « the latest version is on GitHub ». Scénarios 9 et 11 repris ; glossaire complété à l'article des mots à deux sens |
+| Les scénarios citaient le compte rendu sous des formes différentes | Une seule forme, treize lignes dans un ordre fixe (hypothèse H70, croquis 05). Scénarios 12 à 19, 21 et 22 alignés |
+| Le scénario 15 comptait 166 copies un jour où il y en avait 168 | Corrigé |
+| La page introuvable est écrite à la main, une fois : elle ne peut pas savoir si un sommaire anglais existe | Règle commune aux pages que le générateur n'écrit pas (hypothèse H69). Scénario 10 repris |
+| La fiche de la note d'aujourd'hui ne montre ni l'auteur ni la licence | Les deux sont ajoutés (hypothèse H43, déjà posée). Glossaire complété |
+| Le lien « Notes » de l'en-tête mène aujourd'hui au lecteur de notes, qui n'affiche rien sans JavaScript | Sur une copie froide, il mène au sommaire général |
+| Sans JavaScript, la page d'accueil n'affiche qu'un message : ses liens n'ont pas de texte | Ce message reçoit les liens vers les sommaires (hypothèse H71) |
+
+## Ce que la contre-lecture a changé
+
+Les croquis ont été repris le 16 décembre 2026, après la [contre-lecture](../../contre-lecture/README.md).
+
+| Constat de la contre-lecture | Ce qui a changé dans les croquis |
+| --- | --- |
+| Le bandeau « Note à jour » ne donnait qu'une heure, sans jour, et oubliait le jour de la copie quand la copie était identique | États 2 et 4 : le jour de la copie reste en tête ; la vérification donne son jour et son heure (croquis 02) |
+| L'état 4 affirmait « GitHub n'a pas répondu » quand la page n'en savait rien | Le texte ne donne plus de raison (croquis 02) |
+| Une alerte nommait une note dans un message public | Le compte rendu complet reste à l'écran de l'auteur ; l'historique public ne reçoit que des nombres (croquis 05, exemple G) |
+| Rien ne montrait à l'auteur qu'une note venait d'être mise en ligne | Ligne « Pages nouvelles » (croquis 05, ligne 8) |
+| Une commande qui réussit toujours ne dit rien | Ce qui demande d'agir vient en tête, et termine la commande en erreur (croquis 05) |
+| Un grand dessin réduit à la largeur d'une page ne se lit pas sans le panneau d'agrandissement, qui demande JavaScript | Chaque dessin est un lien vers le dessin seul, à sa taille (croquis 01, zone 9) |
+| Les sous-dossiers n'avaient pas de sommaire : une adresse dont on retirait la fin ne menait à rien | Un sommaire à chaque niveau, et un fil d'Ariane dont chaque niveau est un lien (croquis 04, zone 8 ; croquis 01, zone 2) |
+| « Sommaire » nommait deux choses | « Table des matières » pour la liste des titres d'une note (croquis 01, zone 6) |
+| Le scénario 13 plaçait l'échec de l'envoi après les nombres, contre la règle d'ordre | Scénario 13 repris en dessinant l'exemple B |
+| Le scénario 22 nommait un dossier que le scénario 21 venait de renommer | Scénario 22 repris en dessinant l'exemple E |

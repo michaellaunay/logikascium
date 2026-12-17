@@ -1,0 +1,129 @@
+---
+titre: "Copies froides des notes : journal d'élicitation"
+type: journal
+statut: actif
+auteurs:
+  - "Claude (agent), réponses de Michaël Launay"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+---
+# Journal d'élicitation
+
+Règles de ce fichier :
+
+- on y **ajoute**, on n'y réécrit pas ;
+- quand deux réponses se contredisent, la plus récente l'emporte et la contradiction est signalée ;
+- ce que l'agent a dû supposer va dans [hypotheses.md](hypotheses.md), et c'est le porteur du projet qui tranche.
+
+Le rôle tenu ici est celui d'un analyste : aucune solution n'est proposée dans ce journal. Les choix techniques sont dans [../decisions/](../decisions/README.md), et ils sont tous à l'état de proposition.
+
+## Entrée 1, 16 décembre 2026 : lecture du brief
+
+Le [brief](../brief.md) mélange cinq choses de nature différente. Les séparer est la première tâche.
+
+| Phrase du brief | Nature | Ce qu'il fallait demander |
+| --- | --- | --- |
+| « elles ne sont pas référencées par Google » | Désir | Par quels moteurs ? Quelle adresse doit ressortir : celle du site, ou celle de GitHub ? |
+| « si le navigateur […] n'a pas activé javascript aucune notes n'est affichée » | Besoin | Que doit-on voir sans JavaScript : le texte, les schémas, de quoi passer d'une note à l'autre ? |
+| « pour les notes du répertoire projets ou cours » | Contrainte | Les sous-dossiers ? Les dessins ? Les brouillons ? Les notes d'autres dossiers vers lesquelles elles renvoient ? |
+| « un mécanisme de cache "froid" » | Solution | À garder de côté : ce n'est pas un besoin. Mais que veut dire « froid » : qui le refait, et quand ? |
+| « une copie non forcément à jour de la note disponible sur github » | Règle | Où le dit-on ? Avec quelle date ? Que devient la phrase quand la copie est à jour ? |
+| « très clair pour le référencement ou l'internaute qui voit le cache » | Règle, deux destinataires | Clair pour un moteur, est-ce jusque dans le titre et l'extrait qu'il affiche ? |
+| « je suis en train de traduire en anglais les notes de ces deux dossiers » | Contrainte | Où sont les traductions ? Qui les produit ? Sont-elles relues ? |
+| « qu'il faudra lié à l'affichage en anglais » | Besoin | Qu'est-ce que l'affichage en anglais : la page d'accueil, le lecteur de notes, les copies ? |
+| « j'assume qu'il y ait plus de contenu en français qu'en anglais » | Règle | Que montre-t-on, en anglais, d'une note qui n'est pas traduite ? |
+| « réalise une spec détaillée […] dans un répertoire docs/fr/, utilise ma méthologie » | Consigne de réalisation | Rien : c'est une consigne pour l'agent, pas un besoin du site. |
+
+Ce que le brief ne dit pas :
+
+- qui refait les copies, et à quel moment ;
+- ce que devient la copie d'une note retirée du domaine public ;
+- ce que voit un visiteur dont le navigateur exécute JavaScript : la copie, ou la note du jour ;
+- quelle adresse porte une copie, et ce que devient cette adresse quand la note change de nom ;
+- si une traduction doit être annoncée comme automatique ;
+- à quoi l'on saura que cela marche.
+
+Aucune de ces questions n'est technique. Toutes changent le logiciel.
+
+## Entrée 2, 16 décembre 2026 : ce que l'existant répond déjà
+
+Ce projet n'est pas un démarrage de zéro : il s'ajoute à un site, à un lecteur de notes et à une chaîne de publication qui existent. Avant d'interroger le porteur du projet, l'agent a donc lu l'existant. Les questions ci-dessous n'ont **pas** été posées : un fichier y répond. Le détail et les mesures sont dans [../etat-des-lieux.md](../etat-des-lieux.md).
+
+| # | Question | Réponse trouvée | Où |
+| --- | --- | --- | --- |
+| C1 | Où est « la note disponible sur GitHub » ? | Dans le dépôt `michaellaunay/NotesPubliques`, branche `master`. Ce dépôt est entièrement dérivé du coffre privé : il est reconstruit et poussé en force à chaque publication, donc aucun numéro de commit n'y survit | `scripts/publier.sh` du coffre, README du dépôt public |
+| C2 | Qui publie, et comment ? | L'auteur, par `make publier POUSSER=1` depuis son coffre. Sans `POUSSER`, la commande simule : elle construit sans rien envoyer | idem |
+| C3 | Qu'est-ce qui rend une note publique ? | Deux propriétés de son en-tête : `confidentialite: publique`, et `publication` qui contient `notes-publiques`. Le lecteur refuse d'afficher une note qui ne les porte pas | README public ; garde-fou de `js/notes-viewer.js` |
+| C4 | Comment retire-t-on une note ? | `depublier`, puis `make index`, un commit, et `make publier POUSSER=1`. L'historique du dépôt public est réécrit : la note disparaît aussi des versions passées | README public |
+| C5 | Où sont les traductions ? | Dans `locale/en/` du dépôt public, sous le même chemin et le même nom de fichier que la note française. Une traduction a son propre `uid`, porte `langue: en`, désigne sa source par `uid_source` et retient `empreinte_source`. Son titre et son résumé sont traduits ; le code et les cibles des liens ne le sont pas | `scripts/README.md`, `osia/traduction.py` et `schema.yaml` du coffre |
+| C6 | Qui traduit ? | Un modèle de langage, lancé par `make traduire=anglais` (`DOSSIER=projets,cours` pour s'y limiter) ou par chaque publication. Une traduction porte `metadata_verifiees: false` et ne se corrige pas à la main. Une traduction dont la source a disparu est supprimée | idem |
+| C7 | Combien de traductions dans les deux dossiers aujourd'hui ? | Aucune n'est publiée au 6 décembre 2026 : les dix notes de `locale/en/` sont toutes dans `Idées et concepts` | dépôt public, commit `aa8cec8` |
+| C8 | Comment le site choisit-il sa langue ? | La page d'accueil porte un dictionnaire français et anglais. Le choix du visiteur est mémorisé par son navigateur (`logikascium-lang`) ; à défaut c'est la langue du navigateur. Le lecteur de notes, lui, n'existe qu'en français | `index.html`, `notes.html` |
+| C9 | Comment le lecteur affiche-t-il une note ? | Tout se passe dans le navigateur : il demande la liste des fichiers à GitHub, lit le texte de la note, puis met en forme le Markdown, les liens entre notes, les transclusions, les encadrés, les diagrammes Mermaid, les formules et les dessins Excalidraw | `js/notes-viewer.js`, `js/excalidraw-svg.js` |
+| C10 | Que voit-on aujourd'hui sans JavaScript ? | Une phrase qui renvoie à GitHub sur la page des notes ; un paragraphe de présentation sur la page d'accueil | balises `noscript` de `notes.html` et `index.html` |
+| C11 | Le site aide-t-il les moteurs ? | Non : ni plan du site, ni consignes aux robots, ni adresse canonique. HTTPS est disponible mais n'est pas imposé | essais du 16 décembre 2026 (`/sitemap.xml` et `/robots.txt` répondent 404), réglages GitHub Pages |
+| C12 | Comment le site est-il servi ? | Par GitHub Pages, depuis la branche `main` du dépôt `logikascium`, avec une construction Jekyll : un fichier `.md` du dépôt y devient une page. Il n'y a ni programme côté serveur, ni redirection | réglages GitHub Pages ; `principal.md` est servi en `principal.html` |
+| C13 | Une note déplacée doit-elle garder ses liens ? | Oui : « un dossier déplacé […] ne doit pas casser les liens déjà diffusés » | commentaire de `js/notes-viewer.js`, commit `ef4a031` |
+| C14 | Combien de notes sont concernées ? | 91 notes dans `cours/` et 59 dans `projets/`, 17 dessins, près d'un millier de diagrammes | mesure du 16 décembre 2026 |
+| C15 | Sous quelle licence les notes sont-elles publiées ? | CC BY-SA 4.0, sauf mention contraire dans la note | README public |
+
+## Entrée 3, 16 décembre 2026 : première série
+
+Quatre questions, de la plus structurante à la moins structurante. Chaque réponse est recopiée telle qu'elle a été choisie.
+
+| # | Question | Pourquoi elle compte | Réponse |
+| --- | --- | --- | --- |
+| Q1 | Les copies froides sont mises à jour par qui, et à quel moment ? | Elle décide où vit le générateur et quel âge peut atteindre une copie | **Avec `make publier`.** « `make publier POUSSER=1` enchaîne sur la mise à jour des copies. Une copie n'est en retard que si cette étape échoue, ou si une traduction arrive après coup. » |
+| Q2 | Quand vous dépubliez une note, que tolérez-vous pour sa copie froide ? | Elle décide si les copies peuvent être rangées dans le dépôt du site, ou doivent être mises en ligne sans laisser d'historique | **À la prochaine mise à jour.** « La copie disparaît du site quand les copies sont régénérées. Son texte reste lisible dans l'historique Git du dépôt du site. Le plus simple. » |
+| Q3 | Un visiteur dont le JavaScript fonctionne arrive sur une copie froide, depuis Google par exemple : que voit-il ? | Elle décide si la copie est une page à part entière ou un simple relais vers le lecteur | **La version à jour, d'office.** « La page remplace son contenu par la note relue sur GitHub. La copie ne sert plus qu'aux robots et aux navigateurs sans JavaScript. » |
+| Q4 | Jusqu'où la mention « copie, pas forcément à jour, de la note disponible sur GitHub » doit-elle être visible ? | Elle fixe le titre, la description et le bandeau de chaque copie | **Dans la page.** « Bandeau en tête de page (date de la copie, lien vers l'original sur GitHub) et déclaration aux moteurs par les métadonnées. Titre et extrait affichés par Google restent ceux de la note. » |
+
+Réponses proposées et écartées, pour mémoire :
+
+- Q1 : une commande à part, lancée quand l'auteur le décide ; une tâche automatique chez GitHub.
+- Q2 : un retrait immédiat avec historique toléré ; un retrait immédiat et sans trace, comme pour le dépôt public.
+- Q3 : la copie qui se vérifie et propose la version à jour ; la copie telle quelle, sans aucun appel à GitHub.
+- Q4 : la mention jusque dans l'extrait des résultats de recherche ; la mention jusque dans le titre.
+
+## Entrée 4, 16 décembre 2026 : seconde série
+
+Deux questions, sur l'anglais.
+
+| # | Question | Pourquoi elle compte | Réponse |
+| --- | --- | --- | --- |
+| Q5 | En affichage anglais, que faire d'une note de `cours/` ou `projets/` qui n'a pas encore de traduction ? | Elle décide du contenu des sommaires anglais et de ce que deviennent les liens entre notes | **Absente de l'anglais.** « L'index anglais ne liste que les notes traduites. Un lien d'une note traduite vers une note non traduite mène à la version française, signalée comme telle. » |
+| Q6 | Les traductions sont automatiques et non relues : faut-il le dire au lecteur ? | Elle décide d'un second avis sur les pages anglaises | **Oui, et lier l'original.** « Avis du type "Machine translation, not reviewed — the French original is the reference", avec un lien vers la note française. » |
+
+Réponses écartées : pour Q5, la note listée avec une étiquette « French », ou listée dans une section à part ; pour Q6, un simple « traduit du français », ou rien.
+
+## Entrée 5, 16 décembre 2026 : critère d'arrêt
+
+Le critère était : pouvoir décrire, sans rien inventer, qui fait quoi depuis la modification d'une note jusqu'à la page servie à un visiteur ou à un robot.
+
+Il est atteint pour le chemin principal : l'auteur publie (C2), la publication met à jour les copies (Q1), les copies vivent dans le dépôt du site (Q2), elles sont servies telles quelles à qui n'exécute pas JavaScript et remplacées par la note du jour pour les autres (Q3), elles disent ce qu'elles sont dans la page et dans leurs métadonnées (Q4), et l'anglais ne montre que ce qui est traduit (Q5) en prévenant que la traduction est automatique (Q6).
+
+Il ne l'est pas pour une quarantaine de points de détail : la forme des adresses, ce que dit le bandeau après le remplacement, ce qu'on voit à la place d'un diagramme, le sort d'une adresse quand la note change de nom, ce que fait la commande quand la mise à jour échoue. Aucune question n'a été posée sur ces points, parce qu'un choix par défaut raisonnable existait. Ce choix est écrit dans [hypotheses.md](hypotheses.md) : il est donc contestable, ligne par ligne.
+
+## Entrée 6, 16 décembre 2026 : ce que les réponses ont déplacé
+
+- **Q3 est la réponse la plus rentable.** La question opposait deux pages : la copie, et la note affichée par le lecteur. La réponse en fait une seule : la même adresse sert la copie à ceux qui ne peuvent pas faire mieux, et la note du jour aux autres. Il n'y a donc pas un « site des copies » à côté du lecteur, mais une adresse par note.
+- **Q1 et Q2 se lisent ensemble.** On dépublie une note en relançant `make publier POUSSER=1` (C4), et cette commande met à jour les copies (Q1). « À la prochaine mise à jour » veut donc dire, en pratique, « dans la même commande, sauf panne ».
+- **Q2 crée une différence assumée avec le dépôt public.** Là-bas, une note retirée disparaît aussi de l'historique. Ici, le texte de sa copie reste dans l'historique du dépôt du site. C'est su et accepté ; la question se reposera le jour où la note à retirer est sensible. Elle figure dans les questions ouvertes de [besoin.md](besoin.md).
+- **Q4 ne contredit pas le brief, mais elle le resserre.** Le brief veut que la copie soit « très claire pour le référencement ». La réponse écarte le titre et l'extrait des résultats de recherche : il reste le bandeau dans la page et les métadonnées. Conséquence à vérifier : le bandeau ne doit pas devenir l'extrait affiché par le moteur.
+- **Q3 laisse un vide que Q4 ne comble pas.** Une fois la copie remplacée par la note du jour, la page n'est plus une copie : que dit alors le bandeau ? Ni le brief ni les réponses ne le disent. C'est une hypothèse.
+- **Q5 ne contredit pas la page d'accueil.** La page d'accueil anglaise renvoie déjà à des notes françaises en le signalant (« in French »). Q5 parle des sommaires, qui ne listent que les traductions ; les liens isolés suivent la seconde phrase de la réponse : ils mènent au français, et le disent.
+
+## Entrée 7, 16 décembre 2026 : ce que la contre-lecture a dit de ce journal
+
+Trois contre-lecteurs ont attaqué la spécification ([contre-lecture](../contre-lecture/README.md)). Quatre de leurs remarques visent ce journal. Elles sont consignées ici sans réécrire les entrées qu'elles visent : c'est la règle du fichier.
+
+| Remarque | Elle est fondée ? | Ce qu'il faut en retenir |
+| --- | --- | --- |
+| L'en-tête du journal dit qu'« aucune solution n'est proposée », et les entrées 3 et 4 listent des « réponses proposées et écartées » qui sont des solutions | Oui | Les six questions ont été posées sous forme de choix, et un choix a la forme d'une solution : « une commande à part », « une tâche automatique chez GitHub ». La méthode demande à l'analyste de ne rien proposer pendant l'élicitation. **L'écart est réel** : les réponses Q1 à Q6 ont été choisies parmi des options écrites par l'agent, et non dictées. Elles restent les réponses du porteur du projet ; il peut les reformuler avec ses mots |
+| L'élicitation s'est arrêtée avant son critère : l'entrée 5 laisse « une quarantaine de points de détail » sans question | Oui | Deux séries, six questions. Le reste est devenu des hypothèses : il y en a 93, dont huit marquées d'une étoile. La question que [besoin.md](besoin.md) classe première, les brouillons, n'a jamais été posée. La suite normale de ce journal est une troisième série, sur les huit étoiles |
+| L'entrée 1 annonce « cinq choses de nature différente » et son tableau en montre six | Oui | Six : désir, besoin, contrainte, solution, règle, consigne de réalisation |
+| Les constats C1, C2, C5 et C6 ont pour source des fichiers du coffre, alors que la consigne proposée aux agents interdit de lire le coffre | Oui, en partie | Seuls des fichiers d'outillage du coffre ont été lus : son `Makefile`, la présentation de ses programmes, le programme de publication, celui de traduction et le schéma des en-têtes. Aucune note privée n'a été lue. La consigne proposée dans la [mise en place](../mise-en-place.md) a été corrigée pour le dire : l'outillage se lit, les notes non |
+
+Aucune réponse du porteur du projet n'est modifiée par cette entrée.

@@ -1,0 +1,97 @@
+---
+titre: "CF Décision D02 : où vivent les copies"
+type: decision
+numero: 2
+statut_decision: proposee
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+---
+# D02 : où vivent les copies, et sous quelles adresses
+
+**Statut** : proposée. **Fonde** : scénarios 1, 2, 4, 9, 17, 18, 21 ; hypothèses H03, H06, H09 ★, H10, H11, H49, H76, H84.
+
+## Contexte
+
+Une adresse donnée à un moteur de recherche se change mal : c'est la décision la plus coûteuse à défaire, et c'est pourquoi H09 est marquée d'une étoile. Par ailleurs le générateur de copies supprime des fichiers (copies orphelines) : il lui faut une zone du site où il soit seul à écrire.
+
+## Décision proposée
+
+**Tout ce que la mise à jour des copies fabrique vit sous un préfixe réservé, `/note/`. Personne d'autre n'y écrit.**
+
+| Ce qui s'y trouve | Adresse | Exemple |
+| --- | --- | --- |
+| Copie froide | `/note/<langue>/<dossiers>/<nom>.html` | `/note/fr/cours/docker.html`, `/note/en/cours/docker.html` |
+| Sommaire d'un dossier, à chaque niveau (H84) | `/note/<langue>/<dossiers>/` | `/note/fr/cours/`, `/note/fr/projets/kunereti/` |
+| Sommaire général | `/note/<langue>/` | `/note/fr/` |
+| Page relais | L'ancienne adresse de la copie | `/note/fr/cours/seo.html` |
+| Images ; fichier de chaque dessin, tracé à part (H76) | `/note/fichiers/<empreinte>.<extension>` | Nommés d'après leur contenu : un fichier inchangé garde son adresse, deux notes qui montrent la même image n'en font qu'un |
+| Registre des copies | `/note/registre.json` | [D05](D05-ne-reecrire-que-ce-qui-change.md) |
+
+Un seul fichier fabriqué vit hors de ce préfixe : le plan du site, `/sitemap.xml`, qui doit être à la racine pour couvrir la page d'accueil.
+
+**Le nom porté par l'adresse est tiré du nom du fichier de la note**, pas de son titre :
+
+1. on enlève l'extension `.md` ;
+2. on met en minuscules, on enlève les accents et on défait les ligatures : « œ » devient « oe », « æ » devient « ae », « ß » devient « ss » ;
+3. on remplace `+` par « plus » et `#` par « sharp », pour que deux langages ne reçoivent pas le même nom ;
+4. toute suite d'autres caractères devient un tiret ; les tirets de début et de fin sont enlevés.
+
+Les dossiers suivent la même règle. Exemples réels :
+
+| Fichier dans le dépôt public | Adresse |
+| --- | --- |
+| `cours/Les namespaces Linux.md` | `/note/fr/cours/les-namespaces-linux.html` |
+| `projets/Kunereti/présentation_kunereti.md` | `/note/fr/projets/kunereti/presentation-kunereti.html` |
+| `cours/_INDEX_cours.excalidraw.md` | `/note/fr/cours/index-cours-excalidraw.html` |
+| `cours/C++.md` | `/note/fr/cours/cplusplus.html` |
+| `projets/Kunereti/Analyse/KR Scénario 49 Suivre la mise en œuvre d'une proposition adoptée.md` | `/note/fr/projets/kunereti/analyse/kr-scenario-49-suivre-la-mise-en-oeuvre-d-une-proposition-adoptee.html` |
+| `locale/en/cours/Docker.md` | `/note/en/cours/docker.html` |
+
+Trois règles de plus :
+
+- **même nom dans les deux langues** : la copie anglaise prend le nom de sa note source (H10). Le titre d'une traduction est retraduit par un modèle, il peut changer d'une fois sur l'autre ;
+- **pas de numéro ajouté en silence** : si deux notes devaient recevoir la même adresse, la mise à jour s'arrête avant d'avoir rien écrit et nomme les deux (H11) ;
+- **le périmètre est un réglage** : une liste de dossiers dans un fichier du dépôt du site (H03).
+
+## Un cas réel à régler avant la mise en service
+
+La règle a été appliquée, le 16 décembre 2026, aux 166 fichiers du périmètre qui reçoivent une copie ; le compte a été refait après l'ajout des ligatures. Elle donne 165 adresses : deux notes reçoivent la même.
+
+| Fichier | Titre de la note | Adresse |
+| --- | --- | --- |
+| `projets/Kunereti/Analyse/KR Analyse.md` | KR Analyse | `/note/fr/projets/kunereti/analyse/kr-analyse.html` |
+| `projets/Kunereti/Analyse/KR _Analyse.md` | Index de l'analyse de Kunereti | La même |
+
+**Proposition** : renommer la seconde dans le coffre avant la mise en service, par exemple en `KR Index de l'analyse.md`. Quatre notes la citent ; Obsidian met leurs liens à jour. Sans ce renommage, la première mise à jour s'arrête et nomme les deux notes : c'est le comportement voulu (H11), et le [scénario 19](../analyse/scenarios/19-mettre-en-service.md) en fait un prérequis.
+
+L'autre voie est de garder le tiret bas dans les adresses : voir les options écartées.
+
+## Options écartées
+
+| Option | Pourquoi |
+| --- | --- |
+| `/notes/…` au pluriel | Le site a déjà une page `notes.html`. Chez l'hébergeur, `/notes` sert cette page et `/notes/` servirait le dossier : deux adresses à un caractère d'écart, qui ne mènent pas au même endroit |
+| `/cours/docker.html` à la racine | Plus court. Mais plus de zone réservée : le générateur supprimerait des fichiers au milieu de ceux du site. Et pas de place pour la langue |
+| `/fr/cours/…` et `/en/cours/…` | Laisse croire que tout le site existe sous `/fr/` et `/en/`, ce qui est faux : la page d'accueil change de langue sans changer d'adresse |
+| Un nom tiré de l'identifiant de la note | Stable à jamais, mais illisible. Une adresse lisible aide le visiteur et le moteur de recherche ; le renommage est traité par les pages relais ([D10](D10-anciennes-adresses.md)) |
+| Un nom tiré du titre | Le titre change plus souvent que le nom du fichier, et celui d'une traduction n'est pas stable |
+| Garder le tiret bas dans les adresses | Plus aucune collision aujourd'hui, et rien à renommer. Mais vingt adresses porteraient des tirets bas (les quatorze croquis de Kunereti, les quatre index, « présentation_kunereti »), dont `kr-_analyse.html`. Google recommande le tiret plutôt que le tiret bas pour séparer les mots d'une adresse ([état des lieux](../etat-des-lieux.md), section 7), et une adresse se garde longtemps : mieux vaut un renommage d'une minute |
+| Un sous-domaine réservé aux notes | Un second site à régler, et des notes séparées du site qu'elles doivent faire connaître. C'est pourtant la seule voie qui permettrait de ne garder aucun historique des copies : voir [D12](D12-ce-que-le-generateur-lit-et-ecrit.md) et H87 |
+
+## Conséquences
+
+- La règle suit le cours de l'auteur sur le référencement (§ 4.7) : « Une URL doit être stable, simple à comprendre et aussi durable que possible. »
+
+- Les adresses sont longues pour les notes rangées profondément (`/note/fr/projets/kunereti/analyse/…`). C'est le prix d'une adresse qui se lit.
+- Renommer un fichier change son adresse. Les liens déjà diffusés tiennent grâce aux pages relais.
+- Les quatre fichiers dont le nom commence par un tiret bas (`_INDEX_…`) reçoivent une adresse qui n'en a plus : tant qu'il transforme le site, l'hébergeur ne sert pas un fichier dont le nom commence ainsi (voir [D11](D11-servir-le-site-tel-quel.md)).
+- Chaque niveau de dossier a son sommaire : une adresse dont on retire la fin mène toujours quelque part. Le sommaire d'un dossier liste toutes ses notes, sous-dossier par sous-dossier, et chaque copie porte un fil d'Ariane (H84).
+
+## Ce qui la ferait changer
+
+- Un avis contraire du porteur du projet sur la forme des adresses, **avant** la mise en service. Après, chaque changement coûte une page relais par copie.

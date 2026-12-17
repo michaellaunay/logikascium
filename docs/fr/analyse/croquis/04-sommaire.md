@@ -1,0 +1,85 @@
+---
+titre: "CF Croquis 04 : sommaires français et anglais"
+type: croquis
+statut: brouillon
+auteurs:
+  - "Claude (agent)"
+langue: fr
+date_creation: 2026-12-16
+date_modification: 2026-12-16
+metadata_verifiees: false
+---
+# Croquis 04 : les sommaires, en français et en anglais
+
+![Croquis du sommaire français des cours, du sommaire anglais des cours et du sommaire français des projets](04-sommaire.svg)
+
+Source du dessin : [04-sommaire.excalidraw.md](04-sommaire.excalidraw.md). L'image est refaite par `make croquis`.
+
+## Ce que montre l'écran
+
+En haut, le sommaire français des cours, à l'adresse `/note/fr/cours/` (scénario 1). Au milieu, le sommaire anglais des cours, à l'adresse `/note/en/cours/`, le jour où un seul cours est traduit (scénario 9). En bas, le sommaire français des projets, à l'adresse `/note/fr/projets/` : ce dossier a des sous-dossiers.
+
+Un sommaire est fabriqué par la mise à jour des copies, comme une copie froide. Il dit de quand il date, pour la même raison (hypothèse H32).
+
+## Zones
+
+| N° | Zone | Texte exact | Ce qui se passe |
+| --- | --- | --- | --- |
+| 1 | Fil d'Ariane | « Notes > Cours » | « Notes » mène au sommaire général. Le dernier mot n'est pas un lien |
+| 2 | Mention de date | « Sommaire établi le 6 décembre 2026 à partir des notes que l'auteur publie sur GitHub. » En anglais : "Index compiled on 20 December 2026 from the notes the author publishes on GitHub." | Le jour est celui de la dernière mise à jour qui a changé le sommaire. Il peut être plus récent que celui d'une copie : une copie qui n'a pas changé garde le sien (scénario 1, étape 4). Les mots « sur GitHub » mènent au dossier, dans le dépôt public. Avec JavaScript, le texte change : voir plus bas |
+| 3 | Ligne de comptage | « 91 cours · Index thématique des cours · Carte des cours » | Les deux liens mènent aux copies froides de la note d'index que le coffre fabrique et de sa carte : on ne cherche pas dans un sommaire, on y feuillette (hypothèse H49) |
+| 4 | Liste | Pour chaque note : son titre, puis son résumé | Le titre mène à la copie froide. Les notes sont rangées par ordre alphabétique de leur titre |
+| 5 | Part de l'anglais | "1 of 91 courses is available in English." | N'existe que sur un sommaire anglais. Les deux nombres sont comptés par la mise à jour des copies. Au pluriel : "10 of 91 courses are available in English." (scénario 22) |
+| 6 | Lien vers le sommaire français | "See all courses, in French" | Mène au sommaire français des cours (scénario 10, étape 4) |
+| 7 | Lien de langue | « Français » sur le sommaire anglais ; « English » sur le sommaire français, quand le sommaire anglais existe | Mène au sommaire du même dossier dans l'autre langue |
+| 8 | Sous-dossiers | « Kunereti », « Kunereti / Analyse », « Kunereti / kunereti_images », « Lulilo » : les noms des dossiers, tels quels | Le sommaire d'un dossier liste **toutes** les notes qu'il contient, sous-dossier par sous-dossier. Le titre de chaque sous-dossier est un lien vers son propre sommaire, par exemple `/note/fr/projets/kunereti/analyse/` (hypothèse H84) |
+
+Le pied de page reprend le jour et donne le lien vers le dépôt public sur GitHub : « Sommaire du 6 décembre 2026 · Dépôt des notes sur GitHub · Licence CC BY-SA 4.0 ».
+
+## Un sommaire à chaque niveau
+
+Une adresse dont on retire la fin mène toujours quelque part : un visiteur l'essaie, un robot le suit (hypothèse H84).
+
+| Adresse | Ce qu'on y trouve |
+| --- | --- |
+| `/note/fr/` | Le sommaire général |
+| `/note/fr/cours/` | Les 91 cours |
+| `/note/fr/projets/` | Les 59 notes de projets, sous-dossier par sous-dossier |
+| `/note/fr/projets/kunereti/` | Les notes de ce dossier et de ses sous-dossiers |
+| `/note/fr/projets/kunereti/analyse/` | Les 54 notes de l'analyse |
+| `/note/fr/projets/kunereti/kunereti-images/` | Les quatorze copies de dessins de ce dossier |
+| `/note/fr/projets/lulilo/` | Les deux notes de ce dossier |
+
+Un dossier renommé laisse une page relais à l'adresse de son ancien sommaire ([croquis 06](06-pages-de-secours.md), scénario 21).
+
+## Le sommaire général
+
+Il n'est pas dessiné : c'est le même écran, avec une liste de dossiers à la place d'une liste de notes. Il se trouve à l'adresse `/note/fr/`, et à l'adresse `/note/en/` dès qu'une note au moins est traduite.
+
+| Ligne | En français | En anglais |
+| --- | --- | --- |
+| Titre | « Notes » | "Notes" |
+| Mention de date | Celle de la zone 2 | Celle de la zone 2 |
+| Dossiers | « Cours (91 notes) », « Projets (59 notes) » | "Courses (1 of 91 in English)" ; un dossier sans traduction n'est pas cité |
+| Le reste | « Les autres notes de l'auteur se lisent avec le lecteur de notes, qui demande JavaScript, ou sur GitHub. » | "The author's other notes are in French: see the French index." |
+
+## Avec JavaScript
+
+Un sommaire suit la règle des copies (hypothèse H32) : le lecteur de notes fait la vérification, puis corrige la liste. La mention de date change comme le bandeau de copie : elle garde le jour du sommaire tant que la liste est celle du sommaire.
+
+| Ce que la vérification montre | Mention de date | Liste |
+| --- | --- | --- |
+| Rien n'a changé | « **Sommaire du 6 décembre 2026, à jour.** Vérifié le 8 décembre 2026 à 15 h 32. » En anglais : "**Index of 20 December 2026, up to date.** Checked on 22 December 2026 at 3:32 pm." | Inchangée |
+| Une note a été retirée | « **Sommaire à jour.** Liste relue sur GitHub le 18 janvier 2027 à 14 h 05. Le sommaire de cette page datait du 12 janvier 2027. » En anglais : "**Up to date.** List read from GitHub on … at …. The index on this page was compiled on …." | Sa ligne est enlevée (scénario 8, étape 6) |
+| Une note du dossier n'a pas encore de copie froide | La même | Une ligne est ajoutée, sous le nom de son fichier : la page n'a pas lu son en-tête. Elle mène au lecteur de notes, qui applique le garde-fou de publication avant d'afficher la note |
+| La vérification n'a pas abouti | « **Sommaire du 6 décembre 2026, non vérifié.** Cette page n'a pas pu vérifier qu'il est à jour. » En anglais : "**Index of 20 December 2026, not checked.** This page could not check that it is up to date." | Inchangée |
+
+## Ce qui n'existe pas
+
+- Un dossier dont aucune note n'est traduite n'a pas de sommaire anglais (hypothèse H33). Le dernier jour où il en a un, c'est le scénario 16 : la seule traduction du dossier disparaît, et le sommaire avec elle.
+- Sans JavaScript, on ne cherche pas dans un sommaire, et on ne le filtre pas.
+- Les copies de dessins sont dans les sommaires, mais pas dans le plan du site (scénario 4, étape 2).
+
+## Scénarios
+
+1 (étapes 1 et 2), 3 (étape 4), 8 (étapes 5 et 6), 9 (étape 3), 10 (étapes 3 et 4), 18 (étape 7), 21 (étape 8), 22 (étape 7).
