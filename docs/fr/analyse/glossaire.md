@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # Glossaire métier
@@ -169,7 +169,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Publication** : Opération par laquelle l'auteur envoie ses notes publiques au dépôt public, avec la commande `make publier POUSSER=1`. Sans `POUSSER`, elle prépare tout et n'envoie rien. Variantes : publie, publier, publiée, publié.
 
-- **Mise à jour des copies** : Opération qui met le site en accord avec le dépôt public : elle crée les copies froides qui manquent, refait celles qui ont changé, supprime les copies orphelines, refait les sommaires, le plan du site et le registre des copies. La publication la lance quand elle a fini ; l'auteur peut aussi la lancer seule (`make copies`). Elle n'envoie son résultat au dépôt du site que si on le lui demande. Variantes : mise à jour.
+- **Mise à jour des copies** : Opération qui met le site en accord avec le dépôt public : elle crée les copies froides qui manquent, refait celles qui ont changé, supprime les copies orphelines, refait les sommaires, le plan du site et le registre des copies. La publication la lance quand elle a fini ; l'auteur peut aussi la lancer seule (`make copies`). Elle n'envoie son résultat au dépôt du site que si on le lui demande, et jamais sans l'avoir refait, dans la même commande, à partir du dépôt public tel que GitHub le donne à cet instant. Variantes : mise à jour.
 
 - **Mise en service** : Le jour où le site sert pour la première fois des copies froides. Elle se fait une fois, à la main ; à partir d'elle, chaque publication met les copies à jour.
 
@@ -177,9 +177,11 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Retrait** : Décision de l'auteur de ne plus montrer une note. Elle quitte le dépôt public à la publication suivante, et sa copie froide est supprimée par la mise à jour des copies qui suit. Variantes : retire, retiré, retirée.
 
-- **Envoi** : Transmission à GitHub de ce qui vient d'être préparé : le dépôt public, puis le dépôt du site. GitHub peut le refuser ; le compte rendu dit s'il a réussi. Variantes : envoie, envoyer, envoyé.
+- **Envoi** : Transmission à GitHub de ce qui vient d'être préparé : le dépôt public, puis le dépôt du site. GitHub peut le refuser ; le compte rendu dit s'il a réussi. Les copies froides ne partent que par la mise à jour des copies : l'auteur ne les envoie pas lui-même. Variantes : envoie, envoyer, envoyé.
 
 - **Enregistrement** : Inscription d'un état du dépôt du site dans son historique, avec un message. La mise à jour des copies lancée par la publication en fait un seul par exécution ; son message ne donne que des nombres, parce que l'historique est public. Variantes : enregistre, enregistrer, enregistré.
+
+- **Tour de publication** : Sur un poste, tout ce qui va du début d'une publication au compte rendu de la mise à jour des copies qu'elle lance. Les tours passent un par un : une commande qui en trouve un en cours attend le sien, et le dit. Une mise à jour des copies lancée seule, avec envoi, prend un tour elle aussi. Variantes : tours de publication.
 
 - **Dépôt du site** : Le dépôt d'où l'hébergeur sert le site. Il est public, et son historique aussi. Les copies froides y sont rangées dans une zone que seul le générateur de copies écrit.
 

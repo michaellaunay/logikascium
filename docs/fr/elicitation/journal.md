@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent), réponses de Michaël Launay"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # Journal d'élicitation
@@ -153,3 +153,29 @@ Ce que cette contre-lecture change à l'élicitation :
 - Deux remarques bloquantes montraient que la réponse Q2 n'était pas tenue dans deux enchaînements : une note retirée restait lisible, ou revenait en ligne. La réponse n'a pas changé ; ce sont les règles qui la servent qui ont été corrigées (H94, H95).
 
 Pour vérifier ce que le rapport dit de la chaîne de publication, l'agent a relu `scripts/publier.sh`, `scripts/traduire.sh`, `scripts/osia/traduction.py` et `scripts/osia/schema.yaml`, et lu des passages de `scripts/osia/normaliser.py`, `scripts/osia/publication.py`, `scripts/osia/cli.py` et `scripts/fill_dates_from_git.py`. Ce sont des fichiers d'outillage du coffre. Aucune note du coffre n'a été lue, et rien n'y a été modifié.
+
+## Entrée 9, 18 décembre 2026 : ce que le même contre-lecteur a dit de la reprise
+
+Le soir du 17 décembre 2026, Codex a relu la spécification reprise, toujours sans rien y changer, et rendu un [second rapport](../contre-lecture/rapport-codex-reprise.md). Le porteur du projet l'a remis à l'auteur le 18. Ce qui en a été fait est dans la [contre-lecture](../contre-lecture/README.md).
+
+**Ce sont encore les avis d'un contre-lecteur.** Le rapport le dit lui-même : ses avis « restent des propositions ». Il relit les 41 remarques du premier rapport, et en range six parmi les choix « que la technique ne tranche pas ». Ils sont consignés ici, pour que la troisième série les pose.
+
+| Remarque du premier rapport | Le choix | L'avis du contre-lecteur | Où la question est posée |
+| ---: | --- | --- | --- |
+| 2 | Le nom d'une note non publiée, tel qu'une note publique l'écrit dans son propre texte | Le garder, le dire dans la règle, l'essayer avec un nom qui n'est pas le titre de la note refusée | [Besoin](besoin.md), question 20 |
+| 14 | La liste des notes publiques, que la chaîne de publication publierait elle-même | Sans elle, dire la copie « non vérifiée » quand le site ne peut pas établir où mène un autre nom | Question 18 |
+| 17 | Le texte du bandeau | Garder, en anglais, le lien explicite vers la note française | Question 17 |
+| 23 | Les deux notes qui recevraient la même adresse | Ne pas supposer le renommage ; essayer aussi l'exception | Question 15 |
+| 24 | Les brouillons | Séparer deux décisions : leur donner une copie, les proposer aux moteurs de recherche | Question 1, reformulée |
+| 32 | Une adresse reprise par une autre note | Un favori ancien peut ouvrir une autre note : le risque est à accepter expressément | Question 19 |
+
+Ce que cette contre-lecture change à l'élicitation :
+
+- **Aucune réponse du porteur du projet n'est modifiée.** Le rapport le constate aussi : les réponses Q1 à Q6 sont celles des entrées 3 et 4.
+- **Deux questions du besoin étaient mal posées**, et c'est le contre-lecteur qui l'a vu. La question 1 liait deux décisions, copier un brouillon et le proposer aux moteurs de recherche. La question 6 prêtait à la réponse Q1 ce qu'elle ne dit pas : Q1 demande que les copies se refassent quand l'auteur publie ; écrire sans relecture sur la branche que l'hébergeur sert est une supposition de l'agent (H26). Les deux sont reformulées dans [besoin.md](besoin.md).
+- Cinq hypothèses sont nées (H106 à H110) et seize ont été reprises : il y en a 110, dont toujours huit à étoile. La phrase de l'entrée 8 qui en compte 105 était juste ce jour-là.
+- **La troisième série reste à poser.** Elle porte sur les huit étoiles et sur dix questions, les questions 14 à 23 de [besoin.md](besoin.md). Cinq sont nouvelles : une adresse reprise par une autre note (H66), le nom d'une note non publiée (H98), le tour de publication dans le coffre (H107), ne plus envoyer les copies soi-même (H106), les deux CV (H91).
+- Deux remarques montraient que la réponse Q2 n'était pas encore tenue dans deux enchaînements, tous deux écrits par la reprise : des copies envoyées par l'auteur après sa relecture, alors qu'une note avait été retirée entre-temps ; une commande qui renonçait devant une mise à jour en cours, et dont le retrait n'était plus attendu par personne. La réponse n'a pas changé ; ce sont les règles qui la servent (H106, H107).
+- **La réponse Q1 est servie par une règle de plus, qui demande quelque chose au coffre.** « Avec make publier » : pour qu'aucune page déjà dépassée ne parte, `make publier` et `make traduire` devraient attendre leur tour avant de construire ce qu'elles envoient. C'est une modification hors du dépôt du site : elle est posée comme une question, la 21.
+
+Pour vérifier ce que le rapport dit de la chaîne de publication, l'agent a relu `scripts/publier.sh`, `scripts/traduire.sh` et le `Makefile` du coffre, et lu dans `scripts/osia/schema.yaml` ce qui est exigé d'un identifiant. Ce sont des fichiers d'outillage. Aucune note du coffre n'a été lue, rien n'y a été modifié, et aucune commande de publication ou de traduction n'a été lancée. Les mesures sur les notes ont été refaites sur le dépôt public, à l'enregistrement `aa8cec8`.

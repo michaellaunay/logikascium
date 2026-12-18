@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # État des lieux
@@ -49,6 +49,8 @@ Un constat vieillit. Chaque tableau dit sur quoi il porte : pour le dépôt publ
 | Il ne retrouve une note que par son chemin ou par son nom de fichier exact. Obsidian, lui, ne tient pas compte des majuscules et connaît les autres noms d'une note (`aliases`). **Conséquence mesurée** : des 53 liens des deux dossiers que le lecteur affiche en grisé, 38 passent par un autre nom de la note et 5 ne diffèrent que par une majuscule. Ces 43 liens mènent à des notes publiques ; un autre mène à une image qui existe ; seuls 9 visent une note réellement absente. Le nombre impressionne plus que le mal : 30 des 43 sont le même lien, d'un cours vers lui-même | Fonction `resoudre` de `js/notes-viewer.js` ; mesure du 17 décembre 2026, faite en exécutant le programme du lecteur. Le comptage du 16 donnait 56 et 44 : il prenait pour des liens quatre exemples écrits dans du code |
 | **Il laisse tels quels les liens vers une partie de la même note** (`[[#Titre]]`), crochets compris : il attend un nom de note devant le signe `#`. Il y en a 268, dans 12 cours, où ils tiennent lieu de table des matières | Fonction `transformerLiensObsidian` ; mesure du 17 décembre 2026 |
 | **Deux parties de même titre reçoivent la même adresse dans la page** : chaque ligne de la table des matières mène alors à la première. C'est le cas de 31 cours ; l'un d'eux a 22 parties intitulées « Intention » | Fonction `sommaire` ; mesure du 17 décembre 2026 |
+| **Quatre liens vers une partie d'une autre note n'y atteignent aucun titre**, sur les huit que comptent les deux dossiers : `cours/Pandas.md`, lignes 333 et 334 ; `cours/Projet Encadré.md`, ligne 458 ; `cours/Sécurité avec Python.md`, ligne 50. Le lecteur ouvre la note visée et reste en haut de page. Tous niveaux de titre confondus, et non plus les seuls que montre la table des matières, ce sont 36 cours qui ont des titres répétés | Règle d'ancre du lecteur (fonction `slug`), exécutée sur le commit `aa8cec8` avec marked 12.0.2 ; relevé par la contre-lecture de la reprise, refait le 18 décembre 2026 |
+| Entre plusieurs notes de même nom de fichier, il prend celle du dossier de la note ouverte, sinon la première de sa liste. Pour un ancien lien dont le chemin est faux, il n'y a pas de note ouverte : c'est la première | Fonctions `resoudre` et `routerInterne` de `js/notes-viewer.js`, lues le 18 décembre 2026 |
 | **Il affiche en grisé un lien vers une image**, comme un lien vers une note non publiée. Un cas, dans `cours/Systèmes numériques.md` : l'image existe, dans un autre dossier | Mesure du 17 décembre 2026 |
 | **Il trace un dessin demandé par son adresse sans lire son en-tête** : le garde-fou ne s'applique qu'aux notes. Et, pour la propriété `publication`, il se contente d'un texte où figurent les mots attendus, là où il faudrait une liste | Fonction `afficherNote` ; lecture du programme, le 17 décembre 2026 |
 | Ses adresses ont la forme `notes.html?note=cours/Docker.md` et `notes.html?dossier=cours`. Il accepte aussi `?file=` à la place de `?note=`, et `#partie` pour viser une partie. Quand le chemin demandé n'existe pas, il cherche une note du même nom de fichier ailleurs dans le dépôt public | `js/notes-viewer.js`, lignes 906 à 917 |
@@ -77,6 +79,7 @@ Un constat vieillit. Chaque tableau dit sur quoi il porte : pour le dépôt publ
 | Ses messages d'enregistrement sont remplacés par un texte neutre (le dernier : « Traductions »). Sa présentation dit pourquoi : ceux du coffre nomment des clients et des notes privées, et les publier tels quels était « une fuite silencieuse » | README du dépôt public |
 | Il est entièrement dérivé du coffre privé par `make publier POUSSER=1`. Il est reconstruit et envoyé en force à chaque publication : les numéros de commit ne survivent pas d'une publication à l'autre. L'empreinte d'un fichier, elle, ne dépend que de son contenu | README du dépôt public |
 | Chaque note porte un identifiant (`uid`) qui ne change jamais | Idem |
+| Les 472 fichiers Markdown qui ont un en-tête portent tous un identifiant, et tous de la même forme : 26 chiffres et lettres majuscules. 96 l'écrivent entre guillemets. Seule la présentation du dépôt n'a pas d'en-tête. L'outillage du coffre exige la propriété, sans en fixer la forme | Comptage du 18 décembre 2026 sur le commit `aa8cec8` ; `scripts/osia/schema.yaml`, lu le même jour |
 | Les notes sont sous licence CC BY-SA 4.0, sauf mention contraire dans la note. Dans les deux dossiers, 149 notes n'ont pas de licence à elles ; une en porte une autre, `cours/GNULinux.md` (CC BY 2.0 FR) | README et fichier `LICENSE` du dépôt public ; comptage du 16 décembre 2026 |
 | GitHub sert le texte d'un fichier à toute page qui le demande, et le ressert pendant cinq minutes sans le relire | En-têtes de `raw.githubusercontent.com` (`access-control-allow-origin: *`, `cache-control: max-age=300`) |
 | GitHub interdit aux robots ses adresses de fichier brut et de liste de dossier. Les pages qui montrent une note mise en forme n'y sont pas interdites : un moteur peut donc proposer la note sur GitHub | `https://github.com/robots.txt`, règles `/*/raw/` et `/*/tree/` |
@@ -103,6 +106,9 @@ Un constat vieillit. Chaque tableau dit sur quoi il porte : pour le dépôt publ
 | … dont liens vers une note réellement absente | 9, vers 8 noms | 0 | 9 |
 | Liens vers une partie de la même note, laissés tels quels | 268, dans 12 notes | 0 | 268 |
 | Notes où deux parties portent le même titre | 31 | 0 | 31 |
+| Notes où un titre se répète, tous niveaux confondus | 36 | 0 | 36 |
+| Liens vers une partie d'une autre note | 8 | 0 | 8 |
+| Parmi eux, ceux qui n'atteignent aucun titre de la note visée | 4 | 0 | 4 |
 | Dessins inclus dans une note | 0 | 14 | 14 |
 
 Autres mesures :
@@ -135,6 +141,9 @@ Méthode : un programme de comptage écrit pour l'occasion, vérifié par `grep`
 | `DOSSIER=` accepte aussi le chemin d'une seule note. `LIMITE=1` prend la première note à traduire dans l'ordre des chemins, qui n'est pas forcément celle que l'on croit | `scripts/osia/traduction.py`, lu le 17 décembre 2026 |
 | En simulation, le traducteur automatique ne traduit rien : il annonce ce qu'il ferait. Après un envoi réussi, `make traduire` peut se terminer en erreur, quand une traduction est incomplète | `scripts/publier.sh`, `scripts/traduire.sh`, lus le 17 décembre 2026 |
 | La chaîne de publication envoie dès que `POUSSER` n'est pas vide, `POUSSER=0` compris. Elle envoie le dépôt public en force ; `make traduire`, lui, n'y force pas son envoi | Idem |
+| **Rien, dans la chaîne de publication, ne fait passer deux commandes l'une après l'autre** : ni `make publier` ni `make traduire` ne posent de verrou. Son envoi en force ne dit pas quel état du dépôt public il s'attend à remplacer : lancé depuis un coffre en retard, il écrase ce qu'un autre a publié depuis | `Makefile`, `scripts/publier.sh` (ligne 334), `scripts/traduire.sh`, lus le 18 décembre 2026 |
+| Quand la branche des notes existe sur GitHub mais ne peut pas être lue, la chaîne de publication continue comme pour une première publication, sans les traductions déjà publiées | `scripts/publier.sh`, lignes 248 à 255 ; relevé par la contre-lecture de la reprise, relu le 18 décembre 2026 |
+| Les dix traductions publiques déclarent toutes `langue: en`, la langue de leur dossier | Comptage du 18 décembre 2026 sur le commit `aa8cec8` |
 | La date de modification d'une note est tenue par l'outillage du coffre, qui la définit comme celle de la dernière modification significative | `scripts/osia/normaliser.py`, lu le 17 décembre 2026 |
 
 ## 7. Ce que les moteurs de recherche documentent
@@ -154,6 +163,7 @@ Vérifié le 16 décembre 2026. Ces règles appartiennent à des tiers et change
 | Un dépôt qui contient des liens symboliques doit être publié par un workflow GitHub Actions | Documentation GitHub, « Configuring a publishing source for your GitHub Pages site », relevée le 17 décembre 2026 |
 | Un site publié depuis une branche est toujours mis en ligne par une exécution visible dans l'historique du dépôt. La relancer met en ligne le dernier enregistrement de la branche, et non celui de l'exécution d'origine. Quand la branche porte un fichier `.nojekyll`, l'exécution ne construit rien : elle ne fait que mettre en ligne | Idem |
 | Un envoi ne déclenche la mise en ligne que s'il vient d'un compte qui administre le dépôt et dont l'adresse de courriel est vérifiée. Un enregistrement envoyé par un workflow avec le jeton que GitHub lui prête ne la déclenche pas | Idem |
+| Relancer l'exécution d'un workflow rejoue l'enregistrement et la branche de l'événement qui l'avait déclenchée, et non le dernier enregistrement. C'est possible pendant trente jours. Cela ne vaut pas pour un site publié depuis une branche, ce qui est le cas ici | Documentation GitHub, « Re-running workflows and jobs », relevée le 18 décembre 2026 |
 
 ## 8. Le poste de l'auteur
 

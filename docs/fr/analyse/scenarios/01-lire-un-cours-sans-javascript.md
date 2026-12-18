@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 crud:
   Sommaire:
@@ -66,6 +66,6 @@ sequenceDiagram
     G-->>I: La note « Docker » du jour
 ```
 
-Ce scénario est le cœur du besoin : tout ce qu'Inès fait ici est impossible aujourd'hui. Sans JavaScript, la page ne peut rien vérifier ; le bandeau de copie ne dit donc que ce qui est sûr, la date de copie, et renvoie à l'original. Aucune étape ne dépend de GitHub avant la neuvième, ni d'aucun autre site : les copies froides, leur présentation et le sommaire viennent du site (hypothèse H77). La date du bandeau est celle du jour où cette copie a été écrite, pas celle de la dernière mise à jour du site (hypothèse H17). Dans la table des matières, chaque ligne mène à sa partie, même quand deux parties portent le même titre (hypothèse H99).
+Ce scénario est le cœur du besoin : tout ce qu'Inès fait ici est impossible aujourd'hui. Sans JavaScript, la page ne peut rien vérifier ; le bandeau de copie ne dit donc que ce qui est sûr, la date de copie, et renvoie à l'original. Aucune étape ne dépend de GitHub avant la neuvième, ni d'aucun autre site : les copies froides, leur présentation et le sommaire viennent du site (hypothèse H77). La date du bandeau est celle du jour où cette copie a été écrite, pas celle de la dernière mise à jour du site (hypothèse H17). Dans la table des matières, chaque ligne mène à sa partie, même quand deux parties portent le même titre (hypothèse H99). Un lien qui vise une partie d'une autre note mène à cette partie ; quand la note existe sans cette partie, il mène à la note, et l'auteur en est averti (hypothèse H108).
 
 Cas d'utilisation : « Lire une note sans JavaScript ». Retour à l'analyse : [analyse.md](../analyse.md).

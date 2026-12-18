@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # Remarque générale
@@ -206,12 +206,12 @@ Tous les scénarios suivent la même forme. Le scénario 2 a servi de modèle au
 
 ### 15. **Changer la présentation des copies**
 - **Acteur** : Auteur
-- **Scénario** : Michaël modifie le modèle de page et refait toutes les copies, sans publier. Relancée aussitôt, la commande ne change plus rien.
+- **Scénario** : Michaël modifie le modèle de page et refait toutes les copies, sans publier. Quand il demande l'envoi, la commande refait tout une seconde fois : rien ne change, et c'est à cette condition qu'elle envoie.
 - **Fiche** : [scénario 15](scenarios/15-changer-la-presentation.md)
 
 ### 19. **Mettre les copies froides en service**
 - **Acteur** : Auteur
-- **Scénario** : Le premier jour : régler le périmètre, créer toutes les copies, le registre, le plan du site, les consignes aux robots et la page introuvable, corriger la page d'accueil, imposer HTTPS, soumettre le site aux moteurs de recherche. Ce scénario a été ajouté après coup : c'est la matrice CRUD qui l'a réclamé.
+- **Scénario** : Le premier jour : régler le périmètre, créer toutes les copies, le registre, le plan du site, les consignes aux robots et la page introuvable, corriger la page d'accueil, relire, faire envoyer le tout par la commande, qui le refait d'abord, imposer HTTPS, soumettre le site aux moteurs de recherche. Ce scénario a été ajouté après coup : c'est la matrice CRUD qui l'a réclamé.
 - **Fiche** : [scénario 19](scenarios/19-mettre-en-service.md)
 
 ## Cas d'utilisation 6 : Retirer ou renommer une note
@@ -282,7 +282,7 @@ Aucun de ces points n'était dans le brief ni dans les réponses aux six questio
 | **Un dessin peut être une note.** Seize des dix-sept dessins portent un en-tête, et la page d'accueil pointe sur l'un d'eux | Scénario 2 | Un dessin qui porte un en-tête a sa copie (H02) |
 | **Sans JavaScript, un lien vers une note hors périmètre serait une impasse** | Scénario 1 | Il mène à GitHub (H31) |
 | **Le bandeau doit donner le jour et l'heure de la vérification.** Sans eux, « vérifié » ne veut rien dire sur une page restée ouverte | Scénario 5 | Jour et heure du poste du visiteur (H53) |
-| **Il faut deux commandes de plus** : une pour reprendre après un échec, une pour qui travaille sur le site sans publier | Scénarios 13 et 15 | `make copies POUSSER=1` dans le coffre, `make copies` dans le dépôt du site (H23, H25) |
+| **Il faut deux commandes de plus** : une pour reprendre après un échec, une pour qui travaille sur le site sans publier | Scénarios 13 et 15 | `make copies POUSSER=1` dans le coffre, `make copies` dans le dépôt du site (H23, H25). La seconde y prend aussi `POUSSER=1`, depuis que l'auteur n'envoie plus lui-même ce qu'il a préparé (H106) |
 | **Le lecteur d'aujourd'hui grise à tort 44 liens** sur 53, dont 30 sont le même : il ne retrouve une note ni par ses autres noms, ni sans tenir compte des majuscules, et il prend un lien vers une image pour un lien vers une note. Une copie figerait ces faux liens morts et les donnerait tels quels aux moteurs de recherche | Scénario 2, en cherchant un exemple de lien mort | Retrouver une note comme Obsidian le fait (H47) ; mener à l'image (H100) |
 | **Le premier jour est un scénario.** Personne ne créait le registre des copies, le plan du site, les consignes aux robots ni la page introuvable | Matrice CRUD | Scénario 19 |
 | **Le compte rendu est un écran**, le seul de l'auteur. Les scénarios le citaient sous des formes différentes | Croquis 05 | Un ordre fixe, ce qui demande d'agir en tête (H70) |
@@ -317,9 +317,22 @@ Un quatrième relecteur, d'un autre modèle, a lu la spécification une fois enr
 | **Le plan du site aurait daté toutes les pages du même jour** à chaque changement de présentation | Scénario 4 | Il donne le jour où la note a changé (H105) |
 | **Trois mesures étaient fausses** : 53 liens grisés et non 56, 972 diagrammes et non 983, dans 94 notes et non 96 | [État des lieux](../etat-des-lieux.md) | Mesures refaites avec le programme du lecteur, et non en comptant des lignes |
 
+Le même relecteur a ensuite relu la reprise. Les deux premières lignes sont dans ce qu'elle venait d'écrire :
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **Ce que l'auteur a relu n'est plus forcément ce que le dépôt public donne.** Entre la préparation des copies et leur envoi, une note peut être retirée sans que rien ne bouge sous ses yeux : le premier jour, la chaîne de publication n'est pas encore reliée au site | Scénarios 15 et 19 | L'auteur n'envoie plus lui-même : la commande refait les copies, et n'envoie que si rien n'a changé (H106) |
+| **Une commande qui renonce perd sa demande.** Une seconde publication retirait une note, trouvait la mise à jour occupée et s'arrêtait ; la première envoyait ses pages, et plus personne ne devait rien au retrait | Scénario 13, [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | Un tour de publication : la commande attend le sien, et le dit (H107) |
+| **« Supprimée » ne se comptait pas partout de la même façon.** Le garde-fou sur le volume comptait les originaux absents, pas les copies qu'une note retirée emporte avec elle | Scénario 21, [D05](../decisions/D05-ne-reecrire-que-ce-qui-change.md) | Le compte porte sur le plan complet, une fois tout fabriqué à blanc (H72) |
+| **Un registre servi ne prouve pas qu'une page a disparu** | Scénario 16 | Deux constats distincts : le registre est le bon ; les adresses retirées ne répondent plus (H96) |
+| **Une copie anglaise survivait, dans le navigateur, à la note française dont elle vient** | Scénario 8 | La page vérifie aussi la note française (H110) |
+| **Une note publique peut rester sans copie**, quand elle ne se met pas en forme et que sa copie d'avant ne peut pas être gardée. Rien ne disait où menaient alors les liens vers elle | Scénario 14, essai T26 | Jusqu'à la mise à jour suivante, elle est traitée comme une note hors périmètre (H109) |
+| **Quatre liens réels visent une partie qui n'existe pas** dans la note visée | [État des lieux](../etat-des-lieux.md) | Le lien mène à la note, et le compte rendu le nomme (H108) |
+| **Le vérificateur acceptait encore quatre spécifications fausses** : un essai sans scénario, un essai vidé de son texte, un index qui se trompe de fiche, une ligne écrite deux fois avec d'autres espaces | [Contrôles](controles.md) | Les tableaux se lisent cellule par cellule, les numéros se comparent dans les deux sens ; dix-huit spécifications faussées sont rejouées |
+
 # Contrôles
 
-Ces fichiers contrôlent les scénarios. Deux sont fabriqués par un programme et ne s'éditent pas à la main.
+Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle. Deux fichiers sont fabriqués par un programme et ne s'éditent pas à la main.
 
 | Contrôle | Fichier | Fabriqué par |
 | --- | --- | --- |
@@ -328,5 +341,7 @@ Ces fichiers contrôlent les scénarios. Deux sont fabriqués par un programme e
 | Chaque objet est-il créé, lu, modifié et supprimé quelque part ? | [crud.md](crud.md) | `make crud` |
 | Chaque scénario a-t-il un écran ? Un texte déborde-t-il d'un croquis ? | [croquis/](croquis/README.md) | un agent, à relire ; `make croquis` pour les débordements |
 | Les liens, les numéros et les en-têtes sont-ils cohérents ? | Tous | `make verifier` |
+| Le vérificateur refuse-t-il une spécification faussée ? | Une copie provisoire, faussée dix-huit fois | `make eprouver` |
+| Les nombres que cite la décision D04 sont-ils ceux que donne le modèle ? | [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | `make ordres` |
 
 Ce que ces contrôles ont montré, et ce qui en a été fait, est consigné dans [controles.md](controles.md).

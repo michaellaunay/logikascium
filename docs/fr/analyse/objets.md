@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # Objets
@@ -58,7 +58,7 @@ Une note en cite ou en inclut d'autres ; elle montre des dessins, des images et 
 | Son titre, son résumé, sa langue, son auteur, ses dates, son type, son statut ; sa licence si elle en a une | Titre et description de la copie, fiche de la note, déclaration | 01, 12 |
 | Son texte | La copie | 01, 12 |
 | Son empreinte | Savoir si elle a changé | 05, 06, 11, 12 |
-| Des titres de parties identifiables | Garder la place du visiteur lors d'un remplacement | 06 |
+| Des titres de parties identifiables, et leur rang quand un titre se répète (hypothèse H99) | Garder la place du visiteur lors d'un remplacement | 06 |
 
 ### Traduction
 
@@ -73,7 +73,7 @@ Sa note source.
 | L'identifiant de sa note source | Relier les deux langues ; écarter une traduction qui ne désigne pas la note de son chemin (hypothèse H102) | 18 |
 | L'empreinte de sa note source au moment où elle a été produite | Savoir si elle est en retard | 11 |
 | Ses deux propriétés de publication, dans un en-tête qui se lit | Appliquer le garde-fou de publication | 22 |
-| Sa langue, son titre et son résumé traduits | Sommaire anglais, titre de la copie | 09, 18 |
+| Sa langue, qui doit être celle de son dossier (hypothèse H102), son titre et son résumé traduits | Sommaire anglais, titre de la copie ; écarter une traduction rangée dans le dossier d'une autre langue | 09, 18 |
 | Le fait qu'elle n'est pas relue | L'avis de traduction | 09 |
 
 ### Copie froide
@@ -93,10 +93,10 @@ Son original ; pour une copie anglaise, sa traduction ; la copie de son autre la
 | Son bandeau de copie, avec un texte par cas : copie ; identique ; remplacée ; non vérifiée ; plus publiée à cette adresse | Dire ce qu'elle est, sans jamais prétendre | 01, 05, 06, 07, 08 |
 | La marque qui écarte des extraits le bandeau, la mention d'un diagramme et le pied de page | Réponse Q4 | 04 |
 | La déclaration : auteur, date de modification de la note, licence, original, date de copie | Situer la page par rapport à son original | 04 |
-| Les empreintes qu'elle a retenues : sa note, ce qu'elle inclut, ses dessins ; la liste des notes que visent ses liens | La vérification | 05, 06 |
+| Les empreintes qu'elle a retenues : sa note, ce qu'elle inclut, directement ou à travers une autre inclusion, ses dessins ; la liste des notes que visent ses liens | La vérification | 05, 06 |
 | Le chemin et l'identifiant de sa note dans le dépôt public | Constater un retrait ; reconnaître un déplacement | 08, 21 |
 | L'adresse de son autre langue, si elle existe | Lien « English » ou « Français » ; déclaration réciproque | 09, 10, 18 |
-| Pour une copie anglaise : l'avis de traduction ; si la traduction est en retard ; l'empreinte que le dépôt public donnait ce jour-là de la note française | Réponse Q6 ; savoir quand refaire le calcul du retard, sans attendre la mise à jour des copies (hypothèse H83) | 09, 11 |
+| Pour une copie anglaise : l'avis de traduction ; si la traduction est en retard ; le chemin et l'identifiant de la note française, et l'empreinte que le dépôt public en donnait ce jour-là | Réponse Q6 ; savoir quand refaire le calcul du retard, sans attendre la mise à jour des copies (hypothèse H83) ; masquer la copie anglaise d'une note dont la note française n'est plus publique (hypothèse H110) | 09, 11 |
 | Son poids | Signaler celles qui dépassent ce qu'un robot lit | 04, 12, 19 |
 
 ### Sommaire
@@ -110,7 +110,7 @@ Les copies qu'il liste ; les sommaires de ses sous-dossiers et celui de l'autre 
 | --- | --- | --- |
 | Son dossier, son niveau et sa langue | Un sommaire par dossier, à chaque niveau, et par langue | 01, 09 |
 | Le jour où il a été établi | Dire de quand il date | 01, 08 |
-| Pour chaque note : titre, résumé, adresse de la copie, chemin de la note | Lister ; enlever la ligne d'une note retirée | 01, 08 |
+| Pour chaque note : titre, résumé, adresse de la copie, chemin et empreinte de la note | Lister ; enlever la ligne d'une note retirée ; relire l'en-tête d'une note qui a changé, et enlever sa ligne si elle n'est plus publique (hypothèse H98) | 01, 08 |
 | En anglais : le nombre de notes traduites et le nombre de notes du dossier | « 1 of 91 » | 09, 22 |
 | Le lien vers le sommaire de l'autre langue | Passer du sommaire anglais au sommaire français | 10 |
 
@@ -125,7 +125,9 @@ Il doit pouvoir être lu par une page du site.
 | --- | --- | --- |
 | Pour chaque copie : l'identifiant de sa note, sa langue, le chemin de la note et ceux qu'elle a portés, son adresse | Reconnaître une note renommée ou déplacée, une copie orpheline ; conduire un ancien lien à la copie sans interroger GitHub (hypothèse H103) | 03, 16, 17, 21 |
 | Pour chaque copie : ses anciennes adresses | Poser et entretenir les pages relais | 17 |
-| Pour chaque copie : sa date de copie, et de quoi savoir sans la refaire si elle a changé | Ne pas réécrire une copie identique | 12, 15 |
+| Pour chaque copie : sa date de copie, et de quoi savoir sans la refaire si elle a changé | Ne pas réécrire une copie identique ; dire, avant un envoi, que chaque fichier est bien celui que le dépôt public donne ce jour-là (hypothèse H106) | 12, 15 |
+| Pour chaque copie : ce dont elle a été faite, par identifiant ou, pour un fichier sans en-tête, par chemin : sa note, ce qu'elle inclut directement ou non, la note française d'une traduction | Ne pas garder, le jour où elle ne peut pas être refaite, une copie dont une source n'est plus le même fichier public (hypothèse H94) | — |
+| Pour une note publique du périmètre restée sans copie : son identifiant, ses chemins, ses anciennes adresses | Remettre ses pages relais le jour où sa copie revient (hypothèse H109) | — |
 | Pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identifiant, ses autres noms | Résoudre les liens d'une note à jour comme le générateur les a résolus (hypothèse H80) | — |
 | Ce qui existe en anglais : copies et sommaires | Les liens de la page d'accueil et de la page introuvable | 18 |
 | Rien sur une note retirée | Son adresse en dirait le titre | 16 |
@@ -152,7 +154,7 @@ La copie, ou le sommaire, qui a changé d'adresse.
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
 | Chaque adresse proposée aux robots : page d'accueil, sommaires, copies de notes ; pas les copies de dessins | Ce que le site demande de visiter | 04, 20 |
-| Pour chaque copie, le jour du dernier changement de sa note (hypothèse H105) | Dire au robot ce qu'il n'a pas à relire | 04 |
+| Pour chaque copie, le jour du dernier changement de sa note et de ce qu'elle inclut, quand ce jour se vérifie ; sinon rien (hypothèse H105) | Dire au robot ce qu'il n'a pas à relire | 04 |
 | Pour chaque copie, l'adresse de son autre langue | Relier les deux langues | 18 |
 
 ### Consignes aux robots
@@ -184,15 +186,18 @@ Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| En tête, ce qui demande à l'auteur d'agir : note non publique trouvée dans le dépôt public (son chemin, la propriété fautive) ; arrêt avant une suppression massive (le nombre, le total, la commande qui confirme) ; note écartée ; envoi refusé | Que l'auteur ne puisse pas ne pas le voir | 13, 14, 21, 22 |
+| En tête, ce qui demande à l'auteur d'agir : note non publique trouvée dans le dépôt public (son chemin, la propriété fautive) ; retrait qui attend ; arrêt avant une suppression massive (le nombre, le total, la commande qui confirme, et le rang de l'annonce quand elle en remplace une autre) ; copies changées depuis leur préparation, quand l'auteur demandait leur envoi ; attente dépassée ; note écartée ; envoi refusé | Que l'auteur ne puisse pas ne pas le voir | 13, 14, 21, 22 |
 | Le nombre de copies créées, refaites, supprimées, inchangées | Ce que la mise à jour a fait | 12, 13, 15, 16, 17, 18, 19, 21, 22 |
 | Les pages nouvelles, par le chemin de leur note | Dernière occasion de voir une note mise en ligne par erreur | 12, 19 |
 | La raison d'une réfection générale | Que la nouvelle date de toutes les copies ne soit pas une surprise | 15 |
 | Par langue, le nombre de notes traduites et le nombre de notes ; le nombre de traductions en retard | Suivre l'avancement de l'anglais ; la fiche 11 a montré que personne ne disait le retard à l'auteur | 16, 18, 22 |
 | Les copies qui ont changé d'adresse | Savoir où des pages relais ont été posées | 17, 21 |
 | Les copies qui dépassent ce qu'un robot lit, avec leur poids | Décider d'alléger une note | 12, 19 |
-| Les notes qui n'ont pas pu être mises en forme | Les corriger | 13 |
-| L'état de l'envoi : fait, échec et sa cause, ou « rien n'a été envoyé » | Savoir si le site a suivi | 12, 13, 15 |
+| Les notes qui n'ont pas pu être mises en forme, et ce qu'est devenue leur copie : gardée, supprimée, absente | Les corriger ; savoir qu'une note publique est restée sans copie (hypothèse H109) | 13 |
+| Les liens qui visent une partie qui n'existe pas dans la note visée | Que l'auteur les corrige dans ses notes (hypothèse H108) | — |
+| Les copies remises en état | Savoir qu'un fichier avait été retouché à la main, ou abîmé | — |
+| Le temps passé à attendre son tour de publication | Que l'auteur ne croie pas la commande bloquée (hypothèse H107) | — |
+| L'état de l'envoi : fait, échec et sa cause, ou « rien n'a été envoyé » ; quand c'est l'auteur qui l'a demandé, ce qui part, compté depuis le dernier enregistrement | Savoir si le site a suivi | 12, 13, 15, 19 |
 | Après un échec : que le site n'a pas changé, et la commande de reprise | Reprendre sans chercher | 13 |
 
 ### Image
@@ -202,7 +207,7 @@ Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| Son adresse sur le site ; les copies qui la montrent | La servir sans GitHub ; savoir quand la supprimer | 12, 16 |
+| Son adresse sur le site ; les copies qui la montrent, ou qui y renvoient par un lien | La servir sans GitHub ; savoir quand la supprimer | 12, 16 |
 
 ### Dessin
 

@@ -6,14 +6,14 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # Contrôles : ce que les tableaux ont montré, et ce qui en a été fait
 
 Les fichiers [suivi.md](suivi.md) et [crud.md](crud.md) sont fabriqués par un programme : ils ne s'éditent pas, et ils ne gardent pas la trace de leurs versions passées. Ce fichier-ci est écrit à la main. Il consigne ce que chaque passage a montré et ce qui en a été fait ; quand rien n'a été fait, il le dit.
 
-Tout ce qui suit s'est passé le 16 décembre 2026, dans l'ordre, sauf les passages qui portent la date du 17 : ils suivent la contre-lecture d'un autre modèle. **Rien de ce qui suit n'a été relu par le porteur du projet** : la section 6 dit ce qu'il lui reste à faire.
+Tout ce qui suit s'est passé le 16 décembre 2026, dans l'ordre, sauf les passages qui portent la date du 17 ou du 18 : ils suivent les deux contre-lectures d'un autre modèle. **Rien de ce qui suit n'a été relu par le porteur du projet** : la section 6 dit ce qu'il lui reste à faire.
 
 La première version de ce fichier affirmait « une action pour chaque anomalie ». C'était faux, et la [contre-lecture](../contre-lecture/README.md) l'a montré : la section 1 dit où.
 
@@ -21,11 +21,12 @@ La première version de ce fichier affirmait « une action pour chaque anomalie 
 
 | Contrôle | Dernier résultat |
 | --- | --- |
-| `make suivi` | 66 termes, 22 scénarios. Aucun terme inemployé. Aucun mot fréquent absent du glossaire |
-| `make crud` | 18 objets, 22 scénarios. Aucune alerte, aucune erreur. À relire : 27 citations par un mot voisin, 49 mentions sans lettre |
-| `make croquis` | 6 croquis, 277 textes, dont 67 hors de tout cadre. Aucun débordement |
-| `make verifier` | 91 fichiers, 105 hypothèses, 12 décisions, 22 scénarios, 54 essais. Aucune faute |
-| `make eprouver` | La spécification intacte passe ; dix spécifications faussées exprès sont refusées, chacune pour la faute qu'on y a mise |
+| `make suivi` | 67 termes, 22 scénarios. Aucun terme inemployé. Aucun mot fréquent absent du glossaire |
+| `make crud` | 18 objets, 22 scénarios. Aucune alerte, aucune erreur. À relire : 29 citations par un mot voisin, 49 mentions sans lettre |
+| `make croquis` | 6 croquis, 310 textes, dont 71 hors de tout cadre. Aucun débordement |
+| `make verifier` | 92 fichiers, 110 hypothèses, 12 décisions, 22 scénarios, 56 essais. Aucune faute |
+| `make eprouver` | La spécification intacte passe ; dix-huit spécifications faussées exprès sont refusées, chacune pour la faute qu'on y a mise |
+| `make ordres` | Les douze nombres du tableau de la [décision D04](../decisions/D04-mise-a-jour-a-la-publication.md) sont ceux que donne le modèle |
 
 ## 1. Tableau de suivi glossaire × scénarios
 
@@ -75,11 +76,22 @@ Seize scénarios ont été repris (1 à 4, 7, 8, 11 à 14, 16, 18 à 22) : onze 
 | Le contre-lecteur a recompté trois termes de son côté, hors gabarit et hors code : Diagramme (8, scénarios 2 et 7), Identifiant (9, scénarios 8, 17, 18 et 21), Empreinte (5, scénarios 5, 6, 11 et 18) | **Rien à corriger** : ses trois totaux étaient ceux du programme. Depuis, la reprise des scénarios 8 et 18 a porté Identifiant à 11 | Un second agent ne remplace pas plus que le premier le recomptage que la méthode confie au porteur du projet |
 | « Empreinte » désignait trois calculs qui ne se comparent pas | **Compléter la définition** : celle que GitHub donne d'un fichier, celle que le traducteur automatique calcule sur une note source, celle que le générateur calcule sur une copie sans sa date | Relevé par la contre-lecture ; la [décision D08](../decisions/D08-anglais.md) reposait sur la confusion des deux premières |
 
+### Cinquième passage, le 18 décembre 2026, après la contre-lecture de la reprise : 67 termes, 22 scénarios
+
+Huit scénarios ont été repris : quatre dans leurs étapes ou leurs lettres (6, 15, 16, 19), quatre dans leur seul commentaire, pour citer l'hypothèse nouvelle qui pèse sur eux (1, 8, 13, 14). Un terme est entré au glossaire, « Tour de publication » ; deux définitions ont été complétées (Mise à jour des copies, Envoi).
+
+| Anomalie | Action | Résultat |
+| --- | --- | --- |
+| Le terme nouveau devait s'appeler « Tour ». Le programme aurait compté pour lui « à leur tour », au scénario 4 | **Le nommer « Tour de publication »** | Une occurrence, au scénario 13 |
+| « Tour de publication » n'est employé que dans un scénario, et dans son commentaire | **Ne rien faire, et le dire.** Aucune étape ne joue deux commandes qui se croisent : c'est un essai qui le joue (T27), et l'exemple K du croquis 05 qui le montre. Si le porteur du projet veut le lire dans un scénario, ce sera un vingt-troisième | Le tableau le range parmi les termes d'un seul scénario |
+| « abord », « mènent », « relue », « renommée », « seconde », « serait » : présents dans quatre scénarios depuis la reprise | **Ne rien faire** : six mots ordinaires, sans règle propre, rangés dans `mots-courants.txt` | 130 mots courants. Liste des mots manquants : vide |
+| « Retrait » passe de cinq à huit scénarios : les 14, 15 et 19 s'ajoutent | **Rien à corriger** : les trois occurrences ont été lues une à une (`--detail`), et toutes parlent d'une note retirée | C'est la reprise qui les y a mises : le retrait est ce que les deux envois oubliaient |
+
 ### Ce qui reste, et pourquoi on n'y touche pas
 
 | Constat | Décision |
 | --- | --- |
-| **Remplacement**, **Traduction en retard**, **Modèle de page** et **HTTPS** ne sont employés que dans un scénario chacun (6, 11, 15, 19) | Ne rien faire. Les trois premiers sont le sujet même de leur scénario ; HTTPS n'est imposé qu'une fois, à la mise en service |
+| **Remplacement**, **Traduction en retard**, **Modèle de page**, **HTTPS** et **Tour de publication** ne sont employés que dans un scénario chacun (6, 11, 15, 19, 13) | Ne rien faire. Les trois premiers sont le sujet même de leur scénario ; HTTPS n'est imposé qu'une fois, à la mise en service ; pour le dernier, voir le cinquième passage |
 | **Copie froide** et **Note** sont employés dans les 22 scénarios ; **Cours**, **Adresse**, **Site**, **Mise à jour des copies**, **Visiteur**, **GitHub** et **Hébergeur** dans plus des trois quarts | Ne rien faire. Un terme partout peut être un terme trop vague ; ici c'est le sujet du projet, ou un acteur qui sert chaque page |
 | **Original** : 30 occurrences, dont 4 sont le mot anglais de l'avis de traduction (« French original », scénarios 9 et 11), qui désigne la note source | Ne rien faire, et le dire. Le texte de l'avis est celui de la réponse Q6. Le glossaire range l'exception parmi les mots à deux sens ; le bandeau anglais évite le mot pour que les deux sens ne se côtoient pas |
 
@@ -97,7 +109,7 @@ Le programme ne se trompe pas dans ses comptes ; il ne sait pas quel sens porte 
 
 ## 2. Fiches QQOQCP
 
-Vingt-deux fiches, une par scénario. Au 17 décembre 2026 : vingt-quatre « non dit » dans les tableaux, soixante-cinq points repris. Ce qu'elles ont fait changer est résumé dans [qqoqcp/README.md](qqoqcp/README.md) : 22 hypothèses nouvelles (H47 à H68), le texte d'un bandeau, une ligne du compte rendu. Cinq fiches ont été reprises après la contre-lecture, et trois ajoutées ; douze l'ont été après celle d'un autre modèle, avec six points de plus.
+Vingt-deux fiches, une par scénario. Au 17 décembre 2026 : vingt-quatre « non dit » dans les tableaux, soixante-cinq points repris ; au 18, après la contre-lecture de la reprise : vingt-quatre toujours, et soixante-quinze points repris : dix fiches ont été reprises, avec dix points de plus. Ce qu'elles ont fait changer est résumé dans [qqoqcp/README.md](qqoqcp/README.md) : 22 hypothèses nouvelles (H47 à H68), le texte d'un bandeau, une ligne du compte rendu. Cinq fiches ont été reprises après la contre-lecture, et trois ajoutées ; douze l'ont été après celle d'un autre modèle, avec six points de plus.
 
 Ce fichier annonçait vingt-cinq « non dit » et cinquante-huit points repris : la somme d'un index tenu à la main, dont deux nombres étaient faux dès le premier enregistrement (fiches 11 et 22). Après la reprise, quatre fiches ne s'accordaient plus avec lui (11, 13, 14, 22). L'index est corrigé, et `make verifier` le recompte maintenant dans les fiches.
 
@@ -139,6 +151,17 @@ Aucune alerte, aucune erreur ; 27 citations par un mot voisin et 49 mentions san
 | Ce fichier renvoyait à l'essai T11 pour la règle des images. T11 essaie une note qui ne se met pas en forme | **Corriger le renvoi** : la règle des images est essayée par R01 | Voir la ligne « Image » ci-dessous |
 | Quatre données ajoutées aux fiches d'objets : les chemins qu'une note a portés (registre des copies, H103), l'identifiant de la note source (traduction, H102), le jour du dernier changement de la note (plan du site, H105), ce que la copie anglaise retient du calcul du retard (H83) | **Relancer la matrice** | 31 données demandées par un seul scénario, 2 par aucun : les mêmes nombres, pas tout à fait les mêmes lignes |
 
+### Cinquième passage, le 18 décembre 2026, après la contre-lecture de la reprise : 18 objets, 22 scénarios
+
+Premier résultat : quatre alertes. Après correction : aucune alerte, aucune erreur ; 29 citations par un mot voisin, 49 mentions sans lettre.
+
+| Anomalie | Action | Résultat |
+| --- | --- | --- |
+| Scénario 15, étape 8 : citée pour **Modèle de page** (R) et pour **Registre des copies** (R), sans les nommer. Scénario 19, étape 8 : citée pour **Dessin** (R) et pour **Registre des copies** (R), sans les nommer | **Retirer deux lettres, réécrire deux étapes.** La passe qui précède l'envoi ne relit ni le modèle de page ni les dessins pour eux-mêmes : ces deux lettres étaient de trop. Elle compare bien chaque fichier à ce que le registre en dit : les deux étapes l'écrivent maintenant | Aucune alerte. Registre des copies : lu et modifié au scénario 15 |
+| Deux citations par un mot voisin de plus : scénarios 15 et 19, étape 8, où « dépôt public » vaut pour **Note publique** | **Ne rien faire** : c'est bien le dépôt public que la commande relit à cette étape | 29 citations, à relire par un humain comme les 27 d'avant |
+| Onze lignes des fiches d'objets reprises, cinq ajoutées : le rang d'un titre répété (note publique, H99), la langue d'une traduction (H102), la note française d'une copie anglaise (H110), l'empreinte de chaque note d'un sommaire (H98), et ce que le compte rendu dit de plus | **Relancer la matrice** | 31 données demandées par un seul scénario ; 7 par aucun, au lieu de 2 |
+| Cinq données de plus qu'aucun scénario ne demande. Dans le registre des copies : ce dont une copie a été faite (H94), la note publique restée sans copie (H109). Dans le compte rendu : les liens vers une partie qui n'existe pas (H108), les copies remises en état, le temps passé à attendre son tour (H107) | **Ne rien faire, et le dire.** Chacune vient de la contre-lecture de la reprise, et c'est un essai qui la joue (T26, T3, T2, T27), pas une étape. **C'est une faiblesse** : cinq règles que les scénarios ne racontent pas | Voir « Les listes à relire », plus bas |
+
 ### Ce qui reste, et pourquoi on n'y touche pas
 
 | Constat | Décision |
@@ -158,19 +181,19 @@ Ces listes ne sont pas des fautes. Elles disent où la matrice est faible.
 
 | Liste | Ce qu'elle montre | Ce qui en a été fait |
 | --- | --- | --- |
-| 27 citations par un mot voisin | Vingt-deux concernent **Note publique**, que les étapes appellent « la note » ou « le cours » ; cinq, **Copie froide**, appelée « la page » ou « la copie » | Rien : écrire « note publique » à chaque étape alourdirait les scénarios. **À relire par un humain** : c'est là qu'une lettre fausse passerait |
+| 29 citations par un mot voisin | Vingt-quatre concernent **Note publique**, que les étapes appellent « la note », « le cours » ou « le dépôt public » ; cinq, **Copie froide**, appelée « la page » ou « la copie » | Rien : écrire « note publique » à chaque étape alourdirait les scénarios. **À relire par un humain** : c'est là qu'une lettre fausse passerait |
 | 49 mentions sans lettre | Des étapes qui nomment un objet sans le créer, le lire, le modifier ni le supprimer : une explication, un constat, un rappel | L'agent les a relues une fois. **À relire par un humain** |
 | 31 données demandées par un seul scénario | Chacune est la règle propre à son scénario : l'empreinte de la note source pour la traduction en retard, les anciennes adresses pour le renommage | Rien. Une donnée qu'un seul scénario demande disparaît avec lui : la liste dit quoi retirer si un scénario est abandonné |
-| 2 données qu'aucun scénario ne demande | Dans le registre des copies, la liste de toutes les notes publiques, même hors périmètre : elle sert à résoudre les liens d'une note à jour comme le générateur (hypothèse H80). Pour un dessin, les copies qui le montrent : pour savoir quand supprimer son fichier | Rien. Les deux viennent d'une hypothèse ou d'une décision, pas d'une étape : si H80 est rejetée, la première tombe |
+| 7 données qu'aucun scénario ne demande | Dans le registre des copies, la liste de toutes les notes publiques, même hors périmètre : elle sert à résoudre les liens d'une note à jour comme le générateur (hypothèse H80). Pour un dessin, les copies qui le montrent : pour savoir quand supprimer son fichier. Et les cinq du cinquième passage | Rien. Toutes viennent d'une hypothèse ou d'une décision, pas d'une étape : si H80 est rejetée, la première tombe. **À relire par un humain** : sept règles sans scénario, c'est peut-être un scénario qui manque, celui de deux commandes qui se croisent |
 | 5 objets à une seule donnée | Image, Diagramme, Lien mort, Périmètre, Langue d'affichage | Rien. Ce sont des objets que le logiciel montre ou lit, sans rien en retenir |
 
 ## 4. Croquis
 
-`make croquis` retrace les six croquis avec le traceur du site et compare chaque texte au cadre qui le contient. Dernier passage, le 17 décembre 2026 : 277 textes, aucun débordement. Soixante-sept textes sont posés hors de tout cadre (titres, légendes, numéros de zones) : le programme ne les compare qu'au cadre d'ensemble.
+`make croquis` retrace les six croquis avec le traceur du site et compare chaque texte au cadre qui le contient. Dernier passage, le 18 décembre 2026 : 310 textes, aucun débordement. Soixante et onze textes sont posés hors de tout cadre (titres, légendes, numéros de zones) : le programme ne les compare qu'au cadre d'ensemble.
 
 Le calcul est une estimation, pour une police à chasse fixe. Les six images ont aussi été regardées par l'agent après chaque retouche. Ce que le programme ne voit pas : deux textes qui se chevauchent, un texte lisible mais mal placé, un croquis qui ne dit pas ce que dit sa description.
 
-Les six croquis ont été refaits après la contre-lecture, pour reprendre mot pour mot les textes des scénarios : voir [croquis/README.md](croquis/README.md). Après celle d'un autre modèle, seul le croquis 05 a été redessiné : il a gagné deux exemples et six lignes (23 textes). Son image a été regardée par l'agent.
+Les six croquis ont été refaits après la contre-lecture, pour reprendre mot pour mot les textes des scénarios : voir [croquis/README.md](croquis/README.md). Après celle d'un autre modèle, seul le croquis 05 a été redessiné : il a gagné deux exemples et six lignes (23 textes). Après sa contre-lecture de la reprise, lui seul encore : deux exemples de plus, J et K, et cinq lignes dans les exemples F et H (33 textes). Le dessin a d'abord été refait à l'identique par le programme qui allait le modifier, pour s'assurer qu'il ne changeait rien d'autre. Son image a été regardée par l'agent les deux fois.
 
 ## 5. Vérificateur
 
@@ -183,13 +206,16 @@ Les six croquis ont été refaits après la contre-lecture, pour reprendre mot p
 | Après la reprise de la recette | 93 hypothèses, 47 essais : aucune faute | Un sixième contrôle a été ajouté : chaque essai est dans un lot de [lots.md](../lots.md), et un seul. Il a été essayé sur une copie faussée exprès : un essai dans deux lots, un essai dans aucun, un essai inconnu sont tous trois signalés |
 | Le 17 décembre 2026, après la contre-lecture d'un autre modèle | 91 fichiers, 105 hypothèses, 54 essais : aucune faute | Le contre-lecteur avait faussé la recette de trois façons, et le programme les avait acceptées toutes les trois : la ligne d'un essai écrite deux fois, l'essai R02 rattaché au scénario 1, une recette sans aucun essai. Cause commune : les numéros étaient rangés dans un ensemble, et trois contrôles ne se faisaient que si cet ensemble n'était pas vide. **Trois contrôles ajoutés**, et les anciens ne dépendent plus de la présence d'essais. Les essais « sur une copie faussée exprès » étaient faits à la main, une fois : ils sont maintenant un programme, `make eprouver`, qui en rejoue neuf à chaque contrôle. **Trouvé en l'écrivant** : le vérificateur ne lisait que les numéros d'hypothèse à deux chiffres. Les renvois à H100 et au-delà n'étaient contrôlés par rien ; ils le sont |
 | Le même jour, avant le second enregistrement | 91 fichiers : 4 fautes, puis aucune | **Un contrôle de plus** : l'index des fiches QQOQCP est recompté dans les fiches. Il a trouvé quatre fiches qui ne s'accordaient plus avec l'index (11, 13, 14, 22), dont deux depuis le premier enregistrement. `make eprouver` rejoue cette faute : dix spécifications faussées au lieu de neuf |
+| Le 18 décembre 2026, après la contre-lecture de la reprise | 92 fichiers, 110 hypothèses, 56 essais : aucune faute | Le contre-lecteur avait faussé la spécification de quatre autres façons, et le programme les avait acceptées toutes les quatre : un essai de plus, rattaché à un scénario 23 qui n'existe pas ; la ligne d'un essai vidée de son texte ; dans l'index des fiches, le libellé 11 menant à la fiche 14 ; la ligne d'un essai écrite deux fois, la seconde avec deux espaces autour de son numéro. L'auteur les a refaites sur des copies provisoires avant de rien toucher : quatre acceptations. **Deux causes.** Le programme reconnaissait une ligne de tableau à sa forme exacte, un seul espace après la barre ; et il ne comparait les numéros que dans un sens. **Corrigé** : toute ligne de tableau se lit cellule par cellule, espaces retirés ; un essai sans scénario et une fiche sans scénario sont des fautes ; la ligne d'un essai a autant de cellules que son tableau a de colonnes, et aucune n'est vide ; l'index des fiches est contrôlé sur le libellé et sur la cible. **Cherché ensuite sur le même modèle** : quatre autres spécifications faussées, que l'ancien programme acceptait aussi. Une hypothèse écrite deux fois avec d'autres espaces, un lot de trop écrit de même, une fiche sans scénario, une hypothèse vidée de son texte. `make eprouver` rejoue les huit : dix-huit spécifications faussées au lieu de dix |
+| Le même jour | `make ordres` : douze nombres, aucun écart | **Un sixième contrôle.** La [décision D04](../decisions/D04-mise-a-jour-a-la-publication.md) cite douze nombres tirés d'un modèle réduit, où deux commandes se croisent. Le programme énumère tous les ordres de passage, lit le tableau de la fiche et s'arrête en erreur au premier écart. Il retrouve d'abord les nombres du contre-lecteur : dix ordres, dont trois laissent le site en retard sans que rien le dise. Essayé sur deux copies faussées, un nombre changé puis une ligne retirée : refusées toutes les deux |
 
 ## 6. Ce que ces contrôles ne voient pas, et ce qu'il reste à faire
 
 - Le programme de suivi ne connaît que les formes qu'on lui déclare, plus un « s » ou un « x » final. Un verbe conjugué autrement lui échappe. Il ne sait pas quel sens porte un mot : deux des trois termes recomptés avaient des occurrences d'un autre sens.
 - La matrice CRUD vérifie que l'étape citée existe et nomme l'objet. Elle ne vérifie pas que la lettre est la bonne : cela reste une lecture.
-- Le vérificateur dit qu'un renvoi existe, pas qu'il est pertinent. `make eprouver` dit que dix fautes connues sont refusées, pas qu'il n'en existe pas une onzième : les trois que le contre-lecteur a trouvées n'étaient dans aucune liste, et la dixième non plus.
-- Les scénarios, les fiches, les lettres et ce fichier ont été écrits par le même agent. Les contrôles attrapent ses incohérences, pas ses erreurs de fond : la [contre-lecture](../contre-lecture/README.md) en a trouvé quatre-vingt-dix. Celle d'un autre modèle en a trouvé d'autres, dont deux qui remettaient en ligne un texte retiré alors que les quarante-sept essais prévus réussissaient.
+- Le vérificateur dit qu'un renvoi existe, pas qu'il est pertinent. `make eprouver` dit que dix-huit fautes connues sont refusées, pas qu'il n'en existe pas une dix-neuvième : aucune des sept que le contre-lecteur a trouvées, en deux fois, n'était dans la liste du moment. Et il ne lit pas le sens : une cellule qui dit une sottise passe.
+- `make ordres` dit que le tableau de la décision D04 est celui du modèle, pas que le modèle est le bon. Il a deux commandes, un seul retrait, aucune panne, et une reprise qui réussit toujours.
+- Les scénarios, les fiches, les lettres et ce fichier ont été écrits par le même agent. Les contrôles attrapent ses incohérences, pas ses erreurs de fond : la [contre-lecture](../contre-lecture/README.md) en a trouvé quatre-vingt-dix. Celle d'un autre modèle en a trouvé d'autres, dont deux qui remettaient en ligne un texte retiré alors que les quarante-sept essais prévus réussissaient. Relisant la reprise, il en a trouvé deux de plus, que les cinquante-quatre essais d'alors laissaient passer.
 
 Ce que la méthode confie à l'humain, et qui n'a pas été fait :
 
@@ -197,5 +223,5 @@ Ce que la méthode confie à l'humain, et qui n'a pas été fait :
 | --- | --- |
 | Recompter trois termes à la main, de son choix | [suivi.md](suivi.md), avec l'option `--detail` |
 | Relire les synonymes fusionnés et les mots à deux sens : l'agent a dressé les listes et les a appliquées sans que personne les coche | [glossaire.md](glossaire.md) |
-| Relire les 27 citations par un mot voisin et les 49 mentions sans lettre | [crud.md](crud.md) |
+| Relire les 29 citations par un mot voisin, les 49 mentions sans lettre et les 7 données qu'aucun scénario ne demande | [crud.md](crud.md) |
 | Regarder les six croquis | [croquis/](croquis/README.md) |

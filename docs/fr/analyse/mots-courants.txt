@@ -49,3 +49,8 @@ retenue    # ce que fait un moteur de recherche d'une page : voir « Moteur de r
 # Verbes et noms ordinaires, que les étapes reprises ont multipliés
 # (« pour savoir si l'hébergeur a suivi », « elle aurait été refaite », « quelques minutes plus tard »)
 savoir aurait minutes
+
+# --- Relus le 18 décembre 2026, après la contre-lecture de la reprise ---
+
+# Verbes, adjectifs et adverbes ordinaires, passés à quatre scénarios avec la reprise des scénarios 14, 15 et 19
+abord mènent relue renommée seconde serait

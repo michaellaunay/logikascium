@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # Fiches QQOQCP
@@ -30,27 +30,27 @@ La troisième colonne, mise bout à bout, donne [objets.md](../objets.md).
 
 | Fiche | Scénario | « Non dit » dans le tableau | Points repris | Hypothèses concernées |
 | --- | --- | ---: | ---: | --- |
-| [01](01.md) | Lire un cours sans JavaScript | 3 | 3 | H08, H48, H49 |
+| [01](01.md) | Lire un cours sans JavaScript | 3 | 4 | H08, H48, H49, H108 |
 | [02](02.md) | Lire une note illustrée sans JavaScript | 2 | 3 | H04, H05, H50 |
 | [03](03.md) | Ouvrir un ancien lien vers le lecteur de notes | 1 | 3 | H51, H103 |
 | [04](04.md) | Retenir la copie d'un cours | 3 | 4 | H08, H40, H42, H52, H105 |
 | [05](05.md) | Lire une copie identique à l'original | 1 | 2 | H53 |
-| [06](06.md) | Lire une note modifiée depuis sa copie | 1 | 3 | H54 |
+| [06](06.md) | Lire une note modifiée depuis sa copie | 1 | 4 | H54, H99 |
 | [07](07.md) | Lire une copie quand GitHub ne répond pas | 0 | 2 | H55 |
-| [08](08.md) | Ouvrir la copie d'une note retirée entre-temps | 1 | 2 | H16 |
+| [08](08.md) | Ouvrir la copie d'une note retirée entre-temps | 1 | 3 | H16, H110 |
 | [09](09.md) | Lire un cours en anglais | 0 | 3 | H53, H56, H57 |
 | [10](10.md) | Suivre un lien vers une note non traduite | 1 | 2 | H58, H68 |
 | [11](11.md) | Lire une traduction en retard sur sa note source | 1 | 3 | H59 |
-| [12](12.md) | Publier des notes et mettre à jour leurs copies | 1 | 4 | H25, H60, H61, H62 |
-| [13](13.md) | Reprendre une mise à jour des copies qui a échoué | 0 | 3 | H63, H94, H95 |
-| [14](14.md) | Refuser une note qui n'est pas publique | 0 | 3 | H64, H81, H94 |
-| [15](15.md) | Changer la présentation des copies | 0 | 2 | H65 |
+| [12](12.md) | Publier des notes et mettre à jour leurs copies | 1 | 5 | H25, H60, H61, H62, H107 |
+| [13](13.md) | Reprendre une mise à jour des copies qui a échoué | 0 | 4 | H63, H94, H95, H107 |
+| [14](14.md) | Refuser une note qui n'est pas publique | 0 | 4 | H64, H81, H94, H109 |
+| [15](15.md) | Changer la présentation des copies | 0 | 3 | H65, H106 |
 | [16](16.md) | Retirer une note du domaine public | 0 | 4 | H87, H96 |
 | [17](17.md) | Renommer une note déjà copiée | 1 | 2 | H66, H67 |
 | [18](18.md) | Livrer la traduction d'un cours | 0 | 3 | H24, H68, H102 |
-| [19](19.md) | Mettre les copies froides en service | 3 | 4 | H41 |
+| [19](19.md) | Mettre les copies froides en service | 3 | 6 | H41, H104, H106 |
 | [20](20.md) | Constater quelle adresse un moteur de recherche a retenue | 3 | 3 | H44, H92 |
-| [21](21.md) | Arrêter une mise à jour qui supprimerait trop de copies | 1 | 3 | H16, H72 |
+| [21](21.md) | Arrêter une mise à jour qui supprimerait trop de copies | 1 | 4 | H16, H72 |
 | [22](22.md) | Écarter une traduction dont l'en-tête ne se lit pas | 1 | 4 | H63, H81, H94, H98, H102 |
 
 Les deux colonnes de nombres sont recomptées dans les fiches par `make verifier`, depuis le 17 décembre 2026 : tenues à la main, elles étaient fausses pour deux fiches (11 et 22) dès le premier enregistrement. La dernière colonne n'est pas contrôlée : c'est l'auteur qui dit quelles hypothèses une fiche concerne.
@@ -63,7 +63,8 @@ Les deux colonnes de nombres sont recomptées dans les fiches par `make verifier
 - **Une ligne du compte rendu.** La fiche 11 demandait combien de traductions étaient en retard : personne ne le disait à l'auteur. Le compte rendu les compte désormais (hypothèse H61).
 - **Une dépendance cachée.** La fiche 07 a relevé que « mettre le code en couleurs ne dépend pas de GitHub » est vrai, mais que cela dépend d'un autre tiers. La décision D09 en tient compte.
 - **Six points de plus, le 17 décembre 2026.** La contre-lecture d'un autre modèle a fait reprendre seize scénarios, et douze fiches avec eux. Six « non dit » que les fiches n'avaient pas relevés y sont entrés : si le lecteur de notes interroge GitHub avant de suivre un ancien lien (fiche 03, hypothèse H103), ce qui a changé pendant une panne (13, H95), ce que devient une copie qui montrait une note refusée (14, H94), quand un retrait est effectif (16, H96), comment se reconnaît la note source d'une traduction (18, H102), ce que devient une traduction qui se trompe de note source (22, H102 et H98).
+- **Dix points de plus, le 18 décembre 2026.** La contre-lecture de la reprise a fait reprendre huit scénarios, et dix fiches avec eux. Les deux plus lourds étaient cachés derrière un sujet qui semblait dit : « il envoie » (fiches 15 et 19). Qui envoie était dit ; ce qui avait pu changer entre la relecture et l'envoi ne l'était pas (hypothèse H106). Les autres : une commande qui en croise une autre (12 et 13, H107), un lien vers une partie qui n'existe pas (01, H108), deux parties de même titre (06, H99), la copie anglaise d'une note retirée (08, H110), les pages qui menaient à une copie supprimée (14, H109), l'anglais du premier jour (19, H104), ce que compte l'arrêt (21, H72).
 
 ## Limite
 
-Ces fiches ont été écrites par l'agent qui a écrit les scénarios. Un auteur qui se relit retrouve ce qu'il a voulu dire, pas ce qu'il a écrit : c'est le rôle de la [contre-lecture](../../contre-lecture/README.md) d'y remédier. Elle a eu lieu : cinq fiches ont été reprises (02, 04, 11, 15, 18). Celle d'un autre modèle, le 17 décembre 2026, en a fait reprendre douze (03, 04, 11 à 14, 16, 18 à 22).
+Ces fiches ont été écrites par l'agent qui a écrit les scénarios. Un auteur qui se relit retrouve ce qu'il a voulu dire, pas ce qu'il a écrit : c'est le rôle de la [contre-lecture](../../contre-lecture/README.md) d'y remédier. Elle a eu lieu : cinq fiches ont été reprises (02, 04, 11, 15, 18). Celle d'un autre modèle, le 17 décembre 2026, en a fait reprendre douze (03, 04, 11 à 14, 16, 18 à 22). Sa contre-lecture de la reprise, traitée le 18, en a fait reprendre dix : 01, 06, 08, 12 à 16, 19 et 21.

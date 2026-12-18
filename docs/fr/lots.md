@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # Lots de réalisation
@@ -22,11 +22,11 @@ Chaque lot est petit, se termine par quelque chose que l'on peut montrer, et dit
 | 0 | Les préalables : les huit hypothèses étoilées tranchées ; le site servi tel quel, ses deux CV compris ; la note en double renommée, ou son exception déclarée ; les dépôts d'essai, le faux GitHub et la publication d'essai ; les consignes des agents ; trois mesures | Aucun | T10 | D11 |
 | 1 | La mise en forme sortie du lecteur de notes, **sans rien changer à ce qu'elle produit** ; les bibliothèques rangées dans le dépôt du site | Aucun | T1 | D03 |
 | 2 | Les corrections du lecteur de notes, une par une : liens retrouvés, dates en clair, code en couleurs, note sans en-tête refusée, dessins nettoyés, table des matières renommée, garde-fou étendu aux dessins, liens vers une partie de la même note, lien vers une image | Aucun en entier | T18 | D03 |
-| 3 | Les copies françaises, lisibles sans JavaScript ; les sommaires à chaque niveau ; le registre des copies ; le compte rendu ; `make copies`, sans envoi | 1, 2, 15 | R01, R02, R15, T2, T3, T5, T6, T7, T9, T11, T13, T14, T15, T21, T26 | D01, D02, D05, D09, D12 |
+| 3 | Les copies françaises, lisibles sans JavaScript ; les sommaires à chaque niveau ; le registre des copies ; le compte rendu ; `make copies`, sans envoi | 1, 2, 15 | R01, R02, R15, T2, T3, T5, T6, T7, T9, T11, T13, T14, T15, T21, T26, T34 | D01, D02, D05, D09, D12 |
 | 4 | Ce que le site dit aux moteurs de recherche : déclarations, plan du site, consignes aux robots, page introuvable, liens de la page d'accueil | 4 | R04, T4, T16, T29 | D07, D12 |
 | 5 | La vérification et le remplacement ; les cinq textes du bandeau ; le sommaire qui se corrige | 5, 6, 7, 8 | R05, R06, R07, R08, T12, T28, T32 | D06 |
 | 6 | Les anciennes adresses : le lecteur qui conduit à la copie, les pages relais, le dossier renommé | 3, 17 | R03, R17, T17, T20 | D10 |
-| 7 | La mise à jour enchaînée à la publication : l'exemplaire réservé, l'envoi, le message public, l'échec et la reprise, l'alerte, le retrait, l'arrêt, deux publications qui se croisent, le contrôle de ce que le site sert | 12, 13, 14, 16, 21 | R12, R13, R14, R16, R21, T8, T19, T27, T30 | D04, D05, D12 |
+| 7 | La mise à jour enchaînée à la publication : l'exemplaire réservé, l'envoi, le message public, l'échec et la reprise, l'alerte, le retrait, l'arrêt, le tour de publication et deux commandes qui se croisent, l'envoi par l'auteur de ce qu'il a relu, le contrôle de ce que le site sert | 12, 13, 14, 16, 21 | R12, R13, R14, R16, R21, T8, T19, T27, T30, T33 | D04, D05, D12 |
 | 8 | Le relevé de départ, la mise en service, puis le constat à un mois et à trois mois | 19, 20 | R19, R20, T23 | D07, D11 |
 | 9 | L'anglais : copies, avis de traduction, sommaires, lecteur bilingue, liens de la page d'accueil, traduction écartée | 9, 10, 11, 18, 22 | R09, R10, R11, R18, R22, T22, T24, T25, T31 | D08 |
 
@@ -40,7 +40,7 @@ Les essais T3 à T7 et T21 se rejouent après chaque mise à jour des copies, da
 | Lots 1 et 2 | Le lecteur de notes est mis en ligne après chacun. Le lot 1 ne change rien à l'écran. Le lot 2 change neuf choses, annoncées une par une. Une seule attend en partie : retrouver une note par un de ses autres noms demande le registre des copies, qui n'est en ligne qu'à la mise en service. D'ici là, le lecteur retrouve les notes sans tenir compte des majuscules, ce qui rend 5 liens sur 43 |
 | Lots 3 à 7 | **Rien.** Les copies sont fabriquées et montrées sur le site d'essai, pas sur le site réel |
 | Lot 8 | La mise en service : les copies, les sommaires, le plan du site, les liens de la page d'accueil, le lecteur qui conduit aux copies. Tout arrive le même jour |
-| Lot 9 | Les pages anglaises, à la première traduction publiée. Si une note du périmètre est traduite avant la fin du lot 7, ce lot passe avant le lot 8 : l'anglais est alors en ligne dès la mise en service (H104) |
+| Lot 9 | Les pages anglaises, à la première traduction publiée. **Aucune copie anglaise n'est en ligne avant que ce lot soit livré en entier** (H104). Si une note du périmètre est traduite le jour de la mise en service, il passe avant le lot 8 : l'anglais est alors en ligne dès le premier jour. S'il n'est pas prêt ce jour-là, la mise en service se fait en français seulement, et le compte rendu dit combien de traductions attendent |
 
 La première version de ce plan mettait les copies en ligne dès le lot 3, avant que la page sache se remplacer : un visiteur conduit vers une copie aurait perdu la note du jour qu'il lit aujourd'hui.
 
@@ -52,7 +52,7 @@ La première version de ce plan mettait les copies en ligne dès le lot 3, avant
 - **Le compte rendu dès le lot 3**, parce que trois essais du lot 3 le lisent. La première version le livrait au lot 7.
 - **Le lot 6 ne vient pas avant le lot 5.** Tant que la page ne sait pas se remplacer, conduire les visiteurs du lecteur vers les copies leur ferait perdre la note du jour.
 - **La mise en service après le lot 7**, pas avant : le premier jour, les copies doivent déjà suivre la publication. Sinon elles vieilliraient dès le lendemain.
-- **L'anglais en dernier, sauf si une traduction arrive.** Aucune note du périmètre n'est traduite le 17 décembre 2026 : rien n'attend ce lot pour être mis en ligne. Mais les traductions sont en cours, et la chaîne de publication peut en produire une à tout moment. Si une note du périmètre est traduite avant la fin du lot 7, le lot 9 passe avant la mise en service : les copies anglaises, leurs avis de traduction et leurs sommaires sont en ligne dès le premier jour (H104). Dans l'ordre prévu, une traduction publiée entre la mise en service et le lot 9 n'a pas de copie : le générateur ne lit encore que les dossiers du périmètre.
+- **L'anglais en dernier, sauf si une traduction arrive.** Aucune note du périmètre n'est traduite le 17 décembre 2026 : rien n'attend ce lot pour être mis en ligne. Mais les traductions sont en cours, et la chaîne de publication peut en produire une à tout moment. Le constat se fait le jour de la mise en service, sur ce que la première mise à jour trouve dans le dépôt public, et non à la fin du lot 7 comme le disait la version du 17 décembre : une traduction arrivée entre les deux aurait eu une copie que la page ne savait ni vérifier ni remplacer. Si une note du périmètre est traduite ce jour-là, le lot 9 entier passe avant la mise en service : copies anglaises, avis de traduction, sommaires et lecteur bilingue sont en ligne dès le premier jour (H104). Dans l'ordre prévu, une traduction publiée avant le lot 9 n'a pas de copie : le générateur ne lit encore que les dossiers du périmètre, et son compte rendu dit combien de traductions attendent.
 
 ## Le lot 0, en détail
 
@@ -67,6 +67,16 @@ La première version de ce plan mettait les copies en ligne dès le lot 3, avant
 | Essayer de tracer à l'avance les diagrammes de trois cours ([D09](decisions/D09-ce-qui-est-trace-a-l-avance.md)) | Un agent | Une mesure, pas un livrable, faite sur les blocs que le programme de mise en forme reconnaît comme des diagrammes : le temps et le poids d'un premier tracé, puis d'une mise à jour où trois diagrammes ont changé ; ce qu'il faut installer. Elle nourrit la réponse à H04 |
 | Demander à GitHub, depuis un robot qui exécute JavaScript, la liste des fichiers du dépôt public | Un agent | Une réponse ou un refus : on saura ce que lit un tel robot (H74) |
 
+## Le lot 7, et ce qu'il attend du coffre
+
+Le lot 7 est le seul qui demande de modifier la chaîne de publication. Trois choses, que seul le porteur du projet peut faire ; le détail est dans la [mise en place](mise-en-place.md).
+
+| Dans le coffre | Sans elle |
+| --- | --- |
+| `POUSSER` ne fait envoyer qu'à la valeur `1` | **L'enchaînement n'est pas branché** : `make publier POUSSER=0` enverrait les notes, puis les copies ([D04](decisions/D04-mise-a-jour-a-la-publication.md)) |
+| L'étape qui lance la mise à jour des copies, et l'emplacement de l'exemplaire réservé | Rien ne s'enchaîne : les copies se mettent à jour à la main, par la commande de reprise |
+| Le tour de publication, pris par `make publier` et `make traduire` avant de construire ce qu'elles envoient (H107) | L'enchaînement peut être branché quand même. La mise à jour attend son tour, ce qui garantit l'état final du site ; un envoi peut porter, quelques secondes, des pages plus anciennes que le dépôt public. C'est le deuxième cas de l'essai T27 |
+
 ## Ce que chaque lot doit montrer avant d'être accepté
 
 | Lot | Démonstration |
@@ -78,7 +88,7 @@ La première version de ce plan mettait les copies en ligne dès le lot 3, avant
 | 4 | Le plan du site et une copie passés dans un contrôleur de données structurées |
 | 5 | Les cinq textes du bandeau, provoqués un par un avec le faux GitHub |
 | 6 | Un ancien lien, avec et sans JavaScript ; une note renommée deux fois |
-| 7 | Une publication d'essai complète, puis une dont l'envoi échoue, puis une avec une note devenue non publique, puis deux qui se croisent. L'historique du dépôt du site d'essai : des nombres, aucun nom |
+| 7 | Une publication d'essai complète, puis une dont l'envoi échoue, puis une avec une note devenue non publique, puis deux qui se croisent, avec le tour de publication et sans lui. Un envoi fait par l'auteur après un retrait : la commande s'arrête, puis envoie. L'historique du dépôt du site d'essai : des nombres, aucun nom |
 | 8 | Le relevé de départ. Le scénario 19, joué pour de bon. Puis, à un mois et à trois mois, le constat du scénario 20 |
 | 9 | Le parcours de Sarah, du sommaire anglais à la copie française et retour |
 
@@ -88,6 +98,7 @@ Elles reprennent celles de la méthode ; le texte proposé pour les agents est d
 
 - Un lot, une branche. Des enregistrements petits, un par changement qui se relit seul.
 - Un agent n'envoie jamais sur la branche que l'hébergeur sert : il laisse un diff à relire. La seule exception sera, une fois réalisée, la mise à jour des copies elle-même ([D04](decisions/D04-mise-a-jour-a-la-publication.md), hypothèse H26, à trancher).
+- Personne n'enregistre ni n'envoie à la main le dossier des copies, agent ou non : il ne part que par la commande qui le refait d'abord (H106).
 - Un scénario, une hypothèse ou une décision qui se révèle faux en cours de route est corrigé **dans la spécification d'abord**, puis dans le programme.
 - Chaque lot est contre-lu avant d'être fusionné, par un modèle d'une autre famille que celui qui l'a écrit.
 

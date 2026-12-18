@@ -10,34 +10,35 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-18
 metadata_verifiees: false
 crud:
   Modèle de page:
     U: [1]
     R: [3]
   Note publique:
-    R: [3]
+    R: [3, 8]
   Copie froide:
     U: [3]
-    R: [6]
+    R: [6, 8]
   Sommaire:
     U: [3]
   Plan du site:
     U: [3]
   Registre des copies:
     U: [3]
+    R: [8]
   Compte rendu:
     C: [4, 9]
     R: [4, 9]
 ---
 # **Changer la présentation des copies**
 ## Résumé
-Les copies froides ne changent pas seulement quand les notes changent : le modèle de page aussi évolue. Michaël en modifie le pied de page et refait toutes les copies, depuis son dossier de travail du site, sans rien publier. Relancée aussitôt, la même commande ne change plus un seul fichier.
+Les copies froides ne changent pas seulement quand les notes changent : le modèle de page aussi évolue. Michaël en modifie le pied de page et refait toutes les copies, depuis son dossier de travail du site, sans rien publier. Quand il demande l'envoi, la commande refait tout une seconde fois : pas un fichier ne change, et c'est à cette condition qu'elle envoie.
 
 ## Acteurs en jeu
 - **Michaël** : l'auteur.
-- **Générateur de copies** : refait les copies.
+- **Générateur de copies** : refait les copies, les enregistre et les envoie.
 - **GitHub** : donne le dépôt public ; reçoit le dépôt du site.
 - **Hébergeur** : met le site en ligne.
 
@@ -52,9 +53,9 @@ Les copies froides ne changent pas seulement quand les notes changent : le modè
 4. Le générateur de copies écrit le compte rendu, que Michaël lit : « Copies froides : 0 créée, 168 refaites, 0 supprimée, 0 inchangée. Le modèle de page a changé : toutes les copies sont refaites. […] Rien n'a été envoyé. »
 5. Il regarde ce qui a changé : dans chaque copie, le pied de page et la date de copie, rien d'autre.
 6. Il ouvre deux copies froides dans son navigateur, d'abord sans JavaScript, puis avec.
-7. Il enregistre le tout et l'envoie lui-même à GitHub. L'hébergeur met le site en ligne.
-8. Il tape de nouveau `make copies`.
-9. Le générateur de copies écrit le compte rendu, que Michaël lit : « Copies froides : 0 créée, 0 refaite, 0 supprimée, 168 inchangées. […] Rien n'a été envoyé. »
+7. Il enregistre sa retouche du modèle de page, puis tape `make copies POUSSER=1`.
+8. Le générateur de copies refait la mise à jour, à partir du dépôt public tel que GitHub le donne à cet instant. Rien n'a changé depuis l'étape 3 : chaque fichier est bien celui que le registre des copies décrit, et aucun n'est réécrit. Il enregistre alors les 168 copies froides et envoie le tout à GitHub. L'hébergeur met le site en ligne.
+9. Le générateur de copies écrit le compte rendu, que Michaël lit : « Copies froides : 0 créée, 0 refaite, 0 supprimée, 168 inchangées. […] Envoi au dépôt du site : fait (0 créée, 168 refaites, 0 supprimée depuis le dernier enregistrement). »
 
 ## Diagramme de séquence Mermaid
 ```mermaid
@@ -68,12 +69,15 @@ sequenceDiagram
     Gen->>G: Lit le dépôt public du moment
     Gen->>Gen: Refait les 168 copies
     Gen-->>M: Compte rendu, 168 refaites, rien d'envoyé
-    M->>G: Enregistre et envoie le dépôt du site
+    M->>M: Relit, puis enregistre sa retouche du modèle de page
+    M->>Gen: make copies POUSSER=1
+    Gen->>G: Lit le dépôt public du moment
+    Gen->>Gen: Refait tout, rien n'a changé
+    Gen->>G: Enregistre et envoie le dépôt du site
     G->>H: Le site est mis en ligne
-    M->>Gen: make copies
-    Gen-->>M: Compte rendu, 168 inchangées
+    Gen-->>M: Compte rendu, 168 inchangées, envoi fait
 ```
 
-Les étapes 8 et 9 sont le vrai sujet : à entrées égales, le générateur de copies produit les mêmes fichiers, à l'octet près. C'est ce qui permet de ne pas réécrire une copie inchangée (scénario 12), donc de lui garder sa date de copie. Ici, Michaël envoie lui-même : il vient de modifier le site à la main et veut relire avant de mettre en ligne. Toutes les copies portent maintenant la date du 12 janvier, et c'est exact : elles ont été refaites ce jour-là à partir du dépôt public de ce jour-là. Une retouche du modèle de page redate donc toutes les copies ; le compte rendu le dit, pour que ce ne soit pas une surprise à la publication suivante. Changer une couleur ou un caractère ne refait rien : ils sont dans une feuille de style, pas dans le modèle de page (hypothèse H65).
+Les étapes 8 et 9 sont le vrai sujet : à entrées égales, le générateur de copies produit les mêmes fichiers, à l'octet près. C'est ce qui permet de ne pas réécrire une copie inchangée (scénario 12), donc de lui garder sa date de copie. C'est aussi ce qui permet d'envoyer sans risque. Michaël vient de modifier le site à la main et veut relire avant de mettre en ligne ; mais il n'enregistre ni n'envoie lui-même les copies qu'il a relues. La commande les refait d'abord, à partir du dépôt public du moment, et n'envoie que si rien n'a changé (hypothèse H106). Si une note avait été retirée entre l'étape 3 et l'étape 7, la commande aurait supprimé sa copie et se serait arrêtée sans rien envoyer, pour que Michaël relise. Toutes les copies portent maintenant la date du 12 janvier, et c'est exact : elles ont été refaites ce jour-là à partir du dépôt public de ce jour-là. Une retouche du modèle de page redate donc toutes les copies ; le compte rendu le dit, pour que ce ne soit pas une surprise à la publication suivante. Changer une couleur ou un caractère ne refait rien : ils sont dans une feuille de style, pas dans le modèle de page (hypothèse H65).
 
 Cas d'utilisation : « Mettre à jour les copies ». Retour à l'analyse : [analyse.md](../analyse.md).

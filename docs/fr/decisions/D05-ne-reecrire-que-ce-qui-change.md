@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # D05 : une copie n'est réécrite que si elle a changé
 
-**Statut** : proposée. **Fonde** : scénarios 12, 13, 15, 16, 17, 21 ; hypothèses H17, H65, H72, H79, H80, H86, H89, H103.
+**Statut** : proposée. **Fonde** : scénarios 12, 13, 14, 15, 16, 17, 21 ; hypothèses H17, H65, H72, H79, H80, H86, H89, H94, H103, H106, H109.
 
 ## Contexte
 
@@ -27,7 +27,8 @@ Mais la date est écrite dans la copie. Comparer les fichiers ne suffit donc pas
 
 - **Mêmes entrées, mêmes octets.** Les entrées sont : le dépôt public, le périmètre, le modèle de page, le programme et ses bibliothèques. Rien d'autre ne doit compter : pas d'heure, pas de nombre tiré au hasard, pas d'ordre ni d'écriture des dates qui dépende de la machine, de sa langue ou de son fuseau (H79). C'est ce que montre le scénario 15 : la seconde exécution répond « 168 inchangées ».
 - **Le jour est une entrée à part** : celui du poste de l'auteur, que la commande permet d'imposer (H89). Il n'entre que dans les copies réécrites.
-- **Comparaison hors date** : le générateur calcule l'empreinte de la page telle qu'elle serait sans sa date de copie. Si le registre a la même, la copie est inchangée : le fichier n'est pas touché et garde sa date. Sinon elle est réécrite, à la date du jour.
+- **Comparaison hors date** : le générateur calcule l'empreinte de la page telle qu'elle serait sans sa date de copie. Si le registre n'a pas la même, la copie est réécrite, à la date du jour. S'il a la même, la copie est inchangée et garde sa date.
+- **Inchangée ne veut pas dire « pas regardée »** : le fichier en place doit être, à l'octet près, celui que le générateur écrirait avec la date que le registre garde. Un fichier retouché à la main, abîmé ou absent est remis en état sous cette même date, et le compte rendu le nomme ([D04](D04-mise-a-jour-a-la-publication.md), étape 5). C'est ce qui permet de dire, avant un envoi, que ce qui part est bien ce que le dépôt public donne ce jour-là (H106).
 - **Ce qui fait changer une copie** : le texte de la note ou son en-tête ; une note, un dessin ou une image qu'elle inclut ; la façon dont un de ses liens se résout (la note visée est publiée, retirée, renommée, traduite) ; son autre langue ; le retard de sa traduction ; le modèle de page ; le programme ou une de ses bibliothèques, s'ils changent ce qu'ils produisent.
 - **Quand tout change à la fois, le compte rendu dit pourquoi.** Le registre retient l'empreinte du modèle de page et celle du programme avec ses bibliothèques : si l'une a changé, le compte rendu l'annonce d'une ligne avant de compter les copies refaites (scénario 15).
 - **Ce qui ne la fait pas changer** : les couleurs et les caractères, rangés dans un fichier commun à toutes les copies (H65).
@@ -39,6 +40,7 @@ Le **registre des copies** est un fichier du site, `/note/registre.json`. Il por
 | L'identifiant de la note, sa langue, son chemin dans le dépôt public, et les chemins qu'elle y a portés | Reconnaître une note renommée ; trouver les copies orphelines ; conduire un ancien lien du lecteur de notes à sa copie sans interroger GitHub (H103) |
 | Son adresse et ses anciennes adresses | Pages relais ; conduire un ancien lien à la copie |
 | Sa date de copie et son empreinte hors date | Ne pas la réécrire |
+| Ce dont elle a été faite : l'identifiant de sa note, de chaque note et de chaque dessin à en-tête qu'elle inclut, directement ou à travers une autre inclusion, et de la note française d'une traduction ; le chemin de chaque fichier sans en-tête qu'elle montre | Ne pas garder une copie dont une source n'est plus le même fichier public, le jour où elle ne peut pas être refaite (H94) |
 | Son poids | Le compte rendu |
 
 Il porte aussi :
@@ -46,11 +48,11 @@ Il porte aussi :
 - pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identifiant et ses autres noms, pour que le navigateur résolve les liens comme le générateur (H80) ;
 - l'empreinte du modèle de page, et celle du programme avec ses bibliothèques.
 
-Il ne porte **aucune date qui change d'elle-même** : relancer une mise à jour quand rien n'a changé ne le modifie pas. **Mais il peut changer seul** : un autre nom donné à une note hors périmètre le modifie sans toucher à une seule copie. La règle « rien n'a changé, rien n'est enregistré » porte donc sur tout ce que la mise à jour écrit, registre et plan du site compris, et non sur les seules copies. La première version de cette fiche disait l'inverse (contre-lecture du 17 décembre 2026). Il ne garde rien d'une note retirée, anciens chemins compris. Le lecteur de notes, la page d'accueil et la page introuvable le lisent ([D10](D10-anciennes-adresses.md), H69).
+Il ne porte **aucune date qui change d'elle-même** : relancer une mise à jour quand rien n'a changé ne le modifie pas. **Mais il peut changer seul** : un autre nom donné à une note hors périmètre le modifie sans toucher à une seule copie. La règle « rien n'a changé, rien n'est enregistré » porte donc sur tout ce que la mise à jour écrit, registre et plan du site compris, et non sur les seules copies. La première version de cette fiche disait l'inverse (contre-lecture du 17 décembre 2026). Il ne garde rien d'une note retirée, anciens chemins compris. D'une note publique du périmètre restée sans copie (H109), il garde l'identifiant, les chemins et les anciennes adresses, sans date ni empreinte : ses pages relais reviendront avec sa copie. Le lecteur de notes, la page d'accueil et la page introuvable le lisent ([D10](D10-anciennes-adresses.md), H69).
 
-**Les copies orphelines** : à la fin d'une mise à jour, tout fichier du préfixe `/note/` que la mise à jour n'a ni écrit ni gardé est supprimé. Cela vaut pour les copies, les sommaires vides, les pages relais sans objet, les images que plus aucune copie ne montre.
+**Les copies orphelines** : à la fin d'une mise à jour, tout fichier du préfixe `/note/` que la mise à jour n'a ni écrit ni gardé est supprimé. Cela vaut pour les copies, les sommaires vides, les pages relais sans objet, les images que plus aucune copie ne montre. Une page relais dont la note n'a plus de copie est sans objet : elle est enlevée avec la copie (H109).
 
-**Un garde-fou sur le volume** (H72) : si plus du quart des copies n'ont plus d'original dans le périmètre, la mise à jour s'arrête avant d'avoir rien écrit et le dit. Si la suppression est voulue, l'auteur relance en répétant le nombre que le compte rendu lui a donné (`SUPPRIMER=73`) : on ne confirme pas ce qu'on n'a pas lu. **La confirmation ne vaut que pour la liste annoncée** : le générateur retient cette liste sur le poste de l'auteur et, à la relance, la compare à ce qu'il s'apprête à supprimer. Même nombre mais autre liste : il s'arrête de nouveau et montre la nouvelle. Un dépôt public mal lu, ou un périmètre qui n'a pas suivi le renommage d'un dossier, ne doit pas vider le site (scénario 21).
+**Un garde-fou sur le volume** (H72) : si la mise à jour s'apprête à supprimer plus du quart des copies, elle s'arrête avant d'avoir rien écrit dans sa zone et le dit. Le compte porte sur le plan complet de la mise à jour, établi une fois tout fabriqué à blanc ([D04](D04-mise-a-jour-a-la-publication.md), étapes 4 et 4 bis), **quelle que soit la raison de chaque suppression** : original sorti du périmètre, note qui n'est plus publique, copie que le générateur ne peut ni refaire ni garder (H94). La version du 17 décembre ne comptait que les copies sans original, avant de rien fabriquer : une note retirée, incluse dans trois copies qui ne se mettaient plus en forme, faisait quatre suppressions pour une seule comptée. Si la suppression est voulue, l'auteur relance en répétant le nombre que le compte rendu lui a donné (`SUPPRIMER=73`) : on ne confirme pas ce qu'on n'a pas lu. **La confirmation ne vaut que pour la liste annoncée** : le générateur retient cette liste sur le poste de l'auteur et, à la relance, la compare à ce qu'il s'apprête à supprimer. Même nombre mais autre liste : il s'arrête de nouveau et montre la nouvelle. **Une annonce qui en remplace une autre porte un rang** : quand la liste a changé alors que la précédente attendait encore sa confirmation, le compte rendu donne le nombre et le rang (`SUPPRIMER=13/2`), et le nombre seul est refusé. Sans cela, un nombre lu dans un terminal pouvait confirmer la liste annoncée dans un autre. La même liste annoncée de nouveau garde son rang ; le générateur oublie l'annonce après une confirmation ou après une mise à jour menée à son terme. Un dépôt public mal lu, ou un périmètre qui n'a pas suivi le renommage d'un dossier, ne doit pas vider le site (scénario 21).
 
 **Deux notes pour un identifiant** (H86) : la mise à jour s'arrête de la même façon et les nomme. Elle reconnaît une note par son identifiant ; avec deux candidates, elle prendrait l'une pour l'ancien nom de l'autre.
 
@@ -69,6 +71,7 @@ Il ne porte **aucune date qui change d'elle-même** : relancer une mise à jour 
 - Un changement du modèle de page refait toutes les copies, et leur donne à toutes la date du jour (scénario 15). C'est exact : toutes ont bien été refaites ce jour-là.
 - Le registre est public, comme le reste du site. Il ne dit rien que les copies ne disent déjà, à une réserve près : il garde les chemins qu'une note a portés. Un ancien nom de fichier reste donc lisible tant que la note est publique ; c'était déjà vrai de son ancienne adresse, que garde la page relais ([D10](D10-anciennes-adresses.md)). Pour faire oublier un ancien nom, il faut retirer la note le temps d'une mise à jour.
 - La recette vérifie la règle « mêmes entrées, mêmes octets » en lançant deux fois la mise à jour, puis une troisième fois sous un autre fuseau horaire et une autre langue de poste.
+- Une copie ne se corrige pas à la main : la mise à jour suivante la remet en état, et le dit. On corrige la note, le périmètre ou le modèle de page.
 - Une retouche du programme ou une bibliothèque mise à jour peut redater beaucoup de copies d'un coup. C'est exact, et annoncé ; mais cela veut dire qu'une date de copie récente ne prouve pas que la note a changé.
 
 ## Ce qui la ferait changer

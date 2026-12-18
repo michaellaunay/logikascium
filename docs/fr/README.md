@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # Copies froides des notes : spécification
@@ -26,29 +26,30 @@ Chaque note des cours et des projets reçoit sur le site une page qui se lit san
 
 | Ordre | Fichier | Ce qu'on y trouve |
 | --- | --- | --- |
-| 1 | [Le besoin](elicitation/besoin.md) | La demande reformulée en dix lignes, et dix-huit questions restées ouvertes |
+| 1 | [Le besoin](elicitation/besoin.md) | La demande reformulée en dix lignes, et vingt-trois questions restées ouvertes |
 | 2 | [Les hypothèses](elicitation/hypotheses.md), les huit lignes marquées ★ | Ce qu'il faut trancher en premier : H01, H04, H09, H15, H16, H26, H28, H35 |
 | 3 | [L'analyse](analyse/analyse.md) | Les acteurs, sept cas d'utilisation, vingt-deux scénarios, et ce que leur écriture a fait apparaître |
 | 4 | [Les croquis](analyse/croquis/README.md) | Six écrans, avec le texte exact de chaque libellé, en français et en anglais |
 | 5 | [Les décisions proposées](decisions/README.md) | Douze fiches : ce qui est proposé, et surtout ce qui a été écarté |
-| 6 | [La contre-lecture](contre-lecture/README.md) | Ce que quatre contre-lecteurs ont trouvé, dont un d'un autre modèle, et ce qui a été fait de chaque remarque |
+| 6 | [La contre-lecture](contre-lecture/README.md) | Ce que quatre contre-lecteurs ont trouvé, dont un d'un autre modèle, qui a lu deux fois, et ce qui a été fait de chaque remarque |
 
 ## Ce que l'analyse a trouvé, et qui n'était pas dans le brief
 
 Cinq faits changent le projet :
 
-1. **Aucune note des deux dossiers n'est encore traduite**, le 17 décembre 2026. Si c'est encore vrai à la mise en service, le site n'aura aucune page anglaise ce jour-là ; si une traduction arrive avant, l'anglais est livré avant (hypothèse H104, [décision D08](decisions/D08-anglais.md)).
+1. **Aucune note des deux dossiers n'est encore traduite**, le 17 décembre 2026. Si c'est encore vrai le jour de la mise en service, le site n'aura aucune page anglaise ce jour-là. Si une traduction arrive avant, l'anglais est livré avant ; s'il n'est pas prêt, le site ouvre en français seulement, car aucune copie anglaise n'est mise en ligne sans ce qui la vérifie (hypothèse H104, [décision D08](decisions/D08-anglais.md)).
 2. **Deux notes recevraient la même adresse** : `KR Analyse.md` et `KR _Analyse.md`, dans `projets/Kunereti/Analyse/`. L'une des deux est à renommer, ou à déclarer comme une exception, avant la mise en service ([décision D02](decisions/D02-adresses.md), hypothèse H11).
 3. **Sans JavaScript, 972 diagrammes se liront en texte**, dans 94 notes. C'est le point faible de la proposition, et la raison de l'étoile de H04 ([décision D09](decisions/D09-ce-qui-est-trace-a-l-avance.md)).
 4. **Le site peut être servi tel quel.** Il n'emploie aucune fonction de l'outil que l'hébergeur applique à ses fichiers ; s'en passer supprime la règle la plus fragile du projet ([décision D11](decisions/D11-servir-le-site-tel-quel.md), hypothèse H91).
-5. **Retirer une note est la promesse la plus difficile à tenir.** Une seconde contre-lecture, faite par un autre modèle, a trouvé deux enchaînements où une note retirée restait lisible, ou revenait en ligne, alors que tous les essais prévus réussissaient. Le retrait passe désormais avant tout le reste (hypothèses H94 et H95, [décision D04](decisions/D04-mise-a-jour-a-la-publication.md)).
+5. **Retirer une note est la promesse la plus difficile à tenir.** Une seconde contre-lecture, faite par un autre modèle, a trouvé deux enchaînements où une note retirée restait lisible, ou revenait en ligne, alors que tous les essais prévus réussissaient. Relisant la reprise, elle en a trouvé deux autres : des copies envoyées à la main après une relecture, et deux commandes qui se croisent. Le retrait passe désormais avant tout le reste ; aucune page ne part sans avoir été refaite ; les commandes passent une par une (hypothèses H94, H95, H106 et H107, [décision D04](decisions/D04-mise-a-jour-a-la-publication.md)).
 
 L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'hui, des défauts que la demande ne mentionnait pas. Une copie froide les figerait : chacun a donc sa règle.
 
-| Constaté les 16 et 17 décembre 2026 | Ce que la spécification propose |
+| Constaté du 16 au 18 décembre 2026 | Ce que la spécification propose |
 | --- | --- |
 | Le lecteur de notes grise à tort 44 des 53 liens qu'il affiche comme « note non publiée » : il ne retrouve une note ni par ses autres noms, ni sans tenir compte des majuscules, et il prend un lien vers une image pour un lien vers une note. Trente de ces liens sont le même | Retrouver une note comme Obsidian le fait (H47) ; mener à l'image (H100) |
 | Il laisse tels quels, crochets compris, 268 liens vers une partie de la même note. Dans 31 cours, des parties de même titre partagent une adresse : la table des matières mène toujours à la première | Des liens vers les parties, et une adresse par partie (H99) |
+| Quatre des huit liens vers une partie d'une autre note n'y atteignent aucun titre | Mener à la note, sans la partie, et nommer ces liens à l'auteur dans le compte rendu (H108) |
 | Il affiche une note qui n'a pas d'en-tête, ou dont l'en-tête ne se lit pas : son garde-fou ne s'applique que si l'en-tête a été lu | Sans en-tête lisible, ni copie ni affichage (H81) |
 | Il trace un dessin dans la page sans le nettoyer | Nettoyer le dessin, dans le lecteur comme dans les copies (H81) |
 | Il trace un dessin demandé par son adresse sans lire son en-tête, et se contente, pour la propriété de publication, d'un texte qui contient le mot attendu | Le même garde-fou de publication partout, au mot près (H98) |
@@ -57,10 +58,11 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 | Avant d'exécuter le moindre programme, sa page demande ses caractères et deux feuilles de style à deux services tiers | Tout servir depuis le site (H77) |
 | L'hébergeur publie une page que rien ne lie au site (`/principal.html`) ; la première visionneuse du site répond toujours | Servir le site tel quel ; le sort de ces fichiers est laissé à leur propriétaire (D11) |
 | HTTPS n'est pas imposé ; le site n'a ni plan, ni consignes aux robots, ni page introuvable | La mise en service (scénario 19) |
-| Les deux CV du site ne sont pas des fichiers, mais des liens vers d'autres fichiers. La documentation de l'hébergeur demande une fabrique pour un dépôt qui en contient ; ils sont pourtant servis aujourd'hui | Les comparer octet pour octet avant et après tout changement de la mise en ligne (D11, essai T10) |
+| Les deux CV du site ne sont pas des fichiers, mais des liens vers d'autres fichiers. La documentation de l'hébergeur demande une fabrique pour un dépôt qui en contient ; ils sont pourtant servis aujourd'hui | Les remplacer par de vrais fichiers, ce qui revient à leur propriétaire ; à défaut, les comparer octet pour octet avant et après tout changement de la mise en ligne (H91, D11, essai T10) |
 | Le fichier d'exclusions du dépôt est un modèle fait pour un autre langage : il écarte tout dossier nommé `lib`, `build`, `dist`, `var`, `env` ou `target` | Enregistrer les copies sans en tenir compte, et le vérifier (H85) |
 | Aucune note des deux dossiers ne montre aujourd'hui une image qui existe | La règle est écrite quand même (H06), et essayée sur le dépôt d'essai |
 | GitHub n'accepte que 60 questions par heure d'un même poste : une salle de cours les partage | Une page qui n'a pas pu vérifier le dit, et garde sa copie ([décision D06](decisions/D06-verification-et-remplacement.md)) |
+| Dans le coffre, rien ne fait passer deux publications l'une après l'autre ; le dépôt public est envoyé en force ; `POUSSER=0` envoie | Un tour de publication (H107), et quatre corrections demandées au coffre ([mise en place](mise-en-place.md)) |
 
 ## Tous les fichiers
 
@@ -70,8 +72,8 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 | Existant | [etat-des-lieux.md](etat-des-lieux.md) | Ce qui a été mesuré, et comment |
 | Élicitation | [elicitation/journal.md](elicitation/journal.md) | Questions, réponses, dates |
 | | [elicitation/besoin.md](elicitation/besoin.md) | Le besoin reformulé |
-| | [elicitation/hypotheses.md](elicitation/hypotheses.md) | 105 hypothèses, à trancher |
-| Glossaire | [analyse/glossaire.md](analyse/glossaire.md) | 66 termes |
+| | [elicitation/hypotheses.md](elicitation/hypotheses.md) | 110 hypothèses, à trancher |
+| Glossaire | [analyse/glossaire.md](analyse/glossaire.md) | 67 termes |
 | Scénarios | [analyse/analyse.md](analyse/analyse.md), [analyse/scenarios/](analyse/analyse.md) | 22 scénarios, 7 cas d'utilisation |
 | Tableau de suivi | [analyse/suivi.md](analyse/suivi.md) | **Fabriqué** par `make suivi` |
 | QQOQCP | [analyse/qqoqcp/](analyse/qqoqcp/README.md) | 22 fiches |
@@ -79,9 +81,9 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 | Ce que les contrôles ont montré | [analyse/controles.md](analyse/controles.md) | Ce que chaque passage a montré, et ce qui en a été fait |
 | Croquis | [analyse/croquis/](analyse/croquis/README.md) | 6 écrans ; images **fabriquées** par `make croquis` |
 | Décisions | [decisions/](decisions/README.md) | 12 fiches, statut « proposée » |
-| Après l'analyse | [recette.md](recette.md), [lots.md](lots.md) | 54 essais, dont un par scénario ; dix lots |
+| Après l'analyse | [recette.md](recette.md), [lots.md](lots.md) | 56 essais, dont un par scénario ; dix lots |
 | Outillage | [mise-en-place.md](mise-en-place.md) | Rangement, contrôles, consignes proposées pour les agents |
-| Contre-lecture | [contre-lecture/](contre-lecture/README.md) | Quatre rapports, dont un d'un autre modèle : 90 remarques, puis 41, et ce qui a été fait de chacune |
+| Contre-lecture | [contre-lecture/](contre-lecture/README.md) | Cinq rapports, dont deux d'un autre modèle : 90 remarques, puis 41, puis la relecture de ce qu'elles avaient fait écrire, et ce qui a été fait de chacune |
 
 ## Ce qui est décidé, ce qui est supposé
 
@@ -89,18 +91,19 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 | --- | --- | --- |
 | Décidé par le porteur du projet | 6 réponses | [Journal](elicitation/journal.md), entrées 3 et 4 |
 | Constaté dans l'existant | 15 constats, et les mesures de l'état des lieux | [Journal](elicitation/journal.md), entrée 2 ; [état des lieux](etat-des-lieux.md) |
-| Supposé par l'agent | 105 hypothèses, dont 8 à trancher en premier | [Hypothèses](elicitation/hypotheses.md) |
+| Supposé par l'agent | 110 hypothèses, dont 8 à trancher en premier | [Hypothèses](elicitation/hypotheses.md) |
 | Proposé par l'agent | 12 décisions | [Décisions](decisions/README.md) |
 
 ## Ce qu'il reste à faire, et par qui
 
 | Quoi | Qui |
 | --- | --- |
-| Trancher les huit hypothèses marquées ★ et les cinq questions que la seconde contre-lecture a ajoutées ([besoin](elicitation/besoin.md), questions 14 à 18), puis les autres | Le porteur du projet |
+| Trancher les huit hypothèses marquées ★ et les dix questions que les deux rapports de l'autre modèle ont ajoutées ([besoin](elicitation/besoin.md), questions 14 à 23), puis les autres | Le porteur du projet |
 | Recompter trois termes, relire les listes du glossaire et de la matrice | Le porteur du projet ([controles.md](analyse/controles.md)) |
 | Relire les libellés des croquis | Le porteur du projet |
-| Faire contre-lire ce que le rapport de l'autre modèle a fait réécrire | Le porteur du projet ; la demande est prête dans la [mise en place](mise-en-place.md) |
-| Corriger le programme de publication du coffre, qui peut perdre des traductions quand il ne parvient pas à relire ce qui est publié | Le porteur du projet ([mise en place](mise-en-place.md)) |
+| Faire contre-lire ce que le second rapport de l'autre modèle a fait réécrire | Le porteur du projet ; la septième demande est prête dans la [mise en place](mise-en-place.md) |
+| Corriger quatre choses dans le coffre : faire passer les commandes une par une, ne plus écraser sans regarder ce qu'un autre poste a publié, n'envoyer que sur `POUSSER=1`, ne plus perdre de traductions quand ce qui est publié ne se relit pas | Le porteur du projet ([mise en place](mise-en-place.md)) |
+| Remplacer les deux CV, qui sont des liens, par de vrais fichiers | Le propriétaire du site ([décision D11](decisions/D11-servir-le-site-tel-quel.md)) |
 | Passer `metadata_verifiees` à `true`, fichier par fichier | Un humain, et lui seul |
 | Décider si cette spécification doit être servie par le site | Le propriétaire du site ([décision D11](decisions/D11-servir-le-site-tel-quel.md)) |
 | Relire ce qui est enregistré sur la branche `spec/copies-froides`, l'envoyer, puis la fusionner une fois cette décision prise | Le porteur du projet |

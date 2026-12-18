@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # D06 : la vérification et le remplacement, dans le navigateur
 
-**Statut** : proposée. **Fonde** : scénarios 5, 6, 7, 8, 9, 11, 21 ; hypothèses H15 ★, H16 ★, H19, H20, H32, H53, H54, H55, H80, H82, H83, H97, H98 ; réponses Q2 et Q3.
+**Statut** : proposée. **Fonde** : scénarios 5, 6, 7, 8, 9, 11, 21 ; hypothèses H15 ★, H16 ★, H19, H20, H32, H53, H54, H55, H80, H82, H83, H97, H98, H99, H110 ; réponses Q2 et Q3.
 
 ## Contexte
 
@@ -28,8 +28,11 @@ Le lecteur de notes demande déjà à GitHub, à chaque visite, où en est le d�
 Ce que la copie retient, écrit dans la page par le générateur :
 
 - le chemin de sa note dans le dépôt public, son identifiant et son empreinte ;
-- le chemin et l'empreinte de chaque note, dessin ou image qu'elle inclut ;
+- le chemin et l'empreinte de chaque note, dessin ou image qu'elle inclut, directement ou à travers une autre inclusion ;
+- sur une copie anglaise, le chemin, l'identifiant et l'empreinte de la note française (H83, H110) ;
 - pour chacun de ses liens, la note vers laquelle il a été résolu, ou le fait qu'il est mort.
+
+L'identifiant de ce qu'une copie inclut n'est pas dans la page : il est au registre des copies, pour le générateur ([D05](D05-ne-reecrire-que-ce-qui-change.md), H94). La page n'en a pas besoin : dès qu'une empreinte diffère, elle refait tout à partir de ce que le dépôt public contient ce jour-là, garde-fou compris.
 
 Ce que fait le lecteur de notes à l'ouverture d'une copie :
 
@@ -39,9 +42,9 @@ Ce que fait le lecteur de notes à l'ouverture d'une copie :
 | 2 | Cherche le chemin de la note dans la liste | Absent d'une liste gardée : étape 4 bis d'abord. Absent d'une liste fraîche : cherche la note par son nom de fichier, comme le lecteur le fait déjà pour un ancien lien. Trouvée avec le même identifiant, elle a été déplacée : la page continue à l'étape 5. Sinon : état « plus publiée à cette adresse », le texte est masqué (H16) |
 | 3 | Compare les empreintes retenues à celles de la liste, et refait la résolution des liens | |
 | 4 | Tout est identique : état « identique », rien n'est retouché | |
-| 4 bis | Quelque chose diffère **ou manque**, et la liste venait de la mémoire du navigateur : la page redemande à GitHub où en est le dépôt public, et reprend à l'étape 2 avec une liste fraîche. **Une liste gardée ne sert qu'à confirmer** (H20) : ni masquage, ni déplacement, ni remplacement sans liste fraîche | Sans cela, une liste vieille de quatre minutes pourrait être plus ancienne que la copie : la page remplacerait un texte récent par un texte plus ancien, ou masquerait une copie créée entre-temps. La première version de ce tableau concluait au retrait dès l'étape 2 |
-| 5 | Quelque chose diffère : lit la note sur GitHub, dans la publication dont vient la liste ; applique le garde-fou de publication, à elle et à ce qu'elle inclut ; la met en forme avec le programme commun ([D03](D03-un-seul-programme-de-mise-en-forme.md)), puis remplace d'un coup le titre, la fiche, la table des matières et le texte, ainsi que le titre de l'onglet, la description et les dates que la page déclare. Si la note a changé de place, le lien vers l'original mène à sa nouvelle place | La note n'est plus déclarée publique : état « plus publiée à cette adresse », comme pour un retrait (H82). Le fichier porte un autre identifiant que celui que la copie a retenu : c'est une autre note, et le même état (H97). La note ne se met pas en forme : la copie reste, état « non vérifiée » (H54) |
-| 6 | Remet la page sur la partie que le visiteur lisait, repérée par son titre | La partie a disparu : la page reste à la même hauteur |
+| 4 bis | Quelque chose diffère **ou manque**, et la liste venait de la mémoire du navigateur : la page redemande à GitHub où en est le dépôt public, même si sa question précédente a moins de cinq minutes, et reprend à l'étape 2 avec une liste fraîche. C'est la seule exception au délai de cinq minutes. **Une liste gardée ne sert qu'à confirmer** (H20) : ni masquage, ni déplacement, ni remplacement sans liste fraîche | Sans cela, une liste vieille de quatre minutes pourrait être plus ancienne que la copie : la page remplacerait un texte récent par un texte plus ancien, ou masquerait une copie créée entre-temps. La première version de ce tableau concluait au retrait dès l'étape 2 |
+| 5 | Quelque chose diffère : lit la note sur GitHub, dans la publication dont vient la liste ; applique le garde-fou de publication, à elle et à ce qu'elle inclut ; la met en forme avec le programme commun ([D03](D03-un-seul-programme-de-mise-en-forme.md)), puis remplace d'un coup le titre, la fiche, la table des matières et le texte, ainsi que le titre de l'onglet, la licence et l'auteur du pied de page, et ce que la page déclare aux moteurs de recherche : description, dates, licence, auteur, adresse de l'original. Si la note a changé de place, le lien vers l'original mène à sa nouvelle place | La note n'est plus déclarée publique : état « plus publiée à cette adresse », comme pour un retrait (H82). Le fichier porte un autre identifiant que celui que la copie a retenu : c'est une autre note, et le même état (H97). La note ne se met pas en forme : la copie reste, état « non vérifiée » (H54) |
+| 6 | Remet la page sur la partie que le visiteur lisait, repérée par son titre et par son rang parmi les parties de même titre (H99) | La partie a disparu : la page reste à la même hauteur |
 | 7 | Dans tous les cas : met le code en couleurs, trace les diagrammes | Ces bibliothèques sont servies par le site ([D03](D03-un-seul-programme-de-mise-en-forme.md)) : elles ne dépendent ni de GitHub ni d'un autre service |
 
 Les cinq textes du bandeau sont au [croquis 02](../analyse/croquis/02-bandeau.md). Un sommaire suit la même règle ([croquis 04](../analyse/croquis/04-sommaire.md)).
@@ -52,9 +55,10 @@ Règles :
 - le bandeau d'une vérification impossible ne dit pas pourquoi : la page ne sait pas distinguer une panne de GitHub, un refus ou une coupure du réseau ;
 - l'adresse de la page ne change pas ;
 - une fois la note du jour affichée, la page ne propose pas de revenir à la copie (H19) ;
-- sur une copie anglaise, l'original est la traduction rangée dans le dépôt public. La copie retient aussi l'empreinte que GitHub donnait de la note française le jour de la copie. Tant qu'elle n'a pas changé, la page s'en tient à ce que dit la copie. Si elle a changé, la page relit la note française, refait le calcul du traducteur automatique, et ajoute ou retire la phrase qui dit le retard, sans attendre la mise à jour des copies (H83, [D08](D08-anglais.md)) ;
+- sur une copie anglaise, l'original est la traduction rangée dans le dépôt public. La copie retient aussi l'empreinte que GitHub donnait de la note française le jour de la copie. Tant que ni l'empreinte de la traduction ni celle de la note française n'ont changé, la page s'en tient à ce que dit la copie. Dès que l'une a changé, la page lit l'en-tête de la traduction du jour et la note française, refait le calcul du traducteur automatique, et ajoute ou retire la phrase qui dit le retard, sans attendre la mise à jour des copies (H83, [D08](D08-anglais.md)). La version du 17 décembre ne regardait ici que la note française, alors que D08 regardait les deux : une traduction refaite seule gardait sa phrase de retard ;
+- une copie anglaise vérifie aussi que sa note française est toujours là : absente d'une liste fraîche, plus déclarée publique, ou d'un autre identifiant que celui que la traduction désigne, et la copie anglaise est masquée comme la copie d'une note retirée (H110). La page ne relit la note française que si son empreinte a changé ;
 - le changement de texte du bandeau est annoncé à un lecteur d'écran, sans déplacer ce que le visiteur est en train de lire ;
-- un sommaire qui se corrige n'ajoute une note qu'après avoir lu son en-tête et appliqué le garde-fou de publication (H98) ;
+- un sommaire qui se corrige n'ajoute une note qu'après avoir lu son en-tête et appliqué le garde-fou de publication (H98). Il retient l'empreinte de chaque note qu'il liste : quand elle a changé, il relit l'en-tête de cette note, enlève sa ligne si elle ne passe plus le garde-fou, et reprend son titre et son résumé sinon. Une ligne dont la note n'est plus dans une liste fraîche est enlevée sans rien lire. Au-delà de vingt notes à lire, il n'en lit aucune, ne corrige que les lignes à enlever, et se dit « non vérifié » ;
 - pour résoudre les liens d'une note à jour, la page lit dans le registre des copies les autres noms des notes publiques (H80).
 
 ## Options écartées
@@ -65,7 +69,8 @@ Règles :
 | Lire les notes sur le site que l'hébergeur sert déjà à partir du dépôt public | Constat du 16 décembre 2026 : le dépôt public est lui-même servi comme un site, fichier par fichier, sans questions comptées. Mêmes défauts que la ligne précédente, avec dix minutes de retard possible au lieu de cinq |
 | Remplacer toujours, sans comparer | Chaque visite remettrait en forme une note identique : la page sauterait pour rien, et les notes les plus longues gèleraient le navigateur une seconde |
 | Comparer une date | Le dépôt public est reconstruit à chaque publication : ses dates ne disent rien du contenu |
-| Faire publier par la chaîne de publication, dans le dépôt public, la liste des notes avec leur empreinte, leur identifiant et leurs autres noms | La page la lirait comme un fichier ordinaire : plus de limite à 60, une seule lecture, et de quoi reconnaître une note renommée par son identifiant. Mais c'est une modification de plus dans le coffre, et le lecteur d'aujourd'hui s'en passe. **C'est la première évolution à faire si l'usage en classe compte** : voir les conséquences. La contre-lecture du 17 décembre 2026 la recommande et l'a mesurée : pour les 472 notes et traductions publiques, cette liste pèserait 92 ko environ, 32 ko une fois compressée. Elle lèverait aussi le prix de H16 : une note renommée serait reconnue par son identifiant, et non masquée |
+| Faire publier par la chaîne de publication, dans le dépôt public, la liste des notes avec leur empreinte, leur identifiant et leurs autres noms | La page la lirait comme un fichier ordinaire : plus de limite à 60, une seule lecture, et de quoi reconnaître une note renommée par son identifiant. Mais c'est une modification de plus dans le coffre, et le lecteur d'aujourd'hui s'en passe. **C'est la première évolution à faire si l'usage en classe compte** : voir les conséquences. La contre-lecture du 17 décembre 2026 la recommande et l'a mesurée : pour les 472 notes et traductions publiques, cette liste pèserait 92 ko environ, 32 ko une fois compressée. Elle lèverait aussi le prix de H16 : une note renommée serait reconnue par son identifiant, et non masquée. Et les deux limites de H80 : une note créée, ou un autre nom passé d'une note à une autre, depuis la dernière mise à jour des copies |
+| Tant que cette liste n'existe pas, dire « non vérifiée » la copie dont un lien passe par un autre nom que la page ne peut pas confirmer (proposé par la contre-lecture de la reprise) | Plus prudent pour ce lien. Mais le bandeau ferait douter de tout un cours pour un lien dont la cible est, presque toujours, la bonne ; trente des quarante-trois liens concernés mènent d'un cours à lui-même. La limite ne dure que jusqu'à la mise à jour suivante. Au porteur du projet de dire si elle pèse assez ([besoin](../elicitation/besoin.md), question 18) |
 
 ## Conséquences
 

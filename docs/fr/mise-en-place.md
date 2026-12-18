@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # Mise en place
@@ -17,13 +17,14 @@ Ce fichier dit comment cette spécification est rangée, comment on la contrôle
 
 ```text
 docs/
-├── Makefile                    make controle : les cinq contrôles
+├── Makefile                    make controle : les six contrôles
 ├── scripts/
 │   ├── suivi_glossaire.py      fabrique fr/analyse/suivi.md
 │   ├── crud.py                 fabrique fr/analyse/crud.md
 │   ├── croquis_svg.js          trace les croquis, vérifie qu'aucun texte ne déborde
-│   ├── verifier.py             en-têtes, liens, numéros, caractères réservés
-│   └── eprouver_verifier.py    fausse dix fois une copie : le vérificateur doit refuser chacune
+│   ├── verifier.py             en-têtes, liens, numéros, tableaux, caractères réservés
+│   ├── eprouver_verifier.py    fausse dix-huit fois une copie : le vérificateur doit refuser chacune
+│   └── ordres_de_passage.py    deux commandes qui se croisent : recalcule les nombres de la décision D04
 └── fr/
     ├── README.md               par où commencer
     ├── brief.md                la demande, mot pour mot ; ne se modifie pas
@@ -59,10 +60,10 @@ La première version de ce tableau avait trois lignes, toutes de rangement. La [
 | `docs/brief.md`, `docs/analyse/…` | `docs/fr/brief.md`, `docs/fr/analyse/…` | La demande était de ranger la spécification dans `docs/fr/`. Un dossier `docs/en/` pourra suivre : les programmes prennent le dossier de langue en paramètre. Leurs mots-clés (« Étapes du scénario », « Variantes », « Se reconnaît à ») et les textes qu'ils fabriquent sont en français : ils seront à traduire ce jour-là |
 | `scripts/` et `Makefile` à la racine | `docs/scripts/` et `docs/Makefile` | La racine de ce dépôt est le site publié (hypothèse H46) |
 | `AGENTS.md` et `CLAUDE.md` à la racine | Proposés ci-dessous, pas créés | Ce sont des consignes, donc une décision du porteur du projet |
-| Une élicitation menée jusqu'à son critère d'arrêt, sans que l'analyste propose de solution | Deux séries, six questions, posées sous forme de choix. Le reste est devenu 105 hypothèses | L'agent a préféré avancer sur des réponses par défaut plutôt que multiplier les questions. **À faire** : une troisième série, sur les huit hypothèses étoilées et les cinq questions que la seconde contre-lecture a ajoutées ([journal](elicitation/journal.md), entrées 7 et 8) |
+| Une élicitation menée jusqu'à son critère d'arrêt, sans que l'analyste propose de solution | Deux séries, six questions, posées sous forme de choix. Le reste est devenu 110 hypothèses | L'agent a préféré avancer sur des réponses par défaut plutôt que multiplier les questions. **À faire** : une troisième série, sur les huit hypothèses étoilées et les dix questions que les deux rapports de Codex ont ajoutées au [besoin](elicitation/besoin.md), de la 14 à la 23 ([journal](elicitation/journal.md), entrées 7 à 9) |
 | L'humain vérifie trois termes du glossaire à la main, et coche les fusions de synonymes avant que l'agent les applique | L'agent a dressé les listes et les a appliquées lui-même | Personne n'était là pour cocher. **À faire** : relire le tableau des synonymes et celui des mots à deux sens du [glossaire](analyse/glossaire.md), et trois termes au choix dans le [tableau de suivi](analyse/suivi.md) |
-| Un contre-lecteur d'un autre modèle que l'auteur | Le 16 décembre 2026, trois contre-lecteurs de la même famille que l'auteur, en lecture seule. Le 17, un autre modèle, Codex, à qui le porteur du projet a confié la spécification enregistrée | La seconde lecture a trouvé ce que la première n'avait pas vu : deux enchaînements qui remettaient en ligne un texte retiré. **À faire** : faire contre-lire ce qu'elle a fait réécrire, avec la sixième demande ci-dessous |
-| Des enregistrements petits, sur une branche, jamais sur la branche principale | La spécification a été enregistrée en une fois, le 17 décembre 2026, sur la branche `spec/copies-froides`, sans envoi. Les corrections de la seconde contre-lecture ont été enregistrées à part, le même jour et toujours sans envoi, en deux fois : le rapport du contre-lecteur, tel qu'il l'a rendu, puis la spécification reprise et ses programmes de contrôle | L'enregistrement n'a été demandé qu'une fois le travail fini. Les étapes ne sont donc pas dans l'historique du dépôt : elles sont dans le [journal](elicitation/journal.md), dans les [contrôles](analyse/controles.md) et dans la [contre-lecture](contre-lecture/README.md). **À faire** par le porteur du projet : relire, envoyer la branche, la fusionner |
+| Un contre-lecteur d'un autre modèle que l'auteur | Le 16 décembre 2026, trois contre-lecteurs de la même famille que l'auteur, en lecture seule. Le 17, un autre modèle, Codex, à qui le porteur du projet a confié la spécification enregistrée ; le soir même, le même, sur la reprise | Sa première lecture a trouvé ce que les trois autres n'avaient pas vu : deux enchaînements qui remettaient en ligne un texte retiré. Sa seconde en a trouvé deux autres, dans ce que la reprise venait d'écrire. **À faire** : faire contre-lire ce que ce second rapport a fait réécrire, avec la septième demande ci-dessous |
+| Des enregistrements petits, sur une branche, jamais sur la branche principale | La spécification a été enregistrée en une fois, le 17 décembre 2026, sur la branche `spec/copies-froides`, sans envoi. Les corrections de la seconde contre-lecture ont été enregistrées à part, le même jour et toujours sans envoi, en deux fois : le rapport du contre-lecteur, tel qu'il l'a rendu, puis la spécification reprise et ses programmes de contrôle. La règle vaut pour son second rapport et pour ce qu'il a fait reprendre, le 18 | L'enregistrement n'a été demandé qu'une fois le travail fini. Les étapes ne sont donc pas dans l'historique du dépôt : elles sont dans le [journal](elicitation/journal.md), dans les [contrôles](analyse/controles.md) et dans la [contre-lecture](contre-lecture/README.md). **À faire** par le porteur du projet : relire, envoyer la branche, la fusionner |
 | Chaque fichier écrit par un agent porte `metadata_verifiees: false` jusqu'à ce qu'un humain l'ait relu | C'est le cas de tous | Aucun n'a été relu : c'est l'état normal d'une proposition |
 | Le gabarit des scénarios est dans `analyse.md` | Il y est | Il manquait dans la première version |
 
@@ -75,9 +76,10 @@ Depuis le dossier `docs/` :
 | `make suivi` | Refait le tableau glossaire × scénarios | Après toute retouche d'un scénario ou du glossaire |
 | `make crud` | Refait la matrice objets × scénarios ; s'arrête en erreur si une lettre cite une étape absente | Après toute retouche d'un scénario ou des objets |
 | `make croquis` | Retrace les images des croquis ; s'arrête en erreur si un texte déborde de son cadre | Après toute retouche d'un croquis |
-| `make verifier` | En-têtes lisibles, liens entre fichiers, numéros d'hypothèses, de décisions, de scénarios et d'essais ; une recette qui n'est pas vide ; un essai par scénario, rattaché au bon scénario, et une seule ligne par essai ; chaque essai dans un lot, et un seul ; les nombres de l'index des fiches QQOQCP, recomptés dans les fiches ; caractères que l'outil de l'hébergeur prendrait pour des instructions | Avant chaque enregistrement |
-| `make eprouver` | Fausse dix fois une copie de la spécification, dans un dossier provisoire, et s'assure que `make verifier` refuse chacune. Un contrôle qui ne refuse rien ne prouve rien : la seconde contre-lecture avait faussé la recette de trois façons sans que le vérificateur le voie | Après toute retouche du vérificateur ; avant chaque enregistrement |
-| `make controle` | Les cinq | Avant chaque enregistrement |
+| `make verifier` | En-têtes lisibles, liens entre fichiers, numéros d'hypothèses, de décisions, de scénarios et d'essais ; une recette qui n'est pas vide ; un essai par scénario et un scénario par essai, une fiche par scénario et un scénario par fiche ; une seule ligne par essai, entière, sans cellule vide ; pas d'hypothèse vidée de son texte ; chaque essai dans un lot, et un seul ; l'index des fiches QQOQCP, recompté dans les fiches, et dont chaque ligne mène à la fiche qu'elle nomme ; caractères que l'outil de l'hébergeur prendrait pour des instructions. Les tableaux se lisent cellule par cellule : le nombre d'espaces n'y change rien | Avant chaque enregistrement |
+| `make eprouver` | Fausse dix-huit fois une copie de la spécification, dans un dossier provisoire, et s'assure que `make verifier` refuse chacune. Un contrôle qui ne refuse rien ne prouve rien : le contre-lecteur avait faussé la spécification de trois façons pour son premier rapport, de quatre autres pour le second, sans que le vérificateur le voie | Après toute retouche du vérificateur ; avant chaque enregistrement |
+| `make ordres` | Recalcule, sur un modèle réduit, ce qui arrive quand deux commandes se croisent, et s'arrête en erreur si le tableau de la [décision D04](decisions/D04-mise-a-jour-a-la-publication.md) cite d'autres nombres | Après toute retouche de cette décision ou du modèle ; avant chaque enregistrement |
+| `make controle` | Les six | Avant chaque enregistrement |
 
 Il faut Python 3 avec PyYAML, et Node pour les croquis.
 
@@ -118,6 +120,8 @@ les huit hypothèses marquées d'une étoile, on ne réalise rien.
   une accolade ouvrante suivie d'un signe pour cent. L'hébergeur les prend
   pour des instructions, et la mise en ligne de tout le site échoue.
 - N'écris rien à la main sous note/ : ce dossier est fabriqué.
+- N'enregistre ni n'envoie toi-même le dossier note/ : seule la commande
+  make copies POUSSER=1 le fait, après avoir refait les copies (H106).
 - Ne lis aucune note du coffre privé. Son outillage (Makefile, programmes,
   schéma des en-têtes) se lit quand une décision en dépend : dis alors
   quel fichier tu as lu. Tout le reste est dans le dépôt public des notes.
@@ -142,9 +146,9 @@ les huit hypothèses marquées d'une étoile, on ne réalise rien.
 
 ## Faire contre-lire
 
-Le contre-lecteur n'a pas assisté à la conversation, et c'est voulu : il juge ce qui est écrit, pas ce qu'on voulait dire. La méthode recommande un autre modèle que celui qui a écrit. Une première contre-lecture a été faite par trois agents de la même famille que l'auteur, chacun sur une partie : leurs rapports, ce qui en a été fait et leurs limites sont dans [contre-lecture/](contre-lecture/README.md). Celle d'un autre modèle a été faite le 17 décembre 2026 : le porteur du projet l'a confiée à Codex, dont le rapport est dans le même dossier. **Ce qu'elle a fait réécrire n'a pas été contre-lu à son tour.**
+Le contre-lecteur n'a pas assisté à la conversation, et c'est voulu : il juge ce qui est écrit, pas ce qu'on voulait dire. La méthode recommande un autre modèle que celui qui a écrit. Une première contre-lecture a été faite par trois agents de la même famille que l'auteur, chacun sur une partie : leurs rapports, ce qui en a été fait et leurs limites sont dans [contre-lecture/](contre-lecture/README.md). Celle d'un autre modèle a été faite le 17 décembre 2026 : le porteur du projet l'a confiée à Codex, dont le rapport est dans le même dossier. Le soir même, Codex a relu la reprise avec la sixième demande ci-dessous ; son second rapport, traité le 18, est au même endroit. **Ce que ce second rapport a fait réécrire n'a pas été contre-lu à son tour.**
 
-Six demandes prêtes à l'emploi, à donner l'une après l'autre. La sixième sert à faire relire les corrections d'une contre-lecture.
+Sept demandes prêtes à l'emploi, à donner l'une après l'autre. La sixième a servi à faire relire les corrections de la première contre-lecture de Codex ; la septième sert pour celles de la seconde.
 
 ```text
 Lis docs/fr/brief.md, docs/fr/elicitation/journal.md et besoin.md.
@@ -206,6 +210,21 @@ Cherche ensuite un troisième enchaînement qui remettrait en ligne un texte
 retiré. Rends une liste, sans rien corriger.
 ```
 
+```text
+Lis docs/fr/contre-lecture/rapport-codex-reprise.md, puis la section « Second
+rapport de Codex » de docs/fr/contre-lecture/README.md, puis les hypothèses
+H106 à H110, la décision D04 (« Le tour », « Quand c'est l'auteur qui
+envoie ») et les essais T27, T33 et T34 de la recette.
+Pour chaque remarque du rapport :
+- la correction annoncée est-elle écrite là où la section le dit ?
+- règle-t-elle le cas, ou seulement l'exemple donné ?
+- contredit-elle un scénario, une autre décision ou une réponse du journal ?
+Lis ensuite docs/scripts/ordres_de_passage.py : le modèle oublie-t-il un pas,
+une panne, un troisième acteur ? Cherche enfin un enchaînement qui mette en
+ligne une page que le dépôt public ne donne plus, ou qui laisse le site en
+retard sans que rien le dise. Rends une liste, sans rien corriger.
+```
+
 ## Ce qu'il faudra installer pour réaliser
 
 Proposition, cohérente avec les [décisions](decisions/README.md). Rien n'existe encore.
@@ -248,10 +267,12 @@ Dans le coffre, ce que le projet demande à l'auteur :
 
 | Dans le coffre | Ce qu'il faut |
 | --- | --- |
-| La commande de publication | Une dernière étape : lancer la mise à jour des copies, en lui donnant le dépôt public qui vient d'être construit, et en lui disant si elle a envoyé. Sans envoi des notes, pas d'envoi des copies. **À corriger au passage** : la commande envoie aujourd'hui dès que `POUSSER` n'est pas vide, `POUSSER=0` compris (`scripts/publier.sh`) |
+| La commande de publication | Une dernière étape : lancer la mise à jour des copies, en lui donnant le dépôt public qui vient d'être construit, et en lui disant si elle a envoyé. Sans envoi des notes, pas d'envoi des copies |
+| L'option `POUSSER` | **À corriger, que ce projet se fasse ou non.** Les deux commandes envoient aujourd'hui dès que `POUSSER` n'est pas vide, `POUSSER=0` compris (`scripts/publier.sh`, lignes 270 et 323 ; `scripts/traduire.sh`, ligne 75). Seule la valeur `1` doit faire envoyer. À essayer sur des dépôts factices, pour chacune des deux commandes : sans l'option, avec `0`, avec `1`, avec une valeur qui n'en est pas une. L'essai R13 de la [recette](recette.md) ne joue que la commande des copies |
 | La commande de traduction | La même étape, quand elle publie (`POUSSER=1`) : c'est ainsi qu'une traduction livrée reçoit sa copie (scénarios 18 et 22). Elle se place juste après l'envoi réussi, avant que la commande rende son résultat : quand une traduction est incomplète, la commande se termine aujourd'hui en erreur après avoir envoyé (`scripts/traduire.sh`, hypothèse H24) |
-| Une publication à la fois | Un verrou commun à `make publier` et à `make traduire`. La mise à jour des copies a le sien (hypothèse H95), mais la publication envoie le dépôt public en force : deux publications qui se croisent peuvent s'écraser avant même que les copies entrent en jeu |
-| Le programme de publication, quand il ne peut pas relire ce qui est publié | **À corriger, que ce projet se fasse ou non.** Si le dépôt public répond, puis que la lecture de sa branche échoue, le programme écrit « aucune traduction publiée jusqu'ici » et continue : l'envoi en force qui suit peut retirer du dépôt public les traductions qui s'y trouvaient (`scripts/publier.sh`, vers la ligne 250). Relevé par la contre-lecture, vérifié en lisant le programme le 17 décembre 2026 ; la panne n'a pas été provoquée |
+| Chacune son tour | Un verrou du poste, le même pour `make publier`, `make traduire` et `make copies POUSSER=1` (hypothèse H107). Les deux commandes du coffre le prennent **avant de construire** ce qu'elles vont envoyer, et le gardent jusqu'au compte rendu des copies. Une commande qui le trouve pris attend, en le disant, dix minutes au plus ; il tombe de lui-même si la commande meurt. Aujourd'hui, rien dans le coffre ne fait passer deux commandes l'une après l'autre. Tant que ce n'est pas fait, la mise à jour des copies attend quand même son tour : le site finit par suivre, mais un envoi peut porter des pages déjà dépassées (`make ordres`) |
+| L'envoi en force du dépôt public | Le conditionner à ce que la commande a lu de GitHub avant de construire : l'envoi n'aboutit que si la branche publique est encore à cet enregistrement (`git push --force-with-lease=<branche>:<enregistrement lu>`), et la commande s'arrête sinon. Aujourd'hui, l'envoi écrase ce qu'un autre poste a publié entre-temps (`scripts/publier.sh`, ligne 334). Le tour ne protège qu'un poste : ceci protège deux postes qui publient en même temps. Rien ne protège d'un coffre en retard sur l'autre, qui publie de bonne foi ce qu'il a. Proposé par la contre-lecture de la reprise ; l'envoi au dépôt du site, lui, n'est jamais forcé (hypothèse H95) |
+| Le programme de publication, quand il ne peut pas relire ce qui est publié | **À corriger, que ce projet se fasse ou non.** Si le dépôt public répond, puis que la lecture de sa branche échoue, le programme écrit « aucune traduction publiée jusqu'ici » et continue : l'envoi en force qui suit peut retirer du dépôt public les traductions qui s'y trouvaient (`scripts/publier.sh`, vers la ligne 250). Il faut distinguer une branche absente, qui se constate, d'une lecture qui échoue. À essayer sur un dépôt factice : une découverte réussie, puis une lecture en échec ; aucun envoi ne doit partir. Relevé par les deux contre-lectures de Codex, vérifié en lisant le programme les 17 et 18 décembre 2026 ; la panne n'a pas été provoquée |
 | Un dossier que l'on renomme | Le déclarer d'abord dans la liste des dossiers que la chaîne publie (`perimetre_public`, dans `scripts/osia/schema.yaml`), puis dans le périmètre du site : dans cet ordre (scénario 21) |
 | Les réglages de la publication | L'emplacement de l'exemplaire du dépôt du site réservé à la mise à jour (scénario 19, étape 12) |
 | La règle de calcul de l'empreinte d'une note source | À reprendre telle quelle du programme de traduction, au lot 9 : les 32 premiers caractères du SHA-256 du fichier français entier. La page et le générateur doivent calculer la même ([décision D08](decisions/D08-anglais.md)) |

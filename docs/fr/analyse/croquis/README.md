@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # Croquis
@@ -30,7 +30,7 @@ Les libellés sont des **propositions**. Ce sont eux que le porteur du projet re
 
 - Les sources sont des fichiers Excalidraw au format du greffon Obsidian : elles s'ouvrent et se retouchent dans le coffre.
 - Les images sont tracées par `make croquis` (dossier `docs/`), avec le traceur du site, `js/excalidraw-svg.js`, exécuté hors d'un navigateur. C'est le même traceur que la [décision D03](../../decisions/D03-un-seul-programme-de-mise-en-forme.md) propose de faire tourner dans le générateur de copies : ces six images en sont un premier essai.
-- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 17 décembre 2026 : six croquis, 277 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
+- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 18 décembre 2026 : six croquis, 310 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
 - Les croquis montrent la disposition et les textes. Ils ne décident ni des couleurs ni des caractères : la présentation reste celle du lecteur de notes.
 
 ## Tableau croquis × scénarios
@@ -53,11 +53,11 @@ Chaque scénario a-t-il ses écrans ? Trois réponses possibles : dessiné, écr
 | 12 | Compte rendu | [05](05-compte-rendu.md) A, G | Dessiné |
 | 13 | Compte rendu d'échec, puis de reprise | [05](05-compte-rendu.md) B | Dessiné |
 | 14 | Compte rendu avec alerte ; message public de l'enregistrement | [05](05-compte-rendu.md) C, G, I | Dessiné. L'exemple I montre le cas où la mise à jour s'arrête avant d'avoir supprimé la copie |
-| 15 | Compte rendu ; copies relues dans le navigateur | [05](05-compte-rendu.md) F, [01](01-copie-froide.md) | Écrans réutilisés |
+| 15 | Compte rendu ; copies relues dans le navigateur | [05](05-compte-rendu.md) F, J, [01](01-copie-froide.md) | Écrans réutilisés. L'exemple J montre l'autre issue de l'étape 8 : les copies ont changé depuis la relecture, et rien ne part |
 | 16 | Compte rendu ; réponse de la commande qui dit si l'hébergeur a suivi ; page introuvable | [05](05-compte-rendu.md) H, [06](06-pages-de-secours.md) B | Dessiné pour la commande ; écrans réutilisés pour le reste |
 | 17 | Compte rendu ; page relais | [05](05-compte-rendu.md) F, [06](06-pages-de-secours.md) A | Dessiné |
 | 18 | Compte rendu ; copie anglaise ; sommaire anglais ; page d'accueil | [05](05-compte-rendu.md) F, [03](03-copie-anglaise.md), [04](04-sommaire.md) | Écrans réutilisés. Page d'accueil : écran existant, retouché |
-| 19 | Compte rendu ; réponse de la commande qui dit si l'hébergeur a suivi ; réglages de l'hébergeur ; outils des moteurs de recherche | [05](05-compte-rendu.md) H | Dessiné pour la commande. Les deux derniers sont des écrans de tiers : rien à dessiner |
+| 19 | Compte rendu ; réponse de la commande qui dit si l'hébergeur a suivi ; réglages de l'hébergeur ; outils des moteurs de recherche | [05](05-compte-rendu.md) H, J | Dessiné pour la commande. L'exemple J montre l'autre issue de l'étape 8. Les deux derniers sont des écrans de tiers : rien à dessiner |
 | 20 | Outil d'un moteur de recherche | — | Rien à voir : c'est l'écran d'un tiers |
 | 21 | Compte rendu d'arrêt, puis de reprise ; bandeau, état 3 ; page relais d'un sommaire | [05](05-compte-rendu.md) D, [02](02-bandeau.md), [06](06-pages-de-secours.md) A | Dessiné. La page relais d'un sommaire réutilise l'écran 06 A |
 | 22 | Compte rendu avec note écartée ; sommaire anglais | [05](05-compte-rendu.md) E, G, [04](04-sommaire.md) | Dessiné |
@@ -139,3 +139,23 @@ Le 17 décembre 2026, après le [rapport de Codex](../../contre-lecture/rapport-
 | Le sommaire qui se corrige ajoutait une ligne d'après le seul nom d'un fichier | Il lit l'en-tête et applique le garde-fou de publication avant d'écrire (croquis 04, description) |
 | Une liste gardée pouvait faire dire au bandeau une heure qui n'était pas celle de la vérification ; une autre note au même chemin pouvait s'afficher sous la date d'une copie | L'heure est celle de la réponse de GitHub ; une note d'un autre identifiant est traitée comme un retrait (croquis 02, description) |
 | Les textes du bandeau sont longs | Une rédaction plus courte est proposée à côté de la première, sans être dessinée : le choix revient au porteur du projet (croquis 02) |
+
+## Ce que la contre-lecture de la reprise a changé
+
+Le 18 décembre 2026, après le [second rapport de Codex](../../contre-lecture/rapport-codex-reprise.md). Seul le croquis 05 a été redessiné : il gagne deux exemples, J et K, et trente-trois textes. Les descriptions des croquis 02, 03 et 04 ont été reprises sans que leur dessin change.
+
+| Constat de la contre-lecture | Ce qui a changé dans les croquis |
+| --- | --- |
+| Les copies que l'auteur avait préparées et relues partaient telles quelles, même si une note avait été retirée entre-temps | La commande d'envoi refait les copies ; si quelque chose a changé, elle s'arrête, le dit, et rien ne part (croquis 05, exemple J) |
+| Une commande qui trouvait une mise à jour en cours renonçait, et plus rien n'était prévu pour ce qu'elle venait de publier | Elle attend son tour de publication, et le dit avant tout compte rendu ; le compte rendu donne la durée de l'attente. Au-delà de dix minutes, elle s'arrête (croquis 05, exemple K) |
+| Le garde-fou sur le volume ne comptait pas toutes les suppressions ; un nombre lu dans un terminal pouvait confirmer l'annonce d'un autre | Le compte porte sur tout ce qui serait supprimé ; une annonce qui en remplace une autre porte un rang, et le nombre seul est refusé (croquis 05, ligne 3) |
+| La commande qui dit si l'hébergeur a suivi comparait deux registres : cela ne prouve pas qu'une page retirée a disparu | Deux constats, et une réponse de plus : « en partie » (croquis 05, exemple H) |
+| Quatre liens vers une partie d'une autre note n'atteignent aucun titre | Le lien mène à la note ; le compte rendu nomme la note qui le porte et la partie cherchée (croquis 05, ligne 12 bis et exemple F) |
+| Sur une copie anglaise, quand seule la traduction avait changé, l'avis gardait sa phrase de retard | La page refait le calcul dès que la traduction ou la note française a changé (croquis 03, description) |
+| Une copie anglaise ne regardait pas si sa note française était encore publique | Elle le vérifie, et se masque comme elle (croquis 02, état 5 ; croquis 03, description) |
+| Après un remplacement, la partie lue était repérée par son seul titre ; 36 cours répètent un titre | Par son titre et par son rang (croquis 02, état 3) |
+| Un sommaire gardait la ligne d'une note qui avait perdu le droit d'y figurer sans changer de place | Il relit l'en-tête d'une note listée dès qu'elle a changé, vingt au plus par visite (croquis 04, description) |
+
+L'exemple K ne vient d'aucun scénario : c'est l'essai T27 de la [recette](../../recette.md) qui joue deux commandes qui se croisent. Le tableau croquis × scénarios ne le cite donc pas.
+
+Ce que l'auteur a vu en redessinant : une copie retouchée à la main restait comptée « inchangée », et serait partie telle quelle. La ligne 7 du compte rendu la nomme maintenant, « 1 copie remise en état » (croquis 05, exemple F).

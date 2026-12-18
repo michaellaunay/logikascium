@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # D10 : les anciennes adresses continuent de mener quelque part
 
-**Statut** : proposée. **Fonde** : scénarios 3, 8, 10, 16, 17, 21 ; hypothèses H12, H13, H28 ★, H29, H51, H66, H67, H69, H75, H84, H86, H103.
+**Statut** : proposée. **Fonde** : scénarios 3, 8, 10, 14, 16, 17, 21 ; hypothèses H12, H13, H28 ★, H29, H51, H66, H67, H69, H75, H84, H86, H103, H109.
 
 ## Contexte
 
@@ -25,7 +25,7 @@ L'hébergeur ne sait pas rediriger d'une adresse à une autre : il sert des fich
 
 | Cas | Ce qui se passe | Scénario |
 | --- | --- | --- |
-| Ancien lien vers le lecteur, note du périmètre, avec JavaScript | Le lecteur comprend la demande sous ses deux écritures (`?note=` et `?file=`). Il la cherche **d'abord dans le registre des copies**, que le site sert : par son chemin, par les chemins que la note a portés, puis par son nom, comme le fait aujourd'hui son repli quand un dossier a été déplacé (H103). Il conduit d'office à la copie, en gardant la partie visée (`#partie`) (H28 ★). Il n'interroge GitHub que s'il n'a rien trouvé : un ancien lien arrive à sa copie même quand GitHub ne répond pas | 3 |
+| Ancien lien vers le lecteur, note du périmètre, avec JavaScript | Le lecteur comprend la demande sous ses deux écritures (`?note=` et `?file=`). Il la cherche **d'abord dans le registre des copies**, que le site sert : par son chemin, par les chemins que la note a portés, puis par son nom de fichier, comme le fait aujourd'hui son repli quand un dossier a été déplacé (H103). **Si plusieurs notes portent ce nom, il n'en choisit aucune** : il les propose toutes, et ne conduit nulle part d'office. Sinon il conduit d'office à la copie, en gardant la partie visée (`#partie`) (H28 ★). Il n'interroge GitHub que s'il n'a rien trouvé : un ancien lien arrive à sa copie même quand GitHub ne répond pas | 3 |
 | Lien nu vers le lecteur, sans note ni dossier | Rien ne change : le lecteur affiche sa liste. La page d'accueil en porte deux | |
 | Ancien lien vers le lecteur, dossier du périmètre | Le lecteur conduit d'office au sommaire (H51) | |
 | Ancien lien vers le lecteur, sans JavaScript | La page ne sait pas quelle note était demandée. Elle le dit et donne les liens vers les sommaires (H29) | 3 |
@@ -35,6 +35,7 @@ L'hébergeur ne sait pas rediriger d'une adresse à une autre : il sert des fich
 | Dossier renommé | Chaque copie du dossier change d'adresse et laisse une page relais ; l'ancien sommaire aussi (H84). Si le périmètre n'a pas suivi, la mise à jour s'arrête avant d'avoir rien écrit (H72) | 21 |
 | Note déplacée hors du périmètre | Elle est traitée comme une note retirée du site : sa copie est supprimée, sans page relais. Les copies qui la citaient sont refaites : leur lien mène à la note sur GitHub (H75) | |
 | Copie anglaise d'une note renommée | Son adresse suit celle de la copie française. L'ancienne adresse anglaise conduit à la nouvelle si la traduction existe encore, sinon à la nouvelle adresse française (H67) | |
+| Note publique du périmètre restée sans copie | Tant que sa copie manque, parce qu'elle n'a pas pu être mise en forme ou qu'elle a été supprimée (H94), ses pages relais sont enlevées : elles ne mèneraient à rien. Elles reviennent avec la copie, le registre ayant gardé ses anciennes adresses. Un ancien lien vers le lecteur affiche la note dans le lecteur, comme pour une note hors périmètre (H109) | 14 |
 | Deux notes pour un même identifiant | La mise à jour s'arrête et les nomme : elle ne peut plus dire laquelle a été renommée (H86) | |
 | Note retirée | L'adresse qu'avait sa copie répond « introuvable ». L'hébergeur sert la **page introuvable** du site, qui donne les liens vers les sommaires et ne cite pas la note (H13). Ses pages relais disparaissent avec elle | 16 |
 | Adresse qui n'a jamais existé | La même page introuvable | 10 |
@@ -54,6 +55,7 @@ Une page relais est une page HTML d'une ligne : un rafraîchissement immédiat v
 | Une page relais vers le lecteur de notes ou vers GitHub, pour une note sortie du périmètre | Vers le lecteur, elle conduirait à une page qui n'affiche rien sans JavaScript. Vers GitHub, elle ferait quitter le site sans le dire. Le cas est rare : il est traité comme un retrait (H75) |
 | Garder les pages relais un an seulement | Un lien dans un message de forum vit plus longtemps, et une page relais ne coûte rien |
 | Réserver pour toujours une adresse à la note qui l'a portée, ou faire trancher l'auteur quand une autre note la reprend (proposé par la contre-lecture) | Un lien diffusé ne mènerait jamais à une autre note que celle qu'il visait. Mais la nouvelle note devrait porter une autre adresse que celle de son nom, ou attendre un arbitrage. H66 garde la règle simple, et le compte rendu nomme chaque page relais remplacée pour que l'auteur le voie. **À trancher avec H66** |
+| Entre plusieurs notes de même nom de fichier, prendre la première de la liste, comme le lecteur le fait aujourd'hui (`js/notes-viewer.js`, fonction `resoudre`) | Un ancien lien conduirait d'office à une autre note que celle qu'il visait, sans que rien le dise. Les deux dossiers n'ont pas deux notes de même nom aujourd'hui : la règle ne coûte rien, et vaut pour le jour où il y en aura (contre-lecture de la reprise) |
 | Interroger GitHub avant de chercher dans le registre, comme le lecteur le fait aujourd'hui | C'était la première version de cette fiche. Un ancien lien ne serait arrivé nulle part quand GitHub ne répond pas, ou refuse de répondre à une salle de cours qui l'a trop interrogé |
 
 ## Conséquences

@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-18
 metadata_verifiees: false
 crud:
   Copie froide:
@@ -36,7 +36,7 @@ Michaël a corrigé le cours « Docker » le 14 décembre, mais la mise à jour 
 2. L'hébergeur lui sert la copie froide. Karim voit le bandeau de copie (« **Copie du 1er décembre 2026.** … ») et va à la partie sur les réseaux, qu'il commence à lire.
 3. Le lecteur de notes fait la vérification : l'empreinte de la note dans le dépôt public n'est plus celle que la copie froide a retenue.
 4. Il lit le texte de l'original sur GitHub et le met en forme, sans rien changer encore à l'écran.
-5. Il fait le remplacement : la note à jour prend la place du texte de la copie froide. La page reste sur la partie que Karim lisait, repérée par son titre.
+5. Il fait le remplacement : la note à jour prend la place du texte de la copie froide. La page reste sur la partie que Karim lisait, repérée par son titre et, quand ce titre se répète, par son rang.
 6. Le bandeau change de texte : « **Note à jour.** Vous lisez la note relue sur GitHub le 15 décembre 2026 à 9 h 12. La copie de cette page datait du 1er décembre 2026. »
 7. La fiche de la note indique maintenant « modifiée le 14 décembre 2026 ».
 8. Karim poursuit sa lecture. L'adresse de la page n'a pas changé.

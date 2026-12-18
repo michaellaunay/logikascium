@@ -21,7 +21,7 @@ langue: fr
 | Traduction | · | · | · | · | · | · | · | · | R | · | RU | · | · | · | · | D | · | CR | · | · | · | CR | CRUD |
 | Copie froide | R | R | R | R | R | R | R | R | R | R | RU | CRU | RU | UD | RU | UD | U | CU | CR | R | RU | CU | CRUD |
 | Sommaire | R | · | R | · | · | · | · | R | R | R | · | U | · | U | U | UD | U | C | CR | · | U | RU | CRUD |
-| Registre des copies | · | · | R | · | · | · | · | · | · | · | · | RU | RU | U | U | RU | RU | RU | CR | · | RU | U | CRU– |
+| Registre des copies | · | · | R | · | · | · | · | · | · | · | · | RU | RU | U | RU | RU | RU | RU | CR | · | RU | U | CRU– |
 | Page relais | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | D | CRU | · | · | · | C | · | CRUD |
 | Plan du site | · | · | · | R | · | · | · | · | · | · | · | U | U | U | U | U | U | U | C | R | U | U | CRU– |
 | Consignes aux robots | · | · | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | · | C | · | · | · | CR–– |
@@ -110,12 +110,14 @@ elles disent où une relecture est utile.
 - Scénario 12, étape 5 : Note publique (R)
 - Scénario 13, étape 2 : Note publique (U)
 - Scénario 15, étape 3 : Note publique (R)
+- Scénario 15, étape 8 : Note publique (R)
 - Scénario 16, étape 2 : Note publique (D)
 - Scénario 17, étape 1 : Note publique (U)
 - Scénario 17, étape 2 : Note publique (U)
 - Scénario 18, étape 2 : Note publique (R)
 - Scénario 18, étape 4 : Note publique (R)
 - Scénario 19, étape 3 : Note publique (R)
+- Scénario 19, étape 8 : Note publique (R)
 - Scénario 20, étape 4 : Copie froide (R)
 - Scénario 21, étape 1 : Note publique (U)
 - Scénario 21, étape 2 : Note publique (U)
@@ -152,8 +154,8 @@ elles disent où une relecture est utile.
 - Scénario 14, Note publique : étape(s) 6
 - Scénario 14, Copie froide : étape(s) 1, 2, 3, 6, 7
 - Scénario 14, Compte rendu : étape(s) 7
-- Scénario 15, Copie froide : étape(s) 1, 2, 4, 5, 8, 9
-- Scénario 15, Modèle de page : étape(s) 4
+- Scénario 15, Copie froide : étape(s) 1, 2, 4, 5, 7, 9
+- Scénario 15, Modèle de page : étape(s) 4, 7
 - Scénario 16, Copie froide : étape(s) 3, 6, 7
 - Scénario 16, Sommaire : étape(s) 7
 - Scénario 17, Copie froide : étape(s) 3, 6
@@ -162,7 +164,7 @@ elles disent où une relecture est utile.
 - Scénario 18, Copie froide : étape(s) 3, 4, 7, 8, 9, 10
 - Scénario 18, Sommaire : étape(s) 10
 - Scénario 19, Traduction : étape(s) 4
-- Scénario 19, Copie froide : étape(s) 2, 4, 6, 8, 12, 13
+- Scénario 19, Copie froide : étape(s) 2, 4, 6, 12, 13
 - Scénario 19, Sommaire : étape(s) 6
 - Scénario 19, Registre des copies : étape(s) 4
 - Scénario 19, Périmètre : étape(s) 4, 6
@@ -184,12 +186,12 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 | Traduction | le traducteur automatique | Note publique | 6 |
 | Copie froide | le générateur de copies | Note publique, Traduction, Copie froide, Dessin, Image, Sommaire, Modèle de page | 13 |
 | Sommaire | le générateur de copies | Copie froide, Sommaire, Note publique | 5 |
-| Registre des copies | le générateur de copies | Copie froide, Note publique, Page relais | 6 |
+| Registre des copies | le générateur de copies | Copie froide, Note publique, Page relais | 8 |
 | Page relais | le générateur de copies | Copie froide, Sommaire | 4 |
 | Plan du site | le générateur de copies | Copie froide, Sommaire, Page d'accueil | 3 |
 | Consignes aux robots | l'auteur, une fois, à la mise en service | Plan du site | 2 |
 | Page introuvable | l'auteur, une fois, à la mise en service | Sommaire, Registre des copies | 2 |
-| Compte rendu | le générateur de copies | Copie froide, Note publique, Registre des copies | 10 |
+| Compte rendu | le générateur de copies | Copie froide, Note publique, Registre des copies | 13 |
 | Image | l'auteur ; le générateur de copies la pose sur le site | rien | 1 |
 | Dessin | l'auteur ; le générateur de copies le trace | Copie froide | 5 |
 | Diagramme | l'auteur, dans le texte d'une note | rien | 1 |
@@ -202,7 +204,7 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 ## Données demandées par un seul scénario
 
 - Note publique : « Ses autres noms » (scénario 06)
-- Note publique : « Des titres de parties identifiables » (scénario 06)
+- Note publique : « Des titres de parties identifiables, et leur rang quand un titre se répète (hypothèse H99) » (scénario 06)
 - Traduction : « Son chemin, le même que celui de sa note source sous le dossier des traductions » (scénario 18)
 - Traduction : « L'identifiant de sa note source » (scénario 18)
 - Traduction : « L'empreinte de sa note source au moment où elle a été produite » (scénario 11)
@@ -218,11 +220,11 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 - Page relais : « La nouvelle adresse, déclarée comme adresse de référence » (scénario 17)
 - Page relais : « Le titre de la note et sa langue » (scénario 17)
 - Page relais : « La note à laquelle elle appartient » (scénario 16)
-- Plan du site : « Pour chaque copie, le jour du dernier changement de sa note (hypothèse H105) » (scénario 04)
+- Plan du site : « Pour chaque copie, le jour du dernier changement de sa note et de ce qu'elle inclut, qu… » (scénario 04)
 - Plan du site : « Pour chaque copie, l'adresse de son autre langue » (scénario 18)
 - Page introuvable : « Un texte dans les deux langues » (scénario 10)
 - Compte rendu : « La raison d'une réfection générale » (scénario 15)
-- Compte rendu : « Les notes qui n'ont pas pu être mises en forme » (scénario 13)
+- Compte rendu : « Les notes qui n'ont pas pu être mises en forme, et ce qu'est devenue leur copie : gardé… » (scénario 13)
 - Compte rendu : « Après un échec : que le site n'a pas changé, et la commande de reprise » (scénario 13)
 - Dessin : « Son tracé, dans un fichier à lui, écrit avec ses dimensions réelles » (scénario 02)
 - Dessin : « S'il porte un en-tête de note ; son titre ou, à défaut, le nom de son fichier » (scénario 02)
@@ -235,7 +237,12 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 
 ## Données qu'aucun scénario ne demande
 
+- Registre des copies : « Pour chaque copie : ce dont elle a été faite, par identifiant ou, pour un fichier sans… »
+- Registre des copies : « Pour une note publique du périmètre restée sans copie : son identifiant, ses chemins, s… »
 - Registre des copies : « Pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identi… »
+- Compte rendu : « Les liens qui visent une partie qui n'existe pas dans la note visée »
+- Compte rendu : « Les copies remises en état »
+- Compte rendu : « Le temps passé à attendre son tour de publication »
 - Dessin : « Les copies qui le montrent »
 
 ## Objets qui ne portent qu'une donnée, ou aucune

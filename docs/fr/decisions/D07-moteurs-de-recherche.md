@@ -8,7 +8,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-18
 metadata_verifiees: false
 ---
 # D07 : ce que la copie dit aux moteurs de recherche
@@ -34,7 +34,7 @@ Ce que chaque copie déclare :
 | Langue | Celle de la copie | Attribut `lang` |
 | Adresse de référence | **Sa propre adresse**, en HTTPS | Lien `rel="canonical"` |
 | Autre langue | Quand la copie existe dans les deux langues : sa propre adresse, celle de l'autre langue, et la copie française désignée par défaut (H34). Les deux copies de la paire portent les trois mêmes lignes. Sinon, rien : aucune adresse anglaise qui n'existe pas | Liens `hreflang` ([D08](D08-anglais.md)) |
-| Nature, auteur, dates, licence | Article ; Michaël Launay ; dates de création et de modification de la note, quand elle les porte (H101) ; la licence que porte la note, à défaut celle du dépôt public (H43) | Données structurées schema.org |
+| Nature, auteur, dates, licence | Article ; Michaël Launay ; dates de création et de modification de la note, quand elle les porte (H101) ; pour une note qui inclut d'autres notes ou des dessins, la date de modification déclarée est celle que donne le plan du site, absente quand il n'en donne pas (H105) ; la licence que porte la note, à défaut celle du dépôt public (H43) | Données structurées schema.org |
 | **D'où elle vient** | L'adresse de l'original sur GitHub | Le lien du bandeau, que le moteur lit comme tout le texte ; propriété `isBasedOn` des données structurées |
 | **De quand elle date** | La date de copie | Le texte du bandeau ; propriété `sdDatePublished`, qui date la déclaration elle-même, écrite le même jour que la copie |
 | Pour une copie anglaise | Qu'elle est la traduction de la copie française | Propriété `translationOfWork` |
@@ -44,7 +44,7 @@ Ce qui entoure les copies :
 | Élément | Contenu |
 | --- | --- |
 | Bandeau de copie, avis de traduction, mention d'un diagramme, pied de page | Marqués `data-nosnippet` : un moteur les lit, mais n'en fait pas l'extrait de ses résultats (H18). Google et Bing documentent ce marquage ; Google ne le reconnaît que sur trois sortes de blocs (`div`, `span`, `section`), ce qui fixe la façon de les écrire : le pied de page est une balise d'une autre sorte, et la marque y est portée par un bloc placé à l'intérieur |
-| Plan du site, `/sitemap.xml` | La page d'accueil, les sommaires et une adresse par copie de note, avec l'adresse de l'autre langue. Pour date de dernier changement, une copie y porte **la date de modification de sa note**, celle que la page déclare aussi (H105) ; la page d'accueil et les sommaires n'en portent pas. Ni les pages relais, ni les copies de dessins (H52) |
+| Plan du site, `/sitemap.xml` | La page d'accueil, les sommaires et une adresse par copie de note, avec l'adresse de l'autre langue. Pour date de dernier changement, une copie y porte **la date de modification de sa note**, celle que la page déclare aussi (H105). Si la note inclut d'autres notes ou des dessins, c'est la plus récente de leurs dates et de la sienne ; si l'un d'eux n'a pas de date, la copie n'en porte pas : aujourd'hui, c'est le cas de la seule note qui inclue quelque chose, avec les quatorze croquis de Kunereti. La page d'accueil et les sommaires n'en portent pas. Ni les pages relais, ni les copies de dessins (H52) |
 | Consignes aux robots, `/robots.txt` | Rien d'interdit, à aucun robot (H40) ; l'adresse du plan du site |
 | Page d'accueil | Ses liens vers des notes ou des dossiers du périmètre visent les copies et les sommaires (H30). Son message sans JavaScript donne les liens vers les sommaires (H71) |
 | HTTPS | Imposé chez l'hébergeur, à la main (H41) |
