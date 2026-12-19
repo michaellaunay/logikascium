@@ -1,0 +1,5 @@
+# Mots du gabarit et des chemins des liens de navigation.
+analyse croquis html https qqoqcp readme relève retour scénarios utilisation
+# Noms propres et mots généraux sans règle de consultation supplémentaire.
+github karim logikascium
+affiche cours donne exécute fichier montre retrouve texte

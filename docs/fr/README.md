@@ -11,12 +11,15 @@ metadata_verifiees: false
 ---
 # Copies froides des notes : spécification
 
+> [!NOTE]
+> Pour comprendre comment le site affiche **aujourd'hui** les notes Markdown, lire [Le lecteur de notes](lecteur/README.md). On y suit un cours de l'index jusqu'à une partie précise, avec les fichiers qui interviennent et les essais pour le vérifier.
+
 Cette spécification répond à une demande du 16 décembre 2026 ([le brief](brief.md)) : donner aux notes des dossiers `cours` et `projets` une page que les moteurs de recherche peuvent retenir et qui se lit sans JavaScript, tout en disant très clairement qu'il s'agit d'une copie, pas forcément à jour, de la note publiée sur GitHub ; et relier les traductions anglaises à l'affichage anglais du site.
 
 Elle suit la méthode des notes « MU26 00 » à « MU26 08 » : brief, élicitation, glossaire, scénarios, tableau de suivi, QQOQCP, CRUD, croquis, puis fiches de décision.
 
 > [!WARNING]
-> **Tout ici est une proposition.** Rien n'est réalisé, rien n'est validé. Chaque fichier a été écrit par un agent et porte `metadata_verifiees: false`. Six questions ont été posées au porteur du projet ; tout le reste a été supposé, et chaque supposition est numérotée dans les [hypothèses](elicitation/hypotheses.md).
+> **Les copies froides sont une proposition.** Rien n'est réalisé, rien n'est validé. Chaque fichier a été écrit par un agent et porte `metadata_verifiees: false`. Six questions ont été posées au porteur du projet ; tout le reste a été supposé, et chaque supposition est numérotée dans les [hypothèses](elicitation/hypotheses.md).
 
 ## En une phrase
 

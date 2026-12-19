@@ -1,0 +1,34 @@
+<svg class="np-svg" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="-24.0 -24.0 952.0 642.0" style="background:#ffffff"><defs><marker id="np-fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker><marker id="np-fleche-debut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs><text x="0" y="0" font-family="Cascadia, Consolas, monospace" font-size="15" fill="#515c68" text-anchor="start" opacity="1"><tspan x="0" dy="13.5">SCÉNARIO 03  /  ÉTAPES 2 À 4</tspan></text>
+<text x="728" y="0" font-family="Cascadia, Consolas, monospace" font-size="15" fill="#515c68" text-anchor="start" opacity="1"><tspan x="728" dy="13.5">EXTRAIT DE LA CARTE</tspan></text>
+<rect x="0" y="36" width="904" height="558" rx="0" fill="#ffffff" fill-opacity="1" stroke="#1c2531" stroke-width="1.8" stroke-linejoin="round" opacity="1"/>
+<rect x="0" y="36" width="904" height="60" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="#1c2531" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<text x="26" y="53" font-family="Cascadia, Consolas, monospace" font-size="20" fill="#1c2531" text-anchor="start" opacity="1"><tspan x="26" dy="18">Logikascium</tspan></text>
+<text x="481" y="56" font-family="Cascadia, Consolas, monospace" font-size="16" fill="#055789" text-anchor="start" opacity="1"><tspan x="481" dy="14.4">Accueil   Prestation   Notes   Contact</tspan></text>
+<text x="28" y="123" font-family="Cascadia, Consolas, monospace" font-size="16" fill="#055789" text-anchor="start" opacity="1"><tspan x="28" dy="14.4">Notes  ›  cours  ›  _INDEX_cours</tspan></text>
+<rect x="29" y="170" width="41" height="38" rx="0" fill="#ffffff" fill-opacity="1" stroke="#515c68" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<text x="43" y="177" font-family="Cascadia, Consolas, monospace" font-size="20" fill="#1c2531" text-anchor="start" opacity="1"><tspan x="43" dy="18">−</tspan></text>
+<text x="89" y="178" font-family="Cascadia, Consolas, monospace" font-size="17" fill="#515c68" text-anchor="start" opacity="1"><tspan x="89" dy="15.3">100 %</tspan></text>
+<rect x="160" y="170" width="41" height="38" rx="0" fill="#ffffff" fill-opacity="1" stroke="#515c68" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<text x="174" y="177" font-family="Cascadia, Consolas, monospace" font-size="20" fill="#1c2531" text-anchor="start" opacity="1"><tspan x="174" dy="18">+</tspan></text>
+<rect x="216" y="170" width="100" height="38" rx="0" fill="#ffffff" fill-opacity="1" stroke="#515c68" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<text x="234" y="180" font-family="Cascadia, Consolas, monospace" font-size="15" fill="#1c2531" text-anchor="start" opacity="1"><tspan x="234" dy="13.5">Largeur</tspan></text>
+<rect x="331" y="170" width="88" height="38" rx="0" fill="#ffffff" fill-opacity="1" stroke="#515c68" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<text x="352" y="180" font-family="Cascadia, Consolas, monospace" font-size="15" fill="#1c2531" text-anchor="start" opacity="1"><tspan x="352" dy="13.5">100 %</tspan></text>
+<rect x="28" y="230" width="848" height="338" rx="0" fill="#ffffff" fill-opacity="1" stroke="#515c68" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<rect x="78" y="232" width="1" height="87" rx="0" fill="#515c68" fill-opacity="1" stroke="#515c68" stroke-width="0.5" stroke-linejoin="round" opacity="1"/>
+<rect x="59" y="319" width="350" height="62" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="#515c68" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<text x="94" y="339" font-family="Cascadia, Consolas, monospace" font-size="17" fill="#1c2531" text-anchor="start" opacity="1"><tspan x="94" dy="15.3">Pédagogie et apprentissage</tspan></text>
+<rect x="91" y="409" width="318" height="51" rx="0" fill="#ffffff" fill-opacity="1" stroke="#055789" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<text x="200" y="424" font-family="Cascadia, Consolas, monospace" font-size="17" fill="#055789" text-anchor="start" opacity="1"><tspan x="200" dy="15.3">Apprendre</tspan></text>
+<rect x="518" y="250" width="276" height="54" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="#515c68" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<text x="544" y="268" font-family="Cascadia, Consolas, monospace" font-size="16" fill="#1c2531" text-anchor="start" opacity="1"><tspan x="544" dy="14.4">Droit et conformité</tspan></text>
+<rect x="548" y="321" width="246" height="39" rx="0" fill="#ffffff" fill-opacity="1" stroke="#515c68" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<text x="596" y="331" font-family="Cascadia, Consolas, monospace" font-size="15" fill="#1c2531" text-anchor="start" opacity="1"><tspan x="596" dy="13.5">Droits d'auteur</tspan></text>
+<rect x="548" y="370" width="246" height="39" rx="0" fill="#ffffff" fill-opacity="1" stroke="#515c68" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<text x="553" y="382" font-family="Cascadia, Consolas, monospace" font-size="12" fill="#1c2531" text-anchor="start" opacity="1"><tspan x="553" dy="10.8">Règlement Général sur la Protec…</tspan></text>
+<rect x="518" y="456" width="276" height="54" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="#515c68" stroke-width="1" stroke-linejoin="round" opacity="1"/>
+<text x="543" y="474" font-family="Cascadia, Consolas, monospace" font-size="16" fill="#1c2531" text-anchor="start" opacity="1"><tspan x="543" dy="14.4">Économie et entreprise</tspan></text>
+<rect x="861" y="232" width="12" height="322" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="#f6f7f8" stroke-width="0.5" stroke-linejoin="round" opacity="1"/>
+<rect x="863" y="431" width="8" height="90" rx="0" fill="#515c68" fill-opacity="1" stroke="#515c68" stroke-width="0.5" stroke-linejoin="round" opacity="1"/>
+<rect x="30" y="554" width="830" height="12" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="#f6f7f8" stroke-width="0.5" stroke-linejoin="round" opacity="1"/>
+<rect x="32" y="556" width="425" height="8" rx="0" fill="#515c68" fill-opacity="1" stroke="#515c68" stroke-width="0.5" stroke-linejoin="round" opacity="1"/></svg>
