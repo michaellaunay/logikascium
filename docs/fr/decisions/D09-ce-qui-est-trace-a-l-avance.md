@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # D09 : ce qui est tracé à l'avance, et ce qui attend le navigateur
 
-**Statut** : proposée. **Fonde** : scénarios 1, 2, 5, 7 ; hypothèses H04 ★, H05, H06, H07, H08, H31, H50, H64, H76, H77, H78, H99, H100.
+**Statut** : proposée. **Fonde** : scénarios 1, 2, 5, 7 ; hypothèses H04 ★, H05, H06, H07, H08, H31, H50, H64, H76, H77, H78, H99, H100, H108.
 
 ## Contexte
 
@@ -28,6 +28,7 @@ Une note n'est pas que du texte. Les deux dossiers contiennent 972 diagrammes da
 | Texte, titres, tableaux, encadrés | Mis en forme | Inchangé | |
 | Liens entre notes | Résolus : vers une copie, vers GitHub, ou lien mort | Un lien vers une note hors périmètre mène au lecteur de notes (H31) | Sans JavaScript, le lecteur n'afficherait rien |
 | Liens vers une partie de la même note | Vers cette partie, avec son titre pour texte. Deux parties de même titre ont chacune leur adresse dans la page (H99) | Inchangé | Le lecteur les laisse aujourd'hui tels quels, crochets compris : 268 liens, dans 12 cours |
+| Liens vers une partie d'une autre note | Vers cette partie quand elle existe. Si la note n'a aucune partie de ce titre : vers la note, sans la partie, et le compte rendu le signale (H108) | Inchangé | Huit liens de ce genre dans les deux dossiers ; quatre n'atteignent aucun titre |
 | Liens vers une image ou un autre fichier | Vers l'image, posée sur le site ; vers un autre fichier, sur GitHub. Si le fichier manque, lien mort (H100) | Inchangé | Un cours renvoie ainsi à une image qui existe ; le lecteur l'affiche aujourd'hui en grisé, comme une note non publiée |
 | Notes incluses dans une autre | Incluses | Inchangé | Leur empreinte est retenue ([D06](D06-verification-et-remplacement.md)) |
 | Images | Posées sur le site (H06). Une image dont le fichier manque est remplacée par son texte, suivi de « (image introuvable) » | Inchangé | Une copie qui irait chercher ses images chez GitHub ne se lirait plus quand GitHub ne répond pas. Aujourd'hui la règle n'a rien à poser : la seule image qu'une note du périmètre veut montrer vise un fichier absent |

@@ -6,14 +6,14 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # Lots de réalisation
 
 L'analyse est une proposition ; rien de ce qui suit ne commence avant que le porteur du projet ait tranché les huit hypothèses marquées d'une étoile ([hypothèses](elicitation/hypotheses.md)).
 
-Chaque lot est petit, se termine par quelque chose que l'on peut montrer, et dit quels essais de la [recette](recette.md) il fait passer. **Un essai n'est cité que dans le lot qui livre tout ce qu'il constate** : la première version de ce plan annonçait des essais qui dépendaient d'un lot postérieur, et la [contre-lecture](contre-lecture/README.md) l'a relevé. Un programme le contrôle désormais : chaque essai est dans un lot, et un seul (`make verifier`).
+Chaque lot est petit, se termine par quelque chose que l'on peut montrer, et dit quels essais de la [recette](recette.md) il fait passer. **Un essai n'est cité que dans le lot qui livre tout ce qu'il constate** : la première version de ce plan annonçait des essais qui dépendaient d'un lot postérieur, et la [contre-lecture](contre-lecture/README.md) l'a relevé. Un programme le contrôle désormais : chaque essai est dans un lot, et un seul ; un essai tiré d'un scénario est dans le lot de ce scénario ; chaque lot a sa démonstration (`make verifier`).
 
 ## Vue d'ensemble
 
@@ -26,11 +26,11 @@ Chaque lot est petit, se termine par quelque chose que l'on peut montrer, et dit
 | 4 | Ce que le site dit aux moteurs de recherche : déclarations, plan du site, consignes aux robots, page introuvable, liens de la page d'accueil | 4 | R04, T4, T16, T29 | D07, D12 |
 | 5 | La vérification et le remplacement ; les cinq textes du bandeau ; le sommaire qui se corrige | 5, 6, 7, 8 | R05, R06, R07, R08, T12, T28, T32 | D06 |
 | 6 | Les anciennes adresses : le lecteur qui conduit à la copie, les pages relais, le dossier renommé | 3, 17 | R03, R17, T17, T20 | D10 |
-| 7 | La mise à jour enchaînée à la publication : l'exemplaire réservé, l'envoi, le message public, l'échec et la reprise, l'alerte, le retrait, l'arrêt, le tour de publication et deux commandes qui se croisent, l'envoi par l'auteur de ce qu'il a relu, le contrôle de ce que le site sert | 12, 13, 14, 16, 21 | R12, R13, R14, R16, R21, T8, T19, T27, T30, T33 | D04, D05, D12 |
+| 7 | La mise à jour enchaînée à la publication : l'exemplaire réservé, l'envoi, le message public, l'échec et la reprise, l'alerte, le retrait, l'arrêt, le tour de publication et deux commandes qui se croisent, l'envoi par l'auteur de ce qu'il a relu, le contrôle de ce que le site sert, la chaîne qui n'écrit rien tant que le site n'a pas de périmètre | 12, 13, 14, 16, 21 | R12, R13, R14, R16, R21, T8, T19, T27, T30, T33, T35 | D04, D05, D12 |
 | 8 | Le relevé de départ, la mise en service, puis le constat à un mois et à trois mois | 19, 20 | R19, R20, T23 | D07, D11 |
-| 9 | L'anglais : copies, avis de traduction, sommaires, lecteur bilingue, liens de la page d'accueil, traduction écartée | 9, 10, 11, 18, 22 | R09, R10, R11, R18, R22, T22, T24, T25, T31 | D08 |
+| 9 | L'anglais : copies, avis de traduction, sommaires, lecteur bilingue, liens de la page d'accueil, traduction écartée | 9, 10, 11, 18, 22 | R09, R10, R11, R18, R22, T22, T24, T25, T31, T36 | D08 |
 
-Les essais T3 à T7 et T21 se rejouent après chaque mise à jour des copies, dans tous les lots suivants : ils sont comptés dans le lot où ils passent pour la première fois.
+Les essais T3 à T7 et T21 se rejouent après chaque mise à jour des copies, dans tous les lots suivants : ils sont comptés dans le lot où ils passent pour la première fois. La recette nomme ce lot dans sa colonne « Quand », et le même programme compare les deux.
 
 ## Ce qui est en ligne, et quand
 
@@ -51,7 +51,7 @@ La première version de ce plan mettait les copies en ligne dès le lot 3, avant
 - **Le lot 2 à part**, parce qu'il change ce que le lecteur affiche aujourd'hui. Un changement visible se relit seul, et chacune des neuf corrections peut être refusée sans toucher aux autres.
 - **Le compte rendu dès le lot 3**, parce que trois essais du lot 3 le lisent. La première version le livrait au lot 7.
 - **Le lot 6 ne vient pas avant le lot 5.** Tant que la page ne sait pas se remplacer, conduire les visiteurs du lecteur vers les copies leur ferait perdre la note du jour.
-- **La mise en service après le lot 7**, pas avant : le premier jour, les copies doivent déjà suivre la publication. Sinon elles vieilliraient dès le lendemain.
+- **La mise en service après le lot 7**, pas avant : le premier jour, les copies doivent déjà suivre la publication. Sinon elles vieilliraient dès le lendemain. Et la chaîne de publication est reliée au site **avant** le premier envoi des copies, pas après : la version du 18 décembre le faisait en dernier, et une note retirée entre les deux aurait gardé sa copie en ligne (H113, scénario 19, étape 8).
 - **L'anglais en dernier, sauf si une traduction arrive.** Aucune note du périmètre n'est traduite le 17 décembre 2026 : rien n'attend ce lot pour être mis en ligne. Mais les traductions sont en cours, et la chaîne de publication peut en produire une à tout moment. Le constat se fait le jour de la mise en service, sur ce que la première mise à jour trouve dans le dépôt public, et non à la fin du lot 7 comme le disait la version du 17 décembre : une traduction arrivée entre les deux aurait eu une copie que la page ne savait ni vérifier ni remplacer. Si une note du périmètre est traduite ce jour-là, le lot 9 entier passe avant la mise en service : copies anglaises, avis de traduction, sommaires et lecteur bilingue sont en ligne dès le premier jour (H104). Dans l'ordre prévu, une traduction publiée avant le lot 9 n'a pas de copie : le générateur ne lit encore que les dossiers du périmètre, et son compte rendu dit combien de traductions attendent.
 
 ## Le lot 0, en détail
@@ -69,13 +69,14 @@ La première version de ce plan mettait les copies en ligne dès le lot 3, avant
 
 ## Le lot 7, et ce qu'il attend du coffre
 
-Le lot 7 est le seul qui demande de modifier la chaîne de publication. Trois choses, que seul le porteur du projet peut faire ; le détail est dans la [mise en place](mise-en-place.md).
+Le lot 7 est le seul qui demande de modifier la chaîne de publication. Quatre choses, que seul le porteur du projet peut faire ; le détail est dans la [mise en place](mise-en-place.md).
 
 | Dans le coffre | Sans elle |
 | --- | --- |
 | `POUSSER` ne fait envoyer qu'à la valeur `1` | **L'enchaînement n'est pas branché** : `make publier POUSSER=0` enverrait les notes, puis les copies ([D04](decisions/D04-mise-a-jour-a-la-publication.md)) |
-| L'étape qui lance la mise à jour des copies, et l'emplacement de l'exemplaire réservé | Rien ne s'enchaîne : les copies se mettent à jour à la main, par la commande de reprise |
-| Le tour de publication, pris par `make publier` et `make traduire` avant de construire ce qu'elles envoient (H107) | L'enchaînement peut être branché quand même. La mise à jour attend son tour, ce qui garantit l'état final du site ; un envoi peut porter, quelques secondes, des pages plus anciennes que le dépôt public. C'est le deuxième cas de l'essai T27 |
+| L'étape qui lance la mise à jour des copies, et l'emplacement de l'exemplaire réservé. L'emplacement se règle avant le premier envoi des copies (H113) | Rien ne s'enchaîne : les copies se mettent à jour à la main, par la commande de reprise |
+| Le tour de publication, pris par `make publier` et `make traduire` avant de construire ce qu'elles envoient (H107) | L'enchaînement peut être branché quand même. La mise à jour attend son tour, ce qui garantit l'état final du site ; un envoi peut porter des pages plus anciennes que le dépôt public, que le constat après l'envoi fait refaire aussitôt (H111). C'est le deuxième cas de l'essai T27 |
+| La trace du tour : en le prenant, la chaîne écrit sur le poste ce qu'elle lance, puis que les notes sont envoyées ; elle l'efface en le rendant (H114) | Une publication arrêtée entre l'envoi des notes et la mise à jour des copies ne laisse rien : le retard dure, sans un mot, jusqu'à la commande suivante |
 
 ## Ce que chaque lot doit montrer avant d'être accepté
 
@@ -88,9 +89,9 @@ Le lot 7 est le seul qui demande de modifier la chaîne de publication. Trois ch
 | 4 | Le plan du site et une copie passés dans un contrôleur de données structurées |
 | 5 | Les cinq textes du bandeau, provoqués un par un avec le faux GitHub |
 | 6 | Un ancien lien, avec et sans JavaScript ; une note renommée deux fois |
-| 7 | Une publication d'essai complète, puis une dont l'envoi échoue, puis une avec une note devenue non publique, puis deux qui se croisent, avec le tour de publication et sans lui. Un envoi fait par l'auteur après un retrait : la commande s'arrête, puis envoie. L'historique du dépôt du site d'essai : des nombres, aucun nom |
-| 8 | Le relevé de départ. Le scénario 19, joué pour de bon. Puis, à un mois et à trois mois, le constat du scénario 20 |
-| 9 | Le parcours de Sarah, du sommaire anglais à la copie française et retour |
+| 7 | Une publication d'essai complète, puis une dont l'envoi échoue, puis une avec une note devenue non publique, puis deux qui se croisent, avec le tour de publication et sans lui. Un envoi fait par l'auteur après un retrait : la commande s'arrête, puis envoie. Un retrait publié depuis un autre exemplaire, qui ne change rien au site : la première commande repart après son envoi. Une mise en service d'essai où le retrait suit le premier envoi : la copie ne reste pas en ligne. L'historique du dépôt du site d'essai : des nombres, aucun nom |
+| 8 | Le relevé de départ. Le scénario 19, joué pour de bon, la chaîne reliée au site avant le premier envoi. Puis, à un mois et à trois mois, le constat du scénario 20 |
+| 9 | Le parcours de Sarah, du sommaire anglais à la copie française et retour. Une copie anglaise dont la copie française manque, puis revient |
 
 ## Règles de travail pour la réalisation
 
@@ -112,3 +113,4 @@ Elles reprennent celles de la méthode ; le texte proposé pour les agents est d
 - Retirer les restes de la première visionneuse du site ([D11](decisions/D11-servir-le-site-tel-quel.md)) : au porteur du projet de le décider.
 - Servir un dossier publiable plutôt que la branche ([D11](decisions/D11-servir-le-site-tel-quel.md)) : à reprendre si l'essai T10 montre que les deux CV ne passent pas.
 - Ce que la contre-lecture a relevé dans l'outillage du coffre ([mise en place](mise-en-place.md)) : c'est au porteur du projet d'y toucher.
+- Un verrou commun à plusieurs postes de publication ([D04](decisions/D04-mise-a-jour-a-la-publication.md), hypothèse H112) : à ne construire que si l'auteur publie de plusieurs postes ([besoin](elicitation/besoin.md), question 24).

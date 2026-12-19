@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # Croquis 04 : les sommaires, en français et en anglais
@@ -71,9 +71,9 @@ Un sommaire suit la règle des copies (hypothèse H32) : le lecteur de notes fai
 | --- | --- | --- |
 | Rien n'a changé | « **Sommaire du 6 décembre 2026, à jour.** Vérifié le 8 décembre 2026 à 15 h 32. » En anglais : "**Index of 20 December 2026, up to date.** Checked on 22 December 2026 at 3:32 pm." | Inchangée |
 | Une note a été retirée | « **Sommaire à jour.** Liste relue sur GitHub le 18 janvier 2027 à 14 h 05. Le sommaire de cette page datait du 12 janvier 2027. » En anglais : "**Up to date.** List read from GitHub on … at …. The index on this page was compiled on …." | Sa ligne est enlevée (scénario 8, étape 6) |
-| Une note listée a changé | La même | Le sommaire retient l'empreinte de chaque note qu'il liste. Quand elle a changé, la page relit l'en-tête de cette note : si elle ne passe plus le garde-fou de publication, sa ligne est enlevée ; sinon son titre et son résumé sont repris (hypothèse H98) |
+| Une note listée a changé | La même | Le sommaire retient l'empreinte de chaque note qu'il liste. Quand elle a changé, la page relit l'en-tête de cette note : si elle ne passe plus le garde-fou de publication, sa ligne est enlevée ; sinon son titre et son résumé sont repris (hypothèse H98). Sur un sommaire anglais, chaque ligne retient deux empreintes, celle de la traduction et celle de sa note française : dès que l'une a changé, la page relit les deux en-têtes, et enlève la ligne si l'une des deux notes ne passe plus le garde-fou, ou si la note française ne porte plus l'identifiant que la traduction désigne (hypothèse H110) |
 | Une note du dossier n'a pas encore de copie froide | La même | La page lit l'en-tête de la note et lui applique le garde-fou de publication. Si elle le passe, une ligne est ajoutée, sous son titre : elle mène au lecteur de notes. Sinon, rien n'est ajouté, pas même son nom (hypothèse H98). Sur un sommaire anglais, la page vérifie aussi que la traduction désigne bien la note française de son chemin (hypothèse H102) |
-| Plus de vingt notes seraient à lire | Celle de la ligne suivante | Les lignes des notes qui ne sont plus dans le dépôt public sont enlevées ; rien d'autre n'est corrigé, et aucune note n'est lue. C'est une borne : après une retouche de toutes les notes, un sommaire ne doit pas en lire cent cinquante |
+| Plus de vingt fichiers seraient à lire | Celle de la ligne suivante | Les lignes des notes qui ne sont plus dans le dépôt public sont enlevées ; rien d'autre n'est corrigé, et aucun fichier n'est lu. C'est une borne : après une retouche de toutes les notes, un sommaire ne doit pas en lire cent cinquante |
 | La vérification n'a pas abouti | « **Sommaire du 6 décembre 2026, non vérifié.** Cette page n'a pas pu vérifier qu'il est à jour. » En anglais : "**Index of 20 December 2026, not checked.** This page could not check that it is up to date." | Inchangée |
 
 ## Ce qui n'existe pas
@@ -81,6 +81,7 @@ Un sommaire suit la règle des copies (hypothèse H32) : le lecteur de notes fai
 - Un dossier dont aucune note n'est traduite n'a pas de sommaire anglais (hypothèse H33). Le dernier jour où il en a un, c'est le scénario 16 : la seule traduction du dossier disparaît, et le sommaire avec elle.
 - Sans JavaScript, on ne cherche pas dans un sommaire, et on ne le filtre pas.
 - Un sommaire ne garde pas la ligne d'une note qui a perdu le droit d'y figurer sans changer de place : il relit ce qui a changé (contre-lecture de la reprise).
+- Un sommaire anglais ne garde pas davantage la ligne d'une traduction dont la note française a cessé d'être publique, même quand la traduction n'a pas changé (troisième contre-lecture).
 - Un sommaire n'écrit jamais le nom d'un fichier qu'il n'a pas vérifié. La première version de ce croquis ajoutait une ligne d'après le seul nom du fichier, et laissait le lecteur de notes faire le contrôle : le nom d'une note refusée, ou d'une traduction écartée, se serait lu dans le sommaire (contre-lecture du 17 décembre 2026).
 - Les copies de dessins sont dans les sommaires, mais pas dans le plan du site (scénario 4, étape 2).
 

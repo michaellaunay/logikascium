@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # Remarque générale
@@ -211,7 +211,7 @@ Tous les scénarios suivent la même forme. Le scénario 2 a servi de modèle au
 
 ### 19. **Mettre les copies froides en service**
 - **Acteur** : Auteur
-- **Scénario** : Le premier jour : régler le périmètre, créer toutes les copies, le registre, le plan du site, les consignes aux robots et la page introuvable, corriger la page d'accueil, relire, faire envoyer le tout par la commande, qui le refait d'abord, imposer HTTPS, soumettre le site aux moteurs de recherche. Ce scénario a été ajouté après coup : c'est la matrice CRUD qui l'a réclamé.
+- **Scénario** : Le premier jour : régler le périmètre, créer toutes les copies, le registre, le plan du site, les consignes aux robots et la page introuvable, corriger la page d'accueil, relire, relier la chaîne de publication au site, faire envoyer le tout par la commande, qui le refait d'abord, imposer HTTPS, soumettre le site aux moteurs de recherche. Ce scénario a été ajouté après coup : c'est la matrice CRUD qui l'a réclamé.
 - **Fiche** : [scénario 19](scenarios/19-mettre-en-service.md)
 
 ## Cas d'utilisation 6 : Retirer ou renommer une note
@@ -330,6 +330,19 @@ Le même relecteur a ensuite relu la reprise. Les deux premières lignes sont da
 | **Quatre liens réels visent une partie qui n'existe pas** dans la note visée | [État des lieux](../etat-des-lieux.md) | Le lien mène à la note, et le compte rendu le nomme (H108) |
 | **Le vérificateur acceptait encore quatre spécifications fausses** : un essai sans scénario, un essai vidé de son texte, un index qui se trompe de fiche, une ligne écrite deux fois avec d'autres espaces | [Contrôles](controles.md) | Les tableaux se lisent cellule par cellule, les numéros se comparent dans les deux sens ; dix-huit spécifications faussées sont rejouées |
 
+Il a relu une troisième fois, le soir du 18 décembre 2026. Les deux premières lignes sont, de nouveau, dans ce que la reprise venait d'écrire :
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **Un tour de publication ne vaut que sur un poste.** Sur deux postes, un retrait qui remet le site dans l'état d'où le premier était parti ne laisse rien à envoyer au second ; le premier envoie alors la copie d'une note retirée, et rien ne le refuse | Scénario 13, [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | La mise à jour repose la question à GitHub après son envoi, qu'elle ait envoyé ou non, et repart si le dépôt public a changé (H111). La spécification suppose qu'un seul poste publie (H112) |
+| **Le premier jour, les copies partaient avant que la chaîne de publication soit reliée au site.** Un retrait publié entre les deux n'était suivi d'aucune mise à jour, et le plan soumis aux moteurs de recherche contenait la copie | Scénario 19 | La chaîne est reliée avant le premier envoi ; tant que le site n'a pas de périmètre, la mise à jour qu'elle lance n'écrit rien, et le dit (H113) |
+| **Une confirmation restée dans un terminal redevenait valable** pour une autre liste de même taille | Scénario 21, [D05](../decisions/D05-ne-reecrire-que-ce-qui-change.md) | Le nombre est suivi de six caractères de contrôle, tirés de la liste annoncée ; le nombre seul est refusé (H72) |
+| **Deux règles se contredisaient quand seule la traduction change** : l'une faisait recalculer le retard, l'autre interdisait de relire la note française | Scénario 11, [D06](../decisions/D06-verification-et-remplacement.md) | La page lit la note française une fois, dès que l'une des deux empreintes a changé (H83, H110) |
+| **Garder une copie, c'était parfois garder un fichier que le site n'a jamais servi** : une copie retouchée à la main, ou seulement préparée | Scénario 14, essai T11 | Une copie gardée est le fichier de la branche que l'hébergeur sert, repris tel quel (H115) |
+| **Une commande qui meurt ne laissait rien.** Arrêtée entre l'envoi des notes et la mise à jour des copies, elle laissait le site en retard sans que personne le sache | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), essai T35 | La commande laisse une trace du tour qu'elle prend ; la suivante commence par dire qu'un tour ne s'est pas terminé (H114) |
+| **Le modèle des ordres de passage ne partait que d'un seul état du site.** En changeant ce seul état, le relecteur a fait reparaître trois fins en retard que rien ne dit | [Contrôles](controles.md) | Deux sites de départ, et le constat fait après l'envoi : vingt-huit nombres, au lieu de douze |
+| **Les contrôles acceptaient encore cinq spécifications fausses** : deux libellés échangés, deux titres échangés, un essai sorti de son tableau, un essai écrit deux fois sous deux noms, un essai déplacé dans un lot de plus | [Contrôles](controles.md) | Un tableau se reconnaît à ses titres, le plan des lots se compare à la recette ; trente-quatre spécifications faussées sont rejouées |
+
 # Contrôles
 
 Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle. Deux fichiers sont fabriqués par un programme et ne s'éditent pas à la main.
@@ -341,7 +354,7 @@ Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle.
 | Chaque objet est-il créé, lu, modifié et supprimé quelque part ? | [crud.md](crud.md) | `make crud` |
 | Chaque scénario a-t-il un écran ? Un texte déborde-t-il d'un croquis ? | [croquis/](croquis/README.md) | un agent, à relire ; `make croquis` pour les débordements |
 | Les liens, les numéros et les en-têtes sont-ils cohérents ? | Tous | `make verifier` |
-| Le vérificateur refuse-t-il une spécification faussée ? | Une copie provisoire, faussée dix-huit fois | `make eprouver` |
+| Les contrôles refusent-ils une spécification faussée ? | Une copie provisoire, faussée trente-quatre fois | `make eprouver` |
 | Les nombres que cite la décision D04 sont-ils ceux que donne le modèle ? | [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | `make ordres` |
 
 Ce que ces contrôles ont montré, et ce qui en a été fait, est consigné dans [controles.md](controles.md).

@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # Objets
@@ -126,7 +126,7 @@ Il doit pouvoir être lu par une page du site.
 | Pour chaque copie : l'identifiant de sa note, sa langue, le chemin de la note et ceux qu'elle a portés, son adresse | Reconnaître une note renommée ou déplacée, une copie orpheline ; conduire un ancien lien à la copie sans interroger GitHub (hypothèse H103) | 03, 16, 17, 21 |
 | Pour chaque copie : ses anciennes adresses | Poser et entretenir les pages relais | 17 |
 | Pour chaque copie : sa date de copie, et de quoi savoir sans la refaire si elle a changé | Ne pas réécrire une copie identique ; dire, avant un envoi, que chaque fichier est bien celui que le dépôt public donne ce jour-là (hypothèse H106) | 12, 15 |
-| Pour chaque copie : ce dont elle a été faite, par identifiant ou, pour un fichier sans en-tête, par chemin : sa note, ce qu'elle inclut directement ou non, la note française d'une traduction | Ne pas garder, le jour où elle ne peut pas être refaite, une copie dont une source n'est plus le même fichier public (hypothèse H94) | — |
+| Pour chaque copie : ce dont elle a été faite, par identifiant ou, pour un fichier sans en-tête, par chemin : sa note, ce qu'elle inclut directement ou non, la note française d'une traduction | Ne pas garder, le jour où elle ne peut pas être refaite, une copie dont une source n'est plus le même fichier public (hypothèse H94) ; pour une copie gardée, c'est le registre du site que l'hébergeur sert qui fait foi (hypothèse H115) | — |
 | Pour une note publique du périmètre restée sans copie : son identifiant, ses chemins, ses anciennes adresses | Remettre ses pages relais le jour où sa copie revient (hypothèse H109) | — |
 | Pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identifiant, ses autres noms | Résoudre les liens d'une note à jour comme le générateur les a résolus (hypothèse H80) | — |
 | Ce qui existe en anglais : copies et sommaires | Les liens de la page d'accueil et de la page introuvable | 18 |
@@ -186,7 +186,7 @@ Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| En tête, ce qui demande à l'auteur d'agir : note non publique trouvée dans le dépôt public (son chemin, la propriété fautive) ; retrait qui attend ; arrêt avant une suppression massive (le nombre, le total, la commande qui confirme, et le rang de l'annonce quand elle en remplace une autre) ; copies changées depuis leur préparation, quand l'auteur demandait leur envoi ; attente dépassée ; note écartée ; envoi refusé | Que l'auteur ne puisse pas ne pas le voir | 13, 14, 21, 22 |
+| En tête, ce qui demande à l'auteur d'agir : note non publique trouvée dans le dépôt public (son chemin, la propriété fautive) ; retrait qui attend ; arrêt avant une suppression massive (le nombre, le total, la commande qui confirme, avec ses six caractères de contrôle) ; copies changées depuis leur préparation, quand l'auteur demandait leur envoi ; dépôt qui a changé pendant l'envoi, ou juste après ; attente dépassée, et la commande à relancer selon que des notes sont parties ou non ; note écartée ; envoi refusé, ou resté sans réponse | Que l'auteur ne puisse pas ne pas le voir | 13, 14, 21, 22 |
 | Le nombre de copies créées, refaites, supprimées, inchangées | Ce que la mise à jour a fait | 12, 13, 15, 16, 17, 18, 19, 21, 22 |
 | Les pages nouvelles, par le chemin de leur note | Dernière occasion de voir une note mise en ligne par erreur | 12, 19 |
 | La raison d'une réfection générale | Que la nouvelle date de toutes les copies ne soit pas une surprise | 15 |
@@ -196,8 +196,11 @@ Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en
 | Les notes qui n'ont pas pu être mises en forme, et ce qu'est devenue leur copie : gardée, supprimée, absente | Les corriger ; savoir qu'une note publique est restée sans copie (hypothèse H109) | 13 |
 | Les liens qui visent une partie qui n'existe pas dans la note visée | Que l'auteur les corrige dans ses notes (hypothèse H108) | — |
 | Les copies remises en état | Savoir qu'un fichier avait été retouché à la main, ou abîmé | — |
+| Les copies gardées dont un lien mène à une copie supprimée depuis | Savoir quelles pages portent un lien qui ne mène plus à rien, d'ici qu'elles soient refaites (hypothèse H115) | — |
+| Qu'un tour précédent ne s'est pas terminé : la commande, l'heure, et si les notes étaient parties | Dire un retard que personne n'avait vu, au moment où il est rattrapé (hypothèse H114) | — |
+| Que la mise à jour est repartie parce qu'un dépôt avait changé, avant l'envoi ou juste après | Savoir que ce qui est en ligne tient compte du dernier état du dépôt public (hypothèses H95 et H111) | — |
 | Le temps passé à attendre son tour de publication | Que l'auteur ne croie pas la commande bloquée (hypothèse H107) | — |
-| L'état de l'envoi : fait, échec et sa cause, ou « rien n'a été envoyé » ; quand c'est l'auteur qui l'a demandé, ce qui part, compté depuis le dernier enregistrement | Savoir si le site a suivi | 12, 13, 15, 19 |
+| L'état de l'envoi : fait, échec et sa cause, résultat inconnu quand GitHub ne répond pas, ou « rien n'a été envoyé » ; quand c'est l'auteur qui l'a demandé, ce qui part, compté depuis le dernier enregistrement | Savoir si le site a suivi | 12, 13, 15, 19 |
 | Après un échec : que le site n'a pas changé, et la commande de reprise | Reprendre sans chercher | 13 |
 
 ### Image

@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # D12 : ce que le générateur a le droit de lire et d'écrire
 
-**Statut** : proposée. **Fonde** : scénarios 12, 14, 16, 18, 21, 22 ; hypothèses H27, H60, H61, H64, H72, H73, H77, H81, H82, H85, H87, H94, H98, H100, H106, H109 ; réponse Q2.
+**Statut** : proposée. **Fonde** : scénarios 12, 14, 16, 18, 21, 22 ; hypothèses H27, H60, H61, H64, H72, H73, H77, H81, H82, H85, H87, H94, H98, H100, H106, H109, H115 ; réponse Q2.
 
 ## Contexte
 
@@ -32,8 +32,8 @@ Ce qu'il lit :
 | Ce que ce contrôle ne voit pas | Une note déclarée publique par erreur. Il lit la même déclaration que la chaîne de publication : il protège d'une panne de la chaîne, pas d'une erreur de l'auteur. Contre elle, il n'y a que le compte rendu, qui nomme chaque page nouvelle (H73) |
 | Une note non publique trouvée dans le dépôt public | Pas de copie ; la copie qui existait est supprimée ; **alerte** en tête du compte rendu, qui rappelle que la note est encore lisible sur GitHub, et son ancienne copie dans l'historique du dépôt du site ; fin de commande en erreur (scénario 14). Le nom de la note ne s'affiche qu'à l'écran de l'auteur : le message de l'enregistrement, public, dit seulement « 1 alerte » (H61). La note n'entre ni dans un sommaire, ni dans le registre des copies, ni dans le plan du site |
 | Une traduction | Le garde-fou s'applique à elle et à sa note source. Une traduction dont la note source n'est pas publique donne la même alerte |
-| Une note incluse dans une autre | Le garde-fou s'applique à elle aussi. Si elle n'est pas publique, la copie affiche « (note non publiée : nom) », jamais son texte. Le nom est celui que la note qui l'inclut écrit elle-même, dans son propre texte, qui est public : rien n'est lu dans la note refusée, ni titre, ni autre nom |
-| Une copie que l'on ne peut pas refaire | Elle n'est gardée que si chaque fichier dont elle a été faite est encore, dans le dépôt public, le même fichier public : sa note, ce qu'elle inclut, ce que ses inclusions incluent, la note française d'une traduction. Le registre des copies en garde la liste ([D05](D05-ne-reecrire-que-ce-qui-change.md)). Une note ou un dessin à en-tête se reconnaît à son identifiant : une autre note, même publique, venue prendre le même chemin ne compte pas. Un fichier sans en-tête doit se trouver encore au même chemin. Sinon la copie est supprimée : le retrait passe avant la conservation (H94) |
+| Une note incluse dans une autre | Le garde-fou s'applique à elle aussi. Si elle n'est pas publique, la copie affiche « (note non publiée : nom) », jamais son texte. Le nom est celui que la note qui l'inclut écrit elle-même, dans son propre texte, qui est public : rien n'est lu dans la note refusée, ni titre, ni autre nom, ni date. Des inclusions qui se renvoient l'une à l'autre ne font pas tourner la mise en forme sans fin : elle s'arrête à la première répétition et au quatrième niveau d'inclusion, comme le lecteur de notes le fait déjà, et écrit à cette place le même message que lui. Au registre des copies, chaque source ne figure qu'une fois |
+| Une copie que l'on ne peut pas refaire | Elle n'est gardée que si chaque fichier dont elle a été faite est encore, dans le dépôt public, le même fichier public : sa note, ce qu'elle inclut, ce que ses inclusions incluent, la note française d'une traduction. Le registre des copies en garde la liste ([D05](D05-ne-reecrire-que-ce-qui-change.md)). Une note ou un dessin à en-tête se reconnaît à son identifiant : une autre note, même publique, venue prendre le même chemin ne compte pas. Un fichier sans en-tête doit se trouver encore au même chemin. Sinon la copie est supprimée : le retrait passe avant la conservation (H94). La copie gardée est le fichier que porte la branche que l'hébergeur sert, repris tel quel, jamais un fichier resté dans le dossier de travail. Elle n'est pas retouchée : l'un de ses liens peut mener à une copie supprimée depuis, donc à la page introuvable, et le compte rendu compte ces liens (H115) |
 | Une note publique restée sans copie | Jusqu'à la mise à jour suivante, elle est traitée comme une note hors périmètre : les liens des autres copies mènent à elle sur GitHub, elle n'est ni dans un sommaire ni dans le plan du site, et ses pages relais sont enlevées. Le compte rendu la nomme (H109) |
 | Un fichier qui ne peut pas porter d'en-tête : image, dessin brut | Posé sur le site seulement si une note publique du périmètre le montre, ou y renvoie par un lien (H64, H100). Un dessin rangé dans un fichier Markdown peut porter un en-tête : sans en-tête lisible, il est refusé comme une note, même quand une note publique l'inclut (H81) |
 | Un dessin | Nettoyé avant d'être tracé dans une page, **et avant d'être écrit dans un fichier à lui** (H76) : ouvert seul, ce fichier est exécuté par le navigateur comme une page du site. Rien de ce qu'un dessin contient ne doit pouvoir agir. Le traceur actuel écrit telles quelles des valeurs du dessin dans la page, et le lecteur de notes pose le résultat sans le nettoyer (H81) |
@@ -46,7 +46,7 @@ Ce qu'il écrit :
 | --- | --- |
 | Une zone réservée | Le dossier `/note/` et le fichier `/sitemap.xml` ([D02](D02-adresses.md)). Rien d'autre |
 | Des suppressions bornées | Seulement dans `/note/`. Pas plus du quart des copies en une fois sans confirmation, quelle que soit la raison de chaque suppression : le compte se fait sur le plan complet de la mise à jour, avant qu'elle ait rien écrit (H72, [D05](D05-ne-reecrire-que-ce-qui-change.md), scénario 21) |
-| Un envoi refait | Rien de ce qu'il a fabriqué ne part vers le site sans avoir été refait, dans la même commande, à partir du dépôt public tel que GitHub le donne à cet instant. Cela vaut aussi quand c'est l'auteur qui envoie ce qu'il a préparé (H106, [D04](D04-mise-a-jour-a-la-publication.md)) |
+| Un envoi refait | Rien de ce qu'il a fabriqué ne part vers le site sans avoir été refait, dans la même commande, à partir du dépôt public tel que GitHub le donne à cet instant. Cela vaut aussi quand c'est l'auteur qui envoie ce qu'il a préparé (H106, [D04](D04-mise-a-jour-a-la-publication.md)). Seule exception : une copie qui ne peut pas être refaite, et que le site sert déjà (H115) |
 | Sans égard pour les règles d'exclusion du dépôt | Le fichier d'exclusions du dépôt du site est un modèle fait pour un autre langage : il écarte, à n'importe quelle profondeur, les dossiers nommés `build`, `dist`, `lib`, `var`, `env` ou `target`. Le générateur ajoute ses fichiers quand même, puis vérifie que chacun est enregistré : une copie écrite et jamais mise en ligne serait une panne muette (H85). Ses propres dépendances, elles, sont exclues |
 | Un enregistrement signé comme tel | Au nom de l'auteur, avec un message qui dit qu'il est fabriqué ([D04](D04-mise-a-jour-a-la-publication.md)) |
 

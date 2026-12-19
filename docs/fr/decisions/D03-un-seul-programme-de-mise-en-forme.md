@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # D03 : un seul programme met les notes en forme
 
-**Statut** : proposée. **Fonde** : scénarios 2, 5, 6, 7, 12, 15 ; hypothèses H47, H60, H78, H79, H80, H81, H90, H98, H99, H100.
+**Statut** : proposée. **Fonde** : scénarios 2, 5, 6, 7, 12, 15 ; hypothèses H47, H60, H78, H79, H80, H81, H90, H98, H99, H100, H108.
 
 ## Contexte
 
@@ -34,6 +34,7 @@ La copie froide doit être ce que le lecteur afficherait. Sinon le remplacement 
 - **Le garde-fou est durci et les dessins nettoyés** (H81) : une note dont l'en-tête manque ou ne se lit pas n'est pas affichée ; un dessin est débarrassé de ce qui pourrait agir sur la page avant d'y être tracé.
 - **Le garde-fou est le même pour un dessin, et il ne se contente plus d'un à-peu-près** (H98) : un dessin qui porte un en-tête n'est tracé que s'il est public, qu'on le demande seul ou qu'une note l'inclue ; la propriété `publication` doit être une liste dont un élément est exactement `notes-publiques`.
 - **Un lien vers une partie de la même note devient un lien, et deux parties de même titre ont chacune leur adresse dans la page** (H99). Aujourd'hui le lecteur laisse les premiers tels quels, crochets compris (268, dans 12 cours), et donne aux secondes la même adresse (dans 31 notes) : chaque ligne de leur table des matières mène à la première. La première partie d'un titre garde l'adresse qu'elle a aujourd'hui : les liens déjà diffusés tiennent.
+- **Un lien vers une partie d'une autre note mène à cette partie quand elle existe ; sinon à la note, sans la partie** (H108). Le programme commun rend la liste de ces liens sans partie : le générateur les compte dans le compte rendu, et le lecteur de notes mène à la note de la même façon.
 - **Un lien vers une image mène à l'image** (H100), au lieu d'être affiché en grisé comme une note non publiée.
 - **La table des matières change de nom** (H90) : « Sommaire » désigne désormais la liste d'un dossier.
 - **Retrouver une note comme Obsidian le fait** : sans tenir compte des majuscules, et par ses autres noms (H47). Cette correction vaut pour le lecteur comme pour le générateur, puisque c'est le même programme. Dans le navigateur, les autres noms viennent du registre des copies, qui les porte pour toutes les notes publiques (H80) : le lecteur n'a pas à lire l'en-tête de chaque note.

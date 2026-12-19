@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # Glossaire métier
@@ -169,9 +169,9 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Publication** : Opération par laquelle l'auteur envoie ses notes publiques au dépôt public, avec la commande `make publier POUSSER=1`. Sans `POUSSER`, elle prépare tout et n'envoie rien. Variantes : publie, publier, publiée, publié.
 
-- **Mise à jour des copies** : Opération qui met le site en accord avec le dépôt public : elle crée les copies froides qui manquent, refait celles qui ont changé, supprime les copies orphelines, refait les sommaires, le plan du site et le registre des copies. La publication la lance quand elle a fini ; l'auteur peut aussi la lancer seule (`make copies`). Elle n'envoie son résultat au dépôt du site que si on le lui demande, et jamais sans l'avoir refait, dans la même commande, à partir du dépôt public tel que GitHub le donne à cet instant. Variantes : mise à jour.
+- **Mise à jour des copies** : Opération qui met le site en accord avec le dépôt public : elle crée les copies froides qui manquent, refait celles qui ont changé, supprime les copies orphelines, refait les sommaires, le plan du site et le registre des copies. La publication la lance quand elle a fini ; l'auteur peut aussi la lancer seule (`make copies`). Elle n'envoie son résultat au dépôt du site que si on le lui demande, et jamais sans l'avoir refait, dans la même commande, à partir du dépôt public tel que GitHub le donne à cet instant. Après l'envoi, elle redemande à GitHub où en est le dépôt public, et repart s'il a changé. Variantes : mise à jour.
 
-- **Mise en service** : Le jour où le site sert pour la première fois des copies froides. Elle se fait une fois, à la main ; à partir d'elle, chaque publication met les copies à jour.
+- **Mise en service** : Le jour où le site sert pour la première fois des copies froides. Elle se fait une fois, à la main ; à partir d'elle, chaque publication met les copies à jour. La chaîne de publication est reliée au site avant elle : tant que le site n'a pas de périmètre, elle n'y écrit rien.
 
 - **Compte rendu** : Ce que le générateur de copies écrit à l'écran de l'auteur quand la mise à jour des copies se termine : d'abord ce qui demande d'agir, puis combien de copies créées, refaites, supprimées, inchangées, les pages nouvelles, et si l'envoi a réussi. Variantes : comptes rendus.
 
@@ -181,7 +181,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Enregistrement** : Inscription d'un état du dépôt du site dans son historique, avec un message. La mise à jour des copies lancée par la publication en fait un seul par exécution ; son message ne donne que des nombres, parce que l'historique est public. Variantes : enregistre, enregistrer, enregistré.
 
-- **Tour de publication** : Sur un poste, tout ce qui va du début d'une publication au compte rendu de la mise à jour des copies qu'elle lance. Les tours passent un par un : une commande qui en trouve un en cours attend le sien, et le dit. Une mise à jour des copies lancée seule, avec envoi, prend un tour elle aussi. Variantes : tours de publication.
+- **Tour de publication** : Sur un poste, tout ce qui va du début d'une publication au compte rendu de la mise à jour des copies qu'elle lance. Les tours passent un par un : une commande qui en trouve un en cours attend le sien, et le dit. Une mise à jour des copies lancée seule prend un tour elle aussi, qu'elle envoie ou non. Un tour ne vaut que sur son poste : deux postes ne s'attendent pas. Un tour qui ne se termine pas laisse sur le poste de quoi le dire à la commande suivante. Variantes : tours de publication.
 
 - **Dépôt du site** : Le dépôt d'où l'hébergeur sert le site. Il est public, et son historique aussi. Les copies froides y sont rangées dans une zone que seul le générateur de copies écrit.
 

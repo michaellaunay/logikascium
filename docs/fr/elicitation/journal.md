@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent), réponses de Michaël Launay"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # Journal d'élicitation
@@ -179,3 +179,27 @@ Ce que cette contre-lecture change à l'élicitation :
 - **La réponse Q1 est servie par une règle de plus, qui demande quelque chose au coffre.** « Avec make publier » : pour qu'aucune page déjà dépassée ne parte, `make publier` et `make traduire` devraient attendre leur tour avant de construire ce qu'elles envoient. C'est une modification hors du dépôt du site : elle est posée comme une question, la 21.
 
 Pour vérifier ce que le rapport dit de la chaîne de publication, l'agent a relu `scripts/publier.sh`, `scripts/traduire.sh` et le `Makefile` du coffre, et lu dans `scripts/osia/schema.yaml` ce qui est exigé d'un identifiant. Ce sont des fichiers d'outillage. Aucune note du coffre n'a été lue, rien n'y a été modifié, et aucune commande de publication ou de traduction n'a été lancée. Les mesures sur les notes ont été refaites sur le dépôt public, à l'enregistrement `aa8cec8`.
+
+## Entrée 10, 19 décembre 2026 : ce que le même contre-lecteur a dit de la seconde reprise
+
+Le soir du 18 décembre 2026, Codex a relu la seconde reprise, enregistrée le jour même, toujours sans rien y changer, et rendu un [troisième rapport](../contre-lecture/rapport-codex-troisieme.md). Le porteur du projet l'a remis à l'auteur le 19. Ce qui en a été fait est dans la [contre-lecture](../contre-lecture/README.md).
+
+**Ce sont encore les avis d'un contre-lecteur.** Trois d'entre eux touchent à ce que le porteur du projet doit trancher, et un quatrième à une décision proposée. Ils sont consignés ici, pour que la troisième série les pose.
+
+| Sujet | L'avis du contre-lecteur | Ce que l'analyse suppose | Où la question est posée |
+| --- | --- | --- | --- |
+| Un poste de publication, ou plusieurs | Réserver d'abord à un seul poste les envois des notes, des traductions et des copies. Pour plusieurs postes, une file ou un verrou commun | Un seul poste (H112). Entre deux postes, la mise à jour repose la question à GitHub après son envoi : cela rattrape l'état final du site, pas l'envoi de pages déjà dépassées (H111) | [Besoin](besoin.md), question 24, nouvelle |
+| Le tour de publication, pris dans le coffre | Garder le tour complet | Inchangé (H107) | Question 21, reformulée |
+| Ne plus envoyer les copies soi-même | Garder la règle | Inchangé (H106) | Question 22 |
+| Une copie gardée, dont un lien mène à une copie supprimée | Renoncer aux copies qui pointent dans le vide, puis recalculer les liens et le garde-fou sur le volume jusqu'à ce que plus rien ne bouge | La copie est gardée, son lien mène à la page introuvable, et le compte rendu la nomme (H115). Supprimer de proche en proche pourrait dépasser le quart des copies et arrêter la mise à jour : la note retirée resterait en ligne | Décisions [D04](../decisions/D04-mise-a-jour-a-la-publication.md) et [D05](../decisions/D05-ne-reecrire-que-ce-qui-change.md), options écartées |
+
+Ce que cette contre-lecture change à l'élicitation :
+
+- **Aucune réponse du porteur du projet n'est modifiée.** Le rapport le constate encore : les réponses Q1 à Q6 sont, mot pour mot, celles des entrées 3 et 4.
+- **Une question du besoin promettait trop**, et c'est le contre-lecteur qui l'a vu. La question 21 disait que, sans modification du coffre, « le site finit toujours par suivre ». Ce n'est vrai que sur un poste, et tant que les commandes vont à leur terme. Elle est reformulée dans [besoin.md](besoin.md).
+- Cinq hypothèses sont nées (H111 à H115) et treize ont été reprises : il y en a 115, dont toujours huit à étoile. La phrase de l'entrée 9 qui en compte 110 était juste ce jour-là.
+- **La troisième série reste à poser.** Elle porte sur les huit étoiles et sur onze questions, les questions 14 à 24 de [besoin.md](besoin.md). Une est nouvelle : publiez-vous depuis plusieurs postes (H112) ?
+- Deux remarques montraient que la réponse Q2 n'était pas encore tenue dans deux enchaînements. Entre deux postes, quand la note retirée venait d'être publiée et n'avait pas encore sa copie, la mise à jour qui suivait le retrait n'avait rien à envoyer, et l'envoi préparé avant lui passait. À la mise en service, la chaîne de publication n'était reliée au site qu'en dernier : un retrait publié entre le premier envoi des copies et ce moment n'était suivi d'aucune mise à jour. La réponse n'a pas changé ; ce sont les règles qui la servent (H111, H113).
+- **La réponse Q1 demande une chose de plus au coffre.** « Avec make publier » : pour qu'une publication arrêtée entre l'envoi des notes et la mise à jour des copies ne passe pas inaperçue, la chaîne de publication doit laisser sur le poste une trace du tour qu'elle prend (H114). C'est dans la [mise en place](../mise-en-place.md), avec le reste de ce qui est demandé au coffre.
+
+Cette fois, l'agent n'a lu aucun fichier du coffre : rien de ce que ce rapport fait reprendre ne dépend d'un fait nouveau sur son outillage. Ce que le rapport dit de `scripts/publier.sh` et de `scripts/traduire.sh`, aux lignes que la mise en place cite déjà, n'a pas été vérifié de nouveau. Dans le dépôt du site, l'agent a relu dans `js/notes-viewer.js` la règle qui arrête les inclusions en boucle, pour l'écrire telle qu'elle est. Aucune commande de publication ou de traduction n'a été lancée. Le modèle des ordres de passage a été rejoué avec le changement que le rapport décrit, avant d'être repris : ses nombres sont ceux du rapport.

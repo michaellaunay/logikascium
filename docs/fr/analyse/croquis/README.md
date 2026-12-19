@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # Croquis
@@ -30,7 +30,7 @@ Les libellés sont des **propositions**. Ce sont eux que le porteur du projet re
 
 - Les sources sont des fichiers Excalidraw au format du greffon Obsidian : elles s'ouvrent et se retouchent dans le coffre.
 - Les images sont tracées par `make croquis` (dossier `docs/`), avec le traceur du site, `js/excalidraw-svg.js`, exécuté hors d'un navigateur. C'est le même traceur que la [décision D03](../../decisions/D03-un-seul-programme-de-mise-en-forme.md) propose de faire tourner dans le générateur de copies : ces six images en sont un premier essai.
-- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 18 décembre 2026 : six croquis, 310 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
+- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 19 décembre 2026 : six croquis, 339 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
 - Les croquis montrent la disposition et les textes. Ils ne décident ni des couleurs ni des caractères : la présentation reste celle du lecteur de notes.
 
 ## Tableau croquis × scénarios
@@ -57,7 +57,7 @@ Chaque scénario a-t-il ses écrans ? Trois réponses possibles : dessiné, écr
 | 16 | Compte rendu ; réponse de la commande qui dit si l'hébergeur a suivi ; page introuvable | [05](05-compte-rendu.md) H, [06](06-pages-de-secours.md) B | Dessiné pour la commande ; écrans réutilisés pour le reste |
 | 17 | Compte rendu ; page relais | [05](05-compte-rendu.md) F, [06](06-pages-de-secours.md) A | Dessiné |
 | 18 | Compte rendu ; copie anglaise ; sommaire anglais ; page d'accueil | [05](05-compte-rendu.md) F, [03](03-copie-anglaise.md), [04](04-sommaire.md) | Écrans réutilisés. Page d'accueil : écran existant, retouché |
-| 19 | Compte rendu ; réponse de la commande qui dit si l'hébergeur a suivi ; réglages de l'hébergeur ; outils des moteurs de recherche | [05](05-compte-rendu.md) H, J | Dessiné pour la commande. L'exemple J montre l'autre issue de l'étape 8. Les deux derniers sont des écrans de tiers : rien à dessiner |
+| 19 | Compte rendu ; réponse de la commande qui dit si l'hébergeur a suivi ; réglages de l'hébergeur ; outils des moteurs de recherche | [05](05-compte-rendu.md) H, J | Dessiné pour la commande. L'exemple J montre l'autre issue de l'étape 9 ; la réponse de l'étape 8, quand le site n'a pas encore de périmètre, est la ligne 7 du croquis. Les deux derniers sont des écrans de tiers : rien à dessiner |
 | 20 | Outil d'un moteur de recherche | — | Rien à voir : c'est l'écran d'un tiers |
 | 21 | Compte rendu d'arrêt, puis de reprise ; bandeau, état 3 ; page relais d'un sommaire | [05](05-compte-rendu.md) D, [02](02-bandeau.md), [06](06-pages-de-secours.md) A | Dessiné. La page relais d'un sommaire réutilise l'écran 06 A |
 | 22 | Compte rendu avec note écartée ; sommaire anglais | [05](05-compte-rendu.md) E, G, [04](04-sommaire.md) | Dessiné |
@@ -159,3 +159,22 @@ Le 18 décembre 2026, après le [second rapport de Codex](../../contre-lecture/r
 L'exemple K ne vient d'aucun scénario : c'est l'essai T27 de la [recette](../../recette.md) qui joue deux commandes qui se croisent. Le tableau croquis × scénarios ne le cite donc pas.
 
 Ce que l'auteur a vu en redessinant : une copie retouchée à la main restait comptée « inchangée », et serait partie telle quelle. La ligne 7 du compte rendu la nomme maintenant, « 1 copie remise en état » (croquis 05, exemple F).
+
+## Ce que la troisième contre-lecture a changé
+
+Le 19 décembre 2026, après le [troisième rapport de Codex](../../contre-lecture/rapport-codex-troisieme.md). Seul le croquis 05 a été redessiné : il gagne un exemple, L, et vingt-neuf textes. La description du croquis 04 a été reprise sans que son dessin change.
+
+| Constat de la contre-lecture | Ce qui a changé dans les croquis |
+| --- | --- |
+| Une ancienne confirmation, restée dans un terminal, pouvait confirmer une autre liste de même taille | Le nombre est suivi de six caractères de contrôle, tirés de la liste annoncée et de l'état du site ; le nombre seul est refusé (croquis 05, ligne 3 et exemple D) |
+| Une commande qui renonçait après dix minutes d'attente donnait toujours la reprise des copies, même quand elle n'avait rien publié | Elle donne à relancer la commande d'origine quand rien n'a été publié (croquis 05, ligne 3 et exemple K) |
+| Rien ne disait qu'une commande s'était arrêtée entre l'envoi des notes et la mise à jour des copies ; un envoi sans réponse passait pour refusé | La commande suivante commence par dire qu'un tour ne s'est pas terminé ; un envoi sans réponse se dit « résultat inconnu » (croquis 05, exemple L) |
+| Entre deux postes, un envoi préparé avant un retrait pouvait partir sans un mot | La mise à jour repose la question à GitHub après l'envoi, repart s'il le faut, et le dit (croquis 05, ligne 13 et exemple L) |
+| La commande qui dit si l'hébergeur a suivi mêlait trois cas, et ne disait rien des notes | Deux textes distincts, pour une adresse retirée qui répond encore et pour un fichier qui n'est pas servi tel quel ; une ligne « Notes », à part ; une dernière ligne, qui nomme ce qui a été examiné (croquis 05, exemple H) |
+| La chaîne de publication n'était reliée au site qu'après le premier envoi | Reliée avant, elle répond que le site n'a pas encore de périmètre (croquis 05, ligne 7) |
+| Une copie gardée faute de pouvoir être refaite pouvait mener à une copie supprimée | Le lien reste, et le compte rendu le compte (croquis 05, ligne 5) |
+| Un sommaire anglais gardait la ligne d'une traduction dont la note française avait cessé d'être publique | Il retient les deux empreintes et relit les deux en-têtes (croquis 04, description) |
+
+L'exemple L ne vient d'aucun scénario non plus : ce sont les essais T27, T35 et R13 de la [recette](../../recette.md) qui le jouent.
+
+Ce que l'auteur a vu en redessinant : dans l'exemple K, une copie était supprimée et le compte rendu ne rappelait pas la commande qui dit si l'hébergeur a suivi, contre la règle de la ligne 13. Le rappel y est maintenant.

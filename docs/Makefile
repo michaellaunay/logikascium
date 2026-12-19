@@ -5,13 +5,17 @@
 #   make croquis    retrace en SVG les croquis de fr/analyse/croquis/ et vérifie qu'aucun texte ne déborde
 #   make verifier   en-têtes, liens, numéros d'hypothèses, de décisions, de scénarios et d'essais,
 #                   un essai par scénario et un scénario par essai, chaque essai dans un lot et un seul,
-#                   recette non vide, aucune ligne d'essai ou d'hypothèse vidée de son texte, index des
-#                   fiches QQOQCP recompté et menant aux bonnes fiches, suites de caractères que
-#                   l'outil de l'hébergeur prendrait pour des instructions
+#                   recette non vide, aucune ligne d'essai ou d'hypothèse vidée de son texte ni sortie
+#                   de son tableau, tableaux reconnus à leurs titres, numéros écrits d'une seule façon,
+#                   plan des lots qui se tient (un lot, une démonstration ; un essai dans le lot que
+#                   dit la recette), index des fiches QQOQCP recompté et menant aux bonnes fiches,
+#                   suites de caractères que l'outil de l'hébergeur prendrait pour des instructions
 #   make eprouver   fausse une copie de la spécification, une faute à la fois, et s'assure que le
-#                   vérificateur refuse chacune : un contrôle qui ne refuse rien ne prouve rien
+#                   vérificateur, ou le contrôle des ordres de passage, refuse chacune : un contrôle
+#                   qui ne refuse rien ne prouve rien
 #   make ordres     recalcule, sur un modèle réduit, ce qui arrive quand deux commandes se croisent,
-#                   et s'arrête en erreur si le tableau de la décision D04 cite d'autres nombres
+#                   et s'arrête en erreur si le tableau de la décision D04 cite d'autres nombres,
+#                   d'autres règles ou d'autres titres de colonnes
 #   make controle   les six
 #
 # À lancer depuis le dossier docs/. LANGUE=en lira docs/en/ le jour où il existera ; les mots-clés

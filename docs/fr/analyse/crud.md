@@ -117,7 +117,7 @@ elles disent où une relecture est utile.
 - Scénario 18, étape 2 : Note publique (R)
 - Scénario 18, étape 4 : Note publique (R)
 - Scénario 19, étape 3 : Note publique (R)
-- Scénario 19, étape 8 : Note publique (R)
+- Scénario 19, étape 9 : Note publique (R)
 - Scénario 20, étape 4 : Copie froide (R)
 - Scénario 21, étape 1 : Note publique (U)
 - Scénario 21, étape 2 : Note publique (U)
@@ -164,10 +164,10 @@ elles disent où une relecture est utile.
 - Scénario 18, Copie froide : étape(s) 3, 4, 7, 8, 9, 10
 - Scénario 18, Sommaire : étape(s) 10
 - Scénario 19, Traduction : étape(s) 4
-- Scénario 19, Copie froide : étape(s) 2, 4, 6, 12, 13
+- Scénario 19, Copie froide : étape(s) 2, 4, 6, 8, 12, 13
 - Scénario 19, Sommaire : étape(s) 6
 - Scénario 19, Registre des copies : étape(s) 4
-- Scénario 19, Périmètre : étape(s) 4, 6
+- Scénario 19, Périmètre : étape(s) 4, 6, 8
 - Scénario 20, Copie froide : étape(s) 3
 - Scénario 21, Copie froide : étape(s) 3, 4, 5, 7, 9
 - Scénario 21, Page relais : étape(s) 9
@@ -191,7 +191,7 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 | Plan du site | le générateur de copies | Copie froide, Sommaire, Page d'accueil | 3 |
 | Consignes aux robots | l'auteur, une fois, à la mise en service | Plan du site | 2 |
 | Page introuvable | l'auteur, une fois, à la mise en service | Sommaire, Registre des copies | 2 |
-| Compte rendu | le générateur de copies | Copie froide, Note publique, Registre des copies | 13 |
+| Compte rendu | le générateur de copies | Copie froide, Note publique, Registre des copies | 16 |
 | Image | l'auteur ; le générateur de copies la pose sur le site | rien | 1 |
 | Dessin | l'auteur ; le générateur de copies le trace | Copie froide | 5 |
 | Diagramme | l'auteur, dans le texte d'une note | rien | 1 |
@@ -242,6 +242,9 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 - Registre des copies : « Pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identi… »
 - Compte rendu : « Les liens qui visent une partie qui n'existe pas dans la note visée »
 - Compte rendu : « Les copies remises en état »
+- Compte rendu : « Les copies gardées dont un lien mène à une copie supprimée depuis »
+- Compte rendu : « Qu'un tour précédent ne s'est pas terminé : la commande, l'heure, et si les notes étaie… »
+- Compte rendu : « Que la mise à jour est repartie parce qu'un dépôt avait changé, avant l'envoi ou juste… »
 - Compte rendu : « Le temps passé à attendre son tour de publication »
 - Dessin : « Les copies qui le montrent »
 

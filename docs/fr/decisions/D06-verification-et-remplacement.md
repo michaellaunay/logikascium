@@ -8,7 +8,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # D06 : la vérification et le remplacement, dans le navigateur
@@ -55,10 +55,10 @@ Règles :
 - le bandeau d'une vérification impossible ne dit pas pourquoi : la page ne sait pas distinguer une panne de GitHub, un refus ou une coupure du réseau ;
 - l'adresse de la page ne change pas ;
 - une fois la note du jour affichée, la page ne propose pas de revenir à la copie (H19) ;
-- sur une copie anglaise, l'original est la traduction rangée dans le dépôt public. La copie retient aussi l'empreinte que GitHub donnait de la note française le jour de la copie. Tant que ni l'empreinte de la traduction ni celle de la note française n'ont changé, la page s'en tient à ce que dit la copie. Dès que l'une a changé, la page lit l'en-tête de la traduction du jour et la note française, refait le calcul du traducteur automatique, et ajoute ou retire la phrase qui dit le retard, sans attendre la mise à jour des copies (H83, [D08](D08-anglais.md)). La version du 17 décembre ne regardait ici que la note française, alors que D08 regardait les deux : une traduction refaite seule gardait sa phrase de retard ;
-- une copie anglaise vérifie aussi que sa note française est toujours là : absente d'une liste fraîche, plus déclarée publique, ou d'un autre identifiant que celui que la traduction désigne, et la copie anglaise est masquée comme la copie d'une note retirée (H110). La page ne relit la note française que si son empreinte a changé ;
+- sur une copie anglaise, l'original est la traduction rangée dans le dépôt public. La copie retient aussi l'empreinte que GitHub donnait de la note française le jour de la copie. Tant que ni l'empreinte de la traduction ni celle de la note française n'ont changé, la page s'en tient à ce que dit la copie. Dès que l'une a changé, la page lit l'en-tête de la traduction du jour et la note française, refait le calcul du traducteur automatique, et ajoute ou retire la phrase qui dit le retard, sans attendre la mise à jour des copies (H83, [D08](D08-anglais.md)). Si elle ne parvient pas à lire l'une ou l'autre, elle ne remplace rien : la copie reste entière, avis compris, et le bandeau dit que la vérification n'a pas abouti. La version du 17 décembre ne regardait ici que la note française, alors que D08 regardait les deux : une traduction refaite seule gardait sa phrase de retard ;
+- une copie anglaise vérifie aussi que sa note française est toujours là : absente d'une liste fraîche, plus déclarée publique, ou d'un autre identifiant que celui que la traduction désigne, et la copie anglaise est masquée comme la copie d'une note retirée (H110). La même lecture sert aux deux règles : la page lit la note française une fois, dès que l'empreinte de la traduction ou la sienne a changé, et ne la lit pas tant qu'aucune des deux n'a changé. La version du 18 décembre ne la laissait relire que si sa propre empreinte avait changé : une traduction refaite seule n'aurait pas eu de quoi refaire le calcul du retard (troisième contre-lecture) ;
 - le changement de texte du bandeau est annoncé à un lecteur d'écran, sans déplacer ce que le visiteur est en train de lire ;
-- un sommaire qui se corrige n'ajoute une note qu'après avoir lu son en-tête et appliqué le garde-fou de publication (H98). Il retient l'empreinte de chaque note qu'il liste : quand elle a changé, il relit l'en-tête de cette note, enlève sa ligne si elle ne passe plus le garde-fou, et reprend son titre et son résumé sinon. Une ligne dont la note n'est plus dans une liste fraîche est enlevée sans rien lire. Au-delà de vingt notes à lire, il n'en lit aucune, ne corrige que les lignes à enlever, et se dit « non vérifié » ;
+- un sommaire qui se corrige n'ajoute une note qu'après avoir lu son en-tête et appliqué le garde-fou de publication (H98). Il retient l'empreinte de chaque note qu'il liste : quand elle a changé, il relit l'en-tête de cette note, enlève sa ligne si elle ne passe plus le garde-fou, et reprend son titre et son résumé sinon. Une ligne dont la note n'est plus dans une liste fraîche est enlevée sans rien lire. **Sur un sommaire anglais, chaque ligne retient deux empreintes**, celle de la traduction et celle de sa note française : dès que l'une a changé, il relit les deux en-têtes, et enlève la ligne si l'une des deux notes ne passe plus le garde-fou, ou si la note française ne porte plus l'identifiant que la traduction désigne (H110). Une ligne dont la note française n'est plus dans une liste fraîche est enlevée de même, sans rien lire. Au-delà de vingt fichiers à lire, il n'en lit aucun, ne corrige que les lignes à enlever, et se dit « non vérifié » ;
 - pour résoudre les liens d'une note à jour, la page lit dans le registre des copies les autres noms des notes publiques (H80).
 
 ## Options écartées
@@ -80,6 +80,7 @@ Règles :
 - Le navigateur du visiteur s'adresse à GitHub à chaque copie lue, comme il le fait déjà dans le lecteur de notes. GitHub voit donc passer ces visites.
 - Entre le retrait d'une note et la mise à jour des copies, un visiteur avec JavaScript ne lit plus la note ; un visiteur sans JavaScript, ou un robot, la lit encore : c'est le délai accepté par la réponse Q2. **Les réponses Q2 et Q3 tirent ici en sens contraire**, et H16 ★ propose un partage ; son prix est qu'une note seulement renommée est masquée elle aussi jusqu'à la mise à jour des copies.
 - Une note déplacée sans changer de nom n'est pas masquée : la page la retrouve (scénario 21).
+- **Pendant cinq minutes au plus, un navigateur qui tient déjà une liste peut dire identique la copie d'une note qui vient d'être retirée** : la liste gardée la confirme encore, et une liste gardée qui confirme suffit (H20). C'est le prix du délai ; au-delà, la page redemande. La recette le constate au lieu de le taire.
 
 ## Ce qui la ferait changer
 

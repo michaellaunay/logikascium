@@ -54,3 +54,11 @@ savoir aurait minutes
 
 # Verbes, adjectifs et adverbes ordinaires, passés à quatre scénarios avec la reprise des scénarios 14, 15 et 19
 abord mènent relue renommée seconde serait
+
+# --- Relus le 19 décembre 2026, après la troisième contre-lecture ---
+
+# Adjectif ordinaire, passé à quatre scénarios avec « le dernier envoi » (scénarios 12, 15 et 19)
+dernier
+
+# Employé dans un sens précis, mais défini sous un autre terme du glossaire
+redemande  # la question que la mise à jour repose à GitHub après son envoi : voir « Mise à jour des copies » et l'hypothèse H111

@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 crud:
   Modèle de page:
@@ -54,7 +54,7 @@ Les copies froides ne changent pas seulement quand les notes changent : le modè
 5. Il regarde ce qui a changé : dans chaque copie, le pied de page et la date de copie, rien d'autre.
 6. Il ouvre deux copies froides dans son navigateur, d'abord sans JavaScript, puis avec.
 7. Il enregistre sa retouche du modèle de page, puis tape `make copies POUSSER=1`.
-8. Le générateur de copies refait la mise à jour, à partir du dépôt public tel que GitHub le donne à cet instant. Rien n'a changé depuis l'étape 3 : chaque fichier est bien celui que le registre des copies décrit, et aucun n'est réécrit. Il enregistre alors les 168 copies froides et envoie le tout à GitHub. L'hébergeur met le site en ligne.
+8. Le générateur de copies refait la mise à jour, à partir du dépôt public tel que GitHub le donne à cet instant. Rien n'a changé depuis l'étape 3 : chaque fichier est bien celui que le registre des copies décrit, et aucun n'est réécrit. Il enregistre alors les 168 copies froides et envoie le tout à GitHub. L'envoi fait, il redemande à GitHub où en est le dépôt public : il n'a pas changé. L'hébergeur met le site en ligne.
 9. Le générateur de copies écrit le compte rendu, que Michaël lit : « Copies froides : 0 créée, 0 refaite, 0 supprimée, 168 inchangées. […] Envoi au dépôt du site : fait (0 créée, 168 refaites, 0 supprimée depuis le dernier enregistrement). »
 
 ## Diagramme de séquence Mermaid

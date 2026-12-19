@@ -3,79 +3,115 @@
 
     python3 scripts/ordres_de_passage.py [langue]        (ou : make ordres)
 
-La decision D04 donne, dans un tableau, douze nombres : ce programme les
+La decision D04 donne, dans un tableau, vingt-huit nombres : ce programme les
 recalcule, lit ce tableau, et sort en erreur si un nombre cite n'est pas celui
-qu'il trouve, ou si le tableau ne se lit plus. L'hypothese H107 et l'essai T27
-de la recette renvoient a ce tableau.
+qu'il trouve, si une ligne ne porte pas le libelle de sa regle, si les titres
+des colonnes ne sont pas ceux qu'il attend, ou si le tableau ne se lit plus.
+Les hypotheses H107 et H111 et l'essai T27 de la recette renvoient a ce tableau.
 
 Le modele. Une premiere commande met les copies a jour a partir de l'etat B du
-depot public, ou la note Theta est publique ; elle tient deja le tour. Il lui
-reste trois pas : la derniere question a GitHub (v), l'envoi au depot du site
-(e), puis rendre le tour (f). Une seconde commande publie l'etat D, ou Theta
-n'est plus publique (p), puis demande la mise a jour des copies (m) : derniere
-question, envoi, tour rendu.
+depot public ; elle a deja fabrique ses pages. Il lui reste : la derniere
+question a GitHub avant l'envoi (v), l'envoi au depot du site (e), le constat
+apres l'envoi quand la regle en a un (c), puis rendre le tour (f). Une seconde
+commande publie l'etat D, ou une note de l'etat B n'est plus publique (p), puis
+demande la mise a jour des copies (m) : memes pas.
 
-Quatre regles sont comparees :
+Une mise a jour qui constate que l'un des deux depots a bouge, ou dont l'envoi
+est refuse, jette ce qu'elle a fabrique, repart de ce que GitHub donne a cet
+instant et repasse par la question d'avant l'envoi. Au-dela du nombre de
+reprises que la regle permet, elle renonce, et le dit.
+
+Chaque regle est jouee depuis deux sites de depart :
+
+- A : le retrait change le site. La note retiree y avait deja sa copie ;
+- D : le retrait ramene le site a son etat de depart. La note retiree venait
+  d'etre publiee, et la mise a jour qui suit le retrait n'a rien a envoyer.
+
+Cinq regles sont comparees :
 
 - renonce : la seconde, trouvant le tour pris, s'arrete. C'etait la regle
-  ecrite le 17 decembre 2026 ; les dix ordres de passage sont ceux du modele
-  que le contre-lecteur donne en annexe de son second rapport ;
+  ecrite le 17 decembre 2026 ;
 - attend : la seconde publie, puis attend le tour pour mettre a jour ;
 - un tour : la seconde attend le tour avant meme de publier (H107) ;
-- deux postes : pas de tour commun. Chaque poste a son exemplaire du depot du
-  site ; un envoi qui n'est pas force est refuse si la branche a bouge, et la
-  mise a jour repart une fois de ce que GitHub donne (H95).
+- deux postes, sans constat : pas de tour commun ; un envoi qui n'est pas force
+  est refuse si la branche a bouge, et la mise a jour repart une fois (H95).
+  C'etait la regle ecrite le 18 decembre 2026 ;
+- deux postes : la meme, avec le constat apres l'envoi (H111) et deux reprises.
 
-Pour chaque ordre de passage, deux questions : a la fin, le site montre-t-il
+Pour chaque ordre de passage, trois questions. A la fin, le site montre-t-il
 autre chose que le depot public sans qu'aucune commande l'ait dit ? Un envoi
-a-t-il porte un etat plus ancien que le depot public du moment ?
+a-t-il porte un etat plus ancien que le depot public du moment ? Une commande
+a-t-elle renonce, en le disant ?
 
-Ce que le modele ne dit pas : la frequence de ces ordres, les pannes, les
-delais de l'hebergeur. Une reprise y reussit toujours.
+Ce que le modele ne dit pas : la frequence de ces ordres ; une commande qui
+meurt en route ; un envoi dont la reponse se perd ; l'hebergeur, qui met en
+ligne apres l'envoi ; un troisieme poste, une seconde publication pendant la
+meme mise a jour ; un tour qui dure plus de dix minutes. Un meme defaut y est
+compte autant de fois qu'il y a de facons de placer les pas qui le suivent.
 """
 import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-REGLES = ("renonce", "attend", "un tour", "deux postes")
+
+# nom, libelle dans D04, tour commun, ce que fait la seconde devant un tour pris, constat apres l'envoi, reprises
+REGLES = (
+    ("renonce", "La seconde s'arrête (version du 17 décembre)", True, "renonce", False, 1),
+    ("attend", "La seconde publie, puis attend le tour pour mettre à jour", True, "attend", True, 2),
+    ("un tour", "La seconde attend le tour avant de publier", True, "tour", True, 2),
+    ("deux postes, sans constat", "Deux postes, sans constat après l'envoi (version du 18 décembre)",
+     False, None, False, 1),
+    ("deux postes", "Deux postes, avec le constat après l'envoi", False, None, True, 2),
+)
+DEPARTS = (("A", "Le retrait change le site"), ("D", "Le retrait le ramène à son état de départ"))
+INDIFFERENT = "L'un ou l'autre"
+TITRES = ("Règle", "Site de départ", "Ordres de passage", "Le site finit en retard, sans que rien le dise",
+          "Un envoi porte des pages déjà périmées", "Une commande renonce, en le disant")
 
 
-def pas_mise_a_jour(monde, qui, commande, tour_commun):
-    """Un pas d'une mise a jour des copies : rend le nouveau monde, ou None si elle a fini."""
-    source, site, revision, tour, perimes, renonce = monde
-    pas, base, bati, reprises = commande
+def ordres(tour_commun, seconde, constat, reprises_max, site_depart):
+    """Enumere tous les ordres de passage. Rend la liste des mondes finaux.
 
-    def repartir(suite):
-        """Jette ce qui a ete fabrique et repart de ce que GitHub donne a cet instant (H95)."""
-        if reprises >= 1:  # elle a deja recommence une fois : elle renonce, et le dit
-            libre = None if (tour_commun and tour == qui) else tour
-            return (source, site, revision, libre, perimes, True), ("fin", base, bati, reprises)
-        return monde, (suite, revision, source, reprises + 1)
-
-    if pas == "v":  # derniere question a GitHub
-        if bati != source or base != revision:
-            return repartir("e")  # la reprise est supposee reussir : elle mene a l'envoi
-        return monde, ("e", base, bati, reprises)
-    if pas == "e":  # envoi, jamais force
-        if base != revision:  # envoi refuse : la branche du site a bouge
-            return repartir("v")
-        if bati == site:  # rien a changer : rien n'est envoye
-            return monde, ("f", base, bati, reprises)
-        perime = perimes + (1 if bati != source else 0)
-        return (source, bati, revision + 1, tour, perime, renonce), ("f", revision + 1, bati, reprises)
-    if pas == "f":  # rend le tour
-        libre = None if (tour_commun and tour == qui) else tour
-        return (source, site, revision, libre, perimes, renonce), ("fin", base, bati, reprises)
-    return None
-
-
-def ordres(regle):
-    """Enumere tous les ordres de passage. Rend la liste des mondes finaux."""
-    tour_commun = regle != "deux postes"
+    Un monde : (depot public, site, numero de la branche du site, qui tient le tour,
+    envois perimes, une commande a renonce en le disant).
+    Une commande : (pas, numero de la branche dont elle part, etat dont elle a fabrique, reprises).
+    """
     finaux = []
 
+    def pas_mise_a_jour(monde, qui, commande):
+        source, site, revision, tour, perimes, renonce = monde
+        pas, base, bati, reprises = commande
+
+        def repartir():
+            """Jette ce qui a ete fabrique et repart de ce que GitHub donne a cet instant (H95, H111)."""
+            if reprises >= reprises_max:  # elle renonce, et le dit
+                libre = None if (tour_commun and tour == qui) else tour
+                return (source, site, revision, libre, perimes, True), ("fin", base, bati, reprises)
+            return monde, ("v", revision, source, reprises + 1)
+
+        apres_envoi = "c" if constat else "f"
+        if pas == "v":  # derniere question a GitHub avant l'envoi
+            if bati != source or base != revision:
+                return repartir()
+            return monde, ("e", base, bati, reprises)
+        if pas == "e":  # envoi, jamais force
+            if base != revision:  # envoi refuse : la branche du site a bouge
+                return repartir()
+            if bati == site:  # rien a changer : rien n'est envoye
+                return monde, (apres_envoi, base, bati, reprises)
+            perime = perimes + (1 if bati != source else 0)
+            return (source, bati, revision + 1, tour, perime, renonce), (apres_envoi, revision + 1, bati, reprises)
+        if pas == "c":  # constat apres l'envoi : le depot public a-t-il bouge ? (H111)
+            if bati != source:
+                return repartir()
+            return monde, ("f", base, bati, reprises)
+        if pas == "f":  # rend le tour
+            libre = None if (tour_commun and tour == qui) else tour
+            return (source, site, revision, libre, perimes, renonce), ("fin", base, bati, reprises)
+        return None
+
     def pas_premiere(monde, a):
-        return pas_mise_a_jour(monde, "premiere", a, tour_commun) if a[0] != "fin" else None
+        return pas_mise_a_jour(monde, "premiere", a) if a[0] != "fin" else None
 
     def pas_seconde(monde, b):
         source, site, revision, tour, perimes, renonce = monde
@@ -87,16 +123,16 @@ def ordres(regle):
             if not libre:
                 return "attend"
             return (source, site, revision, "seconde", perimes, renonce), ("p",) + b[1:]
-        if pas == "p":  # publie l'etat D : Theta n'est plus publique
+        if pas == "p":  # publie l'etat D
             return ("D", site, revision, tour, perimes, renonce), ("m",) + b[1:]
         if pas == "m":  # demande la mise a jour des copies
             if not libre:
-                if regle == "renonce":
+                if seconde == "renonce":
                     return monde, ("fin",) + b[1:]  # la demande est perdue, sans un mot
                 return "attend"
             pris = "seconde" if tour_commun else tour
             return (source, site, revision, pris, perimes, renonce), ("v", revision, source, 0)
-        return pas_mise_a_jour(monde, "seconde", b, tour_commun)
+        return pas_mise_a_jour(monde, "seconde", b)
 
     def aller(monde, a, b):
         suite_a, suite_b = pas_premiere(monde, a), pas_seconde(monde, b)
@@ -110,49 +146,101 @@ def ordres(regle):
         if suite_b is not None and suite_b != "attend":
             aller(suite_b[0], a, suite_b[1])
 
-    depart = ("B", "A", 0, "premiere" if tour_commun else None, 0, False)
-    aller(depart, ("v", 0, "B", 0), ("t" if regle == "un tour" else "p", 0, None, 0))
+    depart = ("B", site_depart, 0, "premiere" if tour_commun else None, 0, False)
+    aller(depart, ("v", 0, "B", 0), ("t" if seconde == "tour" else "p", 0, None, 0))
     return finaux
 
 
-def nombres_cites(langue):
-    """Les nombres du tableau de la decision D04, une ligne par regle, dans l'ordre de REGLES.
+def bilan(finaux):
+    """(ordres, fins en retard sans le dire, ordres avec un envoi perime, ordres ou une commande renonce)."""
+    return (len(finaux), sum(1 for m in finaux if m[0] != m[1] and not m[5]),
+            sum(1 for m in finaux if m[4] > 0), sum(1 for m in finaux if m[5]))
 
-    Ce sont les lignes de tableau a quatre cellules dont les trois dernieres sont des nombres.
-    Rend None si la fiche manque, ou si elle n'a pas exactement une telle ligne par regle.
+
+def lignes_attendues():
+    """Les lignes que le tableau de D04 doit porter : (libelle de la regle, site de depart, quatre nombres)."""
+    attendues, ecarts = [], []
+    for nom, libelle, tour_commun, seconde, constat, reprises in REGLES:
+        trouves = [bilan(ordres(tour_commun, seconde, constat, reprises, lettre)) for lettre, _ in DEPARTS]
+        if tour_commun:
+            if trouves[0] != trouves[1]:
+                ecarts.append(f"règle « {nom} » : les deux sites de départ ne donnent pas les mêmes nombres, "
+                              f"{trouves[0]} et {trouves[1]}")
+            attendues.append((nom, libelle, INDIFFERENT, trouves[0]))
+        else:
+            for (lettre, depart), trouve in zip(DEPARTS, trouves):
+                attendues.append((nom, libelle, depart, trouve))
+    return attendues, ecarts
+
+
+def cellules(ligne):
+    ligne = ligne.strip()
+    if not ligne.startswith("|"):
+        return None
+    return [c.strip() for c in ligne.strip("|").split("|")]
+
+
+def tableau_cite(langue):
+    """Les lignes du tableau des regles de la decision D04 : celui dont les titres sont TITRES.
+
+    Rend (lignes, None), ou (None, pourquoi) si la fiche manque ou si le tableau ne s'y trouve pas une fois.
     """
     fiches = sorted((RACINE / langue / "decisions").glob("D04-*.md"))
     if len(fiches) != 1:
-        return None
-    cites = []
-    for ligne in fiches[0].read_text(encoding="utf-8").splitlines():
-        ligne = ligne.strip()
-        if not ligne.startswith("|"):
-            continue
-        cellules = [c.strip() for c in ligne.strip("|").split("|")]
-        if len(cellules) == 4 and all(c.isdigit() for c in cellules[1:]):
-            cites.append(tuple(int(c) for c in cellules[1:]))
-    return cites if len(cites) == len(REGLES) else None
+        return None, "fiche introuvable"
+    texte = fiches[0].read_text(encoding="utf-8").splitlines()
+    debuts = [i for i, l in enumerate(texte) if (cellules(l) or [None])[0] == TITRES[0]
+              and len(cellules(l)) == len(TITRES)]
+    if len(debuts) != 1:
+        return None, f"{len(debuts)} tableau(x) dont la première colonne s'intitule « {TITRES[0]} » et qui a six colonnes"
+    i = debuts[0]
+    if tuple(cellules(texte[i])) != TITRES:
+        return None, "les titres des colonnes ne sont pas ceux que le modèle attend : " + " | ".join(cellules(texte[i]))
+    lignes = []
+    for ligne in texte[i + 2:]:
+        c = cellules(ligne)
+        if c is None:
+            break
+        lignes.append(c)
+    return lignes, None
 
 
 def main():
     langue = sys.argv[1] if len(sys.argv) > 1 else "fr"
-    ecarts = []
-    cites = nombres_cites(langue)
-    if cites is None:
-        ecarts.append(f"{langue}/decisions/D04 : le tableau des quatre règles ne se lit plus")
-    print("Deux commandes qui se croisent : ordres de passage, fins en retard sans le dire, envois périmés.")
-    for rang, regle in enumerate(REGLES):
-        finaux = ordres(regle)
-        muets = sum(1 for m in finaux if m[0] != m[1] and not m[5])
-        perimes = sum(1 for m in finaux if m[4] > 0)
-        trouve = (len(finaux), muets, perimes)
-        print(f"  {regle:<12} {len(finaux):>4} ordre(s) ; {muets:>2} fin(s) en retard sans le dire ; "
-              f"{perimes:>3} ordre(s) avec un envoi périmé")
-        if cites is not None and cites[rang] != trouve:
-            ecarts.append(f"règle « {regle} » : la décision D04 cite {cites[rang]}, le modèle donne {trouve}")
-    print(f"{langue}/ : {0 if cites is None else 3 * len(cites)} nombre(s) cité(s) par la décision D04 ; "
-          f"{len(ecarts)} écart(s).")
+    attendues, ecarts = lignes_attendues()
+    print("Deux commandes qui se croisent : ordres de passage, fins en retard sans le dire, "
+          "ordres avec un envoi périmé, ordres où une commande renonce en le disant.")
+    for nom, libelle, depart, trouve in attendues:
+        print(f"  {nom:<26} {depart:<42} {trouve[0]:>5} {trouve[1]:>3} {trouve[2]:>5} {trouve[3]:>4}")
+    citees, pourquoi = tableau_cite(langue)
+    nombres = 0
+    if citees is None:
+        ecarts.append(f"{langue}/decisions/D04 : le tableau des règles ne se lit plus ({pourquoi})")
+    else:
+        if len(citees) != len(attendues):
+            ecarts.append(f"{langue}/decisions/D04 : {len(citees)} ligne(s) dans le tableau des règles, "
+                          f"le modèle en donne {len(attendues)}")
+        for rang, (nom, libelle, depart, trouve) in enumerate(attendues):
+            if rang >= len(citees):
+                break
+            c = citees[rang]
+            if len(c) != len(TITRES):
+                ecarts.append(f"ligne {rang + 1} du tableau : {len(c)} cellule(s), {len(TITRES)} attendues")
+                continue
+            if c[0] != libelle:
+                ecarts.append(f"ligne {rang + 1} du tableau : la règle citée est « {c[0]} », attendu « {libelle} »")
+            if c[1] != depart:
+                ecarts.append(f"ligne {rang + 1} du tableau : le site de départ cité est « {c[1]} », "
+                              f"attendu « {depart} »")
+            if not all(x.isdigit() for x in c[2:]):
+                ecarts.append(f"ligne {rang + 1} du tableau : les quatre dernières cellules ne sont pas des nombres")
+                continue
+            cite = tuple(int(x) for x in c[2:])
+            nombres += len(cite)
+            if cite != trouve:
+                ecarts.append(f"règle « {nom} », {depart.lower()} : la décision D04 cite {cite}, "
+                              f"le modèle donne {trouve}")
+    print(f"{langue}/ : {nombres} nombre(s) cité(s) par la décision D04 ; {len(ecarts)} écart(s).")
     for x in ecarts:
         print("  ÉCART : " + x)
     sys.exit(1 if ecarts else 0)

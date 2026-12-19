@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # Décisions proposées
@@ -22,7 +22,7 @@ Une fiche se lit en deux minutes : le contexte, la décision, les options écart
 | [D01](D01-une-note-une-adresse.md) | Une note, une adresse | La copie froide est la page de la note ; avec JavaScript, la même page se vérifie et se remplace | H15 ★, H28 ★ |
 | [D02](D02-adresses.md) | Où vivent les copies | Tout sous `/note/`, avec la langue puis le dossier ; nom tiré du nom du fichier | H09 ★ |
 | [D03](D03-un-seul-programme-de-mise-en-forme.md) | Un seul programme de mise en forme | Le même JavaScript et les mêmes bibliothèques dans le navigateur et dans le générateur ; neuf corrections du lecteur actuel | — |
-| [D04](D04-mise-a-jour-a-la-publication.md) | La mise à jour suit la publication | Dernière étape de `make publier POUSSER=1`, dans un exemplaire réservé du dépôt du site ; publier et mettre à jour forment un tour de publication, et les tours passent un par un ; rien ne part sans avoir été refait depuis GitHub dans la même commande ; un compte rendu qui nomme chaque page nouvelle | H26 ★ |
+| [D04](D04-mise-a-jour-a-la-publication.md) | La mise à jour suit la publication | Dernière étape de `make publier POUSSER=1`, dans un exemplaire réservé du dépôt du site ; publier et mettre à jour forment un tour de publication, et les tours passent un par un ; rien ne part sans avoir été refait depuis GitHub dans la même commande ; la question est reposée à GitHub après l'envoi ; un compte rendu qui nomme chaque page nouvelle | H26 ★ |
 | [D05](D05-ne-reecrire-que-ce-qui-change.md) | Ne réécrire que ce qui change | Mêmes entrées, mêmes octets ; registre des copies ; copies orphelines supprimées ; le plan complet avant d'écrire | — |
 | [D06](D06-verification-et-remplacement.md) | Vérification et remplacement | La copie retient des empreintes ; le lecteur les compare à la liste des fichiers du dépôt public ; une liste gardée ne sert qu'à confirmer | H15 ★, H16 ★ |
 | [D07](D07-moteurs-de-recherche.md) | Ce que la copie dit aux moteurs de recherche | Sa propre adresse pour référence ; d'où elle vient et de quand elle date, dans la page et dans ses déclarations | H01 ★ |
@@ -46,9 +46,11 @@ La dernière colonne renvoie aux huit [hypothèses](../elicitation/hypotheses.md
 
 Les douze fiches ont été attaquées le 16 décembre 2026 ([contre-lecture](../contre-lecture/README.md)). Une a changé de sens : **D11** proposait de garder l'outil de l'hébergeur, elle propose maintenant de s'en passer. Six ont changé de contenu : D03 (la preuve d'égalité, les bibliothèques servies par le site, les corrections du lecteur), D04 (le message public, les pages nouvelles), D05 (ce que le registre porte), D06 (la liste gardée, la note déplacée, la salle de cours), D09 (les dessins, les tiers), D12 (ce que le second contrôle ne voit pas). Les autres ont été précisées.
 
-Codex les a ensuite relues deux fois, en lecture seule. Après son [premier rapport](../contre-lecture/rapport-codex.md), le 17 décembre 2026, onze fiches ont été reprises, D04 la première : une mise à jour qui repart de GitHub, un retrait qui passe avant la conservation.
+Codex les a ensuite relues trois fois, en lecture seule. Après son [premier rapport](../contre-lecture/rapport-codex.md), le 17 décembre 2026, onze fiches ont été reprises, D04 la première : une mise à jour qui repart de GitHub, un retrait qui passe avant la conservation.
 
 Après son [second rapport](../contre-lecture/rapport-codex-reprise.md), rendu le soir même et traité le 18, **D04 a changé de mécanique** : publier et mettre à jour forment un tour de publication, et l'auteur n'envoie plus lui-même ce qu'il a préparé. Six autres ont changé de contenu : D05 (le plan complet avant d'écrire, « inchangée » à l'octet près, ce dont une copie a été faite), D06 (la traduction refaite seule, la note française d'une copie anglaise, le sommaire qui relit ce qu'il liste), D08 (pas de copie anglaise en ligne sans ce qui la vérifie), D10 (deux notes de même nom, une note restée sans copie), D11 (les deux CV, la seule image), D12 (l'identité de ce dont une copie est faite). D07 a été précisée.
+
+Après son [troisième rapport](../contre-lecture/rapport-codex-troisieme.md), rendu le soir du 18 décembre 2026 et traité le 19, sept fiches ont été reprises. **D04** la première, encore : la mise à jour repose la question à GitHub après son envoi, et repart deux fois au plus ; `make copies` prend le tour, avec ou sans envoi ; l'enregistrement est comparé au plan avant de partir ; l'exemplaire de l'auteur n'est jamais remis dans l'état du dépôt distant ; la chaîne de publication est reliée au site avant le premier envoi ; et son tableau joue chaque règle depuis deux états du site. Quatre autres ont changé de contenu : D05 (six caractères de contrôle pour confirmer une suppression, au lieu d'une annonce retenue sur le poste), D06 (une seule lecture de la note française pour deux règles, deux empreintes par ligne d'un sommaire anglais, les cinq minutes d'une liste gardée), D08 (la traduction dont la note française n'a pas de copie), D12 (la copie gardée telle que le site la sert, et ses liens ; les inclusions qui se renvoient l'une à l'autre). D03 et D09 ont été précisées : elles disent où mène un lien vers une partie qui n'existe pas.
 
 ## Du mot du glossaire au moyen technique
 
