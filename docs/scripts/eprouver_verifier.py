@@ -8,7 +8,7 @@ dossier provisoire, y fausse une chose a la fois, lance le verificateur de la
 copie, ou le controle des ordres de passage, et s'assure qu'il sort en erreur
 en nommant la faute. La copie intacte, elle, doit passer les deux.
 
-Les trente-quatre specifications faussees :
+Les cinquante-quatre specifications faussees :
 
 1. la ligne de l'essai T1 est ecrite deux fois dans la recette ;
 2. l'essai R02 est rattache au scenario 1 ;
@@ -51,9 +51,31 @@ Les trente-quatre specifications faussees :
 31. la decision D04 a deux fichiers ;
 32. le scenario 12 a deux fichiers ;
 33. la colonne << Quand >> de l'essai T34 ne nomme plus de lot ;
-34. l'hypothese H02 est ecrite H2.
+34. l'hypothese H02 est ecrite H2 ;
+35. dans le tableau des regles de la decision D04, la ligne de tirets, sous les
+    titres, est reduite a deux colonnes : rien ne s'affiche plus en tableau ;
+36. de meme, dans la recette, sous les titres du tableau des essais T ;
+37. l'en-tete de la decision D04 porte le numero 5 ;
+38. l'en-tete du scenario 19 porte le numero 18 ;
+39. la ligne de l'essai T35 est recopiee, son numero en gras ;
+40. le lot 7 perd la description de ce qu'il livre, et garde ses essais ;
+41. la deuxieme cellule de l'essai T35 ne contient plus qu'un commentaire HTML ;
+42. sous les titres du tableau des hypotheses, la ligne de tirets a une colonne
+    de trop ;
+43. l'en-tete de la fiche QQOQCP 19 dit qu'elle est celle du scenario 18 ;
+44. l'en-tete de la decision D04 n'a plus de numero ;
+45. la ligne de l'essai T35 est recopiee, son numero ecrit comme un lien ;
+46. la ligne de l'hypothese H02 est recopiee, son numero en gras ;
+47. le lot 7 perd ses decisions ;
+48. la deuxieme cellule de l'essai T35 est mise dans une balise qui la cache ;
+49. la deuxieme cellule de l'essai T35 n'est plus qu'un lien sans texte ;
+50. le titre de la decision D04 dit D05 ;
+51. le titre que porte l'en-tete du scenario 19 dit 18 ;
+52. l'en-tete de la decision D04 dit qu'elle est un scenario ;
+53. la description du lot 7 n'est plus qu'une espace insecable ;
+54. la demonstration du lot 7 n'est plus qu'un commentaire HTML.
 
-Les cas 22 a 25 sont juges par le controle des ordres de passage
+Les cas 22 a 25 et 35 sont juges par le controle des ordres de passage
 (ordres_de_passage.py), tous les autres par le verificateur (verifier.py).
 
 Les trois premieres viennent de la contre-lecture du 17 decembre 2026, qui les
@@ -74,6 +96,15 @@ sont rejoues pour qu'ils le restent. Les neuf derniers ont ete cherches
 ensuite, sur le meme modele : une ligne sortie de son tableau, deux titres
 echanges, un numero ecrit autrement, un fichier en double, un plan des lots
 qui ne se tient plus.
+
+Les sept suivantes, 35 a 41, viennent de la quatrieme contre-lecture, rendue et
+traitee le 19 decembre 2026 : les deux programmes les acceptaient toutes les
+sept. Les treize dernieres ont ete cherchees ensuite, sur le meme modele : un
+tableau qui n'en est plus un, un fichier qui ne dit pas qui il est, un numero
+que le programme ne reconnait pas et que le lecteur voit, un texte que le
+programme voit et que le lecteur ne voit pas. Neuf autres, essayees de meme et
+acceptees elles aussi, ne sont pas rejouees ici : elles passent par les memes
+controles que celles-ci.
 
 Rien n'est ecrit dans docs/ : tout se passe dans le dossier provisoire, qui est
 supprime a la fin. Sort en erreur si une specification faussee est acceptee, ou
@@ -440,6 +471,137 @@ def hypothese_mal_numerotee(base):
     f.write_text(neuf, encoding="utf-8")
 
 
+def lire(f):
+    return f.read_text(encoding="utf-8")
+
+
+def trait_reduit(f, debut_des_titres, trait):
+    """Remplace la ligne de tirets qui suit la ligne de titres donnee."""
+    lignes = lire(f).split("\n")
+    i = next(k for k, l in enumerate(lignes) if l.startswith(debut_des_titres))
+    assert set(lignes[i + 1]) <= set("|-: "), "ligne de tirets introuvable"
+    lignes[i + 1] = trait if trait else lignes[i + 1].rstrip() + " --- |"
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def d04_trait_reduit(base):
+    trait_reduit(next((base / "decisions").glob("D04-*.md")), "| Règle |", "| --- | --- |")
+
+
+def essais_t_trait_reduit(base):
+    trait_reduit(base / "recette.md", "| N° | Ce que l'on constate |", "| --- | --- |")
+
+
+def hypotheses_trait_trop_long(base):
+    trait_reduit(base / "elicitation" / "hypotheses.md", "| # |", None)
+
+
+def remplacer_une_fois(f, motif, par):
+    neuf, n = re.subn(motif, par, lire(f), count=1, flags=re.M)
+    assert n == 1, f"{motif} introuvable dans {f.name}"
+    f.write_text(neuf, encoding="utf-8")
+
+
+def d04_numero_5(base):
+    remplacer_une_fois(next((base / "decisions").glob("D04-*.md")), r"^numero: 4$", "numero: 5")
+
+
+def s19_numero_18(base):
+    remplacer_une_fois(next((base / "analyse" / "scenarios").glob("19-*.md")), r"^numero: 19$", "numero: 18")
+
+
+def fiche_19_du_scenario_18(base):
+    remplacer_une_fois(base / "analyse" / "qqoqcp" / "19.md", r"^scenario: 19$", "scenario: 18")
+
+
+def d04_sans_numero(base):
+    remplacer_une_fois(next((base / "decisions").glob("D04-*.md")), r"^numero: 4\n", "")
+
+
+def d04_titree_d05(base):
+    remplacer_une_fois(next((base / "decisions").glob("D04-*.md")), r"^# D04 :", "# D05 :")
+
+
+def s19_titre_18(base):
+    remplacer_une_fois(next((base / "analyse" / "scenarios").glob("19-*.md")),
+                       r"^titre: \"CF Scénario 19 :", "titre: \"CF Scénario 18 :")
+
+
+def d04_de_type_scenario(base):
+    remplacer_une_fois(next((base / "decisions").glob("D04-*.md")), r"^type: decision$", "type: scenario")
+
+
+def recopier(f, debut, nouveau_debut):
+    """Recopie, juste dessous, la ligne qui commence par debut, en changeant ce debut."""
+    lignes = lire(f).split("\n")
+    i = next(k for k, l in enumerate(lignes) if l.startswith(debut))
+    lignes.insert(i + 1, nouveau_debut + lignes[i][len(debut):])
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def t35_en_gras(base):
+    recopier(base / "recette.md", "| T35 |", "| **T35** |")
+
+
+def t35_en_lien(base):
+    recopier(base / "recette.md", "| T35 |", "| [T35](recette.md) |")
+
+
+def h02_en_gras(base):
+    recopier(base / "elicitation" / "hypotheses.md", "| H02 |", "| **H02** |")
+
+
+def cellule(f, debut, rang_de_la_cellule, texte):
+    """Remplace une cellule de la premiere ligne qui commence par debut."""
+    lignes = lire(f).split("\n")
+    i = next(k for k, l in enumerate(lignes) if l.startswith(debut))
+    c = decouper(lignes[i])
+    c[rang_de_la_cellule] = texte
+    lignes[i] = recoller(c)
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def lot_7(base, rang_de_la_cellule, texte):
+    f = base / "lots.md"
+    t = lire(f)
+    i, c = next((i, c) for i, c in lignes_de_lots(t) if c[0].strip() == "7")
+    c[rang_de_la_cellule] = texte
+    f.write_text(recrire_lot(t, i, c), encoding="utf-8")
+
+
+def lot_7_sans_description(base):
+    lot_7(base, 1, "  ")
+
+
+def lot_7_sans_decisions(base):
+    lot_7(base, 4, "  ")
+
+
+def lot_7_espace_insecable(base):
+    lot_7(base, 1, " &nbsp; ")
+
+
+def t35_commentaire(base):
+    cellule(base / "recette.md", "| T35 |", 1, " <!-- à compléter --> ")
+
+
+def t35_cachee(base):
+    cellule(base / "recette.md", "| T35 |", 1, " <span hidden>à compléter</span> ")
+
+
+def t35_lien_sans_texte(base):
+    cellule(base / "recette.md", "| T35 |", 1, " [](recette.md) ")
+
+
+def demonstration_en_commentaire(base):
+    f = base / "lots.md"
+    lignes = lire(f).split("\n")
+    i = next(k for k, l in enumerate(lignes) if l.startswith("| Lot | Démonstration |"))
+    j = next(k for k in range(i, len(lignes)) if lignes[k].startswith("| 7 |"))
+    lignes[j] = "| 7 | <!-- à écrire --> |"
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
 CAS = [
     ("la ligne T1 écrite deux fois", doubler_t1, "essai T1 : 2 lignes dans la recette", VERIFICATEUR),
     ("R02 rattaché au scénario 1", deplacer_r02, "essai R02 : rattaché au scénario « 1 », attendu 2", VERIFICATEUR),
@@ -488,6 +650,43 @@ CAS = [
     ("l'essai T34 sans lot nommé", essai_sans_lot_nomme,
      "essai T34 : la colonne « Quand » doit nommer un lot, et un seul", VERIFICATEUR),
     ("l'hypothèse H02 écrite H2", hypothese_mal_numerotee, "hypothèse H2 : numéro mal écrit, attendu H02",
+     VERIFICATEUR),
+    ("D04 : la ligne de tirets réduite à deux colonnes", d04_trait_reduit,
+     "la ligne de tirets, sous les titres, n'a pas six colonnes", ORDRES),
+    ("les essais T : la ligne de tirets réduite à deux colonnes", essais_t_trait_reduit,
+     "la ligne de tirets a 2 colonne(s) pour 5 titre(s)", VERIFICATEUR),
+    ("la décision D04 numérotée 5 dans son en-tête", d04_numero_5, "décision D04 : l'en-tête dit numero 5",
+     VERIFICATEUR),
+    ("le scénario 19 numéroté 18 dans son en-tête", s19_numero_18, "scénario 19 : l'en-tête dit numero 18",
+     VERIFICATEUR),
+    ("la ligne T35 recopiée, son numéro en gras", t35_en_gras,
+     "recette.md : ligne illisible dans un tableau d'essais (« **T35** »)", VERIFICATEUR),
+    ("le lot 7 sans description", lot_7_sans_description, "lots.md : cellule vide à la ligne du lot 7",
+     VERIFICATEUR),
+    ("l'essai T35 réduit à un commentaire HTML", t35_commentaire, "recette.md : commentaire HTML", VERIFICATEUR),
+    ("les hypothèses : une colonne de tirets en trop", hypotheses_trait_trop_long,
+     "la ligne de tirets a 6 colonne(s) pour 5 titre(s)", VERIFICATEUR),
+    ("la fiche 19 rattachée au scénario 18", fiche_19_du_scenario_18, "fiche 19 : l'en-tête dit scenario 18",
+     VERIFICATEUR),
+    ("la décision D04 sans numéro", d04_sans_numero, "décision D04 : pas de « numero » dans l'en-tête",
+     VERIFICATEUR),
+    ("la ligne T35 recopiée, son numéro en lien", t35_en_lien,
+     "recette.md : ligne illisible dans un tableau d'essais (« [T35](recette.md) »)", VERIFICATEUR),
+    ("la ligne H02 recopiée, son numéro en gras", h02_en_gras,
+     "hypotheses.md : ligne illisible dans le tableau des hypothèses (« **H02** »)", VERIFICATEUR),
+    ("le lot 7 sans décisions", lot_7_sans_decisions, "lots.md : cellule vide à la ligne du lot 7", VERIFICATEUR),
+    ("l'essai T35 dans une balise qui le cache", t35_cachee, "recette.md : balise HTML hors du code",
+     VERIFICATEUR),
+    ("l'essai T35 réduit à un lien sans texte", t35_lien_sans_texte, "essai T35 : cellule vide", VERIFICATEUR),
+    ("la décision D04 titrée D05", d04_titree_d05, "décision D04 : son titre ne porte pas son numéro",
+     VERIFICATEUR),
+    ("le scénario 19 titré 18 dans son en-tête", s19_titre_18,
+     "scénario 19 : le titre de l'en-tête ne porte pas son numéro", VERIFICATEUR),
+    ("la décision D04 de type scénario", d04_de_type_scenario,
+     "décision D04 : l'en-tête dit type « scenario », attendu « decision »", VERIFICATEUR),
+    ("le lot 7 décrit par une espace insécable", lot_7_espace_insecable,
+     "lots.md : cellule vide à la ligne du lot 7", VERIFICATEUR),
+    ("la démonstration du lot 7 en commentaire HTML", demonstration_en_commentaire, "lots.md : commentaire HTML",
      VERIFICATEUR),
 ]
 

@@ -203,3 +203,25 @@ Ce que cette contre-lecture change à l'élicitation :
 - **La réponse Q1 demande une chose de plus au coffre.** « Avec make publier » : pour qu'une publication arrêtée entre l'envoi des notes et la mise à jour des copies ne passe pas inaperçue, la chaîne de publication doit laisser sur le poste une trace du tour qu'elle prend (H114). C'est dans la [mise en place](../mise-en-place.md), avec le reste de ce qui est demandé au coffre.
 
 Cette fois, l'agent n'a lu aucun fichier du coffre : rien de ce que ce rapport fait reprendre ne dépend d'un fait nouveau sur son outillage. Ce que le rapport dit de `scripts/publier.sh` et de `scripts/traduire.sh`, aux lignes que la mise en place cite déjà, n'a pas été vérifié de nouveau. Dans le dépôt du site, l'agent a relu dans `js/notes-viewer.js` la règle qui arrête les inclusions en boucle, pour l'écrire telle qu'elle est. Aucune commande de publication ou de traduction n'a été lancée. Le modèle des ordres de passage a été rejoué avec le changement que le rapport décrit, avant d'être repris : ses nombres sont ceux du rapport.
+## Entrée 11, 19 décembre 2026 : ce que le même contre-lecteur a dit de la troisième reprise
+
+Le matin du 19 décembre 2026, Codex a relu la troisième reprise, enregistrée quelques heures plus tôt, toujours sans rien y changer, et rendu un [quatrième rapport](../contre-lecture/rapport-codex-quatrieme.md). Le porteur du projet l'a remis à l'auteur dans la journée. Ce qui en a été fait est dans la [contre-lecture](../contre-lecture/README.md).
+
+**Ce sont encore les avis d'un contre-lecteur.** Un seul touche à ce que le porteur du projet doit trancher ; les trois autres confirment ce que l'analyse suppose. Ils sont consignés ici, pour que la troisième série les pose.
+
+| Sujet | L'avis du contre-lecteur | Ce que l'analyse suppose | Où la question est posée |
+| --- | --- | --- | --- |
+| Une image ou un dessin remplacé, quand la copie de la note est gardée | Trancher explicitement si corriger un fichier, c'est retirer son ancienne version : la réponse Q2 ne parle que du retrait d'une note | Corriger n'est pas retirer : la copie gardée montre l'ancienne version, et le compte rendu le dit (H118) | [Besoin](besoin.md), question 25, nouvelle |
+| Un poste de publication, ou plusieurs | Garder le garde-fou sur le volume tel qu'il est, et dire sa limite : entre deux postes, la reprise qui défait un envoi dépassé peut s'arrêter sur lui | Inchangé (H72, H111, H112) : la limite est écrite | Question 24, complétée |
+| Le tour de publication, et l'envoi par la commande | Garder l'architecture proposée | Inchangé (H106, H107) | Questions 21 et 22 |
+| Une copie gardée, dont un lien mène à une copie supprimée | Il retient l'objection de l'auteur à la suppression de proche en proche | Inchangé (H115) : le lien reste, et le compte rendu le compte | — |
+
+Ce que cette contre-lecture change à l'élicitation :
+
+- **Aucune réponse du porteur du projet n'est modifiée.** Le rapport le constate encore : les réponses Q1 à Q6 sont inchangées.
+- Trois hypothèses sont nées (H116 à H118) et onze ont été reprises : il y en a 118, dont toujours huit à étoile. La phrase de l'entrée 10 qui en compte 115 était juste ce jour-là.
+- **La troisième série reste à poser.** Elle porte sur les huit étoiles et sur douze questions, les questions 14 à 25 de [besoin.md](besoin.md). Une est nouvelle : remplacer une image, est-ce la retirer (H118) ?
+- Deux remarques montraient que la réponse Q2 n'était pas encore tenue dans deux enchaînements, cette fois sur un seul poste. Un envoi dont la réponse se perdait était dit échoué dès que la branche du site n'avait pas changé ; il pouvait aboutir ensuite, après la publication qui retirait la note, quand cette publication n'avait rien à envoyer. Et un site dont le réglage du périmètre avait disparu passait pour un site qui n'a pas encore ouvert : chaque publication réussissait sans rien toucher. La réponse n'a pas changé ; ce sont les règles qui la servent (H116, H117).
+- **La réponse Q1 demande une chose de plus au coffre.** La trace du tour doit être écrite avant l'envoi des notes, et non après : sinon la commande suivante peut dire qu'aucun envoi n'était parti alors qu'il l'était (H114). C'est dans la [mise en place](../mise-en-place.md).
+
+Ce que l'agent a lu et rejoué. Dans le coffre, un seul fichier d'outillage, et aucune note : `scripts/publier.sh`, lignes 236 à 345, pour savoir ce qu'une publication fait de la branche du dépôt public. Elle construit un dépôt neuf et l'envoie en force : la branche change d'enregistrement à chaque publication. Aucune commande de publication ou de traduction n'a été lancée. L'envoi tardif a été rejoué dans un dépôt provisoire, avec un vrai envoi de Git que le dépôt distant retient : la branche se lit dans son état d'avant, puis l'envoi aboutit ; si la branche a avancé entre-temps, Git le refuse. Le programme que le rapport donne en annexe a été rejoué : ses nombres sont ceux du rapport, et ceux de la décision D04. Rien n'a été essayé chez GitHub.

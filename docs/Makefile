@@ -6,16 +6,20 @@
 #   make verifier   en-têtes, liens, numéros d'hypothèses, de décisions, de scénarios et d'essais,
 #                   un essai par scénario et un scénario par essai, chaque essai dans un lot et un seul,
 #                   recette non vide, aucune ligne d'essai ou d'hypothèse vidée de son texte ni sortie
-#                   de son tableau, tableaux reconnus à leurs titres, numéros écrits d'une seule façon,
-#                   plan des lots qui se tient (un lot, une démonstration ; un essai dans le lot que
-#                   dit la recette), index des fiches QQOQCP recompté et menant aux bonnes fiches,
-#                   suites de caractères que l'outil de l'hébergeur prendrait pour des instructions
+#                   de son tableau, tableaux reconnus à leurs titres et à leur ligne de tirets, numéros
+#                   écrits d'une seule façon, type, numéro, titre et nom de fichier qui s'accordent,
+#                   cellules jugées sur ce qu'elles affichent (ni balise ni commentaire HTML hors du
+#                   code), plan des lots qui se tient (un lot, une démonstration ; un essai dans le
+#                   lot que dit la recette ; aucune cellule vide), index des fiches QQOQCP recompté et
+#                   menant aux bonnes fiches, suites de caractères que l'outil de l'hébergeur prendrait
+#                   pour des instructions
 #   make eprouver   fausse une copie de la spécification, une faute à la fois, et s'assure que le
 #                   vérificateur, ou le contrôle des ordres de passage, refuse chacune : un contrôle
 #                   qui ne refuse rien ne prouve rien
 #   make ordres     recalcule, sur un modèle réduit, ce qui arrive quand deux commandes se croisent,
 #                   et s'arrête en erreur si le tableau de la décision D04 cite d'autres nombres,
-#                   d'autres règles ou d'autres titres de colonnes
+#                   d'autres règles ou d'autres titres de colonnes, ou si sa ligne de tirets n'a pas
+#                   la largeur de ses titres
 #   make controle   les six
 #
 # À lancer depuis le dossier docs/. LANGUE=en lira docs/en/ le jour où il existera ; les mots-clés

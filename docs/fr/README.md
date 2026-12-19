@@ -29,12 +29,12 @@ Chaque note des cours et des projets reçoit sur le site une page qui se lit san
 
 | Ordre | Fichier | Ce qu'on y trouve |
 | --- | --- | --- |
-| 1 | [Le besoin](elicitation/besoin.md) | La demande reformulée en dix lignes, et vingt-quatre questions restées ouvertes |
+| 1 | [Le besoin](elicitation/besoin.md) | La demande reformulée en dix lignes, et vingt-cinq questions restées ouvertes |
 | 2 | [Les hypothèses](elicitation/hypotheses.md), les huit lignes marquées ★ | Ce qu'il faut trancher en premier : H01, H04, H09, H15, H16, H26, H28, H35 |
 | 3 | [L'analyse](analyse/analyse.md) | Les acteurs, sept cas d'utilisation, vingt-deux scénarios, et ce que leur écriture a fait apparaître |
 | 4 | [Les croquis](analyse/croquis/README.md) | Six écrans, avec le texte exact de chaque libellé, en français et en anglais |
 | 5 | [Les décisions proposées](decisions/README.md) | Douze fiches : ce qui est proposé, et surtout ce qui a été écarté |
-| 6 | [La contre-lecture](contre-lecture/README.md) | Ce que quatre contre-lecteurs ont trouvé, dont un d'un autre modèle, qui a lu trois fois, et ce qui a été fait de chaque remarque |
+| 6 | [La contre-lecture](contre-lecture/README.md) | Ce que quatre contre-lecteurs ont trouvé, dont un d'un autre modèle, qui a lu quatre fois, et ce qui a été fait de chaque remarque |
 
 ## Ce que l'analyse a trouvé, et qui n'était pas dans le brief
 
@@ -44,7 +44,7 @@ Cinq faits changent le projet :
 2. **Deux notes recevraient la même adresse** : `KR Analyse.md` et `KR _Analyse.md`, dans `projets/Kunereti/Analyse/`. L'une des deux est à renommer, ou à déclarer comme une exception, avant la mise en service ([décision D02](decisions/D02-adresses.md), hypothèse H11).
 3. **Sans JavaScript, 972 diagrammes se liront en texte**, dans 94 notes. C'est le point faible de la proposition, et la raison de l'étoile de H04 ([décision D09](decisions/D09-ce-qui-est-trace-a-l-avance.md)).
 4. **Le site peut être servi tel quel.** Il n'emploie aucune fonction de l'outil que l'hébergeur applique à ses fichiers ; s'en passer supprime la règle la plus fragile du projet ([décision D11](decisions/D11-servir-le-site-tel-quel.md), hypothèse H91).
-5. **Retirer une note est la promesse la plus difficile à tenir.** Une seconde contre-lecture, faite par un autre modèle, a trouvé deux enchaînements où une note retirée restait lisible, ou revenait en ligne, alors que tous les essais prévus réussissaient. Relisant la reprise, elle en a trouvé deux autres : des copies envoyées à la main après une relecture, et deux commandes qui se croisent. Relisant la seconde reprise, deux encore : deux postes qui publient en même temps, et le jour de la mise en service, où les copies partaient avant que la chaîne de publication soit reliée au site. Le retrait passe désormais avant tout le reste ; aucune page ne part sans avoir été refaite ; les commandes passent une par une ; la mise à jour repose la question à GitHub après son envoi ; la chaîne de publication est reliée avant le premier envoi (hypothèses H94, H95, H106, H107, H111 et H113, [décision D04](decisions/D04-mise-a-jour-a-la-publication.md)). **La spécification suppose qu'un seul poste publie** (H112) : c'est la dernière question posée au porteur du projet.
+5. **Retirer une note est la promesse la plus difficile à tenir.** Une seconde contre-lecture, faite par un autre modèle, a trouvé deux enchaînements où une note retirée restait lisible, ou revenait en ligne, alors que tous les essais prévus réussissaient. Relisant la reprise, elle en a trouvé deux autres : des copies envoyées à la main après une relecture, et deux commandes qui se croisent. Relisant la seconde reprise, deux encore : deux postes qui publient en même temps, et le jour de la mise en service, où les copies partaient avant que la chaîne de publication soit reliée au site. Relisant la troisième, deux encore, sur un seul poste cette fois : un envoi resté sans réponse, que la commande disait échoué et que le serveur pouvait écrire après le retrait suivant ; et un site dont le réglage du périmètre avait disparu, où chaque publication réussissait sans toucher aux copies. Le retrait passe désormais avant tout le reste ; aucune page ne part sans avoir été refaite ; les commandes passent une par une ; la mise à jour repose la question à GitHub après son envoi ; la chaîne de publication est reliée avant le premier envoi ; un envoi resté sans réponse est en suspens tant que la branche du site n'a pas avancé ; un site qui a des copies doit avoir un périmètre (hypothèses H94, H95, H106, H107, H111, H113, H116 et H117, [décision D04](decisions/D04-mise-a-jour-a-la-publication.md)). **La spécification suppose qu'un seul poste publie** (H112) : c'est l'avant-dernière question posée au porteur du projet. **Et rien de ce qui touche à l'envoi n'a été essayé chez GitHub** : la règle sur laquelle repose l'envoi en suspens a été rejouée avec Git, sur un poste ; la constater chez GitHub est une tâche du premier lot.
 
 L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'hui, des défauts que la demande ne mentionnait pas. Une copie froide les figerait : chacun a donc sa règle.
 
@@ -75,7 +75,7 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 | Existant | [etat-des-lieux.md](etat-des-lieux.md) | Ce qui a été mesuré, et comment |
 | Élicitation | [elicitation/journal.md](elicitation/journal.md) | Questions, réponses, dates |
 | | [elicitation/besoin.md](elicitation/besoin.md) | Le besoin reformulé |
-| | [elicitation/hypotheses.md](elicitation/hypotheses.md) | 115 hypothèses, à trancher |
+| | [elicitation/hypotheses.md](elicitation/hypotheses.md) | 118 hypothèses, à trancher |
 | Glossaire | [analyse/glossaire.md](analyse/glossaire.md) | 67 termes |
 | Scénarios | [analyse/analyse.md](analyse/analyse.md), [analyse/scenarios/](analyse/analyse.md) | 22 scénarios, 7 cas d'utilisation |
 | Tableau de suivi | [analyse/suivi.md](analyse/suivi.md) | **Fabriqué** par `make suivi` |
@@ -84,9 +84,9 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 | Ce que les contrôles ont montré | [analyse/controles.md](analyse/controles.md) | Ce que chaque passage a montré, et ce qui en a été fait |
 | Croquis | [analyse/croquis/](analyse/croquis/README.md) | 6 écrans ; images **fabriquées** par `make croquis` |
 | Décisions | [decisions/](decisions/README.md) | 12 fiches, statut « proposée » |
-| Après l'analyse | [recette.md](recette.md), [lots.md](lots.md) | 58 essais, dont un par scénario ; dix lots |
+| Après l'analyse | [recette.md](recette.md), [lots.md](lots.md) | 60 essais, dont un par scénario ; dix lots |
 | Outillage | [mise-en-place.md](mise-en-place.md) | Rangement, contrôles, consignes proposées pour les agents |
-| Contre-lecture | [contre-lecture/](contre-lecture/README.md) | Six rapports, dont trois d'un autre modèle : 90 remarques, puis 41, puis deux relectures de ce qu'elles avaient fait écrire (13 remarques, puis 16), et ce qui a été fait de chacune |
+| Contre-lecture | [contre-lecture/](contre-lecture/README.md) | Sept rapports, dont quatre d'un autre modèle : 90 remarques, puis 41, puis trois relectures de ce qu'elles avaient fait écrire (13 remarques, puis 16, puis 21), et ce qui a été fait de chacune |
 
 ## Ce qui est décidé, ce qui est supposé
 
@@ -94,23 +94,23 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 | --- | --- | --- |
 | Décidé par le porteur du projet | 6 réponses | [Journal](elicitation/journal.md), entrées 3 et 4 |
 | Constaté dans l'existant | 15 constats, et les mesures de l'état des lieux | [Journal](elicitation/journal.md), entrée 2 ; [état des lieux](etat-des-lieux.md) |
-| Supposé par l'agent | 115 hypothèses, dont 8 à trancher en premier | [Hypothèses](elicitation/hypotheses.md) |
+| Supposé par l'agent | 118 hypothèses, dont 8 à trancher en premier | [Hypothèses](elicitation/hypotheses.md) |
 | Proposé par l'agent | 12 décisions | [Décisions](decisions/README.md) |
 
 ## Ce qu'il reste à faire, et par qui
 
 | Quoi | Qui |
 | --- | --- |
-| Trancher les huit hypothèses marquées ★ et les onze questions que les trois rapports de l'autre modèle ont ajoutées ([besoin](elicitation/besoin.md), questions 14 à 24), puis les autres. La dernière : les notes sont-elles publiées depuis plusieurs postes ? | Le porteur du projet |
+| Trancher les huit hypothèses marquées ★ et les douze questions que les quatre rapports de l'autre modèle ont ajoutées ([besoin](elicitation/besoin.md), questions 14 à 25), puis les autres. Les deux dernières : les notes sont-elles publiées depuis plusieurs postes ? Remplacer une image, est-ce la retirer ? | Le porteur du projet |
 | Recompter trois termes, relire les listes du glossaire et de la matrice | Le porteur du projet ([controles.md](analyse/controles.md)) |
 | Relire les libellés des croquis | Le porteur du projet |
-| Faire contre-lire ce que le troisième rapport de l'autre modèle a fait réécrire | Le porteur du projet ; la huitième demande est prête dans la [mise en place](mise-en-place.md) |
-| Corriger cinq choses dans le coffre : faire passer les commandes une par une, leur faire laisser une trace du tour qu'elles prennent, ne plus écraser sans regarder ce qu'un autre poste a publié, n'envoyer que sur `POUSSER=1`, ne plus perdre de traductions quand ce qui est publié ne se relit pas | Le porteur du projet ([mise en place](mise-en-place.md)) |
+| Faire contre-lire ce que le quatrième rapport de l'autre modèle a fait réécrire | Le porteur du projet ; la neuvième demande est prête dans la [mise en place](mise-en-place.md) |
+| Corriger cinq choses dans le coffre : faire passer les commandes une par une, leur faire laisser une trace du tour qu'elles prennent, écrite avant l'envoi des notes, ne plus écraser sans regarder ce qu'un autre poste a publié, n'envoyer que sur `POUSSER=1`, ne plus perdre de traductions quand ce qui est publié ne se relit pas | Le porteur du projet ([mise en place](mise-en-place.md)) |
 | Remplacer les deux CV, qui sont des liens, par de vrais fichiers | Le propriétaire du site ([décision D11](decisions/D11-servir-le-site-tel-quel.md)) |
 | Passer `metadata_verifiees` à `true`, fichier par fichier | Un humain, et lui seul |
 | Décider si cette spécification doit être servie par le site | Le propriétaire du site ([décision D11](decisions/D11-servir-le-site-tel-quel.md)) |
 | Relire ce qui est enregistré sur la branche `spec/copies-froides`, l'envoyer, puis la fusionner une fois cette décision prise | Le porteur du projet |
-| Réaliser, lot par lot | Après tout ce qui précède ([lots](lots.md)) |
+| Réaliser, lot par lot. Le premier lot commence par des mesures, dont une chez GitHub : un envoi ralenti est-il refusé quand un autre a abouti avant lui ? | Après tout ce qui précède ([lots](lots.md)) |
 
 ## Contrôler cette spécification
 

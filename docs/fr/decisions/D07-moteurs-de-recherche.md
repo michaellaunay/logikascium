@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # D07 : ce que la copie dit aux moteurs de recherche
 
-**Statut** : proposée. **Fonde** : scénarios 4, 16, 17, 19, 20 ; hypothèses H01 ★, H08, H18, H30, H34, H39 à H43, H52, H71, H74, H92, H101, H105 ; réponse Q4.
+**Statut** : proposée. **Fonde** : scénarios 4, 16, 17, 19, 20 ; hypothèses H01 ★, H08, H18, H30, H34, H39 à H43, H52, H71, H74, H92, H101, H105, H109, H115 ; réponse Q4.
 
 ## Contexte
 
@@ -33,11 +33,11 @@ Ce que chaque copie déclare :
 | Description | Le résumé de la note. Une note sans résumé n'a pas de description : rien n'est inventé (H101) | Balise `meta` « description » |
 | Langue | Celle de la copie | Attribut `lang` |
 | Adresse de référence | **Sa propre adresse**, en HTTPS | Lien `rel="canonical"` |
-| Autre langue | Quand la copie existe dans les deux langues : sa propre adresse, celle de l'autre langue, et la copie française désignée par défaut (H34). Les deux copies de la paire portent les trois mêmes lignes. Sinon, rien : aucune adresse anglaise qui n'existe pas | Liens `hreflang` ([D08](D08-anglais.md)) |
+| Autre langue | Quand la copie existe dans les deux langues : sa propre adresse, celle de l'autre langue, et la copie française désignée par défaut (H34). Les deux copies de la paire portent les trois mêmes lignes. Sinon, rien : aucune adresse anglaise qui n'existe pas. Une copie gardée faute de pouvoir être refaite ne l'est que si ces lignes sont encore vraies : si sa traduction est arrivée ou a été retirée depuis, la note reste sans copie plutôt que de déclarer ce qui n'est plus (H115) | Liens `hreflang` ([D08](D08-anglais.md)) |
 | Nature, auteur, dates, licence | Article ; Michaël Launay ; dates de création et de modification de la note, quand elle les porte (H101) ; pour une note qui inclut d'autres notes ou des dessins, la date de modification déclarée est celle que donne le plan du site, absente quand il n'en donne pas (H105) ; la licence que porte la note, à défaut celle du dépôt public (H43) | Données structurées schema.org |
 | **D'où elle vient** | L'adresse de l'original sur GitHub | Le lien du bandeau, que le moteur lit comme tout le texte ; propriété `isBasedOn` des données structurées |
 | **De quand elle date** | La date de copie | Le texte du bandeau ; propriété `sdDatePublished`, qui date la déclaration elle-même, écrite le même jour que la copie |
-| Pour une copie anglaise | Qu'elle est la traduction de la copie française | Propriété `translationOfWork` |
+| Pour une copie anglaise | Qu'elle est la traduction de la copie française ; tant que cette copie manque, de la note française sur GitHub (H109) | Propriété `translationOfWork` |
 
 Ce qui entoure les copies :
 

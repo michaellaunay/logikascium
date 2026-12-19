@@ -191,7 +191,7 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 | Plan du site | le générateur de copies | Copie froide, Sommaire, Page d'accueil | 3 |
 | Consignes aux robots | l'auteur, une fois, à la mise en service | Plan du site | 2 |
 | Page introuvable | l'auteur, une fois, à la mise en service | Sommaire, Registre des copies | 2 |
-| Compte rendu | le générateur de copies | Copie froide, Note publique, Registre des copies | 16 |
+| Compte rendu | le générateur de copies | Copie froide, Note publique, Registre des copies | 17 |
 | Image | l'auteur ; le générateur de copies la pose sur le site | rien | 1 |
 | Dessin | l'auteur ; le générateur de copies le trace | Copie froide | 5 |
 | Diagramme | l'auteur, dans le texte d'une note | rien | 1 |
@@ -242,8 +242,9 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 - Registre des copies : « Pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identi… »
 - Compte rendu : « Les liens qui visent une partie qui n'existe pas dans la note visée »
 - Compte rendu : « Les copies remises en état »
-- Compte rendu : « Les copies gardées dont un lien mène à une copie supprimée depuis »
-- Compte rendu : « Qu'un tour précédent ne s'est pas terminé : la commande, l'heure, et si les notes étaie… »
+- Compte rendu : « Les liens des copies gardées qui mènent à une copie supprimée depuis : leur nombre, et… »
+- Compte rendu : « Qu'un tour précédent ne s'est pas terminé : la commande, l'heure, et, pour les notes pu… »
+- Compte rendu : « Qu'un envoi au dépôt du site est resté sans réponse : la commande, l'heure, et ce que l… »
 - Compte rendu : « Que la mise à jour est repartie parce qu'un dépôt avait changé, avant l'envoi ou juste… »
 - Compte rendu : « Le temps passé à attendre son tour de publication »
 - Dessin : « Les copies qui le montrent »

@@ -49,6 +49,7 @@ ligne apres l'envoi ; un troisieme poste, une seconde publication pendant la
 meme mise a jour ; un tour qui dure plus de dix minutes. Un meme defaut y est
 compte autant de fois qu'il y a de facons de placer les pas qui le suivent.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -196,6 +197,9 @@ def tableau_cite(langue):
     i = debuts[0]
     if tuple(cellules(texte[i])) != TITRES:
         return None, "les titres des colonnes ne sont pas ceux que le modèle attend : " + " | ".join(cellules(texte[i]))
+    trait = cellules(texte[i + 1]) if i + 1 < len(texte) else None
+    if trait is None or len(trait) != len(TITRES) or not all(re.fullmatch(r":?-+:?", x) for x in trait):
+        return None, "la ligne de tirets, sous les titres, n'a pas six colonnes : ce n'est plus un tableau"
     lignes = []
     for ligne in texte[i + 2:]:
         c = cellules(ligne)

@@ -42,7 +42,16 @@ Verifie :
     doublon ; chaque lot a sa demonstration, et chaque demonstration son lot ;
     chaque scenario est dans un lot, et un seul ; un essai R est dans le lot de
     son scenario ; un essai T est dans le lot que nomme sa colonne << Quand >> ;
-12. qu'aucune decision ni aucun scenario n'a deux fichiers.
+12. qu'aucune decision ni aucun scenario n'a deux fichiers ;
+13. qu'un tableau en est un : la ligne de tirets, sous les titres, a autant de
+    colonnes qu'eux, sans quoi rien ne s'affiche en tableau ; que chaque ligne
+    d'un tableau attendu (essais, hypotheses, lots, demonstrations, index des
+    fiches) porte un identifiant lisible ; qu'aucune cellule obligatoire n'est
+    vide de texte visible ; et qu'aucun fichier ne porte de commentaire ni de
+    balise HTML hors du code : ce texte-la ne s'affiche pas ;
+14. qu'un fichier dit qui il est : pour une decision, un scenario, une fiche
+    QQOQCP et un croquis, le nom du fichier, le type et le numero de l'en-tete
+    et le titre s'accordent.
 
 Les controles 4 a 8 ne dependent plus de la presence d'essais : une recette
 vide, ou un tableau qui ne se lit plus, est une faute et non un silence.
@@ -57,7 +66,7 @@ rang : une ligne sortie de son tableau, ou deux titres echanges, changent ce
 que le lecteur comprend, et sont des fautes. Les titres attendus sont ecrits
 plus bas, en francais ; qui renomme une colonne les y renomme aussi.
 
-Le programme eprouver_verifier.py (make eprouver) rejoue trente-quatre
+Le programme eprouver_verifier.py (make eprouver) rejoue cinquante-quatre
 specifications faussees expres et s'assure que chacune est refusee.
 
 Ce que le programme ne verifie pas : qu'un renvoi est pertinent, ni qu'une
@@ -68,6 +77,7 @@ demonstration, pas qu'elle montre ce que ses essais constatent.
 
 Demande PyYAML (paquet python3-yaml). Sort en erreur s'il trouve quelque chose.
 """
+import html
 import re
 import sys
 from pathlib import Path
@@ -126,7 +136,7 @@ def lignes_de_tableau(texte, premiere):
         if c is None:
             titres, precedente = None, None
             continue
-        if titres is None and precedente is not None and est_un_trait(c):
+        if titres is None and precedente is not None and est_un_trait(c) and len(c) == len(precedente):
             titres = tuple(precedente)
         elif re.fullmatch(premiere, c[0]):
             trouve.append((c, titres))
@@ -142,7 +152,7 @@ def tableaux(texte):
         if c is None:
             courant, precedente = None, None
             continue
-        if courant is None and precedente is not None and est_un_trait(c):
+        if courant is None and precedente is not None and est_un_trait(c) and len(c) == len(precedente):
             courant = (tuple(precedente), [])
             trouve.append(courant)
         elif courant is not None:
@@ -161,9 +171,80 @@ def forme_attendue(nom):
     return f"R{int(nom[1:]):02d}" if nom[0] == "R" else f"T{int(nom[1:])}"
 
 
+def traits_boiteux(texte):
+    """Rend [(numero de ligne, colonnes des titres, colonnes des tirets)] pour chaque ligne de tirets qui
+    suit une ligne de titres sans avoir autant de colonnes qu'elle : ce qui suit ne s'affiche pas en tableau."""
+    trouve, dans_un_tableau, precedente, cloture = [], False, None, None
+    for n, ligne in enumerate(texte.splitlines(), 1):
+        m = re.match(r"\s*(\x60\x60\x60|~~~)", ligne)
+        if m and cloture is None:
+            cloture, dans_un_tableau, precedente = m.group(1), False, None
+            continue
+        if cloture is not None:
+            if m and m.group(1) == cloture:
+                cloture = None
+            continue
+        c = cellules(ligne)
+        if c is None:
+            dans_un_tableau, precedente = False, None
+            continue
+        if not dans_un_tableau and precedente is not None and est_un_trait(c):
+            if len(c) == len(precedente):
+                dans_un_tableau = True
+            else:
+                trouve.append((n, len(precedente), len(c)))
+        precedente = c
+    return trouve
+
+
+def texte_visible(cellule):
+    """Ce qu'un lecteur voit d'une cellule : sans commentaire ni balise HTML, sans la cible d'un lien,
+    les entites remplacees par leur caractere."""
+    t = re.sub(r"<!--.*?(-->|\Z)", "", cellule, flags=re.S)
+    t = re.sub(r"</?[A-Za-z][A-Za-z0-9-]*(\s[^>]*)?/?>", "", t)
+    t = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", t)
+    return html.unescape(t)
+
+
 def dit_quelque_chose(cellule):
-    """Vrai si la cellule contient au moins une lettre ou un chiffre : un tiret seul ne dit rien."""
-    return any(x.isalnum() for x in cellule)
+    """Vrai si la cellule montre au moins une lettre ou un chiffre : un tiret seul ne dit rien, un
+    commentaire HTML ou un lien sans texte non plus."""
+    return any(x.isalnum() for x in texte_visible(cellule))
+
+
+def identite(base, f, entete, brut):
+    """Rend les fautes d'un fichier qui ne dit pas qui il est : nom, type, numero et titre doivent s'accorder."""
+    genres = (
+        ("decisions", r"D(\d\d)-.*\.md", "decision", "numero", "décision D{n:02d}",
+         r"Décision D(\d+)", r"# D(\d+) "),
+        ("scenarios", r"(\d\d)-.*\.md", "scenario", "numero", "scénario {n:02d}", r"Scénario (\d+)", None),
+        ("qqoqcp", r"(\d\d)\.md", "qqoqcp", "scenario", "fiche {n:02d}", r"QQOQCP (\d+)", r"# QQOQCP (\d+) "),
+        ("croquis", r"(\d\d)-(?!.*\.excalidraw\.md).*\.md", "croquis", None, "croquis {n:02d}",
+         r"Croquis (\d+)", r"# Croquis (\d+) "),
+    )
+    fautes = []
+    for dossier, motif, genre, champ, nom, dans_le_titre, dans_le_h1 in genres:
+        m = re.fullmatch(motif, f.name)
+        if f.parent.name != dossier or not m:
+            continue
+        n = int(m.group(1))
+        qui = nom.format(n=n)
+        if entete.get("type") != genre:
+            fautes.append(f"{qui} : l'en-tête dit type « {entete.get('type')} », attendu « {genre} »")
+        if champ is not None:
+            if champ not in entete:
+                fautes.append(f"{qui} : pas de « {champ} » dans l'en-tête")
+            elif entete[champ] != n:
+                fautes.append(f"{qui} : l'en-tête dit {champ} {entete[champ]}")
+        t = re.search(dans_le_titre, str(entete.get("titre", "")))
+        if not t or int(t.group(1)) != n:
+            fautes.append(f"{qui} : le titre de l'en-tête ne porte pas son numéro (« {entete.get('titre')} »)")
+        if dans_le_h1 is not None:
+            h1 = re.search(r"^# .*$", brut, re.M)
+            t = re.match(dans_le_h1, h1.group(0)) if h1 else None
+            if not t or int(t.group(1)) != n:
+                fautes.append(f"{qui} : son titre ne porte pas son numéro (« {h1.group(0) if h1 else ''} »)")
+    return fautes
 
 
 def main():
@@ -204,6 +285,8 @@ def main():
             continue
         if not entete.get("genere") and "metadata_verifiees" not in entete:
             fautes.append(f"{rel} : ni « genere », ni « metadata_verifiees » dans l'en-tête")
+        # 14. un fichier dit qui il est
+        fautes.extend(identite(base, f, entete, brut))
 
         # 3. liens relatifs
         if f.name.endswith(".excalidraw.md"):
@@ -212,7 +295,17 @@ def main():
         # ils ne menent nulle part depuis son dossier, et on ne les controle pas.
         if "contre-lecture" in f.parts and f.name.startswith("rapport"):
             continue
-        for cible in LIEN.findall(sans_code(brut)):
+        # 13. un tableau en est un ; rien d'invisible hors du code
+        for n, titres, tirets in traits_boiteux(brut):
+            fautes.append(f"{rel}:{n} : la ligne de tirets a {tirets} colonne(s) pour {titres} titre(s) : "
+                          "ce n'est plus un tableau")
+        hors_code = sans_code(brut)
+        if "<!--" in hors_code:
+            fautes.append(f"{rel} : commentaire HTML, dont le texte ne s'affiche pas")
+        balise = re.search(r"</?[A-Za-z][A-Za-z0-9-]*(\s[^>\n]*)?/?>", hors_code)
+        if balise:
+            fautes.append(f"{rel} : balise HTML hors du code (« {balise.group(0)[:40]} »)")
+        for cible in LIEN.findall(hors_code):
             if re.match(r"^(https?:|mailto:|#)", cible):
                 continue
             chemin = (f.parent / cible.split("#")[0]).resolve()
@@ -239,6 +332,13 @@ def main():
             fautes.append(f"hypothèse {nom} : {len(c)} cellules pour un tableau de {len(titres)} colonnes")
         elif not all(dit_quelque_chose(x) for x in c[1:4]):
             fautes.append(f"hypothèse {nom} : cellule vide")
+
+    for titres, lignes in tableaux(textes.get(hyp, "")):
+        if titres != TITRES_HYPOTHESES:
+            continue
+        for c in lignes:
+            if not re.fullmatch(r"H\d+\b.*", c[0]):
+                fautes.append(f"hypotheses.md : ligne illisible dans le tableau des hypothèses (« {c[0][:30]} »)")
 
     # 12. une decision, un scenario : un seul fichier
     fiches_decisions = sorted(p.name for p in (base / "decisions").glob("D[0-9][0-9]-*.md"))
@@ -289,6 +389,14 @@ def main():
                 fautes.append(f"essai {c[0]} : la colonne « Quand » doit nommer un lot, et un seul")
             else:
                 lot_dit[c[0]] = nommes[0]
+
+    # 13. toute ligne d'un tableau d'essais porte un numero lisible
+    for titres, lignes in tableaux(recette):
+        if titres not in (TITRES_ESSAIS_R, TITRES_ESSAIS_T):
+            continue
+        for c in lignes:
+            if not re.fullmatch(r"[RT]\d+", c[0]):
+                fautes.append(f"recette.md : ligne illisible dans un tableau d'essais (« {c[0][:30]} »)")
 
     # 8. un essai R porte le numero de son scenario, et ce scenario existe
     for c, _ in lignes_essais:
@@ -346,6 +454,8 @@ def main():
             if len(c) != len(TITRES_LOTS) or not c[0].isdigit():
                 fautes.append(f"lots.md : ligne du tableau d'ensemble illisible (« {c[0]} »)")
                 continue
+            if not all(dit_quelque_chose(x) for x in c):
+                fautes.append(f"lots.md : cellule vide à la ligne du lot {c[0]}")
             numeros_lots.append(int(c[0]))
             for e in sorted(set(re.findall(r"\b([RT]\d+)\b", c[TITRES_LOTS.index("Essais")])), key=rang):
                 vus.setdefault(e, []).append(c[0])
@@ -394,6 +504,12 @@ def main():
     # 9. l'index des fiches QQOQCP compte juste
     index = textes.get(base / "analyse" / "qqoqcp" / "README.md", "")
     annonces = {}
+    for titres, lignes in tableaux(index):
+        if titres != TITRES_INDEX:
+            continue
+        for c in lignes:
+            if not re.fullmatch(r"\[\d\d\]\(\d\d\.md\)", c[0]):
+                fautes.append(f"index des fiches : ligne illisible (« {c[0][:30]} »)")
     for c, titres in lignes_de_tableau(index, r"\[\d\d\]\(\d\d\.md\)"):
         libelle, cible = re.fullmatch(r"\[(\d\d)\]\((\d\d)\.md\)", c[0]).groups()
         if libelle != cible:

@@ -126,7 +126,7 @@ Il doit pouvoir être lu par une page du site.
 | Pour chaque copie : l'identifiant de sa note, sa langue, le chemin de la note et ceux qu'elle a portés, son adresse | Reconnaître une note renommée ou déplacée, une copie orpheline ; conduire un ancien lien à la copie sans interroger GitHub (hypothèse H103) | 03, 16, 17, 21 |
 | Pour chaque copie : ses anciennes adresses | Poser et entretenir les pages relais | 17 |
 | Pour chaque copie : sa date de copie, et de quoi savoir sans la refaire si elle a changé | Ne pas réécrire une copie identique ; dire, avant un envoi, que chaque fichier est bien celui que le dépôt public donne ce jour-là (hypothèse H106) | 12, 15 |
-| Pour chaque copie : ce dont elle a été faite, par identifiant ou, pour un fichier sans en-tête, par chemin : sa note, ce qu'elle inclut directement ou non, la note française d'une traduction | Ne pas garder, le jour où elle ne peut pas être refaite, une copie dont une source n'est plus le même fichier public (hypothèse H94) ; pour une copie gardée, c'est le registre du site que l'hébergeur sert qui fait foi (hypothèse H115) | — |
+| Pour chaque copie : ce dont elle a été faite, par identifiant ou, pour un fichier sans en-tête, par chemin : sa note, ce qu'elle inclut directement ou non, la note française d'une traduction ; et l'empreinte de chacun de ces fichiers | Ne pas garder, le jour où elle ne peut pas être refaite, une copie dont une source n'est plus le même fichier public (hypothèse H94) ; pour une copie gardée, c'est le registre de la branche que l'hébergeur sert qui fait foi, et le fichier gardé doit être celui que sa ligne décrit (hypothèse H115) ; dire quel fichier une copie gardée montre encore dans son ancienne version (hypothèse H118) | — |
 | Pour une note publique du périmètre restée sans copie : son identifiant, ses chemins, ses anciennes adresses | Remettre ses pages relais le jour où sa copie revient (hypothèse H109) | — |
 | Pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identifiant, ses autres noms | Résoudre les liens d'une note à jour comme le générateur les a résolus (hypothèse H80) | — |
 | Ce qui existe en anglais : copies et sommaires | Les liens de la page d'accueil et de la page introuvable | 18 |
@@ -186,21 +186,22 @@ Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| En tête, ce qui demande à l'auteur d'agir : note non publique trouvée dans le dépôt public (son chemin, la propriété fautive) ; retrait qui attend ; arrêt avant une suppression massive (le nombre, le total, la commande qui confirme, avec ses six caractères de contrôle) ; copies changées depuis leur préparation, quand l'auteur demandait leur envoi ; dépôt qui a changé pendant l'envoi, ou juste après ; attente dépassée, et la commande à relancer selon que des notes sont parties ou non ; note écartée ; envoi refusé, ou resté sans réponse | Que l'auteur ne puisse pas ne pas le voir | 13, 14, 21, 22 |
+| En tête, ce qui demande à l'auteur d'agir : note non publique trouvée dans le dépôt public (son chemin, la propriété fautive) ; retrait qui attend ; arrêt avant une suppression massive (le nombre, le total, la commande qui confirme, avec ses six caractères de contrôle, et le chemin du relevé qui nomme chaque copie) ; site qui a des copies et plus de périmètre, ou dont le réglage ne se lit pas ; copies changées depuis leur préparation, quand l'auteur demandait leur envoi ; dépôt qui a changé pendant l'envoi, ou juste après ; attente dépassée, et la commande à relancer selon que des notes sont parties ou non ; note écartée ; envoi refusé, envoi en suspens faute de réponse, ou envoi accepté sans que le constat qui le suit ait eu sa réponse | Que l'auteur ne puisse pas ne pas le voir | 13, 14, 21, 22 |
 | Le nombre de copies créées, refaites, supprimées, inchangées | Ce que la mise à jour a fait | 12, 13, 15, 16, 17, 18, 19, 21, 22 |
 | Les pages nouvelles, par le chemin de leur note | Dernière occasion de voir une note mise en ligne par erreur | 12, 19 |
 | La raison d'une réfection générale | Que la nouvelle date de toutes les copies ne soit pas une surprise | 15 |
 | Par langue, le nombre de notes traduites et le nombre de notes ; le nombre de traductions en retard | Suivre l'avancement de l'anglais ; la fiche 11 a montré que personne ne disait le retard à l'auteur | 16, 18, 22 |
 | Les copies qui ont changé d'adresse | Savoir où des pages relais ont été posées | 17, 21 |
 | Les copies qui dépassent ce qu'un robot lit, avec leur poids | Décider d'alléger une note | 12, 19 |
-| Les notes qui n'ont pas pu être mises en forme, et ce qu'est devenue leur copie : gardée, supprimée, absente | Les corriger ; savoir qu'une note publique est restée sans copie (hypothèse H109) | 13 |
+| Les notes qui n'ont pas pu être mises en forme, et ce qu'est devenue leur copie : gardée, supprimée, non gardée et pourquoi, absente ; pour une copie gardée, les fichiers qu'elle montre encore dans leur ancienne version | Les corriger ; savoir qu'une note publique est restée sans copie (hypothèse H109), ou qu'une image corrigée ne l'est pas encore sur le site (hypothèses H115 et H118) | 13 |
 | Les liens qui visent une partie qui n'existe pas dans la note visée | Que l'auteur les corrige dans ses notes (hypothèse H108) | — |
 | Les copies remises en état | Savoir qu'un fichier avait été retouché à la main, ou abîmé | — |
-| Les copies gardées dont un lien mène à une copie supprimée depuis | Savoir quelles pages portent un lien qui ne mène plus à rien, d'ici qu'elles soient refaites (hypothèse H115) | — |
-| Qu'un tour précédent ne s'est pas terminé : la commande, l'heure, et si les notes étaient parties | Dire un retard que personne n'avait vu, au moment où il est rattrapé (hypothèse H114) | — |
+| Les liens des copies gardées qui mènent à une copie supprimée depuis : leur nombre, et les copies qui les portent | Savoir quelles pages portent un lien qui ne mène plus à rien, d'ici qu'elles soient refaites (hypothèse H115) | — |
+| Qu'un tour précédent ne s'est pas terminé : la commande, l'heure, et, pour les notes puis pour les copies, ce que le poste a noté de leur envoi et ce que la commande vient d'en relire | Dire un retard que personne n'avait vu, au moment où il est rattrapé, sans rien affirmer d'un envoi dont la réponse manque (hypothèse H114) | — |
+| Qu'un envoi au dépôt du site est resté sans réponse : la commande, l'heure, et ce que la branche en porte ; puis, quand la mise à jour le ferme, qu'elle vient d'envoyer un enregistrement sans changement | Savoir qu'un envoi peut encore aboutir, et que la mise à jour suivante commence par le fermer (hypothèse H116) | — |
 | Que la mise à jour est repartie parce qu'un dépôt avait changé, avant l'envoi ou juste après | Savoir que ce qui est en ligne tient compte du dernier état du dépôt public (hypothèses H95 et H111) | — |
 | Le temps passé à attendre son tour de publication | Que l'auteur ne croie pas la commande bloquée (hypothèse H107) | — |
-| L'état de l'envoi : fait, échec et sa cause, résultat inconnu quand GitHub ne répond pas, ou « rien n'a été envoyé » ; quand c'est l'auteur qui l'a demandé, ce qui part, compté depuis le dernier enregistrement | Savoir si le site a suivi | 12, 13, 15, 19 |
+| L'état de l'envoi : fait, échec et sa cause, en suspens, résultat inconnu quand GitHub ne répond pas, ou « rien n'a été envoyé » ; qu'il ne porte aucun changement, quand il ne sert qu'à fermer un envoi en suspens ; quand c'est l'auteur qui l'a demandé, ce qui part, compté depuis le dernier enregistrement | Savoir si le site a suivi | 12, 13, 15, 19 |
 | Après un échec : que le site n'a pas changé, et la commande de reprise | Reprendre sans chercher | 13 |
 
 ### Image
@@ -254,7 +255,7 @@ Par définition, il ne mène à rien.
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| La liste des dossiers copiés, dans un réglage du dépôt du site | Savoir quelles notes reçoivent une copie | 12, 19, 21 |
+| La liste des dossiers copiés, dans un réglage du dépôt du site | Savoir quelles notes reçoivent une copie. Un site qui a des copies ne peut pas s'en passer : sans lui, la mise à jour s'arrête (hypothèse H117) | 12, 19, 21 |
 
 ### Langue d'affichage
 

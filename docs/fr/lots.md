@@ -19,14 +19,14 @@ Chaque lot est petit, se termine par quelque chose que l'on peut montrer, et dit
 
 | Lot | Ce qu'il livre | Scénarios | Essais | Décisions |
 | --- | --- | --- | --- | --- |
-| 0 | Les préalables : les huit hypothèses étoilées tranchées ; le site servi tel quel, ses deux CV compris ; la note en double renommée, ou son exception déclarée ; les dépôts d'essai, le faux GitHub et la publication d'essai ; les consignes des agents ; trois mesures | Aucun | T10 | D11 |
+| 0 | Les préalables : les huit hypothèses étoilées tranchées ; le site servi tel quel, ses deux CV compris ; la note en double renommée, ou son exception déclarée ; les dépôts d'essai, le faux GitHub et la publication d'essai ; les consignes des agents ; quatre mesures | Aucun | T10 | D11 |
 | 1 | La mise en forme sortie du lecteur de notes, **sans rien changer à ce qu'elle produit** ; les bibliothèques rangées dans le dépôt du site | Aucun | T1 | D03 |
 | 2 | Les corrections du lecteur de notes, une par une : liens retrouvés, dates en clair, code en couleurs, note sans en-tête refusée, dessins nettoyés, table des matières renommée, garde-fou étendu aux dessins, liens vers une partie de la même note, lien vers une image | Aucun en entier | T18 | D03 |
-| 3 | Les copies françaises, lisibles sans JavaScript ; les sommaires à chaque niveau ; le registre des copies ; le compte rendu ; `make copies`, sans envoi | 1, 2, 15 | R01, R02, R15, T2, T3, T5, T6, T7, T9, T11, T13, T14, T15, T21, T26, T34 | D01, D02, D05, D09, D12 |
+| 3 | Les copies françaises, lisibles sans JavaScript ; les sommaires à chaque niveau ; le registre des copies ; le compte rendu ; `make copies`, sans envoi ; l'arrêt quand le périmètre manque à un site qui a des copies | 1, 2, 15 | R01, R02, R15, T2, T3, T5, T6, T7, T9, T11, T13, T14, T15, T21, T26, T34, T38 | D01, D02, D05, D09, D12 |
 | 4 | Ce que le site dit aux moteurs de recherche : déclarations, plan du site, consignes aux robots, page introuvable, liens de la page d'accueil | 4 | R04, T4, T16, T29 | D07, D12 |
 | 5 | La vérification et le remplacement ; les cinq textes du bandeau ; le sommaire qui se corrige | 5, 6, 7, 8 | R05, R06, R07, R08, T12, T28, T32 | D06 |
 | 6 | Les anciennes adresses : le lecteur qui conduit à la copie, les pages relais, le dossier renommé | 3, 17 | R03, R17, T17, T20 | D10 |
-| 7 | La mise à jour enchaînée à la publication : l'exemplaire réservé, l'envoi, le message public, l'échec et la reprise, l'alerte, le retrait, l'arrêt, le tour de publication et deux commandes qui se croisent, l'envoi par l'auteur de ce qu'il a relu, le contrôle de ce que le site sert, la chaîne qui n'écrit rien tant que le site n'a pas de périmètre | 12, 13, 14, 16, 21 | R12, R13, R14, R16, R21, T8, T19, T27, T30, T33, T35 | D04, D05, D12 |
+| 7 | La mise à jour enchaînée à la publication : l'exemplaire réservé, l'envoi, le message public, l'échec et la reprise, l'alerte, le retrait, l'arrêt, le tour de publication et deux commandes qui se croisent, l'envoi par l'auteur de ce qu'il a relu, le contrôle de ce que le site sert, la chaîne qui n'écrit rien tant que le site n'a pas de périmètre, l'envoi resté sans réponse | 12, 13, 14, 16, 21 | R12, R13, R14, R16, R21, T8, T19, T27, T30, T33, T35, T37 | D04, D05, D12 |
 | 8 | Le relevé de départ, la mise en service, puis le constat à un mois et à trois mois | 19, 20 | R19, R20, T23 | D07, D11 |
 | 9 | L'anglais : copies, avis de traduction, sommaires, lecteur bilingue, liens de la page d'accueil, traduction écartée | 9, 10, 11, 18, 22 | R09, R10, R11, R18, R22, T22, T24, T25, T31, T36 | D08 |
 
@@ -66,6 +66,7 @@ La première version de ce plan mettait les copies en ligne dès le lot 3, avant
 | Mesurer le poids des bibliothèques à ranger dans le dépôt du site | Un agent | Un tableau : bibliothèque, version, poids, pages qui la chargent |
 | Essayer de tracer à l'avance les diagrammes de trois cours ([D09](decisions/D09-ce-qui-est-trace-a-l-avance.md)) | Un agent | Une mesure, pas un livrable, faite sur les blocs que le programme de mise en forme reconnaît comme des diagrammes : le temps et le poids d'un premier tracé, puis d'une mise à jour où trois diagrammes ont changé ; ce qu'il faut installer. Elle nourrit la réponse à H04 |
 | Demander à GitHub, depuis un robot qui exécute JavaScript, la liste des fichiers du dépôt public | Un agent | Une réponse ou un refus : on saura ce que lit un tel robot (H74) |
+| Sur un dépôt d'essai chez GitHub, ralentir un envoi non forcé, et en faire aboutir un second avant lui | Un agent, sur un dépôt que le porteur du projet lui ouvre | Le premier envoi, refusé : GitHub suit la règle de Git sur laquelle repose l'envoi en suspens. S'il l'accepte, la décision [D04](decisions/D04-mise-a-jour-a-la-publication.md) est à reprendre (H116) |
 
 ## Le lot 7, et ce qu'il attend du coffre
 
@@ -76,7 +77,7 @@ Le lot 7 est le seul qui demande de modifier la chaîne de publication. Quatre c
 | `POUSSER` ne fait envoyer qu'à la valeur `1` | **L'enchaînement n'est pas branché** : `make publier POUSSER=0` enverrait les notes, puis les copies ([D04](decisions/D04-mise-a-jour-a-la-publication.md)) |
 | L'étape qui lance la mise à jour des copies, et l'emplacement de l'exemplaire réservé. L'emplacement se règle avant le premier envoi des copies (H113) | Rien ne s'enchaîne : les copies se mettent à jour à la main, par la commande de reprise |
 | Le tour de publication, pris par `make publier` et `make traduire` avant de construire ce qu'elles envoient (H107) | L'enchaînement peut être branché quand même. La mise à jour attend son tour, ce qui garantit l'état final du site ; un envoi peut porter des pages plus anciennes que le dépôt public, que le constat après l'envoi fait refaire aussitôt (H111). C'est le deuxième cas de l'essai T27 |
-| La trace du tour : en le prenant, la chaîne écrit sur le poste ce qu'elle lance, puis que les notes sont envoyées ; elle l'efface en le rendant (H114) | Une publication arrêtée entre l'envoi des notes et la mise à jour des copies ne laisse rien : le retard dure, sans un mot, jusqu'à la commande suivante |
+| La trace du tour : en le prenant, la chaîne écrit sur le poste ce qu'elle lance ; avant d'envoyer les notes, ce qu'elle envoie ; après la réponse, que l'envoi est accepté ; elle efface le tout en le rendant (H114) | Une publication arrêtée entre l'envoi des notes et la mise à jour des copies ne laisse rien : le retard dure, sans un mot, jusqu'à la commande suivante. Et une trace écrite seulement après l'envoi ferait dire « aucun envoi » d'un envoi parti |
 
 ## Ce que chaque lot doit montrer avant d'être accepté
 
@@ -85,11 +86,11 @@ Le lot 7 est le seul qui demande de modifier la chaîne de publication. Quatre c
 | 0 | Le tableau ci-dessus, rempli |
 | 1 | Le rapport de comparaison à trois : 473 fichiers Markdown, aucune différence hors la liste fixée d'avance. Une note affichée dans le lecteur avant et après. Le navigateur ne demande plus rien à un service tiers |
 | 2 | Pour chaque correction : la liste de ce qu'elle change sur le dépôt public réel, et une note avant et après |
-| 3 | Un navigateur sans JavaScript, le sommaire des cours, trois copies, sur le site d'essai. Deux mises à jour à deux jours imposés : la seconde ne touche à rien |
+| 3 | Un navigateur sans JavaScript, le sommaire des cours, trois copies, sur le site d'essai. Deux mises à jour à deux jours imposés : la seconde ne touche à rien. Un site d'essai dont le réglage du périmètre a été retiré : la mise à jour s'arrête, et dit quel retrait attend |
 | 4 | Le plan du site et une copie passés dans un contrôleur de données structurées |
 | 5 | Les cinq textes du bandeau, provoqués un par un avec le faux GitHub |
 | 6 | Un ancien lien, avec et sans JavaScript ; une note renommée deux fois |
-| 7 | Une publication d'essai complète, puis une dont l'envoi échoue, puis une avec une note devenue non publique, puis deux qui se croisent, avec le tour de publication et sans lui. Un envoi fait par l'auteur après un retrait : la commande s'arrête, puis envoie. Un retrait publié depuis un autre exemplaire, qui ne change rien au site : la première commande repart après son envoi. Une mise en service d'essai où le retrait suit le premier envoi : la copie ne reste pas en ligne. L'historique du dépôt du site d'essai : des nombres, aucun nom |
+| 7 | Une publication d'essai complète, puis une dont l'envoi échoue, puis une avec une note devenue non publique, puis deux qui se croisent, avec le tour de publication et sans lui. Un envoi fait par l'auteur après un retrait : la commande s'arrête, puis envoie. Un retrait publié depuis un autre exemplaire, qui ne change rien au site : la première commande repart après son envoi. Une mise en service d'essai où le retrait suit le premier envoi : la copie ne reste pas en ligne. Un envoi que le dépôt distant retient sans répondre : la publication suivante fait avancer la branche, et l'envoi relâché est refusé. L'historique du dépôt du site d'essai : des nombres, aucun nom |
 | 8 | Le relevé de départ. Le scénario 19, joué pour de bon, la chaîne reliée au site avant le premier envoi. Puis, à un mois et à trois mois, le constat du scénario 20 |
 | 9 | Le parcours de Sarah, du sommaire anglais à la copie française et retour. Une copie anglaise dont la copie française manque, puis revient |
 

@@ -1,5 +1,5 @@
 ---
-titre: "CF D11 : demander à l'hébergeur de servir le site tel quel"
+titre: "CF Décision D11 : demander à l'hébergeur de servir le site tel quel"
 type: decision
 numero: 11
 statut_decision: proposee
@@ -8,7 +8,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # D11 : demander à l'hébergeur de servir le site tel quel

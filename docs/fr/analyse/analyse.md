@@ -343,6 +343,17 @@ Il a relu une troisième fois, le soir du 18 décembre 2026. Les deux premières
 | **Le modèle des ordres de passage ne partait que d'un seul état du site.** En changeant ce seul état, le relecteur a fait reparaître trois fins en retard que rien ne dit | [Contrôles](controles.md) | Deux sites de départ, et le constat fait après l'envoi : vingt-huit nombres, au lieu de douze |
 | **Les contrôles acceptaient encore cinq spécifications fausses** : deux libellés échangés, deux titres échangés, un essai sorti de son tableau, un essai écrit deux fois sous deux noms, un essai déplacé dans un lot de plus | [Contrôles](controles.md) | Un tableau se reconnaît à ses titres, le plan des lots se compare à la recette ; trente-quatre spécifications faussées sont rejouées |
 
+Il a relu une quatrième fois, le matin du 19 décembre 2026. Les deux premières lignes se produisent sur un seul poste, et hors de ce que le modèle des ordres de passage sait jouer :
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **Un envoi dit échoué pouvait aboutir ensuite.** La réponse se perd, la branche relue n'a pas changé, la commande conclut à l'échec. L'auteur retire la note, et la mise à jour qui suit n'a rien à envoyer. Le serveur écrit alors le premier envoi : la copie de la note retirée est en ligne, après un compte rendu qui disait le retrait fait | Scénario 13, [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | Un envoi sans réponse est en suspens : tant qu'il reste noté sur le poste, toute mise à jour qui envoie commence par faire avancer la branche du site, avant de rien lire d'autre (H116) |
+| **Un site dont le réglage du périmètre avait disparu passait pour un site qui n'a pas encore ouvert.** Chaque publication réussissait sans toucher aux copies, y compris celle d'une note retirée | Scénario 19, [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | Un site qui a des copies doit avoir un périmètre : sinon la mise à jour s'arrête en erreur, et commence par dire quel retrait attend (H117) |
+| **La trace d'un tour disait plus qu'elle ne savait.** Écrite après l'envoi, elle était la même que rien ne soit parti ou que tout le soit ; et une commande qui n'envoie pas l'effaçait | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), [croquis 05](croquis/05-compte-rendu.md) | Chaque envoi est noté avant de partir ; la commande suivante n'affirme d'un envoi sans réponse que ce qu'elle relit sur GitHub ; une commande qui n'envoie pas ne touche pas à la trace (H114) |
+| **Une copie gardée pouvait tromper de trois façons** : montrer une image corrigée depuis, porter l'adresse qu'une autre note vient de recevoir, annoncer une traduction retirée | Essais T11 et T36, [D05](../decisions/D05-ne-reecrire-que-ce-qui-change.md), [D07](../decisions/D07-moteurs-de-recherche.md) | Une copie n'est gardée qu'à quatre conditions (H115). Par défaut, corriger une pièce n'est pas la retirer : la question est posée au porteur du projet (H118, question 25 du [besoin](../elicitation/besoin.md)) |
+| **La commande qui dit si l'hébergeur a suivi pouvait réussir sans le savoir** : « à confirmer » ne l'arrêtait pas, et rien ne liait ce qu'elle disait des notes à ce qu'elle disait du site | Scénario 19, [croquis 05](croquis/05-compte-rendu.md) | Elle ne réussit que si ses deux lignes sont affirmatives, pour la branche du site telle que la dernière mise à jour l'a laissée (H96) |
+| **Les contrôles acceptaient encore sept spécifications fausses** : deux lignes de tirets tronquées, deux numéros d'en-tête changés, un essai recopié sous un numéro en gras, la description d'un lot vidée, un texte d'essai caché dans un commentaire | [Contrôles](controles.md) | Un tableau se reconnaît aussi à sa ligne de tirets, un fichier à l'accord de son nom, de son numéro et de son titre, une cellule à ce qu'elle affiche ; cinquante-quatre spécifications faussées sont rejouées |
+
 # Contrôles
 
 Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle. Deux fichiers sont fabriqués par un programme et ne s'éditent pas à la main.
@@ -354,7 +365,7 @@ Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle.
 | Chaque objet est-il créé, lu, modifié et supprimé quelque part ? | [crud.md](crud.md) | `make crud` |
 | Chaque scénario a-t-il un écran ? Un texte déborde-t-il d'un croquis ? | [croquis/](croquis/README.md) | un agent, à relire ; `make croquis` pour les débordements |
 | Les liens, les numéros et les en-têtes sont-ils cohérents ? | Tous | `make verifier` |
-| Les contrôles refusent-ils une spécification faussée ? | Une copie provisoire, faussée trente-quatre fois | `make eprouver` |
+| Les contrôles refusent-ils une spécification faussée ? | Une copie provisoire, faussée cinquante-quatre fois | `make eprouver` |
 | Les nombres que cite la décision D04 sont-ils ceux que donne le modèle ? | [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | `make ordres` |
 
 Ce que ces contrôles ont montré, et ce qui en a été fait, est consigné dans [controles.md](controles.md).

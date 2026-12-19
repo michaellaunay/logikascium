@@ -30,7 +30,7 @@ Les libellés sont des **propositions**. Ce sont eux que le porteur du projet re
 
 - Les sources sont des fichiers Excalidraw au format du greffon Obsidian : elles s'ouvrent et se retouchent dans le coffre.
 - Les images sont tracées par `make croquis` (dossier `docs/`), avec le traceur du site, `js/excalidraw-svg.js`, exécuté hors d'un navigateur. C'est le même traceur que la [décision D03](../../decisions/D03-un-seul-programme-de-mise-en-forme.md) propose de faire tourner dans le générateur de copies : ces six images en sont un premier essai.
-- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 19 décembre 2026 : six croquis, 339 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
+- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 19 décembre 2026 : six croquis, 375 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
 - Les croquis montrent la disposition et les textes. Ils ne décident ni des couleurs ni des caractères : la présentation reste celle du lecteur de notes.
 
 ## Tableau croquis × scénarios
@@ -178,3 +178,22 @@ Le 19 décembre 2026, après le [troisième rapport de Codex](../../contre-lectu
 L'exemple L ne vient d'aucun scénario non plus : ce sont les essais T27, T35 et R13 de la [recette](../../recette.md) qui le jouent.
 
 Ce que l'auteur a vu en redessinant : dans l'exemple K, une copie était supprimée et le compte rendu ne rappelait pas la commande qui dit si l'hébergeur a suivi, contre la règle de la ligne 13. Le rappel y est maintenant.
+
+## Ce que la quatrième contre-lecture a changé
+
+Le même jour, après le [quatrième rapport de Codex](../../contre-lecture/rapport-codex-quatrieme.md). Seul le croquis 05 a été redessiné : il gagne deux exemples, M et N, et trente-six textes. Les descriptions des croquis 03 et 04 ont été reprises sans que leur dessin change.
+
+| Constat de la contre-lecture | Ce qui a changé dans les croquis |
+| --- | --- |
+| Un envoi resté sans réponse était dit échoué quand la branche du site n'avait pas changé ; il pouvait aboutir après le retrait suivant | Il est dit en suspens ; la mise à jour qui envoie commence par faire avancer la branche, et le dit (croquis 05, lignes 6 et 13, texte qui précède le compte rendu, exemple M) |
+| Un site dont le réglage du périmètre avait disparu passait pour un site qui n'a pas encore ouvert | C'est un arrêt, qui commence par dire quel retrait attend (croquis 05, ligne 3 et exemple N) |
+| La trace d'un tour interrompu était écrite après coup : « Rien n'avait été envoyé. » pouvait être faux | Chaque envoi est noté avant de partir ; la commande suivante dit, pour les notes puis pour les copies, ce que la trace porte et ce qu'elle vient de relire (croquis 05, exemple L) |
+| La commande qui dit si l'hébergeur a suivi réussissait sur « à confirmer », et ne voyait pas qu'une branche avait reçu autre chose | Elle ne réussit que si ses deux lignes sont affirmatives ; une quatrième réponse dit que la branche n'est plus celle que la dernière mise à jour a laissée (croquis 05, exemple H) |
+| Une commande qui renonçait après deux reprises disait les copies en retard, alors qu'une autre avait pu tout rattraper | Elle dit qu'elle ne le sait pas, et donne la reprise (croquis 05, ligne 3) |
+| La confirmation d'une suppression massive donnait un nombre, pas la liste | Le compte rendu donne le chemin d'un relevé qui nomme chaque copie (croquis 05, ligne 3 et exemple D) |
+| Une copie gardée pouvait montrer l'ancienne version d'une image ; le compte rendu comptait des copies là où la règle comptait des liens | Le compte rendu nomme le fichier resté dans son ancienne version, et compte les liens et les copies (croquis 05, ligne 5 et exemple F) |
+| Sur un sommaire anglais, rien ne disait si la borne des lectures comptait des lignes ou des fichiers | Des fichiers : une ligne anglaise à relire en demande deux (croquis 04, description) |
+
+Les exemples M et N ne viennent d'aucun scénario : ce sont les essais T37 et T38 de la [recette](../../recette.md) qui les jouent.
+
+Ce que l'auteur a vu en redessinant : la ligne 5 disait « un fichier qu'elle montrait a été remplacé » pour deux cas que la règle sépare. Une note ou un dessin à en-tête qui laisse son chemin à un autre est un retrait ; une image remplacée au même chemin est une correction (hypothèse H118). La description les distingue maintenant. Et l'exemple M a été redessiné une seconde fois : l'auteur, relisant sa règle, a fait fermer l'envoi en suspens avant toute autre chose, et non à la fin de la mise à jour ; le compte rendu le dit donc avant ses nombres, et la commande qui ne fait que constater dit d'où lancer la reprise.

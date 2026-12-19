@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # D10 : les anciennes adresses continuent de mener quelque part
 
-**Statut** : proposée. **Fonde** : scénarios 3, 8, 10, 14, 16, 17, 21 ; hypothèses H12, H13, H28 ★, H29, H51, H66, H67, H69, H75, H84, H86, H103, H109.
+**Statut** : proposée. **Fonde** : scénarios 3, 8, 10, 14, 16, 17, 21 ; hypothèses H12, H13, H28 ★, H29, H51, H66, H67, H69, H75, H84, H86, H103, H109, H115.
 
 ## Contexte
 
@@ -35,7 +35,7 @@ L'hébergeur ne sait pas rediriger d'une adresse à une autre : il sert des fich
 | Dossier renommé | Chaque copie du dossier change d'adresse et laisse une page relais ; l'ancien sommaire aussi (H84). Si le périmètre n'a pas suivi, la mise à jour s'arrête avant d'avoir rien écrit (H72) | 21 |
 | Note déplacée hors du périmètre | Elle est traitée comme une note retirée du site : sa copie est supprimée, sans page relais. Les copies qui la citaient sont refaites : leur lien mène à la note sur GitHub (H75) | |
 | Copie anglaise d'une note renommée | Son adresse suit celle de la copie française. L'ancienne adresse anglaise conduit à la nouvelle si la traduction existe encore, sinon à la nouvelle adresse française (H67) | |
-| Note publique du périmètre restée sans copie | Tant que sa copie manque, parce qu'elle n'a pas pu être mise en forme ou qu'elle a été supprimée (H94), ses pages relais sont enlevées : elles ne mèneraient à rien. Elles reviennent avec la copie, le registre ayant gardé ses anciennes adresses. Un ancien lien vers le lecteur affiche la note dans le lecteur, comme pour une note hors périmètre (H109) | 14 |
+| Note publique du périmètre restée sans copie | Tant que sa copie manque, parce qu'elle n'a pas pu être mise en forme ou qu'elle a été supprimée (H94), ses pages relais sont enlevées : elles ne mèneraient à rien. Elles reviennent avec la copie, le registre ayant gardé ses anciennes adresses. Un ancien lien vers le lecteur affiche la note dans le lecteur, comme pour une note hors périmètre (H109). C'est aussi le sort d'une note renommée qui ne se met pas en forme : sa copie d'avant n'est pas gardée à l'ancienne adresse, qu'une autre note peut avoir reprise, ni déplacée à la nouvelle, où elle déclarerait l'ancienne (H115) | 14 |
 | Deux notes pour un même identifiant | La mise à jour s'arrête et les nomme : elle ne peut plus dire laquelle a été renommée (H86) | |
 | Note retirée | L'adresse qu'avait sa copie répond « introuvable ». L'hébergeur sert la **page introuvable** du site, qui donne les liens vers les sommaires et ne cite pas la note (H13). Ses pages relais disparaissent avec elle | 16 |
 | Adresse qui n'a jamais existé | La même page introuvable | 10 |

@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-19
 metadata_verifiees: false
 ---
 # Croquis 03 : une copie froide anglaise
@@ -53,7 +53,7 @@ Le fil d'Ariane, "Notes > Courses > Docker", suit la règle du [croquis 01](01-c
 
 - Une note sans traduction n'a pas de copie anglaise, et sa copie française ne porte pas de lien « English » (scénario 10, étape 2).
 - Une traduction dont l'en-tête ne se lit pas n'a pas de copie non plus : dans le doute, elle est écartée (scénario 22). Il en va de même d'une traduction qui ne désigne pas la note française de son chemin, ou qui ne déclare pas la langue de son dossier (hypothèse H102).
-- Une copie anglaise ne survit pas à sa note française : avec JavaScript, elle est masquée dès que la note française n'est plus publique, sous le texte 5 du [croquis 02](02-bandeau.md) ; sans JavaScript, elle disparaît à la mise à jour des copies qui suit (hypothèse H110).
+- Une copie anglaise ne survit pas à sa note française : avec JavaScript, elle est masquée dès que la note française n'est plus publique, sous le texte 5 du [croquis 02](02-bandeau.md) ; sans JavaScript, elle disparaît à la mise à jour des copies qui suit (hypothèse H110). Un retrait établi l'emporte sur une lecture qui échoue : la copie est masquée même si l'autre fichier de la paire ne se lit pas.
 - Une adresse anglaise tapée à la main pour une note sans traduction mène à la page introuvable ([croquis 06](06-pages-de-secours.md)).
 - La page ne retient pas la langue du visiteur : sur une copie, la langue est celle de l'adresse (hypothèse H57).
 
