@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-20
 metadata_verifiees: false
 crud:
   Note publique:
@@ -72,6 +72,6 @@ sequenceDiagram
     Gen-->>M: Compte rendu, fait
 ```
 
-La chaîne de publication traite déjà ainsi une traduction qui échoue : ce qui est fait reste fait, et le défaut est dit. Annuler une publication parce que le site n'a pas suivi ferait plus de mal que le retard. Ce retard, justement, est ce que le brief appelle « une copie non forcément à jour » : le bandeau de copie existe pour ce jour-là. La même commande, lancée sans envoi depuis le dépôt du site, sert aux scénarios 15 et 19. La reprise part du dépôt public tel que GitHub le donne ce jour-là, et non des notes de la veille : une note retirée entre-temps ne reviendrait pas sur le site. Pour la même raison, toute mise à jour des copies redemande à GitHub où en sont les deux dépôts avant son envoi (hypothèse H95). Sur un même poste, les commandes passent une par une : celle qui trouve un tour de publication en cours attend le sien, et le dit, au lieu de renoncer (hypothèse H107).
+La chaîne de publication traite déjà ainsi une traduction qui échoue : ce qui est fait reste fait, et le défaut est dit. Annuler une publication parce que le site n'a pas suivi ferait plus de mal que le retard. Ce retard, justement, est ce que le brief appelle « une copie non forcément à jour » : le bandeau de copie existe pour ce jour-là. La même commande, lancée sans envoi depuis le dépôt du site, sert aux scénarios 15 et 19. La reprise part du dépôt public tel que GitHub le donne ce jour-là, et non des notes de la veille : une note retirée entre-temps ne reviendrait pas sur le site. Pour la même raison, toute mise à jour des copies redemande à GitHub où en sont les deux dépôts avant son envoi (hypothèse H95). Sur un même poste, les commandes passent une par une : celle qui trouve un tour de publication en cours attend le sien, et le dit, au lieu de renoncer (hypothèse H107). Deux précisions, venues de la cinquième contre-lecture. Un refus n'est pas un silence : ici GitHub a dit non, et l'envoi n'a pas eu lieu ; un envoi dont la réponse ne revient pas peut encore aboutir, et la reprise commence par redemander à GitHub où en est le dépôt du site (hypothèse H116). Et cette reprise ne convient que parce que la publication des notes est acquise : GitHub a répondu à l'étape 2. Si c'était l'envoi des notes qui était resté sans réponse, la mise à jour des copies ne saurait pas le finir : elle dirait ce que GitHub lui donne du dépôt public, et c'est la publication qu'il faudrait reprendre (hypothèse H120).
 
 Cas d'utilisation : « Mettre à jour les copies ». Retour à l'analyse : [analyse.md](../analyse.md).

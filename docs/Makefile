@@ -12,7 +12,9 @@
 #                   code), plan des lots qui se tient (un lot, une démonstration ; un essai dans le
 #                   lot que dit la recette ; aucune cellule vide), index des fiches QQOQCP recompté et
 #                   menant aux bonnes fiches, suites de caractères que l'outil de l'hébergeur prendrait
-#                   pour des instructions
+#                   pour des instructions, tableaux lus comme un lecteur les voit (ni dans un bloc de
+#                   code, ni en retrait), liens suivis quelle que soit leur écriture, renvois lus
+#                   jusqu'au bout de leurs chiffres, en-têtes sans clé répétée
 #   make eprouver   fausse une copie de la spécification, une faute à la fois, et s'assure que le
 #                   vérificateur, ou le contrôle des ordres de passage, refuse chacune : un contrôle
 #                   qui ne refuse rien ne prouve rien
@@ -21,6 +23,8 @@
 #                   d'autres règles ou d'autres titres de colonnes, ou si sa ligne de tirets n'a pas
 #                   la largeur de ses titres
 #   make controle   les six
+#
+# scripts/lecture.py est la lecture du Markdown commune à verifier et à ordres : ni cible ni commande.
 #
 # À lancer depuis le dossier docs/. LANGUE=en lira docs/en/ le jour où il existera ; les mots-clés
 # que les programmes cherchent dans les fichiers, et les textes qu'ils fabriquent, sont en français.

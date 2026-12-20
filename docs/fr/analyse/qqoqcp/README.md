@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-19
+date_modification: 2026-12-20
 metadata_verifiees: false
 ---
 # Fiches QQOQCP
@@ -42,13 +42,13 @@ La troisième colonne, mise bout à bout, donne [objets.md](../objets.md).
 | [10](10.md) | Suivre un lien vers une note non traduite | 1 | 2 | H58, H68 |
 | [11](11.md) | Lire une traduction en retard sur sa note source | 1 | 3 | H59 |
 | [12](12.md) | Publier des notes et mettre à jour leurs copies | 1 | 6 | H25, H60, H61, H62, H107, H111, H112 |
-| [13](13.md) | Reprendre une mise à jour des copies qui a échoué | 0 | 6 | H63, H94, H95, H107, H114, H116 |
+| [13](13.md) | Reprendre une mise à jour des copies qui a échoué | 0 | 7 | H63, H94, H95, H107, H114, H116, H120 |
 | [14](14.md) | Refuser une note qui n'est pas publique | 0 | 4 | H64, H81, H94, H109 |
-| [15](15.md) | Changer la présentation des copies | 0 | 3 | H65, H106 |
+| [15](15.md) | Changer la présentation des copies | 0 | 4 | H65, H106, H116, H119 |
 | [16](16.md) | Retirer une note du domaine public | 0 | 4 | H87, H96 |
 | [17](17.md) | Renommer une note déjà copiée | 1 | 2 | H66, H67 |
 | [18](18.md) | Livrer la traduction d'un cours | 0 | 3 | H24, H68, H102 |
-| [19](19.md) | Mettre les copies froides en service | 3 | 9 | H41, H96, H104, H106, H113, H117 |
+| [19](19.md) | Mettre les copies froides en service | 3 | 10 | H41, H96, H104, H106, H113, H116, H117 |
 | [20](20.md) | Constater quelle adresse un moteur de recherche a retenue | 3 | 3 | H44, H92 |
 | [21](21.md) | Arrêter une mise à jour qui supprimerait trop de copies | 1 | 4 | H16, H72 |
 | [22](22.md) | Écarter une traduction dont l'en-tête ne se lit pas | 1 | 4 | H63, H81, H94, H98, H102 |

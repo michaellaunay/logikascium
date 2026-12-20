@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-19
+date_modification: 2026-12-20
 metadata_verifiees: false
 ---
 # Remarque générale
@@ -354,6 +354,18 @@ Il a relu une quatrième fois, le matin du 19 décembre 2026. Les deux première
 | **La commande qui dit si l'hébergeur a suivi pouvait réussir sans le savoir** : « à confirmer » ne l'arrêtait pas, et rien ne liait ce qu'elle disait des notes à ce qu'elle disait du site | Scénario 19, [croquis 05](croquis/05-compte-rendu.md) | Elle ne réussit que si ses deux lignes sont affirmatives, pour la branche du site telle que la dernière mise à jour l'a laissée (H96) |
 | **Les contrôles acceptaient encore sept spécifications fausses** : deux lignes de tirets tronquées, deux numéros d'en-tête changés, un essai recopié sous un numéro en gras, la description d'un lot vidée, un texte d'essai caché dans un commentaire | [Contrôles](controles.md) | Un tableau se reconnaît aussi à sa ligne de tirets, un fichier à l'accord de son nom, de son numéro et de son titre, une cellule à ce qu'elle affiche ; cinquante-quatre spécifications faussées sont rejouées |
 
+Il a relu une cinquième fois, en fin de matinée le même jour ; son rapport a été repris le 20 décembre 2026. Les deux premières lignes sont dans la fermeture que la reprise précédente venait d'écrire. Elles se jouent sur un seul poste, à l'intérieur de ce que le modèle des ordres de passage compte pour un seul pas, l'envoi :
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **Un refus était pris pour une preuve.** Pour fermer un envoi resté sans réponse, la mise à jour envoie un enregistrement sans changement. Refusé, elle en déduisait que la branche venait d'avancer, et tenait l'envoi pour fermé. Or un envoi se refuse aussi pour d'autres raisons : un droit d'écrire perdu, une règle posée sur la branche. La branche n'avait pas bougé, et l'envoi resté sans réponse pouvait encore aboutir, avec la copie de la note retirée | Scénario 13, [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | Seule une relecture de la branche ferme un envoi : il est fait si elle le porte, sans suite si elle a quitté l'état dont il partait sans le porter, en suspens sinon. Ni un refus ni un délai n'y changent rien, et rien ne part par-dessus un envoi en suspens (H116) |
+| **L'état noté n'était pas forcément celui d'où l'envoi partait.** Le poste demande où en est la branche, puis envoie : ce sont deux échanges. Si la branche change entre les deux, la note dit un départ et GitHub en a reçu un autre : resté sans réponse, cet envoi aurait été dit sans suite alors qu'il pouvait aboutir | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), essai T40 | Un envoi ne part que si GitHub annonce, dans l'échange même où il se fait, la branche dans l'état que le poste vient de noter (H119) |
+| **Une reprise des copies ne ferme pas un envoi des notes.** Un envoi qui retire une note du dépôt public, resté sans réponse, peut aboutir après une mise à jour qui n'avait rien à changer : la copie reste alors sur le site, et plus aucune commande n'a rien à dire | Scénario 13, [mise en place](../mise-en-place.md) | La mise à jour relit la branche publique et dit ce qu'il en est ; tant que l'envoi peut aboutir, elle garde sa note, nomme la commande à reprendre et se termine en erreur. **Le fermer n'est pas à la portée de ce projet** : c'est demandé à la chaîne de publication, et posé au porteur du projet (H120, question 26 du [besoin](../elicitation/besoin.md)) |
+| **Garder une copie dépendait de l'ordre de lecture.** Chaque copie gardée était comparée à un plan qui dépend lui-même des copies gardées : quand les deux mises en forme d'une note échouent, garder les deux et n'en garder aucune se tenaient | Essai T36, [D08](../decisions/D08-anglais.md) | Les deux langues d'une note se décident ensemble, avant que l'une ou l'autre soit écrite (H121) |
+| **Les conditions d'une copie gardée laissaient trois trous** : sa date de copie, retouchée seule ; une image abîmée sous une page intacte ; une image à laquelle la copie ne fait que mener | Essai T11, [D05](../decisions/D05-ne-reecrire-que-ce-qui-change.md) | Une cinquième condition : les fichiers qu'elle montre, ou auxquels elle mène, sont sur la branche et intacts ; le registre garde l'empreinte du fichier entier (H115, H118) |
+| **La trace d'un tour se remplaçait d'un tour au suivant** : une commande arrêtée juste après avoir écrit son nom faisait oublier les envois encore en suspens. Et un constat sans réponse disait « envoi accepté » même quand rien n'était parti | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), [croquis 05](croquis/05-compte-rendu.md) | La liste des envois du poste se complète, et la note d'un envoi n'en sort que fermé (H114) ; ce qui est parti se dit de trois façons, selon que les copies, le seul enregistrement sans changement ou rien n'est parti (H95) |
+| **Les contrôles acceptaient encore huit spécifications fausses sur onze** : un tableau mis dans un bloc de code, un texte d'essai réduit à un lien sans texte, un lien à titre vers un fichier absent, trois renvois ou numéros écrits avec un zéro de trop ou vers un essai absent, un numéro d'en-tête en double, un autre qui n'était pas un nombre | [Contrôles](controles.md) | Une lecture du Markdown commune aux deux programmes, qui ne voit que ce qu'un lecteur voit ; soixante-douze spécifications faussées sont rejouées |
+
 # Contrôles
 
 Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle. Deux fichiers sont fabriqués par un programme et ne s'éditent pas à la main.
@@ -365,7 +377,7 @@ Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle.
 | Chaque objet est-il créé, lu, modifié et supprimé quelque part ? | [crud.md](crud.md) | `make crud` |
 | Chaque scénario a-t-il un écran ? Un texte déborde-t-il d'un croquis ? | [croquis/](croquis/README.md) | un agent, à relire ; `make croquis` pour les débordements |
 | Les liens, les numéros et les en-têtes sont-ils cohérents ? | Tous | `make verifier` |
-| Les contrôles refusent-ils une spécification faussée ? | Une copie provisoire, faussée cinquante-quatre fois | `make eprouver` |
+| Les contrôles refusent-ils une spécification faussée ? | Une copie provisoire, faussée soixante-douze fois | `make eprouver` |
 | Les nombres que cite la décision D04 sont-ils ceux que donne le modèle ? | [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | `make ordres` |
 
 Ce que ces contrôles ont montré, et ce qui en a été fait, est consigné dans [controles.md](controles.md).

@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-19
+date_modification: 2026-12-20
 metadata_verifiees: false
 ---
 # Glossaire métier
@@ -177,11 +177,11 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Retrait** : Décision de l'auteur de ne plus montrer une note. Elle quitte le dépôt public à la publication suivante, et sa copie froide est supprimée par la mise à jour des copies qui suit. Variantes : retire, retiré, retirée.
 
-- **Envoi** : Transmission à GitHub de ce qui vient d'être préparé : le dépôt public, puis le dépôt du site. GitHub peut le refuser ; le compte rendu dit s'il a réussi. Un envoi dont la réponse ne revient pas est en suspens : il peut encore aboutir tant que la branche que l'hébergeur sert n'a pas avancé, et la mise à jour des copies qui suit commence par la faire avancer. Les copies froides ne partent que par la mise à jour des copies : l'auteur ne les envoie pas lui-même. Variantes : envoie, envoyer, envoyé.
+- **Envoi** : Transmission à GitHub de ce qui vient d'être préparé : le dépôt public, puis le dépôt du site. GitHub peut le refuser ; le compte rendu dit s'il a réussi. Un envoi dont la réponse ne revient pas est en suspens : il peut encore aboutir tant que la branche que l'hébergeur sert est dans l'état dont il partait. Seule une relecture de cette branche dit s'il est fait ou sans suite : la mise à jour des copies lancée depuis le coffre commence par là, et fait avancer la branche s'il le faut. Rien ne part par-dessus un envoi en suspens. Les copies froides ne partent que par la mise à jour des copies : l'auteur ne les envoie pas lui-même. Variantes : envoie, envoyer, envoyé.
 
-- **Enregistrement** : Inscription d'un état du dépôt du site dans son historique, avec un message. La mise à jour des copies lancée par la publication en fait un seul par exécution ; son message ne donne que des nombres, parce que l'historique est public. Elle n'en fait aucun quand rien ne change, sauf pour fermer un envoi resté sans réponse. Variantes : enregistre, enregistrer, enregistré.
+- **Enregistrement** : Inscription d'un état du dépôt du site dans son historique, avec un message. La mise à jour des copies en fait un par passe qui change quelque chose : un seul le plus souvent, trois au plus quand elle doit repartir. Son message ne donne que des nombres, parce que l'historique est public. Elle n'en fait aucun quand rien ne change, sauf l'enregistrement sans changement, qui ferme un envoi resté sans réponse : il reprend, fichier pour fichier, l'état de la branche, et le compte rendu le compte à part. Variantes : enregistre, enregistrer, enregistré.
 
-- **Tour de publication** : Sur un poste, tout ce qui va du début d'une publication au compte rendu de la mise à jour des copies qu'elle lance. Les tours passent un par un : une commande qui en trouve un en cours attend le sien, et le dit. Une mise à jour des copies lancée seule prend un tour elle aussi, qu'elle envoie ou non. Un tour ne vaut que sur son poste : deux postes ne s'attendent pas. Un tour qui ne se termine pas laisse sur le poste de quoi le dire à la commande suivante : chaque envoi y est noté avant de partir. Variantes : tours de publication.
+- **Tour de publication** : Sur un poste, tout ce qui va du début d'une publication au compte rendu de la mise à jour des copies qu'elle lance. Les tours passent un par un : une commande qui en trouve un en cours attend le sien, et le dit. Une mise à jour des copies lancée seule prend un tour elle aussi, qu'elle envoie ou non. Un tour ne vaut que sur son poste : deux postes ne s'attendent pas. Un tour qui ne se termine pas laisse sur le poste de quoi le dire à la commande suivante : chaque envoi y est noté avant de partir, et sa note y reste tant qu'il n'est pas fermé. Variantes : tours de publication.
 
 - **Dépôt du site** : Le dépôt d'où l'hébergeur sert le site. Il est public, et son historique aussi. Les copies froides y sont rangées dans une zone que seul le générateur de copies écrit.
 

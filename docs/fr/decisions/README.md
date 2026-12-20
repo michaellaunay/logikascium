@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-19
+date_modification: 2026-12-20
 metadata_verifiees: false
 ---
 # Décisions proposées
@@ -22,7 +22,7 @@ Une fiche se lit en deux minutes : le contexte, la décision, les options écart
 | [D01](D01-une-note-une-adresse.md) | Une note, une adresse | La copie froide est la page de la note ; avec JavaScript, la même page se vérifie et se remplace | H15 ★, H28 ★ |
 | [D02](D02-adresses.md) | Où vivent les copies | Tout sous `/note/`, avec la langue puis le dossier ; nom tiré du nom du fichier | H09 ★ |
 | [D03](D03-un-seul-programme-de-mise-en-forme.md) | Un seul programme de mise en forme | Le même JavaScript et les mêmes bibliothèques dans le navigateur et dans le générateur ; neuf corrections du lecteur actuel | — |
-| [D04](D04-mise-a-jour-a-la-publication.md) | La mise à jour suit la publication | Dernière étape de `make publier POUSSER=1`, dans un exemplaire réservé du dépôt du site ; publier et mettre à jour forment un tour de publication, et les tours passent un par un ; rien ne part sans avoir été refait depuis GitHub dans la même commande ; la question est reposée à GitHub après l'envoi ; un envoi resté sans réponse est en suspens tant que la branche du site n'a pas avancé ; un compte rendu qui nomme chaque page nouvelle | H26 ★ |
+| [D04](D04-mise-a-jour-a-la-publication.md) | La mise à jour suit la publication | Dernière étape de `make publier POUSSER=1`, dans un exemplaire réservé du dépôt du site ; publier et mettre à jour forment un tour de publication, et les tours passent un par un ; rien ne part sans avoir été refait depuis GitHub dans la même commande ; la question est reposée à GitHub après l'envoi ; un envoi resté sans réponse est en suspens tant qu'une relecture de la branche du site ne l'a pas fermé, et rien ne part par-dessus lui ; un envoi ne part que de l'état que le poste vient de noter ; un compte rendu qui nomme chaque page nouvelle | H26 ★ |
 | [D05](D05-ne-reecrire-que-ce-qui-change.md) | Ne réécrire que ce qui change | Mêmes entrées, mêmes octets ; registre des copies ; copies orphelines supprimées ; le plan complet avant d'écrire | — |
 | [D06](D06-verification-et-remplacement.md) | Vérification et remplacement | La copie retient des empreintes ; le lecteur les compare à la liste des fichiers du dépôt public ; une liste gardée ne sert qu'à confirmer | H15 ★, H16 ★ |
 | [D07](D07-moteurs-de-recherche.md) | Ce que la copie dit aux moteurs de recherche | Sa propre adresse pour référence ; d'où elle vient et de quand elle date, dans la page et dans ses déclarations | H01 ★ |
@@ -71,7 +71,10 @@ Les scénarios n'emploient que les mots du [glossaire](../analyse/glossaire.md).
 | Empreinte | Pour une note : l'empreinte que Git donne à son fichier. Pour une page : un condensé SHA-256 |
 | Registre des copies | Fichier `note/registre.json` |
 | Enregistrement, envoi | `git commit`, `git push` |
-| Enregistrement sans changement | `git commit --allow-empty` : un enregistrement qui ne modifie aucun fichier, envoyé sans forcer |
+| Enregistrement sans changement | `git commit-tree` : un enregistrement fabriqué sans passer par le dossier de travail, qui a pour seul parent l'enregistrement de la branche que la commande vient de relire, et pour fichiers les siens. Il est envoyé sans forcer. La version d'avant la cinquième contre-lecture nommait `git commit --allow-empty`, qui prend pour parent l'enregistrement sur lequel l'exemplaire se trouve : rejoué, il a mis en ligne la copie qu'il devait écarter |
+| Envoi qui ne part que si GitHub annonce l'état noté (H119) | Un contrôle `pre-push`, donné à la seule commande (`git -c core.hooksPath=… push`) : Git lui passe l'état que le dépôt distant annonce pour la branche, et un état autre que l'état noté interrompt l'envoi avant qu'il parte. Rejoué : le dépôt distant n'a rien reçu. Pas `--force-with-lease`, qui est un envoi en force : rejoué avec un enregistrement sans lien avec la branche, il l'a remplacée |
+| Enregistrement fabriqué, dans l'exemplaire de l'auteur (H106) | Construit à part, avec un index provisoire (`GIT_INDEX_FILE`) et `git commit-tree`, puis envoyé ; il n'est placé sur la branche de l'exemplaire qu'une fois que la branche du site le porte (`git update-ref`, puis `git reset -q -- note sitemap.xml`). « Retirer » l'enregistrement fabriqué, c'est ne pas l'y placer : ce que l'auteur avait préparé pour son prochain enregistrement n'est jamais touché |
+| Liste des envois du poste, et ses deux repères (H96, H114) | Trois fichiers à côté du verrou, hors des deux dépôts, écrits chacun par remplacement d'un seul geste |
 | Tour de publication | Un verrou du poste (`flock`), posé sur un fichier d'un emplacement convenu, hors des deux dépôts |
 | Hébergeur | GitHub Pages, et son outil de construction Jekyll |
 | Générateur de copies | Programme Node, dans le dépôt du site |

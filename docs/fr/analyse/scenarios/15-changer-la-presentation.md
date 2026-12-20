@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-19
+date_modification: 2026-12-20
 metadata_verifiees: false
 crud:
   Modèle de page:
@@ -78,6 +78,6 @@ sequenceDiagram
     Gen-->>M: Compte rendu, 168 inchangées, envoi fait
 ```
 
-Les étapes 8 et 9 sont le vrai sujet : à entrées égales, le générateur de copies produit les mêmes fichiers, à l'octet près. C'est ce qui permet de ne pas réécrire une copie inchangée (scénario 12), donc de lui garder sa date de copie. C'est aussi ce qui permet d'envoyer sans risque. Michaël vient de modifier le site à la main et veut relire avant de mettre en ligne ; mais il n'enregistre ni n'envoie lui-même les copies qu'il a relues. La commande les refait d'abord, à partir du dépôt public du moment, et n'envoie que si rien n'a changé (hypothèse H106). Si une note avait été retirée entre l'étape 3 et l'étape 7, la commande aurait supprimé sa copie et se serait arrêtée sans rien envoyer, pour que Michaël relise. Toutes les copies portent maintenant la date du 12 janvier, et c'est exact : elles ont été refaites ce jour-là à partir du dépôt public de ce jour-là. Une retouche du modèle de page redate donc toutes les copies ; le compte rendu le dit, pour que ce ne soit pas une surprise à la publication suivante. Changer une couleur ou un caractère ne refait rien : ils sont dans une feuille de style, pas dans le modèle de page (hypothèse H65).
+Les étapes 8 et 9 sont le vrai sujet : à entrées égales, le générateur de copies produit les mêmes fichiers, à l'octet près. C'est ce qui permet de ne pas réécrire une copie inchangée (scénario 12), donc de lui garder sa date de copie. C'est aussi ce qui permet d'envoyer sans risque. Michaël vient de modifier le site à la main et veut relire avant de mettre en ligne ; mais il n'enregistre ni n'envoie lui-même les copies qu'il a relues. La commande les refait d'abord, à partir du dépôt public du moment, et n'envoie que si rien n'a changé (hypothèse H106). Si une note avait été retirée entre l'étape 3 et l'étape 7, la commande aurait supprimé sa copie et se serait arrêtée sans rien envoyer, pour que Michaël relise. Si l'envoi de l'étape 8 n'avait pas abouti, parce que le dépôt du site avait changé ou que GitHub n'avait pas répondu, elle aurait retiré l'enregistrement qu'elle venait de faire, sans toucher au reste de l'exemplaire : un envoi resté sans réponse se ferme depuis le coffre, par la reprise ; puis Michaël remet son exemplaire à jour, et reprend à l'étape 2 (hypothèses H106 et H116 ; les gestes sont dans la [mise en place](../../mise-en-place.md)). Toutes les copies portent maintenant la date du 12 janvier, et c'est exact : elles ont été refaites ce jour-là à partir du dépôt public de ce jour-là. Une retouche du modèle de page redate donc toutes les copies ; le compte rendu le dit, pour que ce ne soit pas une surprise à la publication suivante. Changer une couleur ou un caractère ne refait rien : ils sont dans une feuille de style, pas dans le modèle de page (hypothèse H65).
 
 Cas d'utilisation : « Mettre à jour les copies ». Retour à l'analyse : [analyse.md](../analyse.md).

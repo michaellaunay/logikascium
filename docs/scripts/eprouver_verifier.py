@@ -8,7 +8,7 @@ dossier provisoire, y fausse une chose a la fois, lance le verificateur de la
 copie, ou le controle des ordres de passage, et s'assure qu'il sort en erreur
 en nommant la faute. La copie intacte, elle, doit passer les deux.
 
-Les cinquante-quatre specifications faussees :
+Les soixante-douze specifications faussees :
 
 1. la ligne de l'essai T1 est ecrite deux fois dans la recette ;
 2. l'essai R02 est rattache au scenario 1 ;
@@ -73,9 +73,30 @@ Les cinquante-quatre specifications faussees :
 51. le titre que porte l'en-tete du scenario 19 dit 18 ;
 52. l'en-tete de la decision D04 dit qu'elle est un scenario ;
 53. la description du lot 7 n'est plus qu'une espace insecable ;
-54. la demonstration du lot 7 n'est plus qu'un commentaire HTML.
+54. la demonstration du lot 7 n'est plus qu'un commentaire HTML ;
+55. le tableau des regles de la decision D04 est mis dans un bloc de code : le
+    lecteur n'y voit plus un tableau ;
+56. la deuxieme cellule de l'essai T37 n'est plus qu'un lien defini a part,
+    dont le texte est une espace ;
+57. un lien qui porte un titre mene a un fichier qui n'existe pas ;
+58. un fichier cite l'essai T999 ;
+59. la decision D04 cite H0116 ;
+60. la ligne de l'hypothese H11 porte le numero H011 ;
+61. l'en-tete de la decision D06 donne deux numeros ;
+62. l'en-tete de la decision D01 donne pour numero << true >> ;
+63. l'en-tete de la decision D04 donne deux numeros ;
+64. le tableau des essais T de la recette est mis dans un bloc de code ;
+65. le meme tableau est mis en retrait de quatre espaces ;
+66. un lien defini a part mene a un fichier qui n'existe pas ;
+67. un lien dont la cible est entre chevrons mene a un fichier qui n'existe pas ;
+68. un fichier cite l'essai T037 ;
+69. l'en-tete de la fiche QQOQCP 01 donne pour scenario << true >> ;
+70. l'en-tete du scenario 12 nomme deux fois le meme objet ;
+71. le tableau des regles de la decision D04 est mis en retrait de quatre
+    espaces ;
+72. le tableau d'ensemble des lots est mis dans un bloc de code.
 
-Les cas 22 a 25 et 35 sont juges par le controle des ordres de passage
+Les cas 22 a 25, 35, 55 et 71 sont juges par le controle des ordres de passage
 (ordres_de_passage.py), tous les autres par le verificateur (verifier.py).
 
 Les trois premieres viennent de la contre-lecture du 17 decembre 2026, qui les
@@ -106,9 +127,19 @@ programme voit et que le lecteur ne voit pas. Neuf autres, essayees de meme et
 acceptees elles aussi, ne sont pas rejouees ici : elles passent par les memes
 controles que celles-ci.
 
+Les onze suivantes, 55 a 65, viennent de la cinquieme contre-lecture, rendue le
+19 decembre 2026 et traitee le 20 : les deux programmes, lances seuls, les
+acceptaient toutes les onze ; trois d'entre elles n'etaient arretees que par
+accident, parce qu'elles derangeaient la preparation d'un autre cas. Les sept
+dernieres ont ete cherchees ensuite, sur le meme modele : un tableau que le
+lecteur ne voit pas comme un tableau, un lien ecrit autrement, un numero ecrit
+avec un zero de trop, une valeur que YAML prend pour un nombre.
+
 Rien n'est ecrit dans docs/ : tout se passe dans le dossier provisoire, qui est
 supprime a la fin. Sort en erreur si une specification faussee est acceptee, ou
-si la specification intacte est refusee par l'un des deux programmes.
+si la specification intacte est refusee par l'un des deux programmes : dans ce
+second cas, aucune specification faussee n'est jouee. Un cas qui ne trouve plus,
+dans la specification, la ligne qu'il doit fausser est un ecart, dit comme tel.
 """
 import re
 import shutil
@@ -602,6 +633,107 @@ def demonstration_en_commentaire(base):
     f.write_text("\n".join(lignes), encoding="utf-8")
 
 
+def bornes_du_tableau(lignes, debut_des_titres):
+    i = next(k for k, l in enumerate(lignes) if l.startswith(debut_des_titres))
+    j = next((k for k in range(i, len(lignes)) if not lignes[k].startswith("|")), len(lignes))
+    return i, j
+
+
+def mettre_en_code(f, debut_des_titres, ouverture, fermeture):
+    """Met dans un bloc de code le tableau dont la ligne de titres commence par debut_des_titres."""
+    lignes = lire(f).split("\n")
+    i, j = bornes_du_tableau(lignes, debut_des_titres)
+    lignes[i:j] = [ouverture] + lignes[i:j] + [fermeture]
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def mettre_en_retrait(f, debut_des_titres):
+    """Met en retrait de quatre espaces le tableau dont la ligne de titres commence par debut_des_titres."""
+    lignes = lire(f).split("\n")
+    i, j = bornes_du_tableau(lignes, debut_des_titres)
+    lignes[i:j] = ["    " + l for l in lignes[i:j]]
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def ajouter_a_la_fin(f, texte):
+    f.write_text(lire(f).rstrip("\n") + "\n\n" + texte + "\n", encoding="utf-8")
+
+
+def d04_tableau_en_code(base):
+    mettre_en_code(next((base / "decisions").glob("D04-*.md")), "| Règle |", "~~~md", "~~~")
+
+
+def d04_tableau_en_retrait(base):
+    mettre_en_retrait(next((base / "decisions").glob("D04-*.md")), "| Règle |")
+
+
+def t37_lien_par_reference_vide(base):
+    f = base / "recette.md"
+    cellule(f, "| T37 |", 1, " [ ][renvoi] ")
+    ajouter_a_la_fin(f, "[renvoi]: lots.md")
+
+
+def lien_avec_titre_absent(base):
+    ajouter_a_la_fin(base / "recette.md", "[États du test](absent.md \"Jeu d’essai\")")
+
+
+def lien_defini_a_part_absent(base):
+    ajouter_a_la_fin(base / "recette.md", "Voir [le jeu d'essai][jeu].\n\n[jeu]: absent.md")
+
+
+def lien_entre_chevrons_absent(base):
+    ajouter_a_la_fin(base / "recette.md", "Voir [le jeu d'essai](<absent.md>).")
+
+
+def essai_t999(base):
+    remplacer_une_fois(base / "recette.md", r"Un essai transverse constate", "Voir T999. Un essai transverse constate")
+
+
+def essai_t037(base):
+    remplacer_une_fois(base / "recette.md", r"Un essai transverse constate", "Voir T037. Un essai transverse constate")
+
+
+def d04_cite_h0116(base):
+    remplacer_une_fois(next((base / "decisions").glob("D04-*.md")), r"H116", "H0116")
+
+
+def hypothese_h011(base):
+    remplacer_une_fois(base / "elicitation" / "hypotheses.md", r"^\| H11 \|", "| H011 |")
+
+
+def d06_deux_numeros(base):
+    remplacer_une_fois(next((base / "decisions").glob("D06-*.md")), r"^numero: 6$", "numero: 42\nnumero: 6")
+
+
+def d04_deux_numeros(base):
+    remplacer_une_fois(next((base / "decisions").glob("D04-*.md")), r"^numero: 4$", "numero: 42\nnumero: 4")
+
+
+def d01_numero_vrai(base):
+    remplacer_une_fois(next((base / "decisions").glob("D01-*.md")), r"^numero: 1$", "numero: true")
+
+
+def fiche_01_scenario_vrai(base):
+    remplacer_une_fois(base / "analyse" / "qqoqcp" / "01.md", r"^scenario: 1$", "scenario: true")
+
+
+def s12_objet_en_double(base):
+    remplacer_une_fois(next((base / "analyse" / "scenarios").glob("12-*.md")), r"^crud:$",
+                       "crud:\n  Copie froide:\n    R: [1]")
+
+
+def essais_t_en_code(base):
+    mettre_en_code(base / "recette.md", "| N° | Ce que l'on constate |", "~~~", "~~~")
+
+
+def essais_t_en_retrait(base):
+    mettre_en_retrait(base / "recette.md", "| N° | Ce que l'on constate |")
+
+
+def lots_en_code(base):
+    mettre_en_code(base / "lots.md", "| Lot | Ce qu'il livre |", "\x60\x60\x60", "\x60\x60\x60")
+
+
 CAS = [
     ("la ligne T1 écrite deux fois", doubler_t1, "essai T1 : 2 lignes dans la recette", VERIFICATEUR),
     ("R02 rattaché au scénario 1", deplacer_r02, "essai R02 : rattaché au scénario « 1 », attendu 2", VERIFICATEUR),
@@ -649,7 +781,7 @@ CAS = [
     ("le scénario 12 en double", scenario_en_double, "scénario 12 : 2 fichiers", VERIFICATEUR),
     ("l'essai T34 sans lot nommé", essai_sans_lot_nomme,
      "essai T34 : la colonne « Quand » doit nommer un lot, et un seul", VERIFICATEUR),
-    ("l'hypothèse H02 écrite H2", hypothese_mal_numerotee, "hypothèse H2 : numéro mal écrit, attendu H02",
+    ("l'hypothèse H02 écrite H2", hypothese_mal_numerotee, "hypothèse H02 : numéro mal écrit (« H2 »), attendu H02",
      VERIFICATEUR),
     ("D04 : la ligne de tirets réduite à deux colonnes", d04_trait_reduit,
      "la ligne de tirets, sous les titres, n'a pas six colonnes", ORDRES),
@@ -688,6 +820,39 @@ CAS = [
      "lots.md : cellule vide à la ligne du lot 7", VERIFICATEUR),
     ("la démonstration du lot 7 en commentaire HTML", demonstration_en_commentaire, "lots.md : commentaire HTML",
      VERIFICATEUR),
+    ("D04 : le tableau des règles dans un bloc de code", d04_tableau_en_code,
+     "le tableau des règles ne se lit plus", ORDRES),
+    ("l'essai T37 réduit à un lien défini à part, sans texte", t37_lien_par_reference_vide,
+     "essai T37 : cellule vide", VERIFICATEUR),
+    ("un lien avec un titre, vers un fichier absent", lien_avec_titre_absent,
+     "recette.md : lien vers « absent.md », qui n'existe pas", VERIFICATEUR),
+    ("l'essai T999 cité", essai_t999, "cite l'essai T999, qui n'est pas dans la recette", VERIFICATEUR),
+    ("H0116 cité par la décision D04", d04_cite_h0116, "renvoi mal écrit, H0116 (attendu H116)", VERIFICATEUR),
+    ("l'hypothèse H11 écrite H011", hypothese_h011, "hypothèse H11 : numéro mal écrit (« H011 »), attendu H11",
+     VERIFICATEUR),
+    ("la décision D06 avec deux numéros", d06_deux_numeros,
+     "D06-verification-et-remplacement.md : en-tête illisible (clé « numero » écrite deux fois)", VERIFICATEUR),
+    ("la décision D01 numérotée « true »", d01_numero_vrai, "décision D01 : l'en-tête dit numero True",
+     VERIFICATEUR),
+    ("la décision D04 avec deux numéros", d04_deux_numeros,
+     "D04-mise-a-jour-a-la-publication.md : en-tête illisible (clé « numero » écrite deux fois)", VERIFICATEUR),
+    ("les essais T dans un bloc de code", essais_t_en_code,
+     "recette.md : 0 tableau(x) aux titres attendus pour les essais T", VERIFICATEUR),
+    ("les essais T en retrait de quatre espaces", essais_t_en_retrait,
+     "recette.md : 0 tableau(x) aux titres attendus pour les essais T", VERIFICATEUR),
+    ("un lien défini à part, vers un fichier absent", lien_defini_a_part_absent,
+     "recette.md : lien vers « absent.md », qui n'existe pas", VERIFICATEUR),
+    ("un lien entre chevrons, vers un fichier absent", lien_entre_chevrons_absent,
+     "recette.md : lien vers « absent.md », qui n'existe pas", VERIFICATEUR),
+    ("l'essai T037 cité", essai_t037, "renvoi mal écrit, T037 (attendu T37)", VERIFICATEUR),
+    ("la fiche 01 rattachée au scénario « true »", fiche_01_scenario_vrai, "fiche 01 : l'en-tête dit scenario True",
+     VERIFICATEUR),
+    ("le scénario 12 qui nomme deux fois un objet", s12_objet_en_double,
+     "en-tête illisible (clé « Copie froide » écrite deux fois)", VERIFICATEUR),
+    ("D04 : le tableau des règles en retrait de quatre espaces", d04_tableau_en_retrait,
+     "le tableau des règles ne se lit plus", ORDRES),
+    ("le tableau d'ensemble des lots dans un bloc de code", lots_en_code,
+     "lots.md : 0 tableau(x) aux titres attendus pour le tableau d'ensemble", VERIFICATEUR),
 ]
 
 
@@ -711,10 +876,22 @@ def main():
             code, sortie = lancer(intacte, programme, langue)
             if code != 0:
                 echecs.append(f"la spécification intacte est refusée par {programme} :\n" + sortie)
+        if echecs:
+            # Fausser une specification deja refusee ne prouverait rien, et ses cas ne trouveraient plus leurs lignes.
+            print(f"{langue}/ : la spécification intacte est refusée ; aucune spécification faussée n'est jouée ; "
+                  f"{len(echecs)} écart(s).")
+            for x in echecs:
+                print("  " + x)
+            sys.exit(1)
         for n, (nom, fausser, attendu, programme) in enumerate(CAS, 1):
             copie = Path(tmp) / f"cas{n}"
             copier(copie)
-            fausser(copie / langue)
+            try:
+                fausser(copie / langue)
+            except (StopIteration, AssertionError, IndexError, ValueError) as e:
+                echecs.append(f"cas {n}, {nom} : la préparation échoue ({type(e).__name__}) : la spécification "
+                              "n'a plus la forme que ce cas attend")
+                continue
             code, sortie = lancer(copie, programme, langue)
             if code == 0:
                 echecs.append(f"cas {n}, {nom} : accepté par {programme}, alors qu'il devait être refusé")

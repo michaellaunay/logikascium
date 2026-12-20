@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent), réponses de Michaël Launay"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-19
+date_modification: 2026-12-20
 metadata_verifiees: false
 ---
 # Journal d'élicitation
@@ -225,3 +225,27 @@ Ce que cette contre-lecture change à l'élicitation :
 - **La réponse Q1 demande une chose de plus au coffre.** La trace du tour doit être écrite avant l'envoi des notes, et non après : sinon la commande suivante peut dire qu'aucun envoi n'était parti alors qu'il l'était (H114). C'est dans la [mise en place](../mise-en-place.md).
 
 Ce que l'agent a lu et rejoué. Dans le coffre, un seul fichier d'outillage, et aucune note : `scripts/publier.sh`, lignes 236 à 345, pour savoir ce qu'une publication fait de la branche du dépôt public. Elle construit un dépôt neuf et l'envoie en force : la branche change d'enregistrement à chaque publication. Aucune commande de publication ou de traduction n'a été lancée. L'envoi tardif a été rejoué dans un dépôt provisoire, avec un vrai envoi de Git que le dépôt distant retient : la branche se lit dans son état d'avant, puis l'envoi aboutit ; si la branche a avancé entre-temps, Git le refuse. Le programme que le rapport donne en annexe a été rejoué : ses nombres sont ceux du rapport, et ceux de la décision D04. Rien n'a été essayé chez GitHub.
+
+## Entrée 12, 20 décembre 2026 : ce que le même contre-lecteur a dit de la quatrième reprise
+
+Le 19 décembre 2026, en fin de matinée, Codex a relu la quatrième reprise, toujours sans rien y changer, et rendu un [cinquième rapport](../contre-lecture/rapport-codex-cinquieme.md). Il dit porter sur « la reprise du 19 décembre 2026, après `fabf66b` » : c'est la quatrième reprise telle qu'elle était sur le poste, peu avant son enregistrement. Le porteur du projet l'a remis à l'auteur le 20. Ce qui en a été fait est dans la [contre-lecture](../contre-lecture/README.md).
+
+**Ce sont encore les avis d'un contre-lecteur.** Un seul ouvre une question que le porteur du projet doit trancher ; les autres gardent ce que l'analyse suppose, ou le précisent. Ils sont consignés ici, pour que la troisième série les pose.
+
+| Sujet | L'avis du contre-lecteur | Ce que l'analyse suppose | Où la question est posée |
+| --- | --- | --- | --- |
+| Un envoi des notes resté sans réponse | Une reprise des copies ne le ferme pas : garder sa note, laisser la ligne « Notes » à confirmer, dire comment reprendre la publication. Ce qui le ferme est une avance réelle de la branche publique | Suivi (H120). Ce projet ne peut que le voir : le fermer demande trois choses à la chaîne de publication, dans le coffre | [Besoin](besoin.md), question 26, nouvelle |
+| Une image ou un dessin remplacé, quand la copie de la note est gardée | Garder le choix proposé, sous réserve de la réponse ; dire ce qu'il advient d'une image seulement liée, d'une image que deux copies montrent, et des mêmes octets rangés sous un autre chemin | Inchangé (H118), et précisé sur ces trois cas | Question 25, complétée |
+| Un poste de publication, ou plusieurs | La question reste ouverte ; il ne demande rien de plus | Inchangé (H112) | Question 24 |
+| Qui ferme un envoi au dépôt du site resté sans réponse | Garder l'enregistrement sans changement ; confier toutes les fermetures à la reprise lancée depuis le coffre, même celle d'un envoi parti de l'exemplaire de l'auteur | Suivi (H116) : dans son exemplaire, la commande ne ferme rien, et rien ne part par-dessus un envoi en suspens | Question 22, inchangée : l'auteur n'envoie toujours pas les copies lui-même |
+
+Ce que cette contre-lecture change à l'élicitation :
+
+- **Aucune réponse du porteur du projet n'est modifiée.** Le rapport le constate encore : les réponses Q1 à Q6 sont inchangées.
+- Trois hypothèses sont nées (H119 à H121) et treize ont été reprises : il y en a 121, dont toujours huit à étoile. La phrase de l'entrée 11 qui en compte 118 était juste ce jour-là.
+- **La troisième série reste à poser.** Elle porte sur les huit étoiles et sur treize questions, les questions 14 à 26 de [besoin.md](besoin.md). Une est nouvelle : voulez-vous que la chaîne de publication ferme elle-même un envoi des notes resté sans réponse (H120) ?
+- Deux remarques montraient que la réponse Q2 n'était pas encore tenue dans deux enchaînements, sur un seul poste, tous deux dans ce que la quatrième reprise venait d'écrire. Quand GitHub refusait l'enregistrement sans changement, la reprise tenait l'envoi en suspens pour fermé ; or un refus a d'autres causes qu'une branche qui avance, et l'envoi pouvait aboutir ensuite, après le retrait. Et l'état de la branche que le poste notait avant d'envoyer n'était pas toujours celui que GitHub recevait : un envoi classé sans suite pouvait aboutir lui aussi. La réponse n'a pas changé ; ce sont les règles qui la servent (H116, H119).
+- **La réponse Q1 demande deux choses de plus au coffre.** « Avec make publier » : la liste des envois du poste ne s'efface plus d'un tour à l'autre, et la note d'un envoi n'en sort que lorsqu'il est fermé (H114) ; et un envoi des notes resté sans réponse ne peut être fermé que par la chaîne de publication (H120). C'est dans la [mise en place](../mise-en-place.md).
+- **Une phrase de l'entrée 11 était inexacte.** Elle disait que la branche du dépôt public « change d'enregistrement à chaque publication ». Relu le 20 décembre 2026 : dans le réglage par défaut de la chaîne, deux publications d'un même état du coffre donnent le même enregistrement dès qu'aucune traduction n'est à joindre. Aujourd'hui les traductions font dater chaque publication ; c'est un état de fait, pas une règle. La même entrée citait les lignes 236 à 345 d'un fichier qui en compte 340.
+
+Ce que l'agent a lu et rejoué. Dans le coffre, un seul fichier d'outillage, et aucune note : `scripts/publier.sh`, lignes 28 à 62 et 263 à 340, pour savoir de quoi une publication fait son enregistrement. Aucune commande de publication ou de traduction n'a été lancée. Le programme que le rapport donne en annexe a été rejoué : ses deux résultats sont ceux du rapport. Les deux enchaînements ont ensuite été rejoués autrement, avec Git 2.53.0, dans des dépôts provisoires : un enregistrement sans changement refusé, puis l'envoi retenu accepté ; un état noté, un autre reçu ; un contrôle fait au moment d'envoyer, qui arrête l'envoi avant qu'il parte ; l'envoi « sous condition » de Git, qui remplace la branche quand l'enregistrement envoyé n'en descend pas ; un enregistrement sans changement fait sur place, qui porte la copie, puis fait à part, qui ne la porte pas ; deux publications identiques, dont la seconde ne déplace pas la branche ; un envoi en force, dans les deux ordres. Les gestes par lesquels l'auteur reprend son exemplaire après un envoi qui n'a pas abouti ont été rejoués de même, dans les deux issues. Sur le site en ligne, l'agent a demandé trois adresses de `docs/`, pour constater que ce dossier y est servi depuis le 19 décembre. Le modèle des ordres de passage a été relancé : ses vingt-huit nombres n'ont pas changé. Aucun envoi n'a été essayé chez GitHub.

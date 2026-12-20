@@ -53,6 +53,8 @@ import re
 import sys
 from pathlib import Path
 
+from lecture import cellules, lignes_hors_code
+
 RACINE = Path(__file__).resolve().parent.parent
 
 # nom, libelle dans D04, tour commun, ce que fait la seconde devant un tour pris, constat apres l'envoi, reprises
@@ -174,13 +176,6 @@ def lignes_attendues():
     return attendues, ecarts
 
 
-def cellules(ligne):
-    ligne = ligne.strip()
-    if not ligne.startswith("|"):
-        return None
-    return [c.strip() for c in ligne.strip("|").split("|")]
-
-
 def tableau_cite(langue):
     """Les lignes du tableau des regles de la decision D04 : celui dont les titres sont TITRES.
 
@@ -189,7 +184,8 @@ def tableau_cite(langue):
     fiches = sorted((RACINE / langue / "decisions").glob("D04-*.md"))
     if len(fiches) != 1:
         return None, "fiche introuvable"
-    texte = fiches[0].read_text(encoding="utf-8").splitlines()
+    # Hors des blocs de code : un tableau ecrit dans un bloc de code ne s'affiche pas en tableau.
+    texte = lignes_hors_code(fiches[0].read_text(encoding="utf-8"))
     debuts = [i for i, l in enumerate(texte) if (cellules(l) or [None])[0] == TITRES[0]
               and len(cellules(l)) == len(TITRES)]
     if len(debuts) != 1:
