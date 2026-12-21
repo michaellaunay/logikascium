@@ -8,7 +8,7 @@ dossier provisoire, y fausse une chose a la fois, lance le verificateur de la
 copie, ou le controle des ordres de passage, et s'assure qu'il sort en erreur
 en nommant la faute. La copie intacte, elle, doit passer les deux.
 
-Les soixante-douze specifications faussees :
+Les quatre-vingt-dix-huit specifications faussees :
 
 1. la ligne de l'essai T1 est ecrite deux fois dans la recette ;
 2. l'essai R02 est rattache au scenario 1 ;
@@ -94,9 +94,53 @@ Les soixante-douze specifications faussees :
 70. l'en-tete du scenario 12 nomme deux fois le meme objet ;
 71. le tableau des regles de la decision D04 est mis en retrait de quatre
     espaces ;
-72. le tableau d'ensemble des lots est mis dans un bloc de code.
+72. le tableau d'ensemble des lots est mis dans un bloc de code ;
+73. la deuxieme cellule de l'essai T41 n'est plus qu'un lien sans texte, dont
+    le titre contient des parentheses ;
+74. au lot 7, l'essai T41 n'est plus nomme que dans la cible d'un lien, dont le
+    texte dit T40 ;
+75. la colonne << Quand >> de l'essai T41 ne nomme plus son lot que dans le
+    titre d'un lien ;
+76. la decision D06 est titree D04, sous un faux titre D06 ecrit dans un bloc
+    de code ;
+77. un lien dont la cible contient des parentheses mene a un fichier qui
+    n'existe pas ;
+78. un lien defini a part, la cible ecrite sur la ligne suivante, mene a un
+    fichier qui n'existe pas ;
+79. un fichier cite l'essai T999, l'un de ses chiffres ecrit par son code ;
+80. dans le tableau des regles de la decision D04, une espace insecable precede
+    la ligne de tirets : rien ne s'affiche plus en tableau ;
+81. la meme, jugee par le controle des ordres de passage ;
+82. dans le meme tableau, une espace insecable precede la premiere ligne de
+    regle : le tableau s'affiche comme avant ;
+83. le numero de l'essai T41 contient une espace sans chasse ;
+84. analyse.md ne mene plus au scenario 13 par un lien : il n'en ecrit plus que
+    le chemin, dans du code ;
+85. au lot 7, le scenario 21 n'est plus nomme que dans le titre d'un lien ;
+86. un fichier cite l'hypothese H199, l'un de ses chiffres ecrit par son code ;
+87. dans la mise en place, un tableau est coupe de ses titres par une ligne
+    vide ;
+88. dans la mise en place, une ligne de tableau porte une cellule de plus que
+    le tableau n'a de colonnes : le lecteur ne la voit pas ;
+89. la decision D06 a deux titres de premier niveau : le premier dit D06, le
+    second D04 ;
+90. un lien n'a pas de cible ;
+91. un lien est ecrit avec une espace dans sa cible : il ne s'affiche pas en
+    lien, et ce qu'il visait n'existe pas ;
+92. analyse.md ne mene plus au scenario 13 que par un lien defini a part, que
+    rien n'emploie et que personne ne voit ;
+93. la deuxieme cellule de l'essai T41 ne porte plus qu'une lettre d'une autre
+    ecriture, qui ne s'affiche pas, ecrite par son code ;
+94. un lien vise, dans un fichier qui existe, un titre qui n'y est pas ;
+95. le numero du lot 7 est ecrit par un chiffre en exposant ;
+96. le numero de l'essai T41 commence par une lettre cyrillique, que l'oeil ne
+    distingue pas de la lettre latine ;
+97. au lot 7, l'essai T41 est ecrit entre deux tildes : GitHub l'affiche barre,
+    et le programme le compte encore ;
+98. dans la recette, un passage est mis entre deux instructions que seul le
+    lecteur de Markdown du site comprend : le site ne l'affiche plus.
 
-Les cas 22 a 25, 35, 55 et 71 sont juges par le controle des ordres de passage
+Les cas 22 a 25, 35, 55, 71 et 81 sont juges par le controle des ordres de passage
 (ordres_de_passage.py), tous les autres par le verificateur (verifier.py).
 
 Les trois premieres viennent de la contre-lecture du 17 decembre 2026, qui les
@@ -134,6 +178,25 @@ accident, parce qu'elles derangeaient la preparation d'un autre cas. Les sept
 dernieres ont ete cherchees ensuite, sur le meme modele : un tableau que le
 lecteur ne voit pas comme un tableau, un lien ecrit autrement, un numero ecrit
 avec un zero de trop, une valeur que YAML prend pour un nombre.
+
+Les dix suivantes, 73 a 82, viennent de la sixieme contre-lecture, rendue et
+traitee le 21 decembre 2026. Les sept premieres, 73 a 79, etaient acceptees par
+les six controles. Les trois autres rejouent ses deux dernieres alterations,
+une espace insecable placee a deux endroits du tableau de la decision D04, qui
+n'etaient arretees que par accident : elles derangeaient la preparation d'un
+autre cas. La premiere des deux est jouee deux fois, une par programme. Les
+cinq suivantes, 83 a 87, ont ete cherchees ensuite, sur le meme modele : un
+caractere que personne ne voit, un nom que seul le programme lit dans la cible
+ou le titre d'un lien, un chiffre cache par son code, un tableau que le
+lecteur ne voit plus. Depuis cette contre-lecture, les deux programmes lisent
+le Markdown par un meme lecteur (lecture.py, sur markdown-it-py).
+
+Les onze dernieres, 88 a 98, eprouvent ce que ce nouveau lecteur a permis de
+controler en plus, le meme jour : une cellule que le tableau n'affiche pas, un
+second titre, un lien sans cible, un lien qui ne s'affiche pas en lien, un
+lien que personne ne voit, une lettre qui ne s'affiche pas, une ancre qui
+n'existe pas, un chiffre et une lettre qui n'en sont pas pour le programme,
+un texte que GitHub barre, un passage que le site cache.
 
 Rien n'est ecrit dans docs/ : tout se passe dans le dossier provisoire, qui est
 supprime a la fin. Sort en erreur si une specification faussee est acceptee, ou
@@ -734,6 +797,148 @@ def lots_en_code(base):
     mettre_en_code(base / "lots.md", "| Lot | Ce qu'il livre |", "\x60\x60\x60", "\x60\x60\x60")
 
 
+def t41_lien_sans_texte_a_titre(base):
+    cellule(base / "recette.md", "| T41 |", 1, ' [](lots.md "Notes (exemple) ci-jointes") ')
+
+
+def lot_7_essai_dans_une_cible(base):
+    remplacer_une_fois(base / "lots.md", r"T40, T41", "[T40](recette.md#T41)")
+
+
+def t41_lot_dans_un_titre(base):
+    cellule(base / "recette.md", "| T41 |", 2, ' [Une fois](lots.md "lot 7") ')
+
+
+def d06_faux_titre_en_code(base):
+    remplacer_une_fois(next((base / "decisions").glob("D06-*.md")), r"^# D06 :",
+                       "~~~\n# D06 : exemple\n~~~\n\n# D04 :")
+
+
+def lien_a_parentheses_absent(base):
+    ajouter_a_la_fin(base / "recette.md", "[États du test](absent(essai).md)")
+
+
+def lien_defini_sur_deux_lignes_absent(base):
+    ajouter_a_la_fin(base / "recette.md", "[États du test][jeu]\n\n[jeu]:\n  absent.md")
+
+
+def essai_t999_par_entite(base):
+    ajouter_a_la_fin(base / "recette.md", "Voir T9&#57;9.")
+
+
+def d04_insecable(base, rang_dans_le_tableau):
+    """Une espace insecable devant une ligne du tableau des regles : 1 pour la ligne de tirets, 2 pour la
+    premiere regle."""
+    f, lignes, rangs = regles_de_d04(base)
+    lignes[rangs[rang_dans_le_tableau]] = "\xa0" + lignes[rangs[rang_dans_le_tableau]]
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def d04_insecable_devant_le_trait(base):
+    d04_insecable(base, 1)
+
+
+def d04_insecable_devant_une_regle(base):
+    d04_insecable(base, 2)
+
+
+def t41_espace_sans_chasse(base):
+    remplacer_une_fois(base / "recette.md", r"^\| T41 \|", "| T4​1 |")
+
+
+def scenario_13_cite_sans_lien(base):
+    """analyse.md ne mene plus au scenario 13 : chaque lien vers sa fiche devient son chemin, ecrit dans du code."""
+    f = base / "analyse" / "analyse.md"
+    neuf, n = re.subn(r"\[([^\]\n]*)\]\((scenarios/13-[^)\n]*\.md)\)",
+                      lambda m: m.group(1) + " (\x60" + m.group(2) + "\x60)", lire(f))
+    assert n >= 1, "aucun lien vers le scénario 13 dans analyse.md"
+    f.write_text(neuf, encoding="utf-8")
+
+
+def lot_7_scenario_dans_un_titre(base):
+    f = base / "lots.md"
+    t = lire(f)
+    i, c = next((i, c) for i, c in lignes_de_lots(t) if c[0].strip() == "7")
+    assert re.search(r"\b21\b", c[2]), "le lot 7 ne nomme pas le scénario 21"
+    sans = ", ".join(x for x in re.findall(r"\d+", c[2]) if x != "21")
+    c[2] = f' [{sans}](recette.md "21") '
+    f.write_text(recrire_lot(t, i, c), encoding="utf-8")
+
+
+def hypothese_h199_par_entite(base):
+    ajouter_a_la_fin(base / "lots.md", "Voir aussi H1&#57;9.")
+
+
+def tableau_coupe_de_ses_titres(base):
+    """Dans la mise en place, une ligne vide separe la ligne de tirets d'un tableau de ses lignes."""
+    f = base / "mise-en-place.md"
+    lignes = lire(f).split("\n")
+    i = next(k for k, l in enumerate(lignes) if l.startswith("| Dans le coffre | Ce qu'il faut |"))
+    assert set(lignes[i + 1]) <= set("|-: ") and lignes[i + 2].startswith("|"), "tableau introuvable"
+    lignes.insert(i + 2, "")
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def cellule_de_trop(base):
+    """Dans la mise en place, la premiere ligne d'un tableau recoit une cellule que le tableau n'affiche pas."""
+    f = base / "mise-en-place.md"
+    lignes = lire(f).split("\n")
+    i = next(k for k, l in enumerate(lignes) if l.startswith("| Dans le coffre | Ce qu'il faut |"))
+    assert lignes[i + 2].rstrip().endswith("|"), "tableau introuvable"
+    lignes[i + 2] = lignes[i + 2].rstrip() + " Voir H02. |"
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def d06_deux_titres(base):
+    remplacer_une_fois(next((base / "decisions").glob("D06-*.md")), r"^# D06 :", "# D06 : exemple\n\n# D04 :")
+
+
+def lien_sans_cible(base):
+    ajouter_a_la_fin(base / "recette.md", "[États du test]()")
+
+
+def lien_reste_en_texte(base):
+    ajouter_a_la_fin(base / "recette.md", "[États du test](absent essai.md)")
+
+
+def scenario_13_par_une_definition(base):
+    """analyse.md ne mene plus au scenario 13 que par un lien defini a part, que rien n'emploie."""
+    f = base / "analyse" / "analyse.md"
+    cibles = []
+
+    def retirer(m):
+        cibles.append(m.group(2))
+        return m.group(1)
+
+    neuf, n = re.subn(r"\[([^\]\n]*)\]\((scenarios/13-[^)\n]*\.md)\)", retirer, lire(f))
+    assert n >= 1, "aucun lien vers le scénario 13 dans analyse.md"
+    f.write_text(neuf.rstrip("\n") + "\n\n[fiche du scénario treize]: " + cibles[0] + "\n", encoding="utf-8")
+
+
+def t41_lettre_qui_ne_s_affiche_pas(base):
+    cellule(base / "recette.md", "| T41 |", 1, " &#x3164; ")
+
+
+def ancre_absente(base):
+    ajouter_a_la_fin(base / "recette.md", "Voir [le plan des lots](lots.md#un-titre-qui-n-existe-pas).")
+
+
+def lot_7_en_exposant(base):
+    lot_7(base, 0, " ⁷ ")
+
+
+def t41_lettre_cyrillique(base):
+    remplacer_une_fois(base / "recette.md", r"^\| T41 \|", "| Т41 |")
+
+
+def lot_7_essai_barre(base):
+    remplacer_une_fois(base / "lots.md", r"T40, T41", "T40, ~~T41~~")
+
+
+def passage_cache_sur_le_site(base):
+    ajouter_a_la_fin(base / "recette.md", "{::comment}\n\nVoir aussi le plan des lots.\n\n{:/comment}")
+
+
 CAS = [
     ("la ligne T1 écrite deux fois", doubler_t1, "essai T1 : 2 lignes dans la recette", VERIFICATEUR),
     ("R02 rattaché au scénario 1", deplacer_r02, "essai R02 : rattaché au scénario « 1 », attendu 2", VERIFICATEUR),
@@ -853,6 +1058,57 @@ CAS = [
      "le tableau des règles ne se lit plus", ORDRES),
     ("le tableau d'ensemble des lots dans un bloc de code", lots_en_code,
      "lots.md : 0 tableau(x) aux titres attendus pour le tableau d'ensemble", VERIFICATEUR),
+    ("l'essai T41 réduit à un lien sans texte, au titre entre parenthèses", t41_lien_sans_texte_a_titre,
+     "essai T41 : cellule vide", VERIFICATEUR),
+    ("l'essai T41 nommé seulement dans la cible d'un lien du lot 7", lot_7_essai_dans_une_cible,
+     "essai T41 : dans aucun lot de lots.md", VERIFICATEUR),
+    ("le lot de l'essai T41 nommé seulement dans le titre d'un lien", t41_lot_dans_un_titre,
+     "essai T41 : la colonne « Quand » doit nommer un lot, et un seul", VERIFICATEUR),
+    ("la décision D06 titrée D04, sous un faux titre écrit dans du code", d06_faux_titre_en_code,
+     "décision D06 : son titre ne porte pas son numéro (« D04 :", VERIFICATEUR),
+    ("un lien dont la cible contient des parenthèses, vers un fichier absent", lien_a_parentheses_absent,
+     "recette.md : lien vers « absent(essai).md », qui n'existe pas", VERIFICATEUR),
+    ("un lien défini à part sur deux lignes, vers un fichier absent", lien_defini_sur_deux_lignes_absent,
+     "recette.md : lien vers « absent.md », qui n'existe pas", VERIFICATEUR),
+    ("l'essai T999 cité, un chiffre écrit par son code", essai_t999_par_entite,
+     "cite l'essai T999, qui n'est pas dans la recette", VERIFICATEUR),
+    ("D04 : une espace insécable devant la ligne de tirets", d04_insecable_devant_le_trait,
+     "caractère refusé, U+00A0 (espace qui n'est pas l'espace ordinaire)", VERIFICATEUR),
+    ("D04 : la même, pour le contrôle des ordres de passage", d04_insecable_devant_le_trait,
+     "le tableau des règles ne se lit plus", ORDRES),
+    ("D04 : une espace insécable devant la première règle", d04_insecable_devant_une_regle,
+     "caractère refusé, U+00A0 (espace qui n'est pas l'espace ordinaire)", VERIFICATEUR),
+    ("le numéro de l'essai T41 coupé par une espace sans chasse", t41_espace_sans_chasse,
+     "caractère refusé, U+200B (caractère qui ne se voit pas)", VERIFICATEUR),
+    ("le scénario 13 cité dans analyse.md sans lien", scenario_13_cite_sans_lien,
+     "scénario 13 : absent de analyse.md", VERIFICATEUR),
+    ("le scénario 21 nommé seulement dans le titre d'un lien du lot 7", lot_7_scenario_dans_un_titre,
+     "scénario 21 : dans 0 lot(s) de lots.md", VERIFICATEUR),
+    ("l'hypothèse H199 citée, un chiffre écrit par son code", hypothese_h199_par_entite,
+     "cite H199, qui n'existe pas", VERIFICATEUR),
+    ("un tableau de la mise en place coupé de ses titres", tableau_coupe_de_ses_titres,
+     "ligne(s) de tableau hors de tout tableau", VERIFICATEUR),
+    ("une cellule de plus que le tableau n'a de colonnes", cellule_de_trop,
+     "3 cellule(s) écrite(s) pour un tableau de 2 colonne(s)", VERIFICATEUR),
+    ("la décision D06 sous deux titres de premier niveau", d06_deux_titres,
+     "décision D06 : 2 titres de premier niveau, attendu 1", VERIFICATEUR),
+    ("un lien sans cible", lien_sans_cible, "recette.md : lien sans cible", VERIFICATEUR),
+    ("un lien écrit avec une espace dans sa cible", lien_reste_en_texte,
+     "lien écrit qui ne s'affiche pas en lien", VERIFICATEUR),
+    ("le scénario 13 atteint seulement par un lien défini à part, jamais employé", scenario_13_par_une_definition,
+     "scénario 13 : absent de analyse.md", VERIFICATEUR),
+    ("l'essai T41 réduit à une lettre qui ne s'affiche pas, écrite par son code", t41_lettre_qui_ne_s_affiche_pas,
+     "essai T41 : cellule vide", VERIFICATEUR),
+    ("un lien vers un titre qui n'existe pas", ancre_absente,
+     "dont l'ancre n'est celle d'aucun titre du fichier visé", VERIFICATEUR),
+    ("le numéro du lot 7 écrit par un chiffre en exposant", lot_7_en_exposant,
+     "lots.md : ligne du tableau d'ensemble illisible", VERIFICATEUR),
+    ("le numéro de l'essai T41 écrit avec une lettre cyrillique", t41_lettre_cyrillique,
+     "caractère refusé, U+0422 (lettre d'un autre alphabet)", VERIFICATEUR),
+    ("l'essai T41 barré au lot 7", lot_7_essai_barre,
+     "« ~ » hors du code", VERIFICATEUR),
+    ("un passage de la recette caché sur le site", passage_cache_sur_le_site,
+     "« {: » hors du code", VERIFICATEUR),
 ]
 
 

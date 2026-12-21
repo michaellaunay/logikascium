@@ -14,12 +14,15 @@ Verifie :
 2. que chaque fichier Markdown de <langue>/ a un en-tete YAML lisible, et que
    tout fichier qui n'est pas fabrique par un programme porte la propriete
    metadata_verifiees ;
-3. que chaque lien relatif mene a un fichier qui existe ;
+3. que chaque lien relatif mene a un fichier qui existe, et, s'il vise un
+   titre, que ce titre est dans le fichier vise ; qu'aucun lien n'est sans
+   cible, et que tout lien ecrit s'affiche en lien ;
 4. que les hypotheses sont numerotees sans trou ni doublon, et que toute
    hypothese (H12), decision (D04), tout scenario (S07) et tout essai de la
    recette (R03, T2) cite existe ;
-5. que chaque scenario a sa fiche QQOQCP, son essai dans la recette, et figure
-   dans analyse.md ; qu'aucune fiche QQOQCP n'existe sans son scenario ;
+5. que chaque scenario a sa fiche QQOQCP, son essai dans la recette, et
+   qu'analyse.md y mene par un lien qui s'affiche ; qu'aucune fiche QQOQCP
+   n'existe sans son scenario ;
 6. que chaque essai de la recette est cite dans un lot de lots.md, et un seul
    (colonne << Essais >> du tableau d'ensemble, reconnu a ses titres) ; qu'un
    lot ne cite aucun essai que la recette n'a pas ;
@@ -42,21 +45,35 @@ Verifie :
     doublon ; chaque lot a sa demonstration, et chaque demonstration son lot ;
     chaque scenario est dans un lot, et un seul ; un essai R est dans le lot de
     son scenario ; un essai T est dans le lot que nomme sa colonne << Quand >> ;
+    un essai, un scenario, un lot sont ceux que la cellule affiche, pas ceux
+    que porte la cible ou le titre d'un lien ;
 12. qu'aucune decision ni aucun scenario n'a deux fichiers ;
-13. qu'un tableau en est un : la ligne de tirets, sous les titres, a autant de
-    colonnes qu'eux, sans quoi rien ne s'affiche en tableau ; que chaque ligne
-    d'un tableau attendu (essais, hypotheses, lots, demonstrations, index des
-    fiches) porte un identifiant lisible ; qu'aucune cellule obligatoire n'est
-    vide de texte visible ; et qu'aucun fichier ne porte de commentaire ni de
-    balise HTML hors du code : ce texte-la ne s'affiche pas ;
+13. qu'un tableau en est un : aucune ligne qui commence par une barre verticale
+    ne reste hors d'un tableau qui s'affiche ; toute ligne d'un tableau, dans
+    tout fichier, a autant de cellules que le tableau a de colonnes ; chaque
+    ligne d'un tableau attendu (essais, hypotheses, lots, demonstrations, index
+    des fiches) porte un identifiant lisible ; aucune cellule obligatoire
+    n'est vide de texte visible ; et aucun fichier ne porte de commentaire ni
+    de balise HTML hors du code : ce texte-la ne s'affiche pas ;
 14. qu'un fichier dit qui il est : pour une decision, un scenario, une fiche
     QQOQCP et un croquis, le nom du fichier, le type et le numero de l'en-tete
-    et le titre s'accordent ; que ce numero est un nombre entier, et qu'aucune
-    cle d'un en-tete n'est ecrite deux fois ;
+    et le titre s'accordent ; que ce titre est le seul titre de premier niveau
+    qui s'affiche ; que ce numero est un nombre entier, et qu'aucune cle d'un
+    en-tete n'est ecrite deux fois ;
 15. qu'un renvoi est ecrit d'une seule facon et se lit jusqu'au bout de ses
     chiffres (une hypothese 116 ecrite avec un zero devant n'est pas H116),
-    dans le texte comme dans le code ; que le tableau des hypotheses et les
-    deux tableaux d'essais existent, a leurs titres.
+    dans ce qui est ecrit comme dans ce qui s'affiche, texte et code ; que le
+    tableau des hypotheses et les deux tableaux d'essais existent, a leurs
+    titres ;
+16. qu'aucun fichier ne porte un caractere qui trompe l'oeil ou le programme :
+    une espace qui n'est pas l'espace ordinaire, un caractere qui ne se voit
+    pas, une lettre d'un autre alphabet que le latin, un chiffre d'une autre
+    ecriture, un signe qui se pose sur le caractere d'avant ; qu'il soit ecrit
+    tel quel ou par son code ;
+17. qu'aucun fichier n'emploie, hors du code, une ecriture que GitHub ou le
+    site lisent autrement que du texte : un tilde, qui barre ; une accolade
+    suivie de deux-points, deux dollars, un crochet suivi d'un accent
+    circonflexe, un asterisque suivi d'un crochet.
 
 Les controles 4 a 8 ne dependent plus de la presence d'essais : une recette
 vide, ou un tableau qui ne se lit plus, est une faute et non un silence.
@@ -72,20 +89,31 @@ que le lecteur comprend, et sont des fautes. Les titres attendus sont ecrits
 plus bas, en francais ; qui renomme une colonne les y renomme aussi.
 
 La lecture du Markdown est commune au controle des ordres de passage : elle est
-dans lecture.py. Un tableau ne compte que s'il s'affiche en tableau, ni dans un
-bloc de code ni en retrait de quatre espaces ; un lien compte par sa cible,
-qu'il porte un titre, des chevrons, ou un nom defini a part.
+dans lecture.py, qui la confie a un lecteur de Markdown (markdown-it-py). Ce
+programme ne juge que ce que ce lecteur rend : un titre, un tableau, une
+cellule, un lien sont ceux qui s'affichent. Deux exceptions, voulues : un
+identifiant (H02, T35, le numero d'un lot) se lit tel qu'il est ecrit dans sa
+cellule, sans gras ni lien ; et un renvoi se cherche aussi dans le texte brut,
+pour qu'un renvoi faux ne se cache ni dans l'en-tete ni dans un lien defini a
+part.
 
-Le programme eprouver_verifier.py (make eprouver) rejoue soixante-douze
+Les rapports de contre-lecture et les dessins ne passent que les controles 1
+et 2 : les premiers sont gardes tels qu'ils ont ete rendus et citent les
+fautes qu'ils denoncent, les seconds sont fabriques.
+
+Le programme eprouver_verifier.py (make eprouver) rejoue quatre-vingt-dix-huit
 specifications faussees expres et s'assure que chacune est refusee.
 
 Ce que le programme ne verifie pas : qu'un renvoi est pertinent, ni qu'une
 cellule dit quelque chose de juste. Il dit que << S02 >> existe, pas que
 l'hypothese qui le cite pese vraiment sur lui ; qu'un essai dit quoi faire et
 quoi constater, pas que ce constat prouve ce qu'il annonce ; qu'un lot a une
-demonstration, pas qu'elle montre ce que ses essais constatent.
+demonstration, pas qu'elle montre ce que ses essais constatent. Il ne suit pas
+les liens qui sortent du depot, ni les ancres d'un fichier qui n'est pas dans
+<langue>/.
 
-Demande PyYAML (paquet python3-yaml). Sort en erreur s'il trouve quelque chose.
+Demande PyYAML et markdown-it-py (paquets python3-yaml et python3-markdown-it).
+Sort en erreur s'il trouve quelque chose.
 """
 import re
 import sys
@@ -96,13 +124,13 @@ try:
 except ImportError:
     sys.exit("PyYAML est requis : sudo apt install python3-yaml")
 
-from lecture import (cibles_des_liens, definitions, dit_quelque_chose, lignes_de_tableau, sans_code, tableaux,
-                     traits_boiteux)
+from lecture import Document, dit_quelque_chose, est_un_trait, refuses
 
 RACINE = Path(__file__).resolve().parent.parent
 # Ecrit avec des codes de caracteres pour que ce fichier ne contienne pas lui-meme la suite cherchee.
 ACCOLADES = re.compile("\x7b[\x7b\x25]")
 BINAIRES = {".png", ".jpg", ".jpeg", ".gif", ".pdf", ".ico", ".woff", ".woff2"}
+AILLEURS = re.compile(r"^(https?:|mailto:)")
 
 # Les titres auxquels le programme reconnait les tableaux qu'il lit.
 TITRES_HYPOTHESES = ("#", "Ce qui est supposé", "Pourquoi ce choix par défaut", "Pèse sur", "Tranché")
@@ -131,6 +159,12 @@ def _table_sans_doublon(lecteur, noeud, deep=False):
 SansDoublon.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _table_sans_doublon)
 
 
+def est_un_nombre(x):
+    """Vrai pour une suite de chiffres ordinaires : un exposant ou un chiffre d'une autre ecriture n'en font
+    pas un."""
+    return re.fullmatch(r"[0-9]+", x) is not None
+
+
 def renvois_mal_ecrits(brut, lettre, chiffres_minimum, forme):
     """Rend ([numeros bien ecrits], [ecritures fautives]) pour les renvois d'une lettre suivie de chiffres.
 
@@ -138,7 +172,7 @@ def renvois_mal_ecrits(brut, lettre, chiffres_minimum, forme):
     moins de chiffres que chiffres_minimum n'est pas un renvoi : H2 et D4 sont des etats de la recette.
     """
     bons, fautifs = set(), set()
-    for chiffres in set(re.findall(rf"\b{lettre}(\d+)\b", brut)):
+    for chiffres in set(re.findall(rf"\b{lettre}([0-9]+)\b", brut)):
         if len(chiffres) < chiffres_minimum:
             continue
         if lettre + chiffres == forme(int(chiffres)):
@@ -158,19 +192,23 @@ def forme_attendue(nom):
     return f"R{int(nom[1:]):02d}" if nom[0] == "R" else f"T{int(nom[1:])}"
 
 
-def identite(base, f, entete, brut):
-    """Rend les fautes d'un fichier qui ne dit pas qui il est : nom, type, numero et titre doivent s'accorder."""
+def identite(f, entete, premiers_titres):
+    """Rend les fautes d'un fichier qui ne dit pas qui il est : nom, type, numero et titre doivent s'accorder.
+
+    Le titre est le titre de premier niveau qui s'affiche, et il n'y en a qu'un : une ligne de diese ecrite
+    dans un bloc de code n'en est pas un, et un second titre ferait douter du premier.
+    """
     genres = (
         ("decisions", r"D(\d\d)-.*\.md", "decision", "numero", "décision D{n:02d}",
-         r"Décision D(\d+)", r"# D(\d+) "),
+         r"Décision D(\d+)", r"D(\d+) "),
         ("scenarios", r"(\d\d)-.*\.md", "scenario", "numero", "scénario {n:02d}", r"Scénario (\d+)", None),
-        ("qqoqcp", r"(\d\d)\.md", "qqoqcp", "scenario", "fiche {n:02d}", r"QQOQCP (\d+)", r"# QQOQCP (\d+) "),
+        ("qqoqcp", r"(\d\d)\.md", "qqoqcp", "scenario", "fiche {n:02d}", r"QQOQCP (\d+)", r"QQOQCP (\d+) "),
         ("croquis", r"(\d\d)-(?!.*\.excalidraw\.md).*\.md", "croquis", None, "croquis {n:02d}",
-         r"Croquis (\d+)", r"# Croquis (\d+) "),
+         r"Croquis (\d+)", r"Croquis (\d+) "),
     )
     fautes = []
     for dossier, motif, genre, champ, nom, dans_le_titre, dans_le_h1 in genres:
-        m = re.fullmatch(motif, f.name)
+        m = re.fullmatch(motif, f.name, re.A)
         if f.parent.name != dossier or not m:
             continue
         n = int(m.group(1))
@@ -182,15 +220,23 @@ def identite(base, f, entete, brut):
                 fautes.append(f"{qui} : pas de « {champ} » dans l'en-tête")
             elif type(entete[champ]) is not int or entete[champ] != n:
                 fautes.append(f"{qui} : l'en-tête dit {champ} {entete[champ]}")
-        t = re.search(dans_le_titre, str(entete.get("titre", "")))
+        t = re.search(dans_le_titre, str(entete.get("titre", "")), re.A)
         if not t or int(t.group(1)) != n:
             fautes.append(f"{qui} : le titre de l'en-tête ne porte pas son numéro (« {entete.get('titre')} »)")
+        if len(premiers_titres) != 1:
+            fautes.append(f"{qui} : {len(premiers_titres)} titres de premier niveau, attendu 1")
         if dans_le_h1 is not None:
-            h1 = re.search(r"^# .*$", brut, re.M)
-            t = re.match(dans_le_h1, h1.group(0)) if h1 else None
+            titre = premiers_titres[0] if premiers_titres else ""
+            t = re.match(dans_le_h1, titre, re.A)
             if not t or int(t.group(1)) != n:
-                fautes.append(f"{qui} : son titre ne porte pas son numéro (« {h1.group(0) if h1 else ''} »)")
+                fautes.append(f"{qui} : son titre ne porte pas son numéro (« {titre} »)")
     return fautes
+
+
+def cite_tel_quel(f):
+    """Vrai pour un fichier qu'on ne controle pas ligne a ligne : un dessin, dont le texte est fabrique, et un
+    rapport de contre-lecteur, garde tel qu'il a ete rendu, qui cite entre guillemets les fichiers qu'il a lus."""
+    return f.name.endswith(".excalidraw.md") or ("contre-lecture" in f.parts and f.name.startswith("rapport"))
 
 
 def main():
@@ -213,7 +259,15 @@ def main():
                 fautes.append(f"{f.relative_to(RACINE)}:{n} : suite de caractères réservée à l'outil de l'hébergeur")
 
     fichiers = sorted(base.rglob("*.md"))
-    textes = {}
+    par_chemin = {f.resolve(): f for f in fichiers}
+    textes, lus, ancres_a_voir = {}, {}, []
+
+    def lu(f):
+        """Le fichier tel que le lecteur de Markdown le rend ; un fichier absent se lit comme un fichier vide."""
+        if f not in lus:
+            lus[f] = Document(textes.get(f, ""))
+        return lus[f]
+
     for f in fichiers:
         rel = f.relative_to(RACINE)
         brut = f.read_text(encoding="utf-8")
@@ -231,64 +285,98 @@ def main():
             continue
         if not entete.get("genere") and "metadata_verifiees" not in entete:
             fautes.append(f"{rel} : ni « genere », ni « metadata_verifiees » dans l'en-tête")
+        if cite_tel_quel(f):
+            continue
+        doc = lu(f)
         # 14. un fichier dit qui il est
-        fautes.extend(identite(base, f, entete, brut))
+        fautes.extend(identite(f, entete, doc.premiers_titres()))
+
+        # 16. aucun caractere qui trompe l'oeil ou le programme, ecrit tel quel ou par son code
+        ecrits = {}
+        for n, code, pourquoi in refuses(brut):
+            ecrits.setdefault(code, (n, pourquoi))
+        for code, (n, pourquoi) in sorted(ecrits.items()):
+            fautes.append(f"{rel}:{n} : caractère refusé, {code} ({pourquoi})")
+        for code, pourquoi in sorted({(code, pourquoi) for _, code, pourquoi in refuses(doc.texte)
+                                      if code not in ecrits}):
+            fautes.append(f"{rel} : caractère refusé dans ce qui s'affiche, {code} ({pourquoi}), écrit par son code")
+
+        # 13. un tableau en est un ; rien de cache hors du code
+        for groupe in doc.groupes_egares():
+            titres, reste = groupe[0], groupe[1:]
+            if reste and est_un_trait(reste[0].brutes) and reste[0].ecrites != titres.ecrites:
+                fautes.append(f"{rel}:{reste[0].numero} : la ligne de tirets a {reste[0].ecrites} colonne(s) pour "
+                              f"{titres.ecrites} titre(s) : ce n'est plus un tableau")
+            else:
+                fautes.append(f"{rel}:{titres.numero} : {len(groupe)} ligne(s) de tableau hors de tout tableau : "
+                              "le lecteur y voit du texte et des barres")
+        for t in doc.tableaux:
+            for l in t.lignes:
+                if l.ecrites != len(t.titres):
+                    fautes.append(f"{rel}:{l.numero} : {l.ecrites} cellule(s) écrite(s) pour un tableau de "
+                                  f"{len(t.titres)} colonne(s) : le lecteur ne voit pas celles de trop, et voit "
+                                  "vides celles qui manquent")
+        for n, extrait in doc.html:
+            if extrait.startswith("<!--"):
+                fautes.append(f"{rel} : commentaire HTML, dont le texte ne s'affiche pas (ligne {n})")
+            else:
+                fautes.append(f"{rel} : balise HTML hors du code (« {extrait[:40]} », ligne {n})")
+
+        # 17. rien que GitHub ou le site lisent autrement que du texte
+        for n, ecriture in doc.autrement:
+            fautes.append(f"{rel}:{n} : « {ecriture} » hors du code : GitHub ou le site en font autre chose que du texte")
 
         # 3. liens relatifs
-        if f.name.endswith(".excalidraw.md"):
-            continue
-        # Un rapport de contre-lecteur cite, entre guillemets, des liens des fichiers qu'il a lus :
-        # ils ne menent nulle part depuis son dossier, et on ne les controle pas.
-        if "contre-lecture" in f.parts and f.name.startswith("rapport"):
-            continue
-        # 13. un tableau en est un ; rien d'invisible hors du code
-        for n, titres, tirets in traits_boiteux(brut):
-            fautes.append(f"{rel}:{n} : la ligne de tirets a {tirets} colonne(s) pour {titres} titre(s) : "
-                          "ce n'est plus un tableau")
-        hors_code = sans_code(brut)
-        if "<!--" in hors_code:
-            fautes.append(f"{rel} : commentaire HTML, dont le texte ne s'affiche pas")
-        balise = re.search(r"</?[A-Za-z][A-Za-z0-9-]*(\s[^>\n]*)?/?>", hors_code)
-        if balise:
-            fautes.append(f"{rel} : balise HTML hors du code (« {balise.group(0)[:40]} »)")
-        for cible in cibles_des_liens(brut):
-            if re.match(r"^(https?:|mailto:|#)", cible):
+        for n, extrait in doc.restes:
+            fautes.append(f"{rel}:{n} : lien écrit qui ne s'affiche pas en lien (« {extrait} »)")
+        for cible in dict.fromkeys(doc.liens):
+            if AILLEURS.match(cible):
                 continue
-            chemin = (f.parent / cible.split("#")[0]).resolve()
-            if not chemin.exists():
+            if not cible:
+                fautes.append(f"{rel} : lien sans cible")
+                continue
+            chemin, _, titre_vise = cible.partition("#")
+            vise = (f.parent / chemin).resolve() if chemin else f.resolve()
+            if not vise.exists():
                 fautes.append(f"{rel} : lien vers « {cible} », qui n'existe pas")
+            elif titre_vise and vise in par_chemin and not cite_tel_quel(par_chemin[vise]):
+                ancres_a_voir.append((rel, cible, par_chemin[vise], titre_vise))
+
+    for rel, cible, vise, titre_vise in ancres_a_voir:
+        if titre_vise not in lu(vise).ancres():
+            fautes.append(f"{rel} : lien vers « {cible} », dont l'ancre n'est celle d'aucun titre du fichier visé")
 
     # 4. hypotheses, decisions, scenarios, essais
-    hyp = base / "elicitation" / "hypotheses.md"
-    lignes_hyp = lignes_de_tableau(textes.get(hyp, ""), r"H\d+\b.*")
-    numeros = [int(re.match(r"H(\d+)", c[0]).group(1)) for c, _ in lignes_hyp]
+    hyp = lu(base / "elicitation" / "hypotheses.md")
+    lignes_hyp = hyp.identifiees(r"H[0-9]+\b.*")
+    numeros = [int(re.match(r"H([0-9]+)", l.brutes[0]).group(1)) for l in lignes_hyp]
     if numeros != list(range(1, len(numeros) + 1)):
         fautes.append("hypotheses.md : numérotation avec trou, doublon ou désordre")
     # 10. une hypothese dit ce qu'elle suppose, pourquoi, et sur quoi elle pese
-    definis = definitions(textes.get(hyp, ""))
-    if not any(titres == TITRES_HYPOTHESES for titres, _ in tableaux(textes.get(hyp, ""))):
+    if not any(t.titres == TITRES_HYPOTHESES for t in hyp.tableaux):
         fautes.append(f"hypotheses.md : aucun tableau aux titres attendus ({' | '.join(TITRES_HYPOTHESES)})")
-    for c, titres in lignes_hyp:
-        ecrit = re.match(r"H(\d+)", c[0]).group(1)
-        nom = f"H{int(ecrit):02d}"
-        if c[0] not in (nom, nom + " ★"):
-            fautes.append(f"hypothèse {nom} : numéro mal écrit (« {c[0][:12]} »), attendu {nom}")
-        if titres is None:
+    for l in lignes_hyp:
+        ecrit = l.brutes[0]
+        nom = f"H{int(re.match(r'H([0-9]+)', ecrit).group(1)):02d}"
+        if ecrit not in (nom, nom + " ★"):
+            fautes.append(f"hypothèse {nom} : numéro mal écrit (« {ecrit[:12]} »), attendu {nom}")
+        if l.titres is None:
             fautes.append(f"hypothèse {nom} : ligne hors de tout tableau")
-        elif titres != TITRES_HYPOTHESES:
+        elif l.titres != TITRES_HYPOTHESES:
             fautes.append(f"hypothèse {nom} : dans un tableau qui n'a pas les titres attendus "
                           f"({' | '.join(TITRES_HYPOTHESES)})")
-        elif len(c) != len(titres):
-            fautes.append(f"hypothèse {nom} : {len(c)} cellules pour un tableau de {len(titres)} colonnes")
-        elif not all(dit_quelque_chose(x, definis) for x in c[1:4]):
+        elif l.ecrites != len(l.titres):
+            fautes.append(f"hypothèse {nom} : {l.ecrites} cellules pour un tableau de {len(l.titres)} colonnes")
+        elif not all(dit_quelque_chose(x) for x in l.visibles[1:4]):
             fautes.append(f"hypothèse {nom} : cellule vide")
 
-    for titres, lignes in tableaux(textes.get(hyp, "")):
-        if titres != TITRES_HYPOTHESES:
+    for t in hyp.tableaux:
+        if t.titres != TITRES_HYPOTHESES:
             continue
-        for c in lignes:
-            if not re.fullmatch(r"H\d+\b.*", c[0]):
-                fautes.append(f"hypotheses.md : ligne illisible dans le tableau des hypothèses (« {c[0][:30]} »)")
+        for l in t.lignes:
+            if not l.brutes or not re.fullmatch(r"H[0-9]+\b.*", l.brutes[0]):
+                fautes.append("hypotheses.md : ligne illisible dans le tableau des hypothèses "
+                              f"(« {(l.brutes or [''])[0][:30]} »)")
 
     # 12. une decision, un scenario : un seul fichier
     fiches_decisions = sorted(p.name for p in (base / "decisions").glob("D[0-9][0-9]-*.md"))
@@ -303,17 +391,16 @@ def main():
         combien = sum(1 for s in scenarios if s.name[:2] == n)
         if combien > 1:
             fautes.append(f"scénario {n} : {combien} fichiers")
-    recette = textes.get(base / "recette.md", "")
-    lignes_essais = lignes_de_tableau(recette, r"[RT]\d+")
-    noms_essais = [c[0] for c, _ in lignes_essais]
+    recette = lu(base / "recette.md")
+    lignes_essais = recette.identifiees(r"[RT][0-9]+")
+    noms_essais = [l.brutes[0] for l in lignes_essais]
     essais = set(noms_essais)
 
     # 7. une recette vide est une faute ; un essai n'a qu'une ligne, entiere, dans son tableau, sans cellule vide
     if not essais:
         fautes.append("recette.md : aucun essai, ni ligne R ni ligne T")
-    definis = definitions(recette)
     for attendus, lesquels in ((TITRES_ESSAIS_R, "R"), (TITRES_ESSAIS_T, "T")):
-        combien = sum(1 for titres, _ in tableaux(recette) if titres == attendus)
+        combien = sum(1 for t in recette.tableaux if t.titres == attendus)
         if combien != 1:
             fautes.append(f"recette.md : {combien} tableau(x) aux titres attendus pour les essais {lesquels} "
                           f"({' | '.join(attendus)})")
@@ -328,49 +415,51 @@ def main():
         if len(groupes[cle]) > 1:
             fautes.append(f"essai {attendu} : {len(groupes[cle])} lignes dans la recette")
     lot_dit = {}
-    for c, titres in lignes_essais:
-        attendus = TITRES_ESSAIS_R if c[0].startswith("R") else TITRES_ESSAIS_T
-        if titres is None:
-            fautes.append(f"essai {c[0]} : ligne hors de tout tableau")
-        elif titres != attendus:
-            fautes.append(f"essai {c[0]} : dans un tableau qui n'a pas les titres attendus ({' | '.join(attendus)})")
-        elif len(c) != len(titres):
-            fautes.append(f"essai {c[0]} : {len(c)} cellules pour un tableau de {len(titres)} colonnes")
-        elif not all(dit_quelque_chose(x, definis) for x in c):
-            fautes.append(f"essai {c[0]} : cellule vide")
-        elif c[0].startswith("T"):
-            # 11. un essai T nomme le lot ou il passe pour la premiere fois
-            nommes = sorted(set(re.findall(r"\blot (\d+)\b", c[titres.index("Quand")])), key=int)
+    for l in lignes_essais:
+        nom = l.brutes[0]
+        attendus = TITRES_ESSAIS_R if nom.startswith("R") else TITRES_ESSAIS_T
+        if l.titres is None:
+            fautes.append(f"essai {nom} : ligne hors de tout tableau")
+        elif l.titres != attendus:
+            fautes.append(f"essai {nom} : dans un tableau qui n'a pas les titres attendus ({' | '.join(attendus)})")
+        elif l.ecrites != len(l.titres):
+            fautes.append(f"essai {nom} : {l.ecrites} cellules pour un tableau de {len(l.titres)} colonnes")
+        elif not all(dit_quelque_chose(x) for x in l.visibles):
+            fautes.append(f"essai {nom} : cellule vide")
+        elif nom.startswith("T"):
+            # 11. un essai T nomme le lot ou il passe pour la premiere fois : dans ce que sa cellule affiche
+            nommes = sorted(set(re.findall(r"\blot ([0-9]+)\b", l.visibles[l.titres.index("Quand")])), key=int)
             if len(nommes) != 1:
-                fautes.append(f"essai {c[0]} : la colonne « Quand » doit nommer un lot, et un seul")
+                fautes.append(f"essai {nom} : la colonne « Quand » doit nommer un lot, et un seul")
             else:
-                lot_dit[c[0]] = nommes[0]
+                lot_dit[nom] = nommes[0]
 
     # 13. toute ligne d'un tableau d'essais porte un numero lisible
-    for titres, lignes in tableaux(recette):
-        if titres not in (TITRES_ESSAIS_R, TITRES_ESSAIS_T):
+    for t in recette.tableaux:
+        if t.titres not in (TITRES_ESSAIS_R, TITRES_ESSAIS_T):
             continue
-        for c in lignes:
-            if not re.fullmatch(r"[RT]\d+", c[0]):
-                fautes.append(f"recette.md : ligne illisible dans un tableau d'essais (« {c[0][:30]} »)")
+        for l in t.lignes:
+            if not l.brutes or not re.fullmatch(r"[RT][0-9]+", l.brutes[0]):
+                fautes.append("recette.md : ligne illisible dans un tableau d'essais "
+                              f"(« {(l.brutes or [''])[0][:30]} »)")
 
     # 8. un essai R porte le numero de son scenario, et ce scenario existe
-    for c, _ in lignes_essais:
-        if not c[0].startswith("R"):
+    for l in lignes_essais:
+        nom = l.brutes[0]
+        if not nom.startswith("R"):
             continue
-        n = int(c[0][1:])
-        cellule = c[1] if len(c) > 1 else ""
-        if not cellule.isdigit() or int(cellule) != n:
-            fautes.append(f"essai {c[0]} : rattaché au scénario « {cellule} », attendu {n}")
+        n = int(nom[1:])
+        cellule = l.brutes[1] if len(l.brutes) > 1 else ""
+        if not est_un_nombre(cellule) or int(cellule) != n:
+            fautes.append(f"essai {nom} : rattaché au scénario « {cellule} », attendu {n}")
         if f"{n:02d}" not in num_scenarios:
-            fautes.append(f"essai {c[0]} : pas de scénario {n:02d}")
+            fautes.append(f"essai {nom} : pas de scénario {n:02d}")
+    # 15. les renvois : dans ce qui est ecrit, et dans ce qui s'affiche
     for f, brut in textes.items():
-        if f.name.endswith(".excalidraw.md"):
+        if cite_tel_quel(f):
             continue
         rel = f.relative_to(RACINE)
-        # Les rapports des contre-lecteurs sont cites tels qu'ils ont ete rendus : on n'y controle pas les renvois.
-        if "contre-lecture" in f.parts and f.name.startswith("rapport"):
-            continue
+        partout = brut + "\n" + lu(f).texte
         for lettre, minimum, forme, connus, quoi in (
                 ("H", 2, lambda n: f"H{n:02d}", set(numeros), "{}, qui n'existe pas"),
                 ("D", 2, lambda n: f"D{n:02d}", {int(d[1:]) for d in decisions}, "{}, qui n'existe pas"),
@@ -379,20 +468,23 @@ def main():
                  "l'essai {}, qui n'est pas dans la recette"),
                 ("T", 1, lambda n: f"T{n}", {int(e[1:]) for e in essais if e[0] == "T"},
                  "l'essai {}, qui n'est pas dans la recette")):
-            bons, fautifs = renvois_mal_ecrits(brut, lettre, minimum, forme)
+            bons, fautifs = renvois_mal_ecrits(partout, lettre, minimum, forme)
             for ecrit in fautifs:
                 fautes.append(f"{rel} : renvoi mal écrit, {ecrit} (attendu {forme(int(ecrit[1:]))})")
             for n in bons:
                 if n not in connus:
                     fautes.append(f"{rel} : cite " + quoi.format(forme(n)))
 
-    # 5. scenarios
-    analyse = textes.get(base / "analyse" / "analyse.md", "")
+    # 5. scenarios : analyse.md mene a chacun par un lien qui s'affiche, pas par une mention ni par un lien
+    #    defini a part que rien n'emploie
+    analyse = base / "analyse" / "analyse.md"
+    menes = {(analyse.parent / cible.split("#")[0]).resolve() for texte, cible in lu(analyse).liens_vus
+             if dit_quelque_chose(texte) and cible.split("#")[0] and not AILLEURS.match(cible)}
     for s in scenarios:
         n = s.name[:2]
         if not (base / "analyse" / "qqoqcp" / (n + ".md")).exists():
             fautes.append(f"scénario {n} : pas de fiche QQOQCP")
-        if "scenarios/" + s.name not in analyse:
+        if s.resolve() not in menes:
             fautes.append(f"scénario {n} : absent de analyse.md")
         if "R" + n not in essais:
             fautes.append(f"scénario {n} : pas d'essai R{n} dans la recette")
@@ -400,25 +492,26 @@ def main():
         fautes.append(f"fiche {n} : pas de scénario {n}")
 
     # 6. chaque essai est dans un lot, et un seul ; 11. le plan des lots se tient
-    lots = tableaux(textes.get(base / "lots.md", ""))
-    definis = definitions(textes.get(base / "lots.md", ""))
-    ensemble = [lignes for titres, lignes in lots if titres == TITRES_LOTS]
-    montres = [lignes for titres, lignes in lots if titres == TITRES_DEMONSTRATIONS]
+    lots = lu(base / "lots.md")
+    ensemble = [t.lignes for t in lots.tableaux if t.titres == TITRES_LOTS]
+    montres = [t.lignes for t in lots.tableaux if t.titres == TITRES_DEMONSTRATIONS]
     vus, lots_du_scenario, numeros_lots = {}, {}, []
     if len(ensemble) != 1:
         fautes.append(f"lots.md : {len(ensemble)} tableau(x) aux titres attendus pour le tableau d'ensemble "
                       f"({' | '.join(TITRES_LOTS)})")
     else:
-        for c in ensemble[0]:
-            if len(c) != len(TITRES_LOTS) or not c[0].isdigit():
-                fautes.append(f"lots.md : ligne du tableau d'ensemble illisible (« {c[0]} »)")
+        for l in ensemble[0]:
+            c = l.brutes
+            if l.ecrites != len(TITRES_LOTS) or not est_un_nombre(c[0]):
+                fautes.append(f"lots.md : ligne du tableau d'ensemble illisible (« {(c or [''])[0]} »)")
                 continue
-            if not all(dit_quelque_chose(x, definis) for x in c):
+            if not all(dit_quelque_chose(x) for x in l.visibles):
                 fautes.append(f"lots.md : cellule vide à la ligne du lot {c[0]}")
             numeros_lots.append(int(c[0]))
-            for e in sorted(set(re.findall(r"\b([RT]\d+)\b", c[TITRES_LOTS.index("Essais")])), key=rang):
+            # Un essai, un scenario : ceux que la cellule affiche, pas ceux que cache la cible d'un lien.
+            for e in sorted(set(re.findall(r"\b([RT][0-9]+)\b", l.visibles[TITRES_LOTS.index("Essais")])), key=rang):
                 vus.setdefault(e, []).append(c[0])
-            for s in sorted(set(re.findall(r"\b(\d+)\b", c[TITRES_LOTS.index("Scénarios")])), key=int):
+            for s in sorted(set(re.findall(r"\b([0-9]+)\b", l.visibles[TITRES_LOTS.index("Scénarios")])), key=int):
                 lots_du_scenario.setdefault(int(s), []).append(c[0])
         if numeros_lots != list(range(len(numeros_lots))):
             fautes.append("lots.md : lots numérotés avec trou, doublon ou désordre")
@@ -448,9 +541,12 @@ def main():
                           f"({' | '.join(TITRES_DEMONSTRATIONS)})")
         else:
             demontres = []
-            for c in montres[0]:
-                if len(c) != len(TITRES_DEMONSTRATIONS) or not c[0].isdigit() or not dit_quelque_chose(c[1], definis):
-                    fautes.append(f"lots.md : ligne du tableau des démonstrations illisible ou vide (« {c[0]} »)")
+            for l in montres[0]:
+                c = l.brutes
+                if (l.ecrites != len(TITRES_DEMONSTRATIONS) or not est_un_nombre(c[0])
+                        or not dit_quelque_chose(l.visibles[1])):
+                    fautes.append("lots.md : ligne du tableau des démonstrations illisible ou vide "
+                                  f"(« {(c or [''])[0]} »)")
                     continue
                 demontres.append(int(c[0]))
             for n in sorted(set(numeros_lots) - set(demontres)):
@@ -461,44 +557,47 @@ def main():
                 fautes.append("lots.md : un lot a plusieurs démonstrations")
 
     # 9. l'index des fiches QQOQCP compte juste
-    index = textes.get(base / "analyse" / "qqoqcp" / "README.md", "")
+    index = lu(base / "analyse" / "qqoqcp" / "README.md")
+    fiche_de_l_index = r"\[[0-9][0-9]\]\([0-9][0-9]\.md\)"
     annonces = {}
-    for titres, lignes in tableaux(index):
-        if titres != TITRES_INDEX:
+    for t in index.tableaux:
+        if t.titres != TITRES_INDEX:
             continue
-        for c in lignes:
-            if not re.fullmatch(r"\[\d\d\]\(\d\d\.md\)", c[0]):
-                fautes.append(f"index des fiches : ligne illisible (« {c[0][:30]} »)")
-    for c, titres in lignes_de_tableau(index, r"\[\d\d\]\(\d\d\.md\)"):
-        libelle, cible = re.fullmatch(r"\[(\d\d)\]\((\d\d)\.md\)", c[0]).groups()
+        for l in t.lignes:
+            if not l.brutes or not re.fullmatch(fiche_de_l_index, l.brutes[0]):
+                fautes.append(f"index des fiches : ligne illisible (« {(l.brutes or [''])[0][:30]} »)")
+    for l in index.identifiees(fiche_de_l_index):
+        c = l.brutes
+        libelle, cible = re.fullmatch(r"\[([0-9][0-9])\]\(([0-9][0-9])\.md\)", c[0]).groups()
         if libelle != cible:
             fautes.append(f"index des fiches : le libellé {libelle} mène à {cible}.md")
         if cible in annonces:
             fautes.append(f"index des fiches : la fiche {cible} y a plusieurs lignes")
         annonces.setdefault(cible, None)
-        if titres != TITRES_INDEX or len(c) != len(TITRES_INDEX):
+        if l.titres != TITRES_INDEX or l.ecrites != len(TITRES_INDEX):
             fautes.append(f"index des fiches : la ligne de la fiche {cible} n'est pas dans le tableau attendu "
                           f"({' | '.join(TITRES_INDEX)})")
             continue
         dans_le_tableau, repris = c[TITRES_INDEX.index("« Non dit » dans le tableau")], c[TITRES_INDEX.index("Points repris")]
-        if dans_le_tableau.isdigit() and repris.isdigit():
+        if est_un_nombre(dans_le_tableau) and est_un_nombre(repris):
             annonces[cible] = (int(dans_le_tableau), int(repris))
         else:
             fautes.append(f"index des fiches : la ligne de la fiche {cible} n'annonce pas deux nombres")
     for s in scenarios:
         n = s.name[:2]
-        fiche = textes.get(base / "analyse" / "qqoqcp" / f"{n}.md")
-        if fiche is None:
+        chemin = base / "analyse" / "qqoqcp" / f"{n}.md"
+        if chemin not in textes:
             continue  # deja signale au controle 5
         if n not in annonces:
             fautes.append(f"fiche {n} : absente de l'index des fiches (qqoqcp/README.md)")
             continue
         if annonces[n] is None:
             continue  # ligne illisible, deja signalee
-        tableau = "\n".join(l for l in fiche.splitlines() if l.startswith("| **"))
-        dans_tableau = len(re.findall(r"\*\*non dit", tableau, re.I))
-        m = re.search(r"^## Non dit[^\n]*\n(.*?)(?=^## |\Z)", fiche, re.M | re.S)
-        repris = len(re.findall(r"^- ", m.group(1), re.M)) if m else 0
+        fiche = lu(chemin)
+        # Dans les lignes du tableau qui s'affichent, celles dont la premiere cellule est en gras.
+        dans_tableau = sum(len(re.findall(r"\*\*non dit", " | ".join(l.brutes), re.I))
+                           for t in fiche.tableaux for l in t.lignes if l.brutes and l.brutes[0].startswith("**"))
+        repris = fiche.puces_sous("Non dit") or 0
         if (dans_tableau, repris) != annonces[n]:
             fautes.append(f"fiche {n} : l'index annonce {annonces[n][0]} « non dit » dans le tableau et "
                           f"{annonces[n][1]} point(s) repris ; la fiche en a {dans_tableau} et {repris}")

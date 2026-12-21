@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-20
+date_modification: 2026-12-21
 metadata_verifiees: false
 crud:
   Note publique:
@@ -47,7 +47,7 @@ Michaël corrige le cours « Docker » et publie. Les notes partent bien, mais l
 2. La chaîne de publication construit le dépôt public et l'envoie à GitHub. La correction du cours « Docker » est publiée.
 3. Elle lance la mise à jour des copies. Le générateur de copies lit le registre des copies et prépare son travail : 1 copie à refaire, 165 inchangées.
 4. Il tente d'envoyer le résultat au dépôt du site. GitHub refuse : l'accès n'est pas autorisé.
-5. La commande s'arrête en erreur, sans rien défaire. Le générateur de copies écrit le compte rendu, que Michaël lit : « Publication des notes : faite. **ENVOI AU DÉPÔT DU SITE : ÉCHEC** (accès refusé). Le site n'a pas changé : ses copies sont celles d'avant cette publication. Pour reprendre : `make copies POUSSER=1`. Copies froides : 0 créée, 1 refaite, 0 supprimée, 165 inchangées. […] »
+5. La commande s'arrête en erreur, sans rien défaire. Le générateur de copies écrit le compte rendu, que Michaël lit : « Publication des notes : faite. **ENVOI AU DÉPÔT DU SITE : ÉCHEC** (accès refusé). Rien n'a été envoyé au dépôt du site : il porte les copies d'avant cette commande. Pour reprendre : `make copies POUSSER=1`. Copies froides : 0 créée, 1 refaite, 0 supprimée, 165 inchangées. […] »
 6. Jusqu'à la reprise, un visiteur dont le navigateur exécute JavaScript lit quand même la note à jour (scénario 6). Un visiteur sans JavaScript, ou un robot, lit la copie froide d'avant la correction, sous un bandeau de copie qui dit sa date.
 7. Le 15 décembre, Michaël renouvelle sa clé et tape `make copies POUSSER=1`. Cette commande ne publie rien : elle ne fait que la mise à jour des copies, à partir du dépôt public tel qu'il est sur GitHub.
 8. Le générateur de copies refait la copie froide du cours « Docker », avec pour date de copie le 15 décembre 2026. Il met à jour le registre des copies et le plan du site, puis envoie le tout au dépôt du site.

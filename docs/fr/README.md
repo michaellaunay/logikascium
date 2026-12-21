@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-20
+date_modification: 2026-12-21
 metadata_verifiees: false
 ---
 # Copies froides des notes : spécification
@@ -34,7 +34,7 @@ Chaque note des cours et des projets reçoit sur le site une page qui se lit san
 | 3 | [L'analyse](analyse/analyse.md) | Les acteurs, sept cas d'utilisation, vingt-deux scénarios, et ce que leur écriture a fait apparaître |
 | 4 | [Les croquis](analyse/croquis/README.md) | Six écrans, avec le texte exact de chaque libellé, en français et en anglais |
 | 5 | [Les décisions proposées](decisions/README.md) | Douze fiches : ce qui est proposé, et surtout ce qui a été écarté |
-| 6 | [La contre-lecture](contre-lecture/README.md) | Ce que quatre contre-lecteurs ont trouvé, dont un d'un autre modèle, qui a lu cinq fois, et ce qui a été fait de chaque remarque |
+| 6 | [La contre-lecture](contre-lecture/README.md) | Ce que quatre contre-lecteurs ont trouvé, dont un d'un autre modèle, qui a lu six fois, et ce qui a été fait de chaque remarque |
 
 ## Ce que l'analyse a trouvé, et qui n'était pas dans le brief
 
@@ -44,7 +44,7 @@ Cinq faits changent le projet :
 2. **Deux notes recevraient la même adresse** : `KR Analyse.md` et `KR _Analyse.md`, dans `projets/Kunereti/Analyse/`. L'une des deux est à renommer, ou à déclarer comme une exception, avant la mise en service ([décision D02](decisions/D02-adresses.md), hypothèse H11).
 3. **Sans JavaScript, 972 diagrammes se liront en texte**, dans 94 notes. C'est le point faible de la proposition, et la raison de l'étoile de H04 ([décision D09](decisions/D09-ce-qui-est-trace-a-l-avance.md)).
 4. **Le site peut être servi tel quel.** Il n'emploie aucune fonction de l'outil que l'hébergeur applique à ses fichiers ; s'en passer supprime la règle la plus fragile du projet ([décision D11](decisions/D11-servir-le-site-tel-quel.md), hypothèse H91).
-5. **Retirer une note est la promesse la plus difficile à tenir.** Une seconde contre-lecture, faite par un autre modèle, a trouvé deux enchaînements où une note retirée restait lisible, ou revenait en ligne, alors que tous les essais prévus réussissaient. Relisant la reprise, elle en a trouvé deux autres : des copies envoyées à la main après une relecture, et deux commandes qui se croisent. Relisant la seconde reprise, deux encore : deux postes qui publient en même temps, et le jour de la mise en service, où les copies partaient avant que la chaîne de publication soit reliée au site. Relisant la troisième, deux encore, sur un seul poste cette fois : un envoi resté sans réponse, que la commande disait échoué et que le serveur pouvait écrire après le retrait suivant ; et un site dont le réglage du périmètre avait disparu, où chaque publication réussissait sans toucher aux copies. Relisant la quatrième, deux encore, dans la fermeture que cette reprise venait d'écrire : un enregistrement sans changement refusé, dont la commande déduisait à tort que l'envoi resté sans réponse ne pouvait plus aboutir ; et un envoi parti d'un autre état de la branche que celui que le poste venait de noter. Le retrait passe désormais avant tout le reste ; aucune page ne part sans avoir été refaite ; les commandes passent une par une ; la mise à jour repose la question à GitHub après son envoi ; la chaîne de publication est reliée avant le premier envoi ; un envoi resté sans réponse est en suspens tant qu'une relecture de la branche du site ne l'a pas fermé, et rien ne part par-dessus lui ; un envoi ne part que si GitHub annonce la branche dans l'état que le poste vient de noter ; un site qui a des copies doit avoir un périmètre (hypothèses H94, H95, H106, H107, H111, H113, H116, H117 et H119, [décision D04](decisions/D04-mise-a-jour-a-la-publication.md)). **La spécification suppose qu'un seul poste publie** (H112) : c'est la question 24 du [besoin](elicitation/besoin.md). **Ce projet ne ferme pas un envoi des notes resté sans réponse** : la mise à jour des copies le dit et se termine en erreur, mais seule la chaîne de publication, dans le coffre, peut le fermer (H120, question 26). **Et rien de ce qui touche à l'envoi n'a été essayé chez GitHub** : les deux règles sur lesquelles repose l'envoi en suspens ont été rejouées avec Git, sur un poste. GitHub n'écrit que sur l'état qu'il a annoncé ; un contrôle fait au moment d'envoyer retient l'envoi. Les constater chez GitHub est une tâche du premier lot.
+5. **Retirer une note est la promesse la plus difficile à tenir.** Une seconde contre-lecture, faite par un autre modèle, a trouvé deux enchaînements où une note retirée restait lisible, ou revenait en ligne, alors que tous les essais prévus réussissaient. Relisant la reprise, elle en a trouvé deux autres : des copies envoyées à la main après une relecture, et deux commandes qui se croisent. Relisant la seconde reprise, deux encore : deux postes qui publient en même temps, et le jour de la mise en service, où les copies partaient avant que la chaîne de publication soit reliée au site. Relisant la troisième, deux encore, sur un seul poste cette fois : un envoi resté sans réponse, que la commande disait échoué et que le serveur pouvait écrire après le retrait suivant ; et un site dont le réglage du périmètre avait disparu, où chaque publication réussissait sans toucher aux copies. Relisant la quatrième, deux encore, dans la fermeture que cette reprise venait d'écrire : un enregistrement sans changement refusé, dont la commande déduisait à tort que l'envoi resté sans réponse ne pouvait plus aboutir ; et un envoi parti d'un autre état de la branche que celui que le poste venait de noter. Relisant la cinquième, trois encore : les gestes écrits pour que l'auteur reprenne son exemplaire pouvaient emporter un travail qu'il avait mis de côté ; une commande arrêtée entre deux écritures y préparait le retour d'une copie retirée ; et une branche revenue à un état qu'elle avait déjà porté laissait aboutir un envoi que le poste avait dit sans suite. Le retrait passe désormais avant tout le reste ; aucune page ne part sans avoir été refaite ; les commandes passent une par une ; la mise à jour repose la question à GitHub après son envoi ; la chaîne de publication est reliée avant le premier envoi ; un envoi resté sans réponse est en suspens tant qu'une relecture de la branche du site ne l'a pas fermé, et rien ne part par-dessus lui ; un envoi ne part que si GitHub annonce la branche dans l'état que le poste vient de noter ; un site qui a des copies doit avoir un périmètre ; un envoi n'est dit sans suite que sur une avance prouvée de la branche ; aucune branche ne revient à un enregistrement qu'elle a déjà porté ; et l'auteur reprend son exemplaire par une commande qui ne touche à rien d'autre qu'aux copies (hypothèses H94, H95, H106, H107, H111, H113, H116, H117, H119, H122 et H123, [décision D04](decisions/D04-mise-a-jour-a-la-publication.md)). **La spécification suppose qu'un seul poste publie** (H112) : c'est la question 24 du [besoin](elicitation/besoin.md). **Ce projet ne ferme pas un envoi des notes resté sans réponse** : la mise à jour des copies le dit et se termine en erreur, mais seule la chaîne de publication, dans le coffre, peut le fermer ; et il faut pour cela que la branche publique ne revienne jamais à un état qu'elle a déjà porté, ce qui est demandé au coffre lui aussi (H120, H123, question 26). **Et rien de ce qui touche à l'envoi n'a été essayé chez GitHub** : les deux règles sur lesquelles repose l'envoi en suspens ont été rejouées avec Git, sur un poste. GitHub n'écrit que sur l'état qu'il a annoncé ; un contrôle fait au moment d'envoyer retient l'envoi. Une relecture qui rend un état ancien de la branche n'a été que simulée. Les constater chez GitHub est une tâche du premier lot.
 
 L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'hui, des défauts que la demande ne mentionnait pas. Une copie froide les figerait : chacun a donc sa règle.
 
@@ -65,7 +65,7 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 | Le fichier d'exclusions du dépôt est un modèle fait pour un autre langage : il écarte tout dossier nommé `lib`, `build`, `dist`, `var`, `env` ou `target` | Enregistrer les copies sans en tenir compte, et le vérifier (H85) |
 | Aucune note des deux dossiers ne montre aujourd'hui une image qui existe | La règle est écrite quand même (H06), et essayée sur le dépôt d'essai |
 | GitHub n'accepte que 60 questions par heure d'un même poste : une salle de cours les partage | Une page qui n'a pas pu vérifier le dit, et garde sa copie ([décision D06](decisions/D06-verification-et-remplacement.md)) |
-| Dans le coffre, rien ne fait passer deux publications l'une après l'autre ; le dépôt public est envoyé en force ; `POUSSER=0` envoie | Un tour de publication (H107), et six corrections demandées au coffre ([mise en place](mise-en-place.md)) |
+| Dans le coffre, rien ne fait passer deux publications l'une après l'autre ; le dépôt public est envoyé en force ; `POUSSER=0` envoie | Un tour de publication (H107), et sept corrections demandées au coffre ([mise en place](mise-en-place.md)) |
 
 ## Tous les fichiers
 
@@ -75,7 +75,7 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 | Existant | [etat-des-lieux.md](etat-des-lieux.md) | Ce qui a été mesuré, et comment |
 | Élicitation | [elicitation/journal.md](elicitation/journal.md) | Questions, réponses, dates |
 | | [elicitation/besoin.md](elicitation/besoin.md) | Le besoin reformulé |
-| | [elicitation/hypotheses.md](elicitation/hypotheses.md) | 121 hypothèses, à trancher |
+| | [elicitation/hypotheses.md](elicitation/hypotheses.md) | 124 hypothèses, à trancher |
 | Glossaire | [analyse/glossaire.md](analyse/glossaire.md) | 67 termes |
 | Scénarios | [analyse/analyse.md](analyse/analyse.md), [analyse/scenarios/](analyse/analyse.md) | 22 scénarios, 7 cas d'utilisation |
 | Tableau de suivi | [analyse/suivi.md](analyse/suivi.md) | **Fabriqué** par `make suivi` |
@@ -84,9 +84,9 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 | Ce que les contrôles ont montré | [analyse/controles.md](analyse/controles.md) | Ce que chaque passage a montré, et ce qui en a été fait |
 | Croquis | [analyse/croquis/](analyse/croquis/README.md) | 6 écrans ; images **fabriquées** par `make croquis` |
 | Décisions | [decisions/](decisions/README.md) | 12 fiches, statut « proposée » |
-| Après l'analyse | [recette.md](recette.md), [lots.md](lots.md) | 63 essais, dont un par scénario ; dix lots |
+| Après l'analyse | [recette.md](recette.md), [lots.md](lots.md) | 64 essais, dont un par scénario ; dix lots |
 | Outillage | [mise-en-place.md](mise-en-place.md) | Rangement, contrôles, consignes proposées pour les agents |
-| Contre-lecture | [contre-lecture/](contre-lecture/README.md) | Huit rapports, dont cinq d'un autre modèle : 90 remarques, puis 41, puis quatre relectures de ce qu'elles avaient fait écrire (13 remarques, puis 16, puis 21, puis 23), et ce qui a été fait de chacune |
+| Contre-lecture | [contre-lecture/](contre-lecture/README.md) | Neuf rapports, dont six d'un autre modèle : 90 remarques, puis 41, puis cinq relectures de ce qu'elles avaient fait écrire (13 remarques, puis 16, puis 21, puis 23, puis 19), et ce qui a été fait de chacune |
 
 ## Ce qui est décidé, ce qui est supposé
 
@@ -94,19 +94,19 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 | --- | --- | --- |
 | Décidé par le porteur du projet | 6 réponses | [Journal](elicitation/journal.md), entrées 3 et 4 |
 | Constaté dans l'existant | 15 constats, et les mesures de l'état des lieux | [Journal](elicitation/journal.md), entrée 2 ; [état des lieux](etat-des-lieux.md) |
-| Supposé par l'agent | 121 hypothèses, dont 8 à trancher en premier | [Hypothèses](elicitation/hypotheses.md) |
+| Supposé par l'agent | 124 hypothèses, dont 8 à trancher en premier | [Hypothèses](elicitation/hypotheses.md) |
 | Proposé par l'agent | 12 décisions | [Décisions](decisions/README.md) |
 
 ## Ce qu'il reste à faire, et par qui
 
 | Quoi | Qui |
 | --- | --- |
-| Trancher les huit hypothèses marquées ★ et les treize questions que les cinq rapports de l'autre modèle ont ajoutées ([besoin](elicitation/besoin.md), questions 14 à 26), puis les autres. Les trois dernières : les notes sont-elles publiées depuis plusieurs postes ? Remplacer une image, est-ce la retirer ? La chaîne de publication doit-elle fermer elle-même un envoi des notes resté sans réponse ? | Le porteur du projet |
+| Trancher les huit hypothèses marquées ★ et les treize questions que les rapports de l'autre modèle ont ajoutées ([besoin](elicitation/besoin.md), questions 14 à 26), puis les autres. Les trois dernières : les notes sont-elles publiées depuis plusieurs postes ? Remplacer une image, est-ce la retirer ? La chaîne de publication doit-elle fermer elle-même un envoi des notes resté sans réponse, et ne jamais ramener la branche publique à un état qu'elle a déjà porté ? Le sixième rapport répond oui à la dernière : c'est son avis | Le porteur du projet |
 | Recompter trois termes, relire les listes du glossaire et de la matrice | Le porteur du projet ([controles.md](analyse/controles.md)) |
 | Relire les libellés des croquis | Le porteur du projet |
-| Faire contre-lire ce que le cinquième rapport de l'autre modèle a fait réécrire | Le porteur du projet ; la dixième demande est prête dans la [mise en place](mise-en-place.md) |
-| Constater chez GitHub, sur un dépôt d'essai, les deux règles sur lesquelles repose l'envoi en suspens | Un agent, sur un dépôt que le porteur du projet lui ouvre ([lots](lots.md), lot 0) |
-| Corriger six choses dans le coffre : faire passer les commandes une par une, leur faire tenir la liste des envois du poste, où l'envoi des notes est noté avant de partir, fermer un envoi des notes resté sans réponse, ne plus écraser sans regarder ce qu'un autre poste a publié, n'envoyer que sur `POUSSER=1`, ne plus perdre de traductions quand ce qui est publié ne se relit pas | Le porteur du projet ([mise en place](mise-en-place.md)) |
+| Faire contre-lire ce que le sixième rapport de l'autre modèle a fait réécrire | Le porteur du projet ; la onzième demande est prête dans la [mise en place](mise-en-place.md) |
+| Constater chez GitHub, sur un dépôt d'essai, les deux règles sur lesquelles repose l'envoi en suspens, et ce que GitHub rend à une relecture faite juste après un envoi | Un agent, sur un dépôt que le porteur du projet lui ouvre ([lots](lots.md), lot 0) |
+| Corriger sept choses dans le coffre : faire passer les commandes une par une, leur faire tenir la liste des envois du poste, où l'envoi des notes est noté avant de partir, fermer un envoi des notes resté sans réponse, terminer chaque publication par un enregistrement que la branche publique n'a jamais porté, ne plus écraser sans regarder ce qu'un autre poste a publié, n'envoyer que sur `POUSSER=1`, ne plus perdre de traductions quand ce qui est publié ne se relit pas | Le porteur du projet ([mise en place](mise-en-place.md)) |
 | Remplacer les deux CV, qui sont des liens, par de vrais fichiers | Le propriétaire du site ([décision D11](decisions/D11-servir-le-site-tel-quel.md)) |
 | Passer `metadata_verifiees` à `true`, fichier par fichier | Un humain, et lui seul |
 | Décider si cette spécification reste servie par le site : elle l'est depuis le 19 décembre 2026, où la branche principale l'a reçue ([mise en place](mise-en-place.md)) | Le propriétaire du site ([décision D11](decisions/D11-servir-le-site-tel-quel.md)) |
@@ -115,4 +115,4 @@ L'[état des lieux](etat-des-lieux.md) a aussi relevé, dans le site d'aujourd'h
 
 ## Contrôler cette spécification
 
-Depuis le dossier `docs/` : `make controle`. Le détail est dans la [mise en place](mise-en-place.md).
+Depuis le dossier `docs/` : `make controle`. Il faut Python 3 avec PyYAML et, depuis le 21 décembre 2026, markdown-it-py : les contrôles font lire le Markdown par un lecteur de Markdown. Cette dépendance est proposée, comme le reste. Le détail est dans la [mise en place](mise-en-place.md).

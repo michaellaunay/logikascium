@@ -5,71 +5,100 @@ Le verificateur (verifier.py) et le controle des ordres de passage
 (ordres_de_passage.py) lisent les memes fichiers : ils les lisent ici, de la
 meme facon, pour ne juger que ce qu'un lecteur voit.
 
-- Un tableau ne compte que s'il s'affiche en tableau : ses lignes ne sont ni
-  dans un bloc de code, ni en retrait de quatre espaces ou plus ; sa ligne de
-  tirets a autant de colonnes que ses titres.
-- Une cellule ne dit que ce qu'elle affiche : ni commentaire ni balise HTML,
-  ni la cible d'un lien, ni le nom d'un lien defini a part.
-- Un lien mene quelque part meme quand il porte un titre, quand sa cible est
-  entre chevrons, ou quand elle est definie a part, par une ligne [nom]: cible.
+Depuis la sixieme contre-lecture (21 decembre 2026), ce fichier ne devine plus
+le Markdown par des motifs : il le fait lire par markdown-it-py, regle sur
+CommonMark avec les tableaux, et travaille sur ce que ce lecteur en tire.
 
-La cinquieme contre-lecture (19 decembre 2026) a montre que les deux programmes
-lisaient chacun a sa facon, et lisaient un tableau la ou le lecteur voit du
-code : c'est ce que ce fichier corrige.
+- Un titre est un titre qui s'affiche : pas une ligne de diese ecrite dans un
+  bloc de code.
+- Un tableau ne compte que s'il s'affiche en tableau. Une ligne qui commence
+  par une barre verticale et ne s'affiche dans aucun tableau est une ligne
+  egaree : elle est rendue a part, avec son numero.
+- Une cellule a deux lectures. Ce qui est ecrit sert a lire un identifiant,
+  qui doit etre ecrit tel quel, sans gras ni lien. Ce qui se voit sert a savoir
+  si la cellule dit quelque chose, et ce qu'elle nomme : ni la cible d'un
+  lien, ni son titre, ni un commentaire.
+- Une ligne de tableau a autant de cellules que le tableau a de colonnes : le
+  lecteur de Markdown n'affiche pas celles de trop, et affiche vides celles
+  qui manquent. Le nombre de cellules ecrites est donc compte a part.
+- Un lien mene la ou le lecteur de Markdown le resout : cible entre
+  parentheses qui en contient d'autres, titre, chevrons, definition a part,
+  meme ecrite sur deux lignes. Un lien defini a part et jamais employe ne
+  s'affiche pas : il compte pour ce qu'il vise, pas pour un lien que le
+  lecteur peut suivre. Un lien ecrit qui ne s'affiche pas en lien, parce que
+  sa cible contient une espace ou que son nom n'est defini nulle part, est
+  rendu a part.
+- Une ancre est celle que GitHub donne a un titre : minuscules ; lettres,
+  chiffres, tirets et soulignes gardes ; espaces devenues tirets ; un numero
+  pour un titre repete.
+- Un renvoi se lit dans le texte tel qu'il s'affiche : une entite qui cache
+  un chiffre n'y change rien.
+- GitHub et le site ne lisent pas tout a fait le meme Markdown que ce
+  lecteur. Hors du code, cinq ecritures sont rendues a part, parce que l'un
+  des deux en fait autre chose que du texte : le tilde, qui barre un texte
+  sur GitHub ; l'accolade suivie de deux-points, qui donne une instruction
+  au lecteur du site, jusqu'a cacher un passage ; deux dollars, qui y ouvrent
+  une formule ; le crochet suivi d'un accent circonflexe, qui appelle une note
+  de bas de page ; l'asterisque suivi d'un crochet, qui y definit une
+  abreviation.
+- Un caractere qui ne se voit pas, une espace qui n'est pas l'espace
+  ordinaire, une lettre d'un autre alphabet que le latin, un chiffre d'une
+  autre ecriture, un signe qui se pose sur le caractere d'avant : chacun
+  change ce que le programme lit sans changer ce que l'auteur voit, ou
+  l'inverse. Ils sont rendus a part, qu'ils soient ecrits tels quels ou par
+  leur code.
+
+Les cinq premieres contre-lectures avaient chacune trouve une ecriture que les
+motifs ne prevoyaient pas. La sixieme en a trouve sept de plus, et a propose
+de confier la lecture a un seul lecteur de Markdown : c'est fait ici.
+
+Limites. GitHub affiche ces fichiers avec un lecteur de la meme famille que
+celui-ci ; le site les rend avec un autre (kramdown), qui affiche par exemple
+en tableau des lignes sans ligne de tirets. Les deux suivent les memes regles
+pour ce que la specification emploie ; un ecart entre eux, sur une ecriture
+rare, ne serait pas vu. Un tableau ecrit dans une citation ou dans une liste
+est refuse, a tort : ses lignes ne commencent pas par une barre verticale.
+
+Demande markdown-it-py (paquet python3-markdown-it).
 """
-import html
 import re
+import sys
+import unicodedata
+from urllib.parse import unquote
 
-# Ecrit avec des codes de caracteres : \x60 est l'accent grave.
-BARRIERE = re.compile(r" {0,3}(\x60{3,}|~{3,})(.*)$")
-CODE_EN_LIGNE = re.compile(r"\x60[^\x60\n]*\x60")
-TITRE_DE_LIEN = r"(?:\s+(?:\"[^\"\n]*\"|'[^'\n]*'|\([^()\n]*\)))?"
-LIEN = re.compile(r"!?\[[^\]\n]*\]\(\s*(<[^<>\n]*>|[^()\s]+)" + TITRE_DE_LIEN + r"\s*\)")
-DEFINITION = re.compile(r" {0,3}\[([^\]\n^][^\]\n]*)\]:\s*(<[^<>\n]*>|\S+)" + TITRE_DE_LIEN + r"\s*$")
+try:
+    from markdown_it import MarkdownIt
+except ImportError:
+    sys.exit("markdown-it-py est requis : sudo apt install python3-markdown-it")
 
-
-def lignes_hors_code(texte):
-    """Les lignes du texte, dans l'ordre ; celles d'un bloc de code sont rendues vides.
-
-    Un bloc de code s'ouvre par une ligne de trois accents graves ou de trois tildes au moins, precedee de
-    trois espaces au plus, et se ferme par une ligne du meme signe, au moins aussi longue, que rien ne suit.
-    Les numeros de ligne sont conserves ; un bloc qui ne se ferme pas court jusqu'a la fin du fichier.
-    """
-    rendu, signe, longueur = [], None, 0
-    for ligne in texte.splitlines():
-        m = BARRIERE.match(ligne)
-        if signe is None:
-            if m and not (m.group(1)[0] == "\x60" and "\x60" in m.group(2)):
-                signe, longueur = m.group(1)[0], len(m.group(1))
-                rendu.append("")
-            else:
-                rendu.append(ligne)
-        else:
-            if m and m.group(1)[0] == signe and len(m.group(1)) >= longueur and not m.group(2).strip():
-                signe = None
-            rendu.append("")
-    return rendu
-
-
-def sans_code(texte):
-    """Le texte sans ses blocs de code ni son code en ligne : un lien n'y est pas un lien."""
-    return CODE_EN_LIGNE.sub("", "\n".join(lignes_hors_code(texte)))
+LECTEUR = MarkdownIt("commonmark").enable("table")
+ENTETE = re.compile(r"\A---\n.*?\n---\n", re.S)
+BARRE = re.compile(r"(?<!\\)\|")
+# Ce que GitHub ou le site lisent autrement que du texte, hors du code.
+AUTREMENT = ("~", "{:", "$$", "[^", "*[")
 
 
 def cellules(ligne):
-    """Les cellules d'une ligne de tableau, sans les espaces qui les entourent ; None si ce n'en est pas une.
-
-    Une ligne en retrait de quatre espaces ou plus, ou d'une tabulation, s'affiche comme du code.
-    """
-    if re.match(r" {0,3}\t| {4}", ligne):
-        return None
+    """Les cellules ecrites sur une ligne qui commence par une barre verticale, sans les espaces qui les
+    entourent ; None pour toute autre ligne. Une barre precedee d'une barre oblique inversee ne separe rien."""
     ligne = ligne.strip()
     if not ligne.startswith("|"):
         return None
     ligne = ligne[1:]
-    if ligne.endswith("|"):
+    if ligne.endswith("|") and not ligne.endswith("\\|"):
         ligne = ligne[:-1]
-    return [c.strip() for c in re.split(r"(?<!\\)\|", ligne)]
+    return [c.strip() for c in BARRE.split(ligne)]
+
+
+def cellules_ecrites(ligne):
+    """Le nombre de cellules ecrites sur une ligne qui s'affiche dans un tableau, comptees comme le lecteur
+    de Markdown les compte : une barre en tete et une barre en fin de ligne ne font pas de cellule."""
+    c = BARRE.split(ligne.strip())
+    if c and c[0] == "":
+        c.pop(0)
+    if c and c[-1] == "":
+        c.pop()
+    return len(c)
 
 
 def est_un_trait(c):
@@ -77,103 +106,237 @@ def est_un_trait(c):
     return bool(c) and all(re.fullmatch(r":?-+:?", x) for x in c)
 
 
-def lignes_de_tableau(texte, premiere):
-    """Rend [(cellules, titres)] pour les lignes de tableau dont la premiere cellule satisfait le motif.
+def visible(jetons, code=True):
+    """Ce qu'un lecteur voit d'une suite de jetons en ligne : le texte, le code si on le demande, le texte
+    qui remplace une image. Ni balise ni commentaire HTML, ni la cible ni le titre d'un lien."""
+    morceaux = []
+    for j in jetons or []:
+        if j.type == "text" or (code and j.type == "code_inline"):
+            morceaux.append(j.content)
+        elif j.type in ("softbreak", "hardbreak"):
+            morceaux.append(" ")
+        elif j.type == "image":
+            morceaux.append(visible(j.children, code) if j.children else j.content)
+    return "".join(morceaux)
 
-    Les titres sont ceux du tableau ou la ligne se trouve ; None quand la ligne n'est precedee d'aucune
-    ligne de titres : elle n'est alors dans aucun tableau, et ne s'affiche pas comme une ligne de tableau.
-    Une ligne ecrite dans un bloc de code n'est pas lue du tout.
+
+def liens_de(jetons):
+    """Rend ([(texte visible, cible)] pour les liens, [cible] pour les images) d'une suite de jetons en ligne.
+
+    Une image n'est pas un lien : le lecteur la voit, ou voit le texte qui la remplace, et ne peut pas la suivre.
     """
-    trouve, titres, precedente = [], None, None
-    for ligne in lignes_hors_code(texte):
-        c = cellules(ligne)
-        if c is None:
-            titres, precedente = None, None
+    liens, images, ouverts = [], [], []
+    for j in jetons or []:
+        if j.type == "link_open":
+            ouverts.append((j.attrGet("href") or "", []))
             continue
-        if titres is None and precedente is not None and est_un_trait(c) and len(c) == len(precedente):
-            titres = tuple(precedente)
-        elif re.fullmatch(premiere, c[0]):
-            trouve.append((c, titres))
-        precedente = c
-    return trouve
-
-
-def tableaux(texte):
-    """Rend [(titres, lignes)] : chaque tableau du texte, avec ses titres et les cellules de ses lignes."""
-    trouve, courant, precedente = [], None, None
-    for ligne in lignes_hors_code(texte):
-        c = cellules(ligne)
-        if c is None:
-            courant, precedente = None, None
+        if j.type == "link_close":
+            if ouverts:
+                cible, dedans = ouverts.pop()
+                liens.append((visible(dedans), unquote(cible)))
             continue
-        if courant is None and precedente is not None and est_un_trait(c) and len(c) == len(precedente):
-            courant = (tuple(precedente), [])
-            trouve.append(courant)
-        elif courant is not None:
-            courant[1].append(c)
-        precedente = c
-    return trouve
+        for _, dedans in ouverts:
+            dedans.append(j)
+        if j.type == "image":
+            images.append(unquote(j.attrGet("src") or ""))
+    return liens, images
 
 
-def traits_boiteux(texte):
-    """Rend [(numero de ligne, colonnes des titres, colonnes des tirets)] pour chaque ligne de tirets qui
-    suit une ligne de titres sans avoir autant de colonnes qu'elle : ce qui suit ne s'affiche pas en tableau."""
-    trouve, dans_un_tableau, precedente = [], False, None
-    for n, ligne in enumerate(lignes_hors_code(texte), 1):
-        c = cellules(ligne)
-        if c is None:
-            dans_un_tableau, precedente = False, None
-            continue
-        if not dans_un_tableau and precedente is not None and est_un_trait(c):
-            if len(c) == len(precedente):
-                dans_un_tableau = True
+def est_latin(x):
+    """Vrai pour une lettre de l'alphabet latin, accentuee ou non, et pour un chiffre ordinaire."""
+    return x.isalnum() and (x.isascii() or unicodedata.name(x, "").startswith("LATIN "))
+
+
+def dit_quelque_chose(vu):
+    """Vrai si ce qui se voit montre au moins une lettre ou un chiffre : un tiret seul ne dit rien, une espace
+    insecable non plus, ni une lettre d'une autre ecriture qui ne s'afficherait pas."""
+    return any(est_latin(x) for x in vu)
+
+
+def refuses(texte):
+    """[(numero de ligne, code du caractere, pourquoi)] pour chaque caractere que la specification n'emploie
+    pas, parce qu'il trompe l'oeil ou le programme."""
+    trouve = []
+    for n, ligne in enumerate(texte.split("\n"), 1):
+        for ch in ligne:
+            if ch in " \t" or "!" <= ch <= "~":
+                continue
+            genre = unicodedata.category(ch)
+            if genre == "Zs":
+                pourquoi = "espace qui n'est pas l'espace ordinaire"
+            elif genre[0] in "ZC":
+                pourquoi = "caractère qui ne se voit pas"
+            elif genre[0] == "M":
+                pourquoi = "signe qui se pose sur le caractère d'avant"
+            elif genre == "Nd":
+                pourquoi = "chiffre d'une autre écriture"
+            elif genre[0] == "L" and not unicodedata.name(ch, "").startswith("LATIN "):
+                pourquoi = "lettre d'un autre alphabet"
             else:
-                trouve.append((n, len(precedente), len(c)))
-        precedente = c
+                continue
+            trouve.append((n, f"U+{ord(ch):04X}", pourquoi))
     return trouve
 
 
-def nom_de_reference(nom):
-    """Le nom d'un lien defini a part, tel que Markdown le compare : sans casse, espaces reduits."""
-    return " ".join(nom.split()).casefold()
+def ancre(titre):
+    """L'ancre que GitHub donne a un titre."""
+    garde = "".join(x for x in titre.strip().lower()
+                    if x.isalnum() or x in "-_ " or unicodedata.category(x)[0] == "M")
+    return garde.replace(" ", "-")
 
 
-def definitions(texte):
-    """Les liens definis a part, par une ligne [nom]: cible, hors du code : {nom: cible}.
+class Ligne:
+    """Une ligne de tableau.
 
-    Une telle ligne ne s'affiche pas ; son nom n'est pas un texte que le lecteur voit.
+    numero     son numero dans le fichier
+    brutes     ses cellules telles qu'elles sont ecrites
+    visibles   ses cellules telles qu'elles se voient ; None pour une ligne egaree
+    ecrites    le nombre de cellules ecrites sur la ligne, qui peut differer du nombre de colonnes
+    titres     les titres du tableau ou elle s'affiche ; None pour une ligne egaree
     """
-    trouve = {}
-    for ligne in lignes_hors_code(texte):
-        m = DEFINITION.match(ligne)
-        if m:
-            trouve.setdefault(nom_de_reference(m.group(1)), m.group(2).strip("<>"))
-    return trouve
+    __slots__ = ("numero", "brutes", "visibles", "ecrites", "titres")
+
+    def __init__(self, numero, brutes, ecrites, affichee):
+        self.numero, self.brutes, self.ecrites = numero, brutes, ecrites
+        self.visibles, self.titres = ([], ()) if affichee else (None, None)
 
 
-def cibles_des_liens(texte):
-    """Les cibles de tous les liens du texte, hors du code : ecrites dans le lien, avec ou sans titre, entre
-    chevrons ou non, ou definies a part."""
-    hors_code = sans_code(texte)
-    return [c.strip("<>") for c in LIEN.findall(hors_code)] + list(definitions(texte).values())
+class Tableau:
+    """Un tableau qui s'affiche : ses titres tels qu'ils se voient, ses lignes, et ses bornes dans le fichier."""
+    __slots__ = ("titres", "lignes", "debut", "fin")
+
+    def __init__(self, debut, fin):
+        self.titres, self.lignes, self.debut, self.fin = (), [], debut, fin
 
 
-def texte_visible(cellule, definis=()):
-    """Ce qu'un lecteur voit d'une cellule : sans commentaire ni balise HTML, sans la cible d'un lien ni le
-    nom d'un lien defini a part, les entites remplacees par leur caractere."""
-    t = re.sub(r"<!--.*?(-->|\Z)", "", cellule, flags=re.S)
-    t = re.sub(r"</?[A-Za-z][A-Za-z0-9-]*(\s[^>]*)?/?>", "", t)
-    t = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", t)
+class Document:
+    """Un fichier Markdown, tel que le lecteur de Markdown le rend.
 
-    def par_reference(m):
-        nom = m.group(2) if m.group(2).strip() else m.group(1)
-        return m.group(1) if nom_de_reference(nom) in definis else m.group(0)
+    titres      [(niveau, texte visible, numero de ligne)]
+    tableaux    [Tableau]
+    liens_vus   [(texte visible, cible)] pour les liens qui s'affichent : ceux que le lecteur peut suivre
+    liens       toutes les cibles : liens qui s'affichent, images, liens definis a part
+    html        [(numero de ligne, extrait)] pour chaque balise ou commentaire HTML hors du code
+    restes      [(numero de ligne, extrait)] pour chaque lien ecrit qui ne s'affiche pas en lien
+    autrement   [(numero de ligne, ecriture)] pour chaque ecriture que GitHub ou le site lisent autrement
+    texte       tout ce qui s'affiche, code compris : c'est la qu'on cherche les renvois
+    """
 
-    t = re.sub(r"!?\[([^\]]*)\]\[([^\]]*)\]", par_reference, t)
-    return html.unescape(t)
+    def __init__(self, brut):
+        self.brut = brut
+        entete = ENTETE.match(brut)
+        # Les lignes de l'en-tete sont rendues vides : les numeros de ligne restent ceux du fichier.
+        corps = "\n" * entete.group(0).count("\n") + brut[entete.end():] if entete else brut
+        self.lignes = corps.split("\n")
+        self.env = {}
+        self.jetons = LECTEUR.parse(corps, self.env)
+        self.titres, self.tableaux, self.liens, self.liens_vus, self.html, self.restes = [], [], [], [], [], []
+        self.autrement = []
+        self.en_code, self.en_tableau = set(), set()
+        self._ancres = None
+        morceaux, tableau, ligne, dans_les_titres = [], None, None, False
+        for i, j in enumerate(self.jetons):
+            if j.type in ("fence", "code_block"):
+                self.en_code.update(range(j.map[0], j.map[1]))
+                morceaux.append(j.content)
+            elif j.type == "html_block":
+                self.html.append((j.map[0] + 1, j.content.strip()))
+            elif j.type == "heading_open":
+                self.titres.append((int(j.tag[1]), visible(self.jetons[i + 1].children), j.map[0] + 1))
+            elif j.type == "table_open":
+                tableau = Tableau(j.map[0], j.map[1])
+                self.tableaux.append(tableau)
+                self.en_tableau.update(range(j.map[0], j.map[1]))
+            elif j.type == "table_close":
+                tableau = None
+            elif j.type == "thead_open":
+                dans_les_titres = True
+            elif j.type == "thead_close":
+                dans_les_titres = False
+            elif j.type == "tr_open" and tableau is not None:
+                ligne = Ligne(j.map[0] + 1, [], cellules_ecrites(self.lignes[j.map[0]]), True)
+            elif j.type == "tr_close" and ligne is not None:
+                if dans_les_titres:
+                    tableau.titres = tuple(ligne.visibles)
+                else:
+                    ligne.titres = tableau.titres
+                    tableau.lignes.append(ligne)
+                ligne = None
+            elif j.type == "inline":
+                numero = j.map[0] + 1 if j.map else 0
+                vu = visible(j.children)
+                trouves, images = liens_de(j.children)
+                morceaux.append(vu)
+                self.liens_vus.extend(trouves)
+                self.liens.extend([cible for _, cible in trouves] + images)
+                for e in j.children or []:
+                    if e.type == "html_inline":
+                        self.html.append((numero, e.content.strip()))
+                hors_code = "".join(e.content for e in j.children or [] if e.type == "text")
+                reste = re.search(r"\]\(|\]\[", hors_code)
+                if reste:
+                    self.restes.append((numero, hors_code[max(0, reste.start() - 25):reste.end() + 25]))
+                self.autrement.extend((numero, ecriture) for ecriture in AUTREMENT if ecriture in hors_code)
+                if ligne is not None:
+                    ligne.brutes.append(j.content)
+                    ligne.visibles.append(vu)
+        for definition in self.env.get("references", {}).values():
+            self.liens.append(unquote(definition.get("href", "")))
+        self.texte = "\n".join(morceaux)
 
+    def premiers_titres(self):
+        """Les titres de premier niveau qui s'affichent."""
+        return [texte for niveau, texte, _ in self.titres if niveau == 1]
 
-def dit_quelque_chose(cellule, definis=()):
-    """Vrai si la cellule montre au moins une lettre ou un chiffre : un tiret seul ne dit rien, un
-    commentaire HTML ou un lien sans texte non plus."""
-    return any(x.isalnum() for x in texte_visible(cellule, definis))
+    def ancres(self):
+        """Les ancres des titres du fichier, telles que GitHub les donne."""
+        if self._ancres is None:
+            vues, self._ancres = {}, set()
+            for _, texte, _ in self.titres:
+                a = ancre(texte)
+                n = vues.get(a, 0)
+                vues[a] = n + 1
+                self._ancres.add(a if n == 0 else f"{a}-{n}")
+        return self._ancres
+
+    def egarees(self):
+        """Les lignes qui commencent par une barre verticale et ne s'affichent dans aucun tableau : le lecteur
+        y voit du texte et des barres."""
+        trouve = []
+        for i, ligne in enumerate(self.lignes):
+            if i in self.en_code or i in self.en_tableau:
+                continue
+            c = cellules(ligne)
+            if c is not None:
+                trouve.append(Ligne(i + 1, c, len(c), False))
+        return trouve
+
+    def groupes_egares(self):
+        """Les lignes egarees, par suites de lignes qui se touchent."""
+        groupes = []
+        for l in self.egarees():
+            if groupes and groupes[-1][-1].numero == l.numero - 1:
+                groupes[-1].append(l)
+            else:
+                groupes.append([l])
+        return groupes
+
+    def identifiees(self, motif):
+        """Les lignes dont la premiere cellule, telle qu'elle est ecrite, satisfait le motif, dans l'ordre du
+        fichier : celles qui s'affichent dans un tableau, et les lignes egarees."""
+        trouve = [l for t in self.tableaux for l in t.lignes if l.brutes and re.fullmatch(motif, l.brutes[0])]
+        trouve += [l for l in self.egarees() if l.brutes and re.fullmatch(motif, l.brutes[0])]
+        return sorted(trouve, key=lambda l: l.numero)
+
+    def puces_sous(self, debut_du_titre):
+        """Le nombre de puces de premier rang sous le titre de deuxieme niveau qui commence ainsi, jusqu'au
+        titre suivant de ce niveau ; None si ce titre ne s'affiche pas."""
+        compte, dedans = None, False
+        for i, j in enumerate(self.jetons):
+            if j.type == "heading_open" and j.tag == "h2":
+                dedans = visible(self.jetons[i + 1].children).startswith(debut_du_titre)
+                if dedans and compte is None:
+                    compte = 0
+            elif dedans and j.type == "list_item_open" and j.level == 1:
+                compte += 1
+        return compte

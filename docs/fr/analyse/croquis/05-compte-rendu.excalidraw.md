@@ -39,7 +39,7 @@ Publication des notes : faite. ^cf0016
 
 ENVOI AU DÉPÔT DU SITE : ÉCHEC (accès refusé). ^cf0017
 
-  Le site n'a pas changé : ses copies sont celles d'avant cette publication. ^cf0018
+  Rien n'a été envoyé au dépôt du site : il porte les copies d'avant cette commande. ^cf0018
 
   Pour reprendre : make copies POUSSER=1 ^cf0019
 
@@ -417,7 +417,7 @@ Publication des notes : faite. ^cf0217
 
 ARRÊT : le site a des copies, et n'a plus de périmètre. ^cf0218
 
-  Un enregistrement sans changement est parti ; aucun fichier du site n'a changé. ^cf0219
+  Un enregistrement sans changement est parti ; aucune copie n'a été écrite ni envoyée. ^cf0219
 
   Rétablissez le réglage du périmètre, puis relancez : make copies POUSSER=1 ^cf0220
 
@@ -1056,7 +1056,7 @@ make: *** [publier] Erreur 1 ^cf0221
    "y": 311.25,
    "strokeColor": "#ff8787",
    "backgroundColor": "transparent",
-   "width": 592.8,
+   "width": 655.2,
    "height": 16.3,
    "seed": 5018,
    "groupIds": [],
@@ -1068,9 +1068,9 @@ make: *** [publier] Erreur 1 ^cf0221
    "locked": false,
    "fontSize": 13,
    "fontFamily": 3,
-   "text": "  Le site n'a pas changé : ses copies sont celles d'avant cette publication.",
-   "rawText": "  Le site n'a pas changé : ses copies sont celles d'avant cette publication.",
-   "originalText": "  Le site n'a pas changé : ses copies sont celles d'avant cette publication.",
+   "text": "  Rien n'a été envoyé au dépôt du site : il porte les copies d'avant cette commande.",
+   "rawText": "  Rien n'a été envoyé au dépôt du site : il porte les copies d'avant cette commande.",
+   "originalText": "  Rien n'a été envoyé au dépôt du site : il porte les copies d'avant cette commande.",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -8373,7 +8373,7 @@ make: *** [publier] Erreur 1 ^cf0221
    "y": 3907.5,
    "strokeColor": "#ff8787",
    "backgroundColor": "transparent",
-   "width": 631.8,
+   "width": 678.6,
    "height": 16.3,
    "seed": 5219,
    "groupIds": [],
@@ -8385,9 +8385,9 @@ make: *** [publier] Erreur 1 ^cf0221
    "locked": false,
    "fontSize": 13,
    "fontFamily": 3,
-   "text": "  Un enregistrement sans changement est parti ; aucun fichier du site n'a changé.",
-   "rawText": "  Un enregistrement sans changement est parti ; aucun fichier du site n'a changé.",
-   "originalText": "  Un enregistrement sans changement est parti ; aucun fichier du site n'a changé.",
+   "text": "  Un enregistrement sans changement est parti ; aucune copie n'a été écrite ni envoyée.",
+   "rawText": "  Un enregistrement sans changement est parti ; aucune copie n'a été écrite ni envoyée.",
+   "originalText": "  Un enregistrement sans changement est parti ; aucune copie n'a été écrite ni envoyée.",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,

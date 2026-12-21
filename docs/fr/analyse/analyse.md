@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-20
+date_modification: 2026-12-21
 metadata_verifiees: false
 ---
 # Remarque générale
@@ -366,6 +366,18 @@ Il a relu une cinquième fois, en fin de matinée le même jour ; son rapport a 
 | **La trace d'un tour se remplaçait d'un tour au suivant** : une commande arrêtée juste après avoir écrit son nom faisait oublier les envois encore en suspens. Et un constat sans réponse disait « envoi accepté » même quand rien n'était parti | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), [croquis 05](croquis/05-compte-rendu.md) | La liste des envois du poste se complète, et la note d'un envoi n'en sort que fermé (H114) ; ce qui est parti se dit de trois façons, selon que les copies, le seul enregistrement sans changement ou rien n'est parti (H95) |
 | **Les contrôles acceptaient encore huit spécifications fausses sur onze** : un tableau mis dans un bloc de code, un texte d'essai réduit à un lien sans texte, un lien à titre vers un fichier absent, trois renvois ou numéros écrits avec un zéro de trop ou vers un essai absent, un numéro d'en-tête en double, un autre qui n'était pas un nombre | [Contrôles](controles.md) | Une lecture du Markdown commune aux deux programmes, qui ne voit que ce qu'un lecteur voit ; soixante-douze spécifications faussées sont rejouées |
 
+Il a relu une sixième fois, le 21 décembre 2026. Les trois premières lignes sont hors du modèle des ordres de passage : elles tiennent à l'exemplaire de l'auteur, à une commande qui s'arrête entre deux écritures, et à une branche qui revient en arrière :
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **Reprendre son exemplaire pouvait coûter à l'auteur un travail mis de côté.** Les gestes écrits pour cela mettaient de côté, puis retiraient ou reprenaient « la dernière mise de côté », sans regarder laquelle : quand il n'y avait rien à mettre de côté, c'est un travail plus ancien qui partait, ou qui s'appliquait à l'exemplaire | [Mise en place](../mise-en-place.md), [D04](../decisions/D04-mise-a-jour-a-la-publication.md), essai T42 | Une commande du générateur remet les copies préparées dans l'état du dernier enregistrement, sans rien toucher d'autre ; la mise à jour de l'exemplaire met de côté et rend d'elle-même ce qui était en cours (H122) |
+| **Une commande arrêtée entre deux écritures préparait le retour d'une copie retirée.** Après un envoi réussi, la branche de l'exemplaire était déplacée avant ce qui est préparé pour le prochain enregistrement : arrêtée entre les deux, la commande laissait préparé le retour de la copie, qu'un enregistrement ordinaire de l'auteur remettait en ligne | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), essai T33 | L'ordre est inversé, et la branche n'est déplacée que si elle est encore celle d'où l'envoi est parti ; sinon la commande n'écrit rien dans l'exemplaire, et le dit (H106) |
+| **Un envoi dit sans suite pouvait redevenir possible.** Une branche qui quitte un état, puis y revient, accepte l'envoi qui en partait. Or la chaîne du coffre reconstruit la branche publique, et deux publications d'un même état lui donnent le même enregistrement | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), [mise en place](../mise-en-place.md), essais T39 et T41 | Aucune branche ne revient à un enregistrement qu'elle a déjà porté : pour le dépôt public, chaque publication se termine par un enregistrement neuf, marqué d'un jeton tiré au hasard. **C'est demandé au coffre**, et posé au porteur du projet (H123, question 26 du [besoin](../elicitation/besoin.md)) |
+| **Une relecture ne prouve que ce qu'elle rend.** Un état plus ancien que le départ faisait dire « sans suite » d'un envoi qui pouvait aboutir ; et le contrôle de départ ne retenait rien quand il n'était pas en place | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), essais T37 et T40 | Un envoi n'est dit sans suite que si l'état relu descend de celui d'où il est parti ; le contrôle de départ est écrit et vérifié avant chaque envoi, et laisse une preuve de ce qu'il a décidé (H116, H119) |
+| **Une copie gardée, ou une page à jour, pouvait montrer ce qu'une note retirée contenait** : par une ligne du registre qui omet une source ; ou, dans le navigateur, par une traduction incluse dont la note française n'est plus publique | Essais T26 et T36, [D06](../decisions/D06-verification-et-remplacement.md) | Une copie n'est gardée que si sa ligne du registre et la page énumèrent les mêmes sources (H115) ; une copie retient tout ce qu'elle inclut, et la page retire elle-même le passage dont le retrait est établi (H124) |
+| **Le compte rendu affirmait ce qu'il ne savait pas.** Après un refus, il disait que le site n'avait pas changé, même quand des copies étaient parties plus tôt dans la commande | Scénario 13, [croquis 05](croquis/05-compte-rendu.md) | Il dit ce qui est parti pendant la commande, de trois façons, et ne dit plus rien de ce que le site montre : une autre commande le dit |
+| **Les contrôles acceptaient encore neuf spécifications fausses**, dont deux n'étaient arrêtées que par accident : des liens sous des formes que le programme ne reconnaissait pas, un numéro nommé dans la cible ou le titre d'un lien, un titre caché sous un faux titre, un chiffre écrit par son code, une espace insécable devant une ligne de tableau | [Contrôles](controles.md) | Le Markdown est lu par un lecteur de Markdown, et jugé sur ce qu'il affiche ; quatre-vingt-dix-huit spécifications faussées sont rejouées |
+
 # Contrôles
 
 Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle. Deux fichiers sont fabriqués par un programme et ne s'éditent pas à la main.
@@ -376,8 +388,8 @@ Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle.
 | Chaque scénario dit-il qui, quoi, où, quand, comment, combien, pourquoi ? | [qqoqcp/](qqoqcp/README.md) | un agent, à relire |
 | Chaque objet est-il créé, lu, modifié et supprimé quelque part ? | [crud.md](crud.md) | `make crud` |
 | Chaque scénario a-t-il un écran ? Un texte déborde-t-il d'un croquis ? | [croquis/](croquis/README.md) | un agent, à relire ; `make croquis` pour les débordements |
-| Les liens, les numéros et les en-têtes sont-ils cohérents ? | Tous | `make verifier` |
-| Les contrôles refusent-ils une spécification faussée ? | Une copie provisoire, faussée soixante-douze fois | `make eprouver` |
+| Les liens, les numéros, les tableaux et les en-têtes sont-ils cohérents, tels qu'ils s'affichent ? | Tous | `make verifier` |
+| Les contrôles refusent-ils une spécification faussée ? | Une copie provisoire, faussée quatre-vingt-dix-huit fois | `make eprouver` |
 | Les nombres que cite la décision D04 sont-ils ceux que donne le modèle ? | [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | `make ordres` |
 
 Ce que ces contrôles ont montré, et ce qui en a été fait, est consigné dans [controles.md](controles.md).

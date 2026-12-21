@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-20
+date_modification: 2026-12-21
 metadata_verifiees: false
 ---
 # D08 : l'anglais
 
-**Statut** : proposée. **Fonde** : scénarios 8, 9, 10, 11, 16, 18, 22 ; hypothèses H33 à H38, H35 ★, H56 à H59, H67, H68, H69, H83, H88, H93, H102, H104, H109, H110, H115, H121 ; réponses Q5 et Q6.
+**Statut** : proposée. **Fonde** : scénarios 8, 9, 10, 11, 16, 18, 22 ; hypothèses H33 à H38, H35 ★, H56 à H59, H67, H68, H69, H83, H88, H93, H102, H104, H109, H110, H115, H121, H124 ; réponses Q5 et Q6.
 
 ## Contexte
 
@@ -37,7 +37,7 @@ Les traductions sont en cours. Elles sont produites par un modèle de langage, r
 | Copie française sans traduction | Elle ne porte aucune mention en anglais (H88) : le visiteur anglophone a été prévenu par le lien qui l'y a conduit |
 | Adresse anglaise après un renommage | Elle suit celle de la copie française. L'ancienne adresse anglaise conduit à la nouvelle si la traduction existe encore, sinon à la nouvelle adresse française (H67) |
 | Fiche de la note | Libellés en anglais ; valeurs telles que la traduction les porte (H56) |
-| Ce qu'une traduction inclut | Un dessin : tel quel, avec ses textes français. Une note : sa traduction si elle en a une, sinon son texte français (H93). La traduction d'une note incluse n'est montrée que si elle remplit les conditions de H102 : quand sa note française n'est plus publique, la note incluse est traitée comme une note qui n'est pas publique, et une copie anglaise qui l'incluait n'est pas gardée le jour où elle ne peut pas être refaite (H94). Aucune note du périmètre n'en inclut une autre aujourd'hui |
+| Ce qu'une traduction inclut | Un dessin : tel quel, avec ses textes français. Une note : sa traduction si elle en a une, sinon son texte français (H93). La traduction d'une note incluse n'est montrée que si elle remplit les conditions de H102 : quand sa note française n'est plus publique, la note incluse est traitée comme une note qui n'est pas publique, et une copie anglaise qui l'incluait n'est pas gardée le jour où elle ne peut pas être refaite (H94). Avec JavaScript, la page vérifie de même la note française de chaque traduction incluse, et retire le passage dès que son retrait est établi, même si la note ne se met plus en forme (H124). Aucune note du périmètre n'en inclut une autre aujourd'hui |
 | Sommaire anglais | Ne liste que les notes traduites. Dit combien : "1 of 91 courses is available in English." Renvoie au sommaire français : "See all courses, in French" |
 | Lecteur de notes | Apprend à lire `locale/en/` et à écrire ses libellés en anglais (H35 ★) |
 | Pages écrites à la main | Page d'accueil, page introuvable, lecteur de notes : elles lisent le registre des copies pour savoir ce qui existe en anglais ; sans JavaScript, leur texte anglais renvoie au français et le dit (H68, H69) |

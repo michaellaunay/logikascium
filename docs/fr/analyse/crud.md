@@ -225,7 +225,7 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 - Page introuvable : « Un texte dans les deux langues » (scénario 10)
 - Compte rendu : « La raison d'une réfection générale » (scénario 15)
 - Compte rendu : « Les notes qui n'ont pas pu être mises en forme, et ce qu'est devenue leur copie : gardé… » (scénario 13)
-- Compte rendu : « Après un échec : que le site n'a pas changé, et la commande de reprise » (scénario 13)
+- Compte rendu : « Après un échec : ce qui est parti pendant la commande, rien, le seul enregistrement san… » (scénario 13)
 - Dessin : « Son tracé, dans un fichier à lui, écrit avec ses dimensions réelles » (scénario 02)
 - Dessin : « S'il porte un en-tête de note ; son titre ou, à défaut, le nom de son fichier » (scénario 02)
 - Dessin : « Un texte qui le décrit » (scénario 02)
@@ -245,7 +245,7 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 - Compte rendu : « Les copies remises en état »
 - Compte rendu : « Les liens des copies gardées qui mènent à une copie supprimée depuis : leur nombre, et… »
 - Compte rendu : « Qu'un tour précédent ne s'est pas terminé : la commande, l'heure, et, pour les notes pu… »
-- Compte rendu : « Les enregistrements partis pendant la commande : leur nombre, et à part celui qui ne ch… »
+- Compte rendu : « Les enregistrements partis pendant la commande : leur nombre, et à part ceux qui ne cha… »
 - Compte rendu : « Qu'un envoi au dépôt du site est resté sans réponse : la commande, l'heure, et ce que l… »
 - Compte rendu : « Que la mise à jour est repartie parce qu'un dépôt avait changé, avant l'envoi ou juste… »
 - Compte rendu : « Le temps passé à attendre son tour de publication »

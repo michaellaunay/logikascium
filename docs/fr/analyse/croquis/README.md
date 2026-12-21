@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-20
+date_modification: 2026-12-21
 metadata_verifiees: false
 ---
 # Croquis
@@ -30,7 +30,7 @@ Les libellés sont des **propositions**. Ce sont eux que le porteur du projet re
 
 - Les sources sont des fichiers Excalidraw au format du greffon Obsidian : elles s'ouvrent et se retouchent dans le coffre.
 - Les images sont tracées par `make croquis` (dossier `docs/`), avec le traceur du site, `js/excalidraw-svg.js`, exécuté hors d'un navigateur. C'est le même traceur que la [décision D03](../../decisions/D03-un-seul-programme-de-mise-en-forme.md) propose de faire tourner dans le générateur de copies : ces six images en sont un premier essai.
-- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 20 décembre 2026 : six croquis, 393 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
+- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 21 décembre 2026 : six croquis, 393 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
 - Les croquis montrent la disposition et les textes. Ils ne décident ni des couleurs ni des caractères : la présentation reste celle du lecteur de notes.
 
 ## Tableau croquis × scénarios
@@ -197,3 +197,32 @@ Le même jour, après le [quatrième rapport de Codex](../../contre-lecture/rapp
 Les exemples M et N ne viennent d'aucun scénario : ce sont les essais T37 et T38 de la [recette](../../recette.md) qui les jouent.
 
 Ce que l'auteur a vu en redessinant : la ligne 5 disait « un fichier qu'elle montrait a été remplacé » pour deux cas que la règle sépare. Une note ou un dessin à en-tête qui laisse son chemin à un autre est un retrait ; une image remplacée au même chemin est une correction (hypothèse H118). La description les distingue maintenant. Et l'exemple M a été redessiné une seconde fois : l'auteur, relisant sa règle, a fait fermer l'envoi en suspens avant toute autre chose, et non à la fin de la mise à jour ; le compte rendu le dit donc avant ses nombres, et la commande qui ne fait que constater dit d'où lancer la reprise.
+
+## Ce que la cinquième contre-lecture a changé
+
+Le 20 décembre 2026, après le [cinquième rapport de Codex](../../contre-lecture/rapport-codex-cinquieme.md). Seul le croquis 05 a été redessiné : aucun exemple de plus, et dix-huit textes, dans les exemples F, I, M et N. Cette section a été écrite le 21 décembre 2026 : la reprise du 20 ne l'avait pas ajoutée.
+
+| Constat de la contre-lecture | Ce qui a changé dans les croquis |
+| --- | --- |
+| Un enregistrement sans changement refusé passait pour la preuve que l'envoi en suspens ne pouvait plus aboutir | Seule une relecture de la branche ferme un envoi : la ligne 6 le dit, et l'exemple M montre la branche relue (croquis 05, ligne 6 et exemple M) |
+| Une reprise des copies ne ferme pas un envoi des notes resté sans réponse | La ligne 6 nomme la commande de publication à reprendre, et la commande se termine en erreur (croquis 05, ligne 6) |
+| Quand la question posée après l'envoi restait sans réponse, « envoi accepté » inventait un envoi | Ce qui est parti se dit de trois façons : les copies, le seul enregistrement sans changement, rien (croquis 05, ligne 6) |
+| L'alerte disait du site ce que seule la branche porte | Elle dit « sa copie est encore au dépôt du site » : ce que l'hébergeur sert, une autre commande le dit (croquis 05, ligne 2, exemples I et N) |
+| Un arrêt peut suivre l'enregistrement sans changement, et le compte rendu ne le disait pas | L'arrêt dit qu'il est parti ; la dernière ligne compte les enregistrements partis, ceux qui ne changent rien à part (croquis 05, lignes 3 et 13, exemple N) |
+| Une copie gardée pouvait mener à l'ancienne version d'une image, ou porter un avis de traduction plus ancien que la copie française | La ligne 5 nomme le fichier auquel la copie mène encore, et dit de quel jour est l'avis de traduction d'une copie anglaise gardée (croquis 05, ligne 5 et exemple F) |
+
+## Ce que la sixième contre-lecture a changé
+
+Le 21 décembre 2026, après le [sixième rapport de Codex](../../contre-lecture/rapport-codex-sixieme.md). Seul le croquis 05 a été redessiné : aucun exemple ni aucun texte de plus, et deux phrases reprises, une dans l'exemple B, une dans l'exemple N. Sa description a été reprise aux lignes 3, 5, 6, 7 et 13, dans le texte qui précède le compte rendu, et dans le tableau de ce qui suit une erreur.
+
+| Constat de la contre-lecture | Ce qui a changé dans les croquis |
+| --- | --- |
+| Après un refus, « Le site n'a pas changé » pouvait être faux : des copies avaient pu partir plus tôt dans la même commande, et ce que le site montre, la commande ne le sait pas | La ligne 6 dit ce qui est parti pendant la commande, de trois façons : rien, le seul enregistrement sans changement, des copies parties avant le refus (croquis 05, ligne 6 et exemple B) |
+| Après un arrêt, « aucun fichier du site n'a changé » pouvait être faux de même | L'arrêt dit ce qui est parti, de trois façons lui aussi (croquis 05, ligne 3 et exemple N) |
+| Un état relu plus ancien que le départ faisait dire « sans suite » d'un envoi qui pouvait aboutir ; et rien ne prouvait qu'un envoi dit « pas parti » ne l'était pas | Deux lignes de plus dans le tableau de ce que le poste a noté : la branche relue ne suit pas l'état d'où l'envoi est parti ; le départ n'est pas sûr. Dans les deux cas, l'envoi reste en suspens (croquis 05, texte qui précède le compte rendu) |
+| La mise à jour des copies disait un envoi des notes sans suite dès que le dépôt public portait autre chose | Elle ne le dit que si une publication plus récente du même poste a été acceptée ; sinon l'envoi reste en suspens, et la ligne 7 n'annonce plus une réussite (croquis 05, lignes 6 et 7) |
+| Une copie anglaise gardée pouvait montrer une traduction incluse qui n'est plus retenue | Un motif de plus : « Sa copie est supprimée : elle montrait une traduction qui n'est plus retenue. » (croquis 05, ligne 5) |
+| Quand l'exemplaire de l'auteur avait changé pendant l'envoi, l'enregistrement envoyé y était placé quand même | La commande dit que l'exemplaire a changé, que l'enregistrement n'y a pas été placé, et comment le reprendre (croquis 05, ligne 13) |
+| Après un arrêt dans son exemplaire, l'auteur reprenait par des mises de côté, qui pouvaient emporter un travail plus ancien | Le tableau dit : il jette les copies préparées, met son exemplaire à jour, puis relance (croquis 05, « Quand la commande se termine en erreur ») |
+
+Ce que l'auteur a vu en redessinant : rien de plus. Les deux phrases changées tiennent dans leur cadre ; l'image a été regardée aux exemples B et N.

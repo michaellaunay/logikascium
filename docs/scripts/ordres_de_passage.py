@@ -49,11 +49,10 @@ ligne apres l'envoi ; un troisieme poste, une seconde publication pendant la
 meme mise a jour ; un tour qui dure plus de dix minutes. Un meme defaut y est
 compte autant de fois qu'il y a de facons de placer les pas qui le suivent.
 """
-import re
 import sys
 from pathlib import Path
 
-from lecture import cellules, lignes_hors_code
+from lecture import Document, cellules, est_un_trait
 
 RACINE = Path(__file__).resolve().parent.parent
 
@@ -179,30 +178,32 @@ def lignes_attendues():
 def tableau_cite(langue):
     """Les lignes du tableau des regles de la decision D04 : celui dont les titres sont TITRES.
 
-    Rend (lignes, None), ou (None, pourquoi) si la fiche manque ou si le tableau ne s'y trouve pas une fois.
+    Rend (lignes, None), ou (None, pourquoi) si la fiche manque, si le tableau ne s'y trouve pas une fois, ou
+    s'il ne s'affiche pas en tableau : ecrit dans un bloc de code, en retrait, ou sous une ligne de tirets qui
+    n'en est pas une, le lecteur n'y voit pas un tableau.
     """
     fiches = sorted((RACINE / langue / "decisions").glob("D04-*.md"))
     if len(fiches) != 1:
         return None, "fiche introuvable"
-    # Hors des blocs de code : un tableau ecrit dans un bloc de code ne s'affiche pas en tableau.
-    texte = lignes_hors_code(fiches[0].read_text(encoding="utf-8"))
-    debuts = [i for i, l in enumerate(texte) if (cellules(l) or [None])[0] == TITRES[0]
-              and len(cellules(l)) == len(TITRES)]
-    if len(debuts) != 1:
-        return None, f"{len(debuts)} tableau(x) dont la première colonne s'intitule « {TITRES[0]} » et qui a six colonnes"
-    i = debuts[0]
-    if tuple(cellules(texte[i])) != TITRES:
-        return None, "les titres des colonnes ne sont pas ceux que le modèle attend : " + " | ".join(cellules(texte[i]))
-    trait = cellules(texte[i + 1]) if i + 1 < len(texte) else None
-    if trait is None or len(trait) != len(TITRES) or not all(re.fullmatch(r":?-+:?", x) for x in trait):
-        return None, "la ligne de tirets, sous les titres, n'a pas six colonnes : ce n'est plus un tableau"
-    lignes = []
-    for ligne in texte[i + 2:]:
-        c = cellules(ligne)
-        if c is None:
-            break
-        lignes.append(c)
-    return lignes, None
+    doc = Document(fiches[0].read_text(encoding="utf-8"))
+    affiches = [t for t in doc.tableaux if t.titres and t.titres[0] == TITRES[0] and len(t.titres) == len(TITRES)]
+    egares = [l for l in doc.egarees() if l.brutes and l.brutes[0] == TITRES[0] and l.ecrites == len(TITRES)]
+    if len(affiches) + len(egares) != 1:
+        return None, (f"{len(affiches) + len(egares)} tableau(x) dont la première colonne s'intitule "
+                      f"« {TITRES[0]} » et qui a six colonnes")
+    if egares:
+        n, titres = egares[0].numero, egares[0].brutes
+        if tuple(titres) != TITRES:
+            return None, "les titres des colonnes ne sont pas ceux que le modèle attend : " + " | ".join(titres)
+        trait = cellules(doc.lignes[n]) if n < len(doc.lignes) else None
+        if trait is None or len(trait) != len(TITRES) or not est_un_trait(trait):
+            return None, "la ligne de tirets, sous les titres, n'a pas six colonnes : ce n'est plus un tableau"
+        return None, f"ses lignes ne s'affichent pas en tableau (ligne {n})"
+    if affiches[0].titres != TITRES:
+        return None, ("les titres des colonnes ne sont pas ceux que le modèle attend : "
+                      + " | ".join(affiches[0].titres))
+    # Une ligne qui n'a pas ses six cellules ecrites est rendue par ce nombre de cellules, vides.
+    return [l.brutes if l.ecrites == len(TITRES) else [""] * l.ecrites for l in affiches[0].lignes], None
 
 
 def main():
@@ -232,7 +233,7 @@ def main():
             if c[1] != depart:
                 ecarts.append(f"ligne {rang + 1} du tableau : le site de départ cité est « {c[1]} », "
                               f"attendu « {depart} »")
-            if not all(x.isdigit() for x in c[2:]):
+            if not all(x.isascii() and x.isdigit() for x in c[2:]):
                 ecarts.append(f"ligne {rang + 1} du tableau : les quatre dernières cellules ne sont pas des nombres")
                 continue
             cite = tuple(int(x) for x in c[2:])
