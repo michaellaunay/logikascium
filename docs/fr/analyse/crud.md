@@ -237,7 +237,7 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 
 ## Données qu'aucun scénario ne demande
 
-- Registre des copies : « Pour chaque copie : ce dont elle a été faite, par identifiant ou, pour un fichier sans… »
+- Registre des copies : « Pour chaque copie : la liste de ses sources, champ pour champ celle que la page porte :… »
 - Registre des copies : « Pour chaque copie : les fichiers de la zone qu'elle montre, ou auxquels elle mène par u… »
 - Registre des copies : « Pour une note publique du périmètre restée sans copie : son identifiant, ses chemins, s… »
 - Registre des copies : « Pour chaque note publique du dépôt public, même hors périmètre : son chemin, son identi… »

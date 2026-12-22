@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-21
+date_modification: 2026-12-22
 metadata_verifiees: false
 ---
 # Remarque générale
@@ -378,6 +378,19 @@ Il a relu une sixième fois, le 21 décembre 2026. Les trois premières lignes s
 | **Le compte rendu affirmait ce qu'il ne savait pas.** Après un refus, il disait que le site n'avait pas changé, même quand des copies étaient parties plus tôt dans la commande | Scénario 13, [croquis 05](croquis/05-compte-rendu.md) | Il dit ce qui est parti pendant la commande, de trois façons, et ne dit plus rien de ce que le site montre : une autre commande le dit |
 | **Les contrôles acceptaient encore neuf spécifications fausses**, dont deux n'étaient arrêtées que par accident : des liens sous des formes que le programme ne reconnaissait pas, un numéro nommé dans la cible ou le titre d'un lien, un titre caché sous un faux titre, un chiffre écrit par son code, une espace insécable devant une ligne de tableau | [Contrôles](controles.md) | Le Markdown est lu par un lecteur de Markdown, et jugé sur ce qu'il affiche ; quatre-vingt-dix-huit spécifications faussées sont rejouées |
 
+Il a relu une septième fois, le 21 décembre 2026 ; son rapport a été repris le 22. Les deux premières lignes sont hors du modèle des ordres de passage. L'une tient à ce que la reprise précédente venait d'écrire pour l'exemplaire de l'auteur ; l'autre était là depuis le début :
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **Une lecture en retard faisait revenir une copie retirée, sans aucun envoi en suspens.** Une note est publiée, puis retirée, et sa copie supprimée. Une reprise lit ensuite, du dépôt public, la publication d'avant le retrait, trois fois de suite : elle refait la copie, l'envoie sur une branche du site qui a bien avancé, et dit que tout va bien. Chaque règle était respectée, et aucune n'employait ce que le poste savait avoir publié | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), essai T43 | Le poste garde le dernier état qu'il tient pour acquis de chaque branche, et ne croit pas une lecture qui le ferait revenir en arrière : elle vaut une absence de réponse. Une branche du site réécrite exprès s'admet par un geste de l'auteur (H125) |
+| **Mettre son exemplaire à jour changeait ce que l'auteur avait préparé.** La mise à jour met de côté, puis rend les fichiers, pas ce qui était préparé pour le prochain enregistrement : une version préparée pouvait disparaître, ou une retouche partir à sa place. Et la précaution donnée pour les fichiers que Git ne suit pas en manquait | [Mise en place](../mise-en-place.md), [D04](../decisions/D04-mise-a-jour-a-la-publication.md), essai T42 | Rien n'est préparé hors des copies quand l'exemplaire est mis à jour : la commande qui jette ce qui a été préparé le vérifie, compare ce que l'état reçu apporte à ce que Git ne suit pas, et ne donne le geste que si rien n'est à perdre (H122) |
+| **Un enregistrement de l'auteur pouvait emporter une copie.** Arrêtée entre ses deux écritures, la commande laisse une copie préparée ; un enregistrement ordinaire l'emporte ; replacé par-dessus le retrait de cette copie, il la remet en ligne. Et l'exemplaire peut changer pendant que la commande y écrit | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), essai T33 | Les commandes des copies refusent de partir tant qu'un enregistrement de l'auteur touche à la zone des copies ; la commande constate après ses deux écritures ce qu'elle ne peut pas empêcher entre elles, et le dit (H106) |
+| **Une avance de la branche ne prouve rien sans preuve du départ.** Deux lignes du classement d'un envoi resté sans réponse pouvaient s'appliquer à la fois. Et l'enregistrement qui ferme pouvait être, octet pour octet, un enregistrement que l'auteur avait déjà fait, dont l'envoi à fermer descend | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), essais T37 et T40 | Le classement est ordonné, et la preuve du départ passe avant la comparaison des états ; chaque enregistrement sans changement porte un jeton tiré au hasard ; le tour de publication tient tant que vit un programme que la commande a lancé (H107, H116, H119) |
+| **Dans le navigateur, une lecture qui échoue arrêtait la vérification d'une autre note**, et une traduction qui arrive sans qu'aucune empreinte change laissait la page se dire identique | [D06](../decisions/D06-verification-et-remplacement.md), [D08](../decisions/D08-anglais.md), essais T12 et T36 | La page vérifie d'abord ce qu'elle montre déjà, et en retire aussitôt ce dont le retrait est établi ; elle refait à chaque vérification le choix de langue de ce qu'elle inclut (H54, H83, H93, H124) |
+| **« Terme pour terme » ne disait pas quels termes.** Deux fiches énuméraient différemment les sources d'une copie, et l'égalité de deux listes ne voit pas un oubli qu'elles partagent | [D05](../decisions/D05-ne-reecrire-que-ce-qui-change.md), essai T26 | La liste des sources est définie une fois, en cinq champs ; les marques posées dans la page à chaque passage servent de troisième témoin (H115) |
+| **Le compte rendu affirmait encore ce qu'il ne savait pas** : après un refus, que le dépôt du site portait les copies d'avant la commande | Scénario 13, [croquis 05](croquis/05-compte-rendu.md) | Il ne dit plus que ce que la commande a envoyé |
+| **Les contrôles acceptaient encore sept spécifications fausses**, et n'en arrêtaient une huitième que par accident : un numéro porté par le seul texte qui remplace une image, un lien que le navigateur lit autrement que le programme, une ligne de tableau dans une citation, une case à cocher, une formule qui n'affiche rien | [Contrôles](controles.md) | Une image ne nomme plus rien ; une cible de lien est découpée avant d'être décodée ; ce que GitHub rend autrement est refusé ; cent douze spécifications faussées sont rejouées, et six retouches qui doivent passer. Un septième contrôle recalcule les nombres de la règle des deux langues |
+
 # Contrôles
 
 Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle. Deux fichiers sont fabriqués par un programme et ne s'éditent pas à la main.
@@ -389,7 +402,8 @@ Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle.
 | Chaque objet est-il créé, lu, modifié et supprimé quelque part ? | [crud.md](crud.md) | `make crud` |
 | Chaque scénario a-t-il un écran ? Un texte déborde-t-il d'un croquis ? | [croquis/](croquis/README.md) | un agent, à relire ; `make croquis` pour les débordements |
 | Les liens, les numéros, les tableaux et les en-têtes sont-ils cohérents, tels qu'ils s'affichent ? | Tous | `make verifier` |
-| Les contrôles refusent-ils une spécification faussée ? | Une copie provisoire, faussée quatre-vingt-dix-huit fois | `make eprouver` |
+| Les contrôles refusent-ils une spécification faussée, et acceptent-ils ce que rien n'interdit ? | Une copie provisoire, faussée cent douze fois, et retouchée six fois | `make eprouver` |
 | Les nombres que cite la décision D04 sont-ils ceux que donne le modèle ? | [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | `make ordres` |
+| Les nombres que cite l'hypothèse H121 sont-ils ceux que donne l'énumération des deux langues ? | [Hypothèses](../elicitation/hypotheses.md) | `make langues` |
 
 Ce que ces contrôles ont montré, et ce qui en a été fait, est consigné dans [controles.md](controles.md).

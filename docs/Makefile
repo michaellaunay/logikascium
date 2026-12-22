@@ -14,16 +14,21 @@
 #                   une ligne a autant de cellules que son tableau a de colonnes ; un lien mène à un
 #                   fichier, et à un titre s'il en vise un ; rien n'est caché (ni balise ni commentaire
 #                   HTML hors du code, ni caractère qui ne se voit pas, ni lettre d'un autre alphabet,
-#                   ni écriture que GitHub ou le site lisent autrement que du texte)
+#                   ni écriture que GitHub ou le site lisent autrement que du texte) ; une image
+#                   n'est pas du texte, et n'a sa place ni dans une cellule ni dans un titre ; une
+#                   cible de lien se découpe avant de se décoder, comme dans un navigateur
 #   make eprouver   fausse une copie de la spécification, une faute à la fois, et s'assure que le
-#                   vérificateur, ou le contrôle des ordres de passage, refuse chacune : un contrôle
-#                   qui ne refuse rien ne prouve rien
+#                   vérificateur, le contrôle des ordres de passage ou celui des deux langues refuse
+#                   chacune : un contrôle qui ne refuse rien ne prouve rien ; puis s'assure que des
+#                   retouches que rien n'interdit sont acceptées
 #   make ordres     recalcule, sur un modèle réduit, ce qui arrive quand deux commandes se croisent,
 #                   et s'arrête en erreur si le tableau de la décision D04 cite d'autres nombres,
 #                   d'autres règles ou d'autres titres de colonnes, ou s'il ne s'affiche plus en tableau
-#   make controle   les six
+#   make langues    recalcule toutes les configurations d'une paire de copies, française et anglaise,
+#                   et s'arrête en erreur si l'hypothèse H121 cite d'autres nombres
+#   make controle   les sept
 #
-# scripts/lecture.py est la lecture du Markdown commune à verifier et à ordres : ni cible ni commande.
+# scripts/lecture.py est la lecture du Markdown commune à verifier, à ordres et à langues : ni cible ni commande.
 # Elle confie le Markdown à markdown-it-py, réglé sur CommonMark avec les tableaux.
 #
 # À lancer depuis le dossier docs/. LANGUE=en lira docs/en/ le jour où il existera ; les mots-clés
@@ -34,7 +39,7 @@
 LANGUE ?= fr
 PYTHON ?= python3
 
-.PHONY: suivi crud croquis verifier eprouver ordres controle
+.PHONY: suivi crud croquis verifier eprouver ordres langues controle
 
 suivi:
 	$(PYTHON) scripts/suivi_glossaire.py $(LANGUE)
@@ -54,4 +59,7 @@ eprouver:
 ordres:
 	$(PYTHON) scripts/ordres_de_passage.py $(LANGUE)
 
-controle: suivi crud croquis verifier eprouver ordres
+langues:
+	$(PYTHON) scripts/deux_langues.py $(LANGUE)
+
+controle: suivi crud croquis verifier eprouver ordres langues

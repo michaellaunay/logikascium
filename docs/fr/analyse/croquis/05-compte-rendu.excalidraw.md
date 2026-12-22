@@ -39,7 +39,7 @@ Publication des notes : faite. ^cf0016
 
 ENVOI AU DÉPÔT DU SITE : ÉCHEC (accès refusé). ^cf0017
 
-  Rien n'a été envoyé au dépôt du site : il porte les copies d'avant cette commande. ^cf0018
+  Cette commande n'a rien envoyé au dépôt du site. ^cf0018
 
   Pour reprendre : make copies POUSSER=1 ^cf0019
 
@@ -1056,7 +1056,7 @@ make: *** [publier] Erreur 1 ^cf0221
    "y": 311.25,
    "strokeColor": "#ff8787",
    "backgroundColor": "transparent",
-   "width": 655.2,
+   "width": 390,
    "height": 16.3,
    "seed": 5018,
    "groupIds": [],
@@ -1068,9 +1068,9 @@ make: *** [publier] Erreur 1 ^cf0221
    "locked": false,
    "fontSize": 13,
    "fontFamily": 3,
-   "text": "  Rien n'a été envoyé au dépôt du site : il porte les copies d'avant cette commande.",
-   "rawText": "  Rien n'a été envoyé au dépôt du site : il porte les copies d'avant cette commande.",
-   "originalText": "  Rien n'a été envoyé au dépôt du site : il porte les copies d'avant cette commande.",
+   "text": "  Cette commande n'a rien envoyé au dépôt du site.",
+   "rawText": "  Cette commande n'a rien envoyé au dépôt du site.",
+   "originalText": "  Cette commande n'a rien envoyé au dépôt du site.",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,

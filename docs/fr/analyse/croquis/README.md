@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-21
+date_modification: 2026-12-22
 metadata_verifiees: false
 ---
 # Croquis
@@ -30,7 +30,7 @@ Les libellés sont des **propositions**. Ce sont eux que le porteur du projet re
 
 - Les sources sont des fichiers Excalidraw au format du greffon Obsidian : elles s'ouvrent et se retouchent dans le coffre.
 - Les images sont tracées par `make croquis` (dossier `docs/`), avec le traceur du site, `js/excalidraw-svg.js`, exécuté hors d'un navigateur. C'est le même traceur que la [décision D03](../../decisions/D03-un-seul-programme-de-mise-en-forme.md) propose de faire tourner dans le générateur de copies : ces six images en sont un premier essai.
-- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 21 décembre 2026 : six croquis, 393 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
+- La méthode demande de vérifier qu'aucun texte ne dépasse de son cadre. Ici, c'est un calcul : les croquis n'emploient que des caractères à chasse fixe, et `make croquis` s'arrête en erreur si un texte dépasse du cadre qui le contient. Résultat du 22 décembre 2026 : six croquis, 393 textes, aucun débordement. Le calcul est une estimation : les six images ont aussi été regardées, après chaque retouche.
 - Les croquis montrent la disposition et les textes. Ils ne décident ni des couleurs ni des caractères : la présentation reste celle du lecteur de notes.
 
 ## Tableau croquis × scénarios
@@ -226,3 +226,20 @@ Le 21 décembre 2026, après le [sixième rapport de Codex](../../contre-lecture
 | Après un arrêt dans son exemplaire, l'auteur reprenait par des mises de côté, qui pouvaient emporter un travail plus ancien | Le tableau dit : il jette les copies préparées, met son exemplaire à jour, puis relance (croquis 05, « Quand la commande se termine en erreur ») |
 
 Ce que l'auteur a vu en redessinant : rien de plus. Les deux phrases changées tiennent dans leur cadre ; l'image a été regardée aux exemples B et N.
+
+## Ce que la septième contre-lecture a changé
+
+Le 22 décembre 2026, après le [septième rapport de Codex](../../contre-lecture/rapport-codex-septieme.md). Seul le croquis 05 a été redessiné : aucun exemple ni aucun texte de plus, et une phrase reprise, dans l'exemple B. Sa description a été reprise aux lignes 3, 5, 6 et 13, dans le texte qui précède le compte rendu, dans le tableau de ce que le poste a noté, dans celui de ce qui suit une erreur, dans celui des réponses de `make copies EN_LIGNE=1`, et dans « Où va le compte rendu ». **Elle a gagné une section**, « La commande qui jette ce qui a été préparé » : huit cas, et ce que la commande répond dans chacun, que le dessin ne montre pas.
+
+| Constat de la contre-lecture | Ce qui a changé dans les croquis |
+| --- | --- |
+| Après un refus dû à l'avance de la branche, « il porte les copies d'avant cette commande » affirmait ce que la commande ne sait pas | La ligne 6 ne dit plus que ce que la commande a envoyé : rien, le seul enregistrement sans changement, ou des copies parties avant ce refus (croquis 05, ligne 6 et exemple B) |
+| Sans aucun envoi en suspens, une lecture en retard du dépôt public faisait refaire la copie d'une note retirée ; du site, elle faisait dire qu'il n'y avait rien à changer | Trois arrêts de plus, pour une lecture que le poste ne croit pas : ce qu'il a lu, le dernier état qu'il connaît et, pour une branche du site réécrite exprès, le geste qui l'admet. Deux phrases de plus avant le compte rendu : la première lecture d'un poste qui n'a encore rien d'acquis, et l'état qui vient d'être admis (croquis 05, ligne 3 et texte qui précède le compte rendu) |
+| Deux lignes du classement d'un envoi resté sans réponse pouvaient s'appliquer à la fois | La ligne 6 renvoie à l'ordre de la décision D04, et ne conclut que d'une relecture que le poste croit (croquis 05, ligne 6) |
+| Mettre son exemplaire à jour changeait ce que l'auteur avait préparé, et la précaution donnée pour les fichiers que Git ne suit pas en manquait | La commande qui jette ce qui a été préparé dit ce qu'elle a remis, ce qu'elle trouve préparé hors de la zone, ce que l'état reçu remplacerait, et ne donne le geste de la mise à jour que si rien n'est à perdre (croquis 05, « La commande qui jette ce qui a été préparé ») |
+| Un enregistrement de l'auteur pouvait emporter une copie ; un conflit pouvait rester dans son exemplaire après une mise à jour que Git dit réussie | Deux refus de plus pour les commandes des copies lancées dans l'exemplaire de l'auteur, chacun avec sa sortie (croquis 05, ligne 3) |
+| L'exemplaire de l'auteur peut changer pendant que la commande y écrit, et le croquis conseillait alors un geste que la commande refuse ailleurs que sur la branche servie | La ligne 13 dit ce que la commande constate après coup, et dit d'abord quelle branche retrouver (croquis 05, ligne 13) |
+| Une page et sa ligne du registre pouvaient oublier ensemble la même source | Un motif de plus pour une copie qui n'est pas gardée : « ce qu'elle montre ne se rattache pas à ses sources. » (croquis 05, ligne 5) |
+| L'enregistrement qui ferme un envoi pouvait être, octet pour octet, un enregistrement déjà fait | Son message porte une ligne de plus, « Jeton : », suivie de trente-deux caractères tirés au hasard (croquis 05, « Où va le compte rendu ») |
+
+Ce que l'auteur a vu en redessinant : rien de plus. La phrase changée est plus courte que l'ancienne, et tient dans son cadre ; l'image a été regardée à l'exemple B. Les cinq autres croquis n'ont pas été touchés : ce que la page retire d'elle-même dans le navigateur, depuis cette contre-lecture, s'écrit avec des libellés que les croquis 01 et 03 donnaient déjà.

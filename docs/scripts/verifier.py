@@ -16,7 +16,10 @@ Verifie :
    metadata_verifiees ;
 3. que chaque lien relatif mene a un fichier qui existe, et, s'il vise un
    titre, que ce titre est dans le fichier vise ; qu'aucun lien n'est sans
-   cible, et que tout lien ecrit s'affiche en lien ;
+   cible, et que tout lien ecrit s'affiche en lien ; la cible est decoupee
+   en chemin, question et titre vise avant d'etre decodee, comme dans un
+   navigateur : un diese ecrit par son code fait partie du chemin ; une barre
+   finale annonce un dossier, et un lien relatif ne pose pas de question ;
 4. que les hypotheses sont numerotees sans trou ni doublon, et que toute
    hypothese (H12), decision (D04), tout scenario (S07) et tout essai de la
    recette (R03, T2) cite existe ;
@@ -46,15 +49,20 @@ Verifie :
     chaque scenario est dans un lot, et un seul ; un essai R est dans le lot de
     son scenario ; un essai T est dans le lot que nomme sa colonne << Quand >> ;
     un essai, un scenario, un lot sont ceux que la cellule affiche, pas ceux
-    que porte la cible ou le titre d'un lien ;
+    que porte la cible ou le titre d'un lien, ni le texte qui remplace une
+    image ; les cellules que ce programme interprete s'ecrivent en texte seul,
+    et d'une facon prevue : << Quand >> et << Qui >> d'un essai T, << Essais >>
+    et << Scenarios >> d'un lot ;
 12. qu'aucune decision ni aucun scenario n'a deux fichiers ;
 13. qu'un tableau en est un : aucune ligne qui commence par une barre verticale
     ne reste hors d'un tableau qui s'affiche ; toute ligne d'un tableau, dans
     tout fichier, a autant de cellules que le tableau a de colonnes ; chaque
     ligne d'un tableau attendu (essais, hypotheses, lots, demonstrations, index
     des fiches) porte un identifiant lisible ; aucune cellule obligatoire
-    n'est vide de texte visible ; et aucun fichier ne porte de commentaire ni
-    de balise HTML hors du code : ce texte-la ne s'affiche pas ;
+    n'est vide de texte visible ; aucun fichier ne porte de commentaire ni
+    de balise HTML hors du code : ce texte-la ne s'affiche pas ; aucune image
+    n'est ecrite dans une cellule de tableau ni dans un titre ; aucune ligne
+    de tableau n'est ecrite dans une citation ou dans une liste ;
 14. qu'un fichier dit qui il est : pour une decision, un scenario, une fiche
     QQOQCP et un croquis, le nom du fichier, le type et le numero de l'en-tete
     et le titre s'accordent ; que ce titre est le seul titre de premier niveau
@@ -72,8 +80,10 @@ Verifie :
     tel quel ou par son code ;
 17. qu'aucun fichier n'emploie, hors du code, une ecriture que GitHub ou le
     site lisent autrement que du texte : un tilde, qui barre ; une accolade
-    suivie de deux-points, deux dollars, un crochet suivi d'un accent
-    circonflexe, un asterisque suivi d'un crochet.
+    suivie de deux-points, deux dollars qui se suivent, deux dollars dans un
+    meme paragraphe ou une meme cellule, un crochet suivi d'un accent
+    circonflexe, un asterisque suivi d'un crochet, une case a cocher en tete
+    d'une puce.
 
 Les controles 4 a 8 ne dependent plus de la presence d'essais : une recette
 vide, ou un tableau qui ne se lit plus, est une faute et non un silence.
@@ -101,8 +111,9 @@ Les rapports de contre-lecture et les dessins ne passent que les controles 1
 et 2 : les premiers sont gardes tels qu'ils ont ete rendus et citent les
 fautes qu'ils denoncent, les seconds sont fabriques.
 
-Le programme eprouver_verifier.py (make eprouver) rejoue quatre-vingt-dix-huit
-specifications faussees expres et s'assure que chacune est refusee.
+Le programme eprouver_verifier.py (make eprouver) rejoue cent douze
+specifications faussees expres et s'assure que chacune est refusee, puis six
+retouches que rien n'interdit, et s'assure que chacune est acceptee.
 
 Ce que le programme ne verifie pas : qu'un renvoi est pertinent, ni qu'une
 cellule dit quelque chose de juste. Il dit que << S02 >> existe, pas que
@@ -124,7 +135,7 @@ try:
 except ImportError:
     sys.exit("PyYAML est requis : sudo apt install python3-yaml")
 
-from lecture import Document, dit_quelque_chose, est_un_trait, refuses
+from lecture import Document, decouper, dit_quelque_chose, est_un_trait, refuses
 
 RACINE = Path(__file__).resolve().parent.parent
 # Ecrit avec des codes de caracteres pour que ce fichier ne contienne pas lui-meme la suite cherchee.
@@ -139,6 +150,12 @@ TITRES_ESSAIS_T = ("N°", "Ce que l'on constate", "Quand", "Qui", "Vient de")
 TITRES_LOTS = ("Lot", "Ce qu'il livre", "Scénarios", "Essais", "Décisions")
 TITRES_DEMONSTRATIONS = ("Lot", "Démonstration")
 TITRES_INDEX = ("Fiche", "Scénario", "« Non dit » dans le tableau", "Points repris", "Hypothèses concernées")
+# Les cellules que ce programme interprete : du texte seul, ecrit d'une facon prevue.
+QUAND = re.compile(r"(?:Une fois|Une fois par correction|Après chaque [^,|]+), (?:au|à la fin du|à partir du) lot [0-9]+"
+                   r"(?: : [^|]+)?")
+QUI = ("Programme", "Personne", "Programme, personne")
+ESSAIS_D_UN_LOT = re.compile(r"[RT][0-9]+(?:, [RT][0-9]+)*")
+SCENARIOS_D_UN_LOT = re.compile(r"Aucun|Aucun en entier|[0-9]+(?:, [0-9]+)*")
 
 
 class SansDoublon(yaml.SafeLoader):
@@ -316,6 +333,10 @@ def main():
                     fautes.append(f"{rel}:{l.numero} : {l.ecrites} cellule(s) écrite(s) pour un tableau de "
                                   f"{len(t.titres)} colonne(s) : le lecteur ne voit pas celles de trop, et voit "
                                   "vides celles qui manquent")
+        for n, ou in doc.images_ou:
+            fautes.append(f"{rel}:{n} : image dans {ou} : ce qu'elle nomme ne se lit que là où elle ne s'affiche pas")
+        for n in doc.ailleurs:
+            fautes.append(f"{rel}:{n} : ligne de tableau dans une citation ou une liste : un tableau ne s'y écrit pas")
         for n, extrait in doc.html:
             if extrait.startswith("<!--"):
                 fautes.append(f"{rel} : commentaire HTML, dont le texte ne s'affiche pas (ligne {n})")
@@ -335,10 +356,15 @@ def main():
             if not cible:
                 fautes.append(f"{rel} : lien sans cible")
                 continue
-            chemin, _, titre_vise = cible.partition("#")
+            chemin, question, titre_vise, barre_finale = decouper(cible)
             vise = (f.parent / chemin).resolve() if chemin else f.resolve()
-            if not vise.exists():
+            if question:
+                fautes.append(f"{rel} : lien vers « {cible} », qui pose une question à un fichier du dépôt")
+            elif not vise.exists():
                 fautes.append(f"{rel} : lien vers « {cible} », qui n'existe pas")
+            elif barre_finale and not vise.is_dir():
+                fautes.append(f"{rel} : lien vers « {cible} », qui mène à un fichier alors que sa barre finale "
+                              "annonce un dossier")
             elif titre_vise and vise in par_chemin and not cite_tel_quel(par_chemin[vise]):
                 ancres_a_voir.append((rel, cible, par_chemin[vise], titre_vise))
 
@@ -433,6 +459,11 @@ def main():
                 fautes.append(f"essai {nom} : la colonne « Quand » doit nommer un lot, et un seul")
             else:
                 lot_dit[nom] = nommes[0]
+            for colonne, prevue in (("Quand", QUAND.fullmatch), ("Qui", QUI.__contains__)):
+                ecrit = l.brutes[l.titres.index(colonne)]
+                if ecrit != l.visibles[l.titres.index(colonne)] or not prevue(ecrit):
+                    fautes.append(f"essai {nom} : la colonne « {colonne} » ne s'écrit qu'en texte seul, "
+                                  "d'une des façons prévues")
 
     # 13. toute ligne d'un tableau d'essais porte un numero lisible
     for t in recette.tableaux:
@@ -478,8 +509,8 @@ def main():
     # 5. scenarios : analyse.md mene a chacun par un lien qui s'affiche, pas par une mention ni par un lien
     #    defini a part que rien n'emploie
     analyse = base / "analyse" / "analyse.md"
-    menes = {(analyse.parent / cible.split("#")[0]).resolve() for texte, cible in lu(analyse).liens_vus
-             if dit_quelque_chose(texte) and cible.split("#")[0] and not AILLEURS.match(cible)}
+    menes = {(analyse.parent / decouper(cible)[0]).resolve() for texte, cible in lu(analyse).liens_vus
+             if dit_quelque_chose(texte) and not AILLEURS.match(cible) and decouper(cible)[0]}
     for s in scenarios:
         n = s.name[:2]
         if not (base / "analyse" / "qqoqcp" / (n + ".md")).exists():
@@ -507,6 +538,10 @@ def main():
                 continue
             if not all(dit_quelque_chose(x) for x in l.visibles):
                 fautes.append(f"lots.md : cellule vide à la ligne du lot {c[0]}")
+            for colonne, motif in (("Essais", ESSAIS_D_UN_LOT), ("Scénarios", SCENARIOS_D_UN_LOT)):
+                if not motif.fullmatch(c[TITRES_LOTS.index(colonne)]):
+                    fautes.append(f"lots.md : la colonne « {colonne} » du lot {c[0]} ne s'écrit qu'en numéros, "
+                                  "séparés par une virgule et une espace")
             numeros_lots.append(int(c[0]))
             # Un essai, un scenario : ceux que la cellule affiche, pas ceux que cache la cible d'un lien.
             for e in sorted(set(re.findall(r"\b([RT][0-9]+)\b", l.visibles[TITRES_LOTS.index("Essais")])), key=rang):

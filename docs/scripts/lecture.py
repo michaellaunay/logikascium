@@ -8,6 +8,10 @@ meme facon, pour ne juger que ce qu'un lecteur voit.
 Depuis la sixieme contre-lecture (21 decembre 2026), ce fichier ne devine plus
 le Markdown par des motifs : il le fait lire par markdown-it-py, regle sur
 CommonMark avec les tableaux, et travaille sur ce que ce lecteur en tire.
+La septieme (22 decembre 2026) a montre ce que cette lecture laissait encore
+passer : le texte qui remplace une image comptait pour du texte affiche, une
+cible de lien etait decodee avant d'etre decoupee, et une ligne de tableau
+ecrite dans une citation n'etait pas cherchee.
 
 - Un titre est un titre qui s'affiche : pas une ligne de diese ecrite dans un
   bloc de code.
@@ -21,9 +25,16 @@ CommonMark avec les tableaux, et travaille sur ce que ce lecteur en tire.
 - Une ligne de tableau a autant de cellules que le tableau a de colonnes : le
   lecteur de Markdown n'affiche pas celles de trop, et affiche vides celles
   qui manquent. Le nombre de cellules ecrites est donc compte a part.
+- Une image n'est pas du texte : quand elle s'affiche, le lecteur ne voit pas
+  le texte qui la remplace. Ce texte n'entre donc pas dans ce qui se voit ; il
+  est rendu a part. Une image n'a sa place ni dans une cellule de tableau ni
+  dans un titre, ou les programmes lisent des numeros : elle y est rendue a
+  part aussi.
 - Un lien mene la ou le lecteur de Markdown le resout : cible entre
   parentheses qui en contient d'autres, titre, chevrons, definition a part,
-  meme ecrite sur deux lignes. Un lien defini a part et jamais employe ne
+  meme ecrite sur deux lignes. Sa cible est rendue telle qu'elle est ecrite :
+  c'est decouper() qui en separe le chemin, la question et le titre vise,
+  avant de decoder chacun, comme le fait un navigateur. Un lien defini a part et jamais employe ne
   s'affiche pas : il compte pour ce qu'il vise, pas pour un lien que le
   lecteur peut suivre. Un lien ecrit qui ne s'affiche pas en lien, parce que
   sa cible contient une espace ou que son nom n'est defini nulle part, est
@@ -34,13 +45,15 @@ CommonMark avec les tableaux, et travaille sur ce que ce lecteur en tire.
 - Un renvoi se lit dans le texte tel qu'il s'affiche : une entite qui cache
   un chiffre n'y change rien.
 - GitHub et le site ne lisent pas tout a fait le meme Markdown que ce
-  lecteur. Hors du code, cinq ecritures sont rendues a part, parce que l'un
+  lecteur. Hors du code, sept ecritures sont rendues a part, parce que l'un
   des deux en fait autre chose que du texte : le tilde, qui barre un texte
   sur GitHub ; l'accolade suivie de deux-points, qui donne une instruction
-  au lecteur du site, jusqu'a cacher un passage ; deux dollars, qui y ouvrent
-  une formule ; le crochet suivi d'un accent circonflexe, qui appelle une note
-  de bas de page ; l'asterisque suivi d'un crochet, qui y definit une
-  abreviation.
+  au lecteur du site, jusqu'a cacher un passage ; deux dollars qui se
+  suivent, qui y ouvrent une formule ; deux dollars dans un meme paragraphe
+  ou une meme cellule, entre lesquels GitHub compose une formule, qui peut
+  ne rien afficher ; le crochet suivi d'un accent circonflexe, qui appelle
+  une note de bas de page ; l'asterisque suivi d'un crochet, qui y definit
+  une abreviation ; la case a cocher en tete d'une puce, que GitHub dessine.
 - Un caractere qui ne se voit pas, une espace qui n'est pas l'espace
   ordinaire, une lettre d'un autre alphabet que le latin, un chiffre d'une
   autre ecriture, un signe qui se pose sur le caractere d'avant : chacun
@@ -56,8 +69,9 @@ Limites. GitHub affiche ces fichiers avec un lecteur de la meme famille que
 celui-ci ; le site les rend avec un autre (kramdown), qui affiche par exemple
 en tableau des lignes sans ligne de tirets. Les deux suivent les memes regles
 pour ce que la specification emploie ; un ecart entre eux, sur une ecriture
-rare, ne serait pas vu. Un tableau ecrit dans une citation ou dans une liste
-est refuse, a tort : ses lignes ne commencent pas par une barre verticale.
+rare, ne serait pas vu. Un tableau ne s'ecrit ni dans une citation ni dans une
+liste : une ligne qui y commence par une barre verticale est rendue a part,
+qu'elle s'y affiche en tableau ou non.
 
 Demande markdown-it-py (paquet python3-markdown-it).
 """
@@ -76,6 +90,9 @@ ENTETE = re.compile(r"\A---\n.*?\n---\n", re.S)
 BARRE = re.compile(r"(?<!\\)\|")
 # Ce que GitHub ou le site lisent autrement que du texte, hors du code.
 AUTREMENT = ("~", "{:", "$$", "[^", "*[")
+# Une ligne de tableau ecrite dans une citation ou dans une liste : les marques, puis une barre verticale.
+AILLEURS_QU_EN_TETE = re.compile(r"\s*(?:(?:>|[-*+]|[0-9]{1,9}[.)])[ \t]*)+\|")
+CASE_A_COCHER = re.compile(r"\[[ xX]\](?:\s|$)")
 
 
 def cellules(ligne):
@@ -107,21 +124,44 @@ def est_un_trait(c):
 
 
 def visible(jetons, code=True):
-    """Ce qu'un lecteur voit d'une suite de jetons en ligne : le texte, le code si on le demande, le texte
-    qui remplace une image. Ni balise ni commentaire HTML, ni la cible ni le titre d'un lien."""
+    """Ce qu'un lecteur voit d'une suite de jetons en ligne : le texte, et le code si on le demande. Ni balise
+    ni commentaire HTML, ni la cible ni le titre d'un lien, ni le texte qui remplace une image : quand l'image
+    s'affiche, le lecteur ne le voit pas."""
     morceaux = []
     for j in jetons or []:
         if j.type == "text" or (code and j.type == "code_inline"):
             morceaux.append(j.content)
         elif j.type in ("softbreak", "hardbreak"):
             morceaux.append(" ")
-        elif j.type == "image":
-            morceaux.append(visible(j.children, code) if j.children else j.content)
     return "".join(morceaux)
+
+
+def remplacements(jetons):
+    """Le texte qui remplace chaque image d'une suite de jetons en ligne."""
+    trouve = []
+    for j in jetons or []:
+        if j.type == "image":
+            dedans = "".join(e.content for e in j.children or [] if e.type in ("text", "code_inline"))
+            trouve.append(dedans if j.children else j.content)
+    return trouve
+
+
+def decouper(cible):
+    """(chemin, question posee ou non, titre vise, barre finale) d'une cible de lien relative, telle qu'elle
+    est ecrite.
+
+    Le decoupage se fait avant le decodage, comme dans un navigateur : un diese ou un point d'interrogation
+    ecrit par son code fait partie du chemin, et ne separe rien. La barre finale est gardee a part : elle
+    annonce un dossier.
+    """
+    reste, _, titre_vise = cible.partition("#")
+    chemin, question, _ = reste.partition("?")
+    return unquote(chemin), bool(question), unquote(titre_vise), chemin.endswith("/")
 
 
 def liens_de(jetons):
     """Rend ([(texte visible, cible)] pour les liens, [cible] pour les images) d'une suite de jetons en ligne.
+    Les cibles sont rendues telles qu'elles sont ecrites : decouper() les separe et les decode.
 
     Une image n'est pas un lien : le lecteur la voit, ou voit le texte qui la remplace, et ne peut pas la suivre.
     """
@@ -133,12 +173,12 @@ def liens_de(jetons):
         if j.type == "link_close":
             if ouverts:
                 cible, dedans = ouverts.pop()
-                liens.append((visible(dedans), unquote(cible)))
+                liens.append((visible(dedans), cible))
             continue
         for _, dedans in ouverts:
             dedans.append(j)
         if j.type == "image":
-            images.append(unquote(j.attrGet("src") or ""))
+            images.append(j.attrGet("src") or "")
     return liens, images
 
 
@@ -215,7 +255,12 @@ class Document:
     titres      [(niveau, texte visible, numero de ligne)]
     tableaux    [Tableau]
     liens_vus   [(texte visible, cible)] pour les liens qui s'affichent : ceux que le lecteur peut suivre
-    liens       toutes les cibles : liens qui s'affichent, images, liens definis a part
+    liens       toutes les cibles, telles qu'elles sont ecrites : liens qui s'affichent, images, liens definis
+                a part
+    remplace    [(numero de ligne, texte)] pour le texte qui remplace chaque image
+    images_ou   [(numero de ligne, "une cellule de tableau" ou "un titre")] pour chaque image ecrite la ou les
+                programmes lisent des numeros
+    ailleurs    [numero de ligne] pour chaque ligne de tableau ecrite dans une citation ou dans une liste
     html        [(numero de ligne, extrait)] pour chaque balise ou commentaire HTML hors du code
     restes      [(numero de ligne, extrait)] pour chaque lien ecrit qui ne s'affiche pas en lien
     autrement   [(numero de ligne, ecriture)] pour chaque ecriture que GitHub ou le site lisent autrement
@@ -231,7 +276,7 @@ class Document:
         self.env = {}
         self.jetons = LECTEUR.parse(corps, self.env)
         self.titres, self.tableaux, self.liens, self.liens_vus, self.html, self.restes = [], [], [], [], [], []
-        self.autrement = []
+        self.autrement, self.remplace, self.images_ou = [], [], []
         self.en_code, self.en_tableau = set(), set()
         self._ancres = None
         morceaux, tableau, ligne, dans_les_titres = [], None, None, False
@@ -243,6 +288,12 @@ class Document:
                 self.html.append((j.map[0] + 1, j.content.strip()))
             elif j.type == "heading_open":
                 self.titres.append((int(j.tag[1]), visible(self.jetons[i + 1].children), j.map[0] + 1))
+                if remplacements(self.jetons[i + 1].children):
+                    self.images_ou.append((j.map[0] + 1, "un titre"))
+            elif j.type == "list_item_open":
+                suite = [x for x in self.jetons[i + 1:i + 3] if x.type == "inline"]
+                if suite and CASE_A_COCHER.match(suite[0].content):
+                    self.autrement.append((j.map[0] + 1, "[ ] ou [x] en tête d'une puce"))
             elif j.type == "table_open":
                 tableau = Tableau(j.map[0], j.map[1])
                 self.tableaux.append(tableau)
@@ -277,12 +328,19 @@ class Document:
                 if reste:
                     self.restes.append((numero, hors_code[max(0, reste.start() - 25):reste.end() + 25]))
                 self.autrement.extend((numero, ecriture) for ecriture in AUTREMENT if ecriture in hors_code)
+                if "$$" not in hors_code and hors_code.count("$") > 1:
+                    self.autrement.append((numero, "$ … $"))
+                self.remplace.extend((numero, texte) for texte in remplacements(j.children))
+                if ligne is not None and remplacements(j.children):
+                    self.images_ou.append((numero, "une cellule de tableau"))
                 if ligne is not None:
                     ligne.brutes.append(j.content)
                     ligne.visibles.append(vu)
         for definition in self.env.get("references", {}).values():
-            self.liens.append(unquote(definition.get("href", "")))
+            self.liens.append(definition.get("href", ""))
         self.texte = "\n".join(morceaux)
+        self.ailleurs = [i + 1 for i, l in enumerate(self.lignes)
+                         if i not in self.en_code and AILLEURS_QU_EN_TETE.match(l)]
 
     def premiers_titres(self):
         """Les titres de premier niveau qui s'affichent."""

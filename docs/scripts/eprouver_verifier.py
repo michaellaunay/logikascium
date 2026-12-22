@@ -5,10 +5,12 @@
 
 Un controle qui ne refuse rien ne prouve rien. Ce programme copie docs/ dans un
 dossier provisoire, y fausse une chose a la fois, lance le verificateur de la
-copie, ou le controle des ordres de passage, et s'assure qu'il sort en erreur
-en nommant la faute. La copie intacte, elle, doit passer les deux.
+copie, le controle des ordres de passage ou celui des deux langues, et s'assure
+qu'il sort en erreur en nommant la faute. La copie intacte, elle, doit passer
+les trois. Six retouches que rien n'interdit doivent passer aussi : un controle
+qui refuserait tout ne prouverait rien non plus.
 
-Les quatre-vingt-dix-huit specifications faussees :
+Les cent douze specifications faussees :
 
 1. la ligne de l'essai T1 est ecrite deux fois dans la recette ;
 2. l'essai R02 est rattache au scenario 1 ;
@@ -138,10 +140,36 @@ Les quatre-vingt-dix-huit specifications faussees :
 97. au lot 7, l'essai T41 est ecrit entre deux tildes : GitHub l'affiche barre,
     et le programme le compte encore ;
 98. dans la recette, un passage est mis entre deux instructions que seul le
-    lecteur de Markdown du site comprend : le site ne l'affiche plus.
+    lecteur de Markdown du site comprend : le site ne l'affiche plus ;
+99. au lot 7, l'essai T42 n'est plus nomme que par le texte qui remplace une
+    image : quand l'image s'affiche, personne ne le lit ;
+100. dans la recette, le lot de l'essai T42 n'est plus nomme que de cette facon ;
+101. un lien vise un titre du fichier des lots, son diese ecrit par son code :
+     un navigateur y lit un nom de fichier, qui n'existe pas ;
+102. un lien vers le fichier des lots est ecrit avec une barre finale, comme
+     s'il menait a un dossier ;
+103. une seconde ligne pour l'essai T42 est ecrite dans une citation ;
+104. une puce commence par une case cochee, que GitHub dessine ;
+105. le lot de l'essai T42 est ecrit dans une formule que GitHub compose, et qui
+     n'affiche rien ;
+106. le titre de la decision D06 dit D04, et ne porte plus son numero que dans le
+     texte qui remplace une image ;
+107. une seconde ligne pour l'essai T42 est ecrite dans une liste ;
+108. un lien relatif pose une question au fichier qu'il vise ;
+109. la colonne << Qui >> de l'essai T42 est ecrite en gras ;
+110. au lot 7, l'essai T42 est ecrit comme un lien ;
+111. le lot de l'essai T42 est ecrit en italique ;
+112. l'hypothese H121 cite un autre nombre de configurations que celui que le
+     controle des deux langues calcule.
+
+Les six retouches a accepter : un lien vers un titre dont l'accent est ecrit
+par son code ; un lien vers un dossier, avec sa barre finale ; une image dans
+un paragraphe, dont le texte de remplacement nomme un essai ; un seul dollar
+dans une phrase ; une citation ordinaire ; une puce qui commence par un lien.
 
 Les cas 22 a 25, 35, 55, 71 et 81 sont juges par le controle des ordres de passage
-(ordres_de_passage.py), tous les autres par le verificateur (verifier.py).
+(ordres_de_passage.py), le cas 112 par celui des deux langues (deux_langues.py),
+tous les autres par le verificateur (verifier.py).
 
 Les trois premieres viennent de la contre-lecture du 17 decembre 2026, qui les
 avait essayees a la main : le verificateur les acceptait toutes les trois. La
@@ -198,11 +226,25 @@ lien que personne ne voit, une lettre qui ne s'affiche pas, une ancre qui
 n'existe pas, un chiffre et une lettre qui n'en sont pas pour le programme,
 un texte que GitHub barre, un passage que le site cache.
 
+Les huit suivantes, 99 a 106, viennent de la septieme contre-lecture, rendue le
+21 decembre 2026 et traitee le 22. Sept etaient acceptees par les six controles ;
+la huitieme, 106, n'etait arretee que parce qu'elle derangeait la preparation de
+deux autres cas. Les cinq suivantes, 107 a 111, ont ete cherchees ensuite, sur le
+meme modele : une ligne de tableau ecrite ailleurs qu'en tete de ligne, une cible
+qu'un navigateur lit autrement, une cellule que le programme interprete et qui
+n'est plus du texte seul. La derniere eprouve le controle des deux langues, ecrit
+le meme jour. Les six retouches a accepter repondent a la meme contre-lecture :
+elle demandait d'essayer aussi ce qui doit passer.
+
 Rien n'est ecrit dans docs/ : tout se passe dans le dossier provisoire, qui est
-supprime a la fin. Sort en erreur si une specification faussee est acceptee, ou
-si la specification intacte est refusee par l'un des deux programmes : dans ce
-second cas, aucune specification faussee n'est jouee. Un cas qui ne trouve plus,
-dans la specification, la ligne qu'il doit fausser est un ecart, dit comme tel.
+supprime a la fin. Sort avec le code 1 si une specification faussee est
+acceptee, si une retouche a accepter est refusee, ou si la specification
+intacte est refusee par l'un des trois programmes : dans ce dernier cas, aucune
+specification faussee n'est jouee. Un cas qui ne trouve plus, dans la
+specification, la ligne qu'il doit fausser n'a pas ete prepare : ce n'est pas un
+verdict du controle, et c'est dit comme tel. S'il n'y a que cela, le programme
+sort avec le code 2 : le controle n'a pas mal juge, il n'a pas ete eprouve en
+entier.
 """
 import re
 import shutil
@@ -214,7 +256,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 ESSAI = re.compile(r"^\| ([RT]\d+) \|")
 LOT = re.compile(r"^\| (\d+) \|")
-VERIFICATEUR, ORDRES = "verifier.py", "ordres_de_passage.py"
+VERIFICATEUR, ORDRES, LANGUES = "verifier.py", "ordres_de_passage.py", "deux_langues.py"
 
 
 def lignes_de_lots(texte):
@@ -939,6 +981,101 @@ def passage_cache_sur_le_site(base):
     ajouter_a_la_fin(base / "recette.md", "{::comment}\n\nVoir aussi le plan des lots.\n\n{:/comment}")
 
 
+IMAGE = "analyse/croquis/01-copie-froide.svg"
+
+
+def lot_7_essai_dans_une_image(base):
+    remplacer_une_fois(base / "lots.md", r"T41, T42", f"T41, ![T42]({IMAGE})")
+
+
+def t42_lot_dans_une_image(base):
+    cellule(base / "recette.md", "| T42 |", 2, f" ![lot 7]({IMAGE}) ")
+
+
+def lien_au_diese_code(base):
+    ajouter_a_la_fin(base / "recette.md", "[Lots](lots.md%23lots-de-r%C3%A9alisation)")
+
+
+def lien_a_barre_finale(base):
+    ajouter_a_la_fin(base / "recette.md", "[Les lots](lots.md/)")
+
+
+def t42_dans_une_citation(base):
+    ajouter_a_la_fin(base / "recette.md", "> | T42 | Double | Une fois, au lot 7 | Programme | H122 |")
+
+
+def case_cochee(base):
+    ajouter_a_la_fin(base / "recette.md", "- [x] Essai terminé")
+
+
+def t42_lot_dans_une_formule(base):
+    cellule(base / "recette.md", "| T42 |", 2, " $\\phantom{\\text{lot 7}}$ ")
+
+
+def d06_numero_dans_une_image(base):
+    remplacer_une_fois(next((base / "decisions").glob("D06-*.md")), r"^# D06 :",
+                       "# ![D06](../analyse/croquis/01-copie-froide.svg) : D04 :")
+
+
+def t42_dans_une_liste(base):
+    ajouter_a_la_fin(base / "recette.md", "- | T42 | Double | Une fois, au lot 7 | Programme | H122 |")
+
+
+def lien_qui_pose_une_question(base):
+    ajouter_a_la_fin(base / "recette.md", "[Lots](lots.md?lot=7)")
+
+
+def t42_qui_en_gras(base):
+    cellule(base / "recette.md", "| T42 |", 3, " **Programme** ")
+
+
+def lot_7_essais_en_lien(base):
+    remplacer_une_fois(base / "lots.md", r"T41, T42", "T41, [T42](recette.md)")
+
+
+def t42_quand_en_italique(base):
+    cellule(base / "recette.md", "| T42 |", 2, " Une fois, au *lot 7* ")
+
+
+def h121_autre_nombre(base):
+    remplacer_une_fois(base / "elicitation" / "hypotheses.md", r"sur 225 configurations", "sur 226 configurations")
+
+
+# Les retouches a accepter : un controle qui refuserait tout ne prouverait rien non plus.
+def ancre_ecrite_par_son_code(base):
+    ajouter_a_la_fin(base / "recette.md", "[Les lots](lots.md#lots-de-r%C3%A9alisation)")
+
+
+def lien_vers_un_dossier(base):
+    ajouter_a_la_fin(base / "recette.md", "[Les croquis](analyse/croquis/)")
+
+
+def image_dans_un_paragraphe(base):
+    ajouter_a_la_fin(base / "recette.md", f"![La copie froide, essai T42]({IMAGE})")
+
+
+def un_seul_dollar(base):
+    ajouter_a_la_fin(base / "recette.md", "Une publication ne coûte pas 1 $.")
+
+
+def citation_ordinaire(base):
+    ajouter_a_la_fin(base / "recette.md", "> Une citation ordinaire, qui nomme l'essai T42.")
+
+
+def puce_qui_commence_par_un_lien(base):
+    ajouter_a_la_fin(base / "recette.md", "- [Les lots](lots.md) : dans l'ordre.")
+
+
+A_ACCEPTER = [
+    ("un lien vers un titre, l'accent de l'ancre écrit par son code", ancre_ecrite_par_son_code),
+    ("un lien vers un dossier, avec sa barre finale", lien_vers_un_dossier),
+    ("une image dans un paragraphe, dont le texte de remplacement nomme un essai", image_dans_un_paragraphe),
+    ("un seul dollar dans une phrase", un_seul_dollar),
+    ("une citation ordinaire", citation_ordinaire),
+    ("une puce qui commence par un lien", puce_qui_commence_par_un_lien),
+]
+
+
 CAS = [
     ("la ligne T1 écrite deux fois", doubler_t1, "essai T1 : 2 lignes dans la recette", VERIFICATEUR),
     ("R02 rattaché au scénario 1", deplacer_r02, "essai R02 : rattaché au scénario « 1 », attendu 2", VERIFICATEUR),
@@ -1109,6 +1246,34 @@ CAS = [
      "« ~ » hors du code", VERIFICATEUR),
     ("un passage de la recette caché sur le site", passage_cache_sur_le_site,
      "« {: » hors du code", VERIFICATEUR),
+    ("l'essai T42 nommé au lot 7 par le seul texte qui remplace une image", lot_7_essai_dans_une_image,
+     "image dans une cellule de tableau", VERIFICATEUR),
+    ("le lot de l'essai T42 nommé par le seul texte qui remplace une image", t42_lot_dans_une_image,
+     "essai T42 : cellule vide", VERIFICATEUR),
+    ("un lien dont le dièse est écrit par son code", lien_au_diese_code,
+     "lien vers « lots.md%23lots-de-r%C3%A9alisation », qui n'existe pas", VERIFICATEUR),
+    ("un lien vers un fichier, écrit avec une barre finale", lien_a_barre_finale,
+     "qui mène à un fichier alors que sa barre finale annonce un dossier", VERIFICATEUR),
+    ("une seconde ligne pour l'essai T42, écrite dans une citation", t42_dans_une_citation,
+     "ligne de tableau dans une citation ou une liste", VERIFICATEUR),
+    ("une case cochée en tête d'une puce", case_cochee,
+     "« [ ] ou [x] en tête d'une puce » hors du code", VERIFICATEUR),
+    ("le lot de l'essai T42 écrit dans une formule qui ne s'affiche pas", t42_lot_dans_une_formule,
+     "« $ … $ » hors du code", VERIFICATEUR),
+    ("la décision D06 titrée D04, son numéro porté par une image", d06_numero_dans_une_image,
+     "image dans un titre", VERIFICATEUR),
+    ("une seconde ligne pour l'essai T42, écrite dans une liste", t42_dans_une_liste,
+     "ligne de tableau dans une citation ou une liste", VERIFICATEUR),
+    ("un lien relatif qui pose une question", lien_qui_pose_une_question,
+     "qui pose une question à un fichier du dépôt", VERIFICATEUR),
+    ("la colonne « Qui » de l'essai T42 écrite en gras", t42_qui_en_gras,
+     "essai T42 : la colonne « Qui » ne s'écrit qu'en texte seul", VERIFICATEUR),
+    ("l'essai T42 écrit comme un lien au lot 7", lot_7_essais_en_lien,
+     "lots.md : la colonne « Essais » du lot 7 ne s'écrit qu'en numéros", VERIFICATEUR),
+    ("le lot de l'essai T42 écrit en italique", t42_quand_en_italique,
+     "essai T42 : la colonne « Quand » ne s'écrit qu'en texte seul", VERIFICATEUR),
+    ("H121 : un nombre de configurations changé", h121_autre_nombre,
+     "hypotheses.md : H121 ne dit pas", LANGUES),
 ]
 
 
@@ -1124,11 +1289,11 @@ def copier(vers):
 
 def main():
     langue = sys.argv[1] if len(sys.argv) > 1 else "fr"
-    echecs = []
+    echecs, non_prepares = [], []
     with tempfile.TemporaryDirectory(prefix="eprouver-") as tmp:
         intacte = Path(tmp) / "intacte"
         copier(intacte)
-        for programme in (VERIFICATEUR, ORDRES):
+        for programme in (VERIFICATEUR, ORDRES, LANGUES):
             code, sortie = lancer(intacte, programme, langue)
             if code != 0:
                 echecs.append(f"la spécification intacte est refusée par {programme} :\n" + sortie)
@@ -1145,19 +1310,32 @@ def main():
             try:
                 fausser(copie / langue)
             except (StopIteration, AssertionError, IndexError, ValueError) as e:
-                echecs.append(f"cas {n}, {nom} : la préparation échoue ({type(e).__name__}) : la spécification "
-                              "n'a plus la forme que ce cas attend")
+                non_prepares.append(f"cas {n}, {nom} : non préparé ({type(e).__name__}) : la spécification n'a plus "
+                                    "la forme que ce cas attend ; ce n'est pas un verdict du contrôle")
                 continue
             code, sortie = lancer(copie, programme, langue)
             if code == 0:
                 echecs.append(f"cas {n}, {nom} : accepté par {programme}, alors qu'il devait être refusé")
             elif attendu not in sortie:
                 echecs.append(f"cas {n}, {nom} : refusé par {programme}, mais sans dire « {attendu} »")
-    print(f"{langue}/ : la spécification intacte, puis {len(CAS)} spécifications faussées ; "
-          f"{len(echecs)} écart(s).")
-    for x in echecs:
+        for n, (nom, retoucher) in enumerate(A_ACCEPTER, 1):
+            copie = Path(tmp) / f"admis{n}"
+            copier(copie)
+            try:
+                retoucher(copie / langue)
+            except (StopIteration, AssertionError, IndexError, ValueError) as e:
+                non_prepares.append(f"retouche à accepter {n}, {nom} : non préparée ({type(e).__name__})")
+                continue
+            code, sortie = lancer(copie, VERIFICATEUR, langue)
+            if code != 0:
+                dit = " // ".join(l.strip() for l in sortie.splitlines() if l.startswith("  "))[:300]
+                echecs.append(f"retouche à accepter {n}, {nom} : refusée par {VERIFICATEUR} ({dit})")
+    print(f"{langue}/ : la spécification intacte, puis {len(CAS)} spécifications faussées et {len(A_ACCEPTER)} "
+          f"retouches à accepter ; {len(echecs)} écart(s), {len(non_prepares)} cas non préparé(s).")
+    for x in echecs + non_prepares:
         print("  " + x)
-    sys.exit(1 if echecs else 0)
+    # 1 : un controle a mal juge. 2 : il n'a pas ete eprouve en entier, sans avoir mal juge.
+    sys.exit(1 if echecs else 2 if non_prepares else 0)
 
 
 if __name__ == "__main__":
