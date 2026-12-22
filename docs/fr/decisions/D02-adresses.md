@@ -13,7 +13,7 @@ metadata_verifiees: false
 ---
 # D02 : où vivent les copies, et sous quelles adresses
 
-**Statut** : proposée. **Fonde** : scénarios 1, 2, 4, 9, 17, 18, 21 ; hypothèses H03, H06, H09 ★, H10, H11, H49, H76, H84, H128 ; réponse Q9.
+**Statut** : proposée. **Fonde** : scénarios 1, 2, 4, 9, 17, 18, 21 ; hypothèses H03, H06, H09 ★, H10, H11, H49, H76, H84, H126, H128 ; réponse Q9.
 
 ## Contexte
 
@@ -70,7 +70,7 @@ La règle a été appliquée, le 16 décembre 2026, aux 166 notes et dessins à 
 
 **Proposition** : renommer la seconde dans le coffre avant la mise en service, par exemple en `KR Index de l'analyse.md`. Quatre notes la citent ; Obsidian met leurs liens à jour. Sans ce renommage, la première mise à jour s'arrête et nomme les deux notes : c'est le comportement voulu (H11), et le [scénario 19](../analyse/scenarios/19-mettre-en-service.md) en fait un prérequis.
 
-**Depuis le 22 décembre 2026, le cas dort.** Ces deux notes sont des brouillons, et un brouillon n'a pas de copie (réponse Q7) : aux statuts d'aujourd'hui, les 109 fichiers qui reçoivent une copie reçoivent 109 adresses ([état des lieux](../etat-des-lieux.md), section 9). Il se réveille le jour où le statut des deux notes change, et la mise à jour s'arrête alors comme il est dit ci-dessus : le renommage reste à faire avant ce jour.
+Ces deux notes portent le statut `brouillon`. Cela ne change rien : c'est à son dossier qu'un brouillon se reconnaît, et elles ont toutes deux leur copie (H126). Les 166 fichiers des deux dossiers reçoivent 165 adresses ([état des lieux](../etat-des-lieux.md), section 11) : le cas se présente dès la première mise à jour.
 
 **Autre proposition, celle de la contre-lecture** : une exception déclarée. Le fichier de réglage du site donne, pour l'identifiant de la seconde note, le nom que porte son adresse, par exemple `kr-index-analyse` ; sa traduction en hérite. Rien n'est renommé dans le coffre, et les liens déjà diffusés vers cette note par le lecteur tiennent. Le prix : le nom du fichier ne dit plus tout de l'adresse, et le réglage porte une ligne à ne pas oublier. Toute autre collision arrête la mise à jour, comme aujourd'hui. **À trancher par le propriétaire du site, avec H11.**
 

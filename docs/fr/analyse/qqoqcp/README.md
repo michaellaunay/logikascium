@@ -45,7 +45,7 @@ La troisième colonne, mise bout à bout, donne [objets.md](../objets.md).
 | [13](13.md) | Reprendre une mise à jour des copies qui a échoué | 0 | 8 | H63, H94, H95, H107, H114, H116, H120, H125 |
 | [14](14.md) | Refuser une note qui n'est pas publique | 0 | 5 | H64, H81, H94, H109, H126, H127 |
 | [15](15.md) | Changer la présentation des copies | 0 | 4 | H65, H106, H116, H119, H122 |
-| [16](16.md) | Retirer une note du domaine public | 0 | 5 | H87, H96, H128 |
+| [16](16.md) | Retirer une note du domaine public | 0 | 5 | H87, H96, H128, H134 |
 | [17](17.md) | Renommer une note déjà copiée | 1 | 2 | H66, H67 |
 | [18](18.md) | Livrer la traduction d'un cours | 0 | 3 | H24, H68, H102 |
 | [19](19.md) | Mettre les copies froides en service | 3 | 11 | H41, H96, H104, H106, H113, H116, H117, H122, H125, H127 |
@@ -71,6 +71,7 @@ Les deux colonnes de nombres sont recomptées dans les fiches par `make verifier
 - **Aucun point de plus, le même jour**, après la huitième : cinq points existants ont été repris. L'étape 8 de la mise en service est une publication, parce que le poste ne croit, du dépôt public, que ce qu'il y a publié (19, H125) ; une lecture que le poste ne croit pas n'est plus seulement une lecture en retard, et tant qu'un envoi des notes attend sa réponse aucune copie ne change (13, H120 et H125) ; et Michaël met son exemplaire à jour par une fusion (15 et 19, H122).
 - **Trois points de plus, le même jour**, après ses sept autres réponses : ce que dit le bandeau d'une note remplacée, dont il a donné le texte (fiche 06, hypothèse H130) ; et ce que fait la page introuvable quand JavaScript fonctionne, pour une note sans traduction et pour une note retirée (fiches 10 et 16, H128). Un point existant a été repris : que le texte d'un diagramme suffise sans JavaScript n'est plus à trancher (fiche 02, hypothèses H04 et H133).
 - **Deux points de plus, le 22 décembre 2026**, après la réponse du porteur du projet sur les brouillons : le brouillon, que le scénario 14 dit refusé comme une note qui n'est pas déclarée publique, et qu'aucune étape ne joue (fiche 14, hypothèses H126 et H127) ; et ce qui se passe s'il en reste un le jour de la mise en service (19, H127). La fiche 14 dit aussi que la note porte son statut, en plus de ses deux propriétés de publication.
+- **Aucun point de plus, le même jour**, après sa réponse sur la note sensible : trois points existants ont été repris. L'historique du dépôt du site, où le texte d'une copie supprimée reste lisible, et que la chaîne de publication n'efface pas (fiche 16, hypothèses H87 et H134) ; et le brouillon, qui se reconnaît à son dossier et non plus à son statut (14 et 19, H126 et H127). La fiche 14 ne dit plus que la note porte son statut : le garde-fou lit les dossiers par lesquels passe son chemin.
 
 ## Limite
 

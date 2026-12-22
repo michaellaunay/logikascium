@@ -55,7 +55,7 @@ Le premier jour, le site n'a aucune copie froide, ni plan du site, ni consignes 
 ## Prérequis
 - Nous sommes le 1er décembre 2026. Le générateur de copies et le lecteur de notes modifié sont prêts, et la recette est passée.
 - Le périmètre compte 148 notes et 16 dessins qui portent un en-tête de note. Aucune note n'y a de traduction.
-- Aucune note du périmètre n'est un brouillon : Michaël a revu le statut de ses notes, et la chaîne de publication n'en envoie plus au dépôt public.
+- Le dépôt public ne porte aucun brouillon : la chaîne de publication n'en envoie pas.
 - Le site n'a ni plan du site, ni consignes aux robots, ni page introuvable.
 - Dans le coffre, la chaîne de publication sait lancer la mise à jour des copies : il ne lui manque que l'emplacement du dépôt du site.
 - La note d'index de l'analyse de Kunereti ne reçoit plus la même adresse qu'une autre note : Michaël l'a renommée dans son coffre, ou il a déclaré pour elle une exception dans les réglages du site.

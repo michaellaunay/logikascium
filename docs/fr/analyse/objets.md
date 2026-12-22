@@ -54,7 +54,7 @@ Une note en cite ou en inclut d'autres ; elle montre des dessins, des images et 
 | Son chemin dans le dépôt public | Trouver son original ; savoir si elle est dans le périmètre | 08, 12, 21 |
 | Son identifiant | La reconnaître après un renommage ou un déplacement | 17, 21 |
 | Ses autres noms | Résoudre les liens qui la visent comme Obsidian le fait | 06 |
-| Ses deux propriétés de publication et son statut, dans un en-tête qui se lit | Appliquer le garde-fou de publication | 14, 22 |
+| Ses deux propriétés de publication, dans un en-tête qui se lit ; les dossiers par lesquels passe son chemin | Appliquer le garde-fou de publication | 14, 22 |
 | Son titre, son résumé, sa langue, son auteur, ses dates, son type, son statut ; sa licence si elle en a une | Titre et description de la copie, fiche de la note, déclaration ; avec son chemin, ses dates font le texte du bandeau d'une note remplacée (réponse Q10) | 01, 06, 12 |
 | Son texte | La copie | 01, 12 |
 | Son empreinte | Savoir si elle a changé | 05, 06, 11, 12 |
@@ -72,7 +72,7 @@ Sa note source.
 | Son chemin, le même que celui de sa note source sous le dossier des traductions | Lui donner l'adresse de la copie française, sous la racine anglaise | 18 |
 | L'identifiant de sa note source | Relier les deux langues ; écarter une traduction qui ne désigne pas la note de son chemin (hypothèse H102) | 18 |
 | L'empreinte de sa note source au moment où elle a été produite | Savoir si elle est en retard | 11 |
-| Ses deux propriétés de publication et son statut, dans un en-tête qui se lit | Appliquer le garde-fou de publication | 22 |
+| Ses deux propriétés de publication, dans un en-tête qui se lit ; les dossiers par lesquels passe son chemin | Appliquer le garde-fou de publication | 22 |
 | Sa langue, qui doit être celle de son dossier (hypothèse H102), son titre et son résumé traduits | Sommaire anglais, titre de la copie ; écarter une traduction rangée dans le dossier d'une autre langue | 09, 18 |
 | Si son auteur l'a relue : la propriété `metadata_verifiees` de son en-tête (hypothèse H132) | L'avis de traduction, qui le dit | 09 |
 

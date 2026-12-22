@@ -11,7 +11,7 @@ metadata_verifiees: false
 ---
 # Lots de réalisation
 
-L'analyse est une proposition ; rien de ce qui suit ne commençait avant que le porteur du projet ait tranché les huit hypothèses marquées d'une étoile ([hypothèses](elicitation/hypotheses.md)). Elles le sont toutes depuis le 22 décembre 2026. Ses réponses ont fait écrire six hypothèses de plus, H128 à H133, qu'il n'a pas encore lues : les lui faire confirmer ou corriger est la première tâche du lot 0.
+L'analyse est une proposition ; rien de ce qui suit ne commençait avant que le porteur du projet ait tranché les huit hypothèses marquées d'une étoile ([hypothèses](elicitation/hypotheses.md)). Elles ont toutes reçu leur réponse le 22 décembre 2026. Ses réponses ont fait écrire sept hypothèses de plus, H128 à H134, et récrire H126 : il ne les a pas encore lues, et les lui faire confirmer ou corriger est la première tâche du lot 0.
 
 Chaque lot est petit, se termine par quelque chose que l'on peut montrer, et dit quels essais de la [recette](recette.md) il fait passer. **Un essai n'est cité que dans le lot qui livre tout ce qu'il constate** : la première version de ce plan annonçait des essais qui dépendaient d'un lot postérieur, et la [contre-lecture](contre-lecture/README.md) l'a relevé. Un programme le contrôle désormais : chaque essai est dans un lot, et un seul ; un essai tiré d'un scénario est dans le lot de ce scénario ; chaque lot a sa démonstration (`make verifier`).
 
@@ -19,7 +19,7 @@ Chaque lot est petit, se termine par quelque chose que l'on peut montrer, et dit
 
 | Lot | Ce qu'il livre | Scénarios | Essais | Décisions |
 | --- | --- | --- | --- | --- |
-| 0 | Les préalables : ce que l'analyse a lu dans les réponses du porteur du projet, confirmé ou corrigé ; le statut des brouillons publiés revu, et la chaîne de publication qui n'en envoie plus ; le site servi tel quel, ses deux CV compris ; la note en double renommée, ou son exception déclarée ; les dépôts d'essai, le faux GitHub et la publication d'essai ; les consignes des agents ; trois mesures | Aucun | T10 | D11 |
+| 0 | Les préalables : ce que l'analyse a lu dans les réponses du porteur du projet, confirmé ou corrigé ; le site servi tel quel, ses deux CV compris ; la note en double renommée, ou son exception déclarée ; les dépôts d'essai, le faux GitHub et la publication d'essai ; les consignes des agents ; trois mesures | Aucun | T10 | D11 |
 | 1 | La mise en forme sortie du lecteur de notes, **sans rien changer à ce qu'elle produit** ; les bibliothèques rangées dans le dépôt du site | Aucun | T1 | D03 |
 | 2 | Les corrections du lecteur de notes, une par une : liens retrouvés, dates en clair, code en couleurs, note sans en-tête refusée, dessins nettoyés, table des matières renommée, garde-fou étendu aux dessins et aux brouillons, liens vers une partie de la même note, lien vers une image | Aucun en entier | T18 | D03 |
 | 3 | Les copies françaises, lisibles sans JavaScript ; les sommaires à chaque niveau ; le registre des copies ; le compte rendu ; `make copies`, sans envoi ; l'arrêt quand le périmètre manque à un site qui a des copies | 1, 2, 15 | R01, R02, R15, T2, T3, T5, T6, T7, T9, T11, T13, T14, T15, T21, T26, T34, T38 | D01, D02, D05, D09, D12 |
@@ -37,7 +37,7 @@ Les essais T3 à T7 et T21 se rejouent après chaque mise à jour des copies, da
 | Étape | Ce que le visiteur voit changer |
 | --- | --- |
 | Lot 0 | Rien, sinon qu'une page que rien ne liait au site ne répond plus |
-| Lots 1 et 2 | Le lecteur de notes est mis en ligne après chacun. Le lot 1 ne change rien à l'écran. Le lot 2 change neuf choses, annoncées une par une. Une seule attend en partie : retrouver une note par un de ses autres noms demande le registre des copies, qui n'est en ligne qu'à la mise en service. D'ici là, le lecteur retrouve les notes sans tenir compte des majuscules, ce qui rend 5 liens sur 43. **Une autre se voit plus que les autres** : le lecteur cesse d'afficher un brouillon. Mis en ligne avant la revue des statuts, il n'afficherait plus les 67 brouillons que le dépôt public porte, dont les trois notes de Kunereti vers lesquelles mène la page d'accueil : cette revue est au lot 0 |
+| Lots 1 et 2 | Le lecteur de notes est mis en ligne après chacun. Le lot 1 ne change rien à l'écran. Le lot 2 change neuf choses, annoncées une par une. Une seule attend en partie : retrouver une note par un de ses autres noms demande le registre des copies, qui n'est en ligne qu'à la mise en service. D'ici là, le lecteur retrouve les notes sans tenir compte des majuscules, ce qui rend 5 liens sur 43. Une autre ne change rien à l'écran aujourd'hui : le lecteur cesse d'afficher un brouillon, et le dépôt public n'en porte aucun (H126) |
 | Lots 3 à 7 | **Rien.** Les copies sont fabriquées et montrées sur le site d'essai, pas sur le site réel |
 | Lot 8 | La mise en service : les copies, les sommaires, le plan du site, les liens de la page d'accueil, le lecteur qui conduit aux copies. Tout arrive le même jour |
 | Lot 9 | Les pages anglaises, à la première traduction publiée. **Aucune copie anglaise n'est en ligne avant que ce lot soit livré en entier** (H104). Si une note du périmètre est traduite le jour de la mise en service, il passe avant le lot 8 : l'anglais est alors en ligne dès le premier jour. S'il n'est pas prêt ce jour-là, la mise en service se fait en français seulement, et le compte rendu dit combien de traductions attendent |
@@ -58,10 +58,9 @@ La première version de ce plan mettait les copies en ligne dès le lot 3, avant
 
 | Tâche | Qui | Ce que l'on doit pouvoir montrer |
 | --- | --- | --- |
-| Confirmer ou corriger ce que l'analyse a lu dans les réponses du 22 décembre 2026 : les hypothèses H128 à H133, que soumettent les questions 30 à 35 du [besoin](elicitation/besoin.md) | Le porteur du projet | La colonne « Tranché » de ces six lignes remplie, et les fichiers de leur colonne « Pèse sur » repris si une réponse déplace quelque chose. Les huit hypothèses étoilées sont tranchées depuis le 22 décembre 2026 : H01, H04, H09, H15, H16, H26, H28, H35 |
-| Revoir le statut des 67 brouillons que le dépôt public porte, puis faire écarter un brouillon par la chaîne de publication ([mise en place](mise-en-place.md), hypothèse H127) | Le porteur du projet | Une publication lancée sans envoi : le dépôt construit ne contient aucun fichier au statut `brouillon`, traductions comprises, et la liste de ce qui en est sorti est celle qu'il attendait |
+| Confirmer ou corriger ce que l'analyse a lu dans les réponses du 22 décembre 2026 : les hypothèses H126 et H128 à H134, que soumettent les questions 28 et 30 à 36 du [besoin](elicitation/besoin.md) | Le porteur du projet | La colonne « Tranché » de ces huit lignes remplie, et les fichiers de leur colonne « Pèse sur » repris si une réponse déplace quelque chose. Les huit hypothèses étoilées ont reçu leur réponse le 22 décembre 2026 : H01, H04, H09, H15, H16, H26, H28, H35 ; H87 aussi |
 | Poser `.nojekyll` à la racine du site ([D11](decisions/D11-servir-le-site-tel-quel.md)) | Le porteur du projet | L'essai T10, joué d'abord sur une copie du dépôt : la liste des adresses du site, avec leur réponse avant et après, et les deux CV comparés octet par octet |
-| Renommer l'une des deux notes qui recevraient la même adresse, ou déclarer son exception ([D02](decisions/D02-adresses.md)) | Le porteur du projet | Le comptage refait : autant d'adresses que de copies. Tant que ces deux notes sont des brouillons, elles n'ont pas de copie et le cas dort (H11) |
+| Renommer l'une des deux notes qui recevraient la même adresse, ou déclarer son exception ([D02](decisions/D02-adresses.md)) | Le porteur du projet | Le comptage refait : 166 copies, 166 adresses (H11) |
 | Fabriquer les dépôts d'essai, le faux GitHub et la publication d'essai ([recette](recette.md)) | Un agent, relu | L'état A mis en place par une commande ; le faux GitHub rendu muet par une autre |
 | Créer les consignes des agents ([mise en place](mise-en-place.md)) | Le porteur du projet | Le fichier, relu |
 | Mesurer le poids des bibliothèques à ranger dans le dépôt du site | Un agent | Un tableau : bibliothèque, version, poids, pages qui la chargent |
@@ -111,7 +110,7 @@ Elles reprennent celles de la méthode ; le texte proposé pour les agents est d
 
 - Tracer les diagrammes à l'avance ([D09](decisions/D09-ce-qui-est-trace-a-l-avance.md)) : écarté par la réponse Q8 du porteur du projet, le 22 décembre 2026. Sans JavaScript, un diagramme se lit en texte ; la mesure que le lot 0 prévoyait est retirée.
 - Faire publier la liste des fichiers par la chaîne de publication ([D06](decisions/D06-verification-et-remplacement.md)) : première évolution à envisager si les bandeaux « non vérifiée » sont fréquents. La contre-lecture du 17 décembre 2026 la recommande sans attendre, et l'a mesurée : 92 ko pour 472 notes et traductions.
-- Servir les copies depuis un dépôt à part, sans historique ([D12](decisions/D12-ce-que-le-generateur-lit-et-ecrit.md), hypothèse H87).
+- Servir les copies depuis un dépôt à part, sans historique ([D12](decisions/D12-ce-que-le-generateur-lit-et-ecrit.md), hypothèses H87 et H134) : c'est ce qu'il faudrait si le texte d'une copie supprimée ne devait rester nulle part ([besoin](elicitation/besoin.md), question 36).
 - Rendre la page d'accueil lisible sans JavaScript : hors périmètre.
 - Les autres dossiers publics : le périmètre est un réglage, mais chaque dossier ajouté demande de relire ses notes comme on l'a fait pour ces deux-là.
 - Retirer les restes de la première visionneuse du site ([D11](decisions/D11-servir-le-site-tel-quel.md)) : au porteur du projet de le décider.

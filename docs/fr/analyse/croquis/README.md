@@ -263,11 +263,12 @@ Ce que l'auteur a vu en reprenant : aucun de ces textes n'est dessiné. Le croqu
 
 ## Ce que les réponses du porteur du projet ont changé
 
-Le 22 décembre 2026, le porteur du projet a répondu aux huit questions étoilées du [besoin](../../elicitation/besoin.md). **Un croquis a été redessiné, le 02** : les deux lignes de son état 3. Les descriptions des croquis 01, 03, 05 et 06 ont été reprises sans que leur dessin change.
+Le 22 décembre 2026, le porteur du projet a répondu aux huit questions étoilées du [besoin](../../elicitation/besoin.md), puis à la neuvième. **Un croquis a été redessiné, le 02** : les deux lignes de son état 3. Les descriptions des croquis 01, 03, 05 et 06 ont été reprises sans que leur dessin change.
 
 | Réponse | Ce qui a changé dans les croquis |
 | --- | --- |
-| Un brouillon ne doit jamais être publié (réponse Q7) | L'alerte du compte rendu nomme le statut quand la note refusée est un brouillon (croquis 05, ligne 2) |
+| Un brouillon ne doit jamais être publié (réponse Q7) | L'alerte du compte rendu dit d'un brouillon qu'il est rangé sous un dossier `brouillons` (croquis 05, ligne 2). Elle nommait d'abord son statut : le texte a été repris le même jour, avec la lecture de la réponse (hypothèse H126) |
+| Effacer le texte d'une note sensible est fait par la chaîne de publication (réponse Q15) | Rien. L'alerte du croquis 05 dit déjà que l'ancienne copie d'une note refusée reste dans l'historique du dépôt du site ; la ligne 7, qui compte les copies supprimées, ne le dit pas. Faut-il qu'elle le rappelle : c'est la question 36 du besoin (hypothèse H134) |
 | Après un remplacement, le bandeau donne la source de la note et ses deux dates (réponse Q10) | L'état 3 porte son texte, à quatre retouches près ; l'adresse, écrite en entier, y est le lien. Le pied de page ne rappelle plus la date de copie (croquis 02, état 3 ; croquis 01, zone 12) |
 | Une adresse de la forme retenue doit aboutir, que la copie existe ou non (réponse Q9) | Avec JavaScript, la page introuvable cherche la note et conduit au lecteur de notes : un texte d'attente, « Recherche de la note… », et cinq étapes, qui s'écrivent sans être dessinés (croquis 06, section B) |
 | L'auteur vérifie lui-même ses traductions (réponse Q12) | L'avis d'une traduction relue commence par "Machine translation, reviewed by the author." (croquis 03) |

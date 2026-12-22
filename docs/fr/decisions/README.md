@@ -25,14 +25,14 @@ Une fiche se lit en deux minutes : le contexte, la décision, les options écart
 | [D04](D04-mise-a-jour-a-la-publication.md) | La mise à jour suit la publication | Dernière étape de `make publier POUSSER=1`, dans un exemplaire réservé du dépôt du site ; publier et mettre à jour forment un tour de publication, et les tours passent un par un ; rien ne part sans avoir été refait depuis GitHub dans la même commande ; la question est reposée à GitHub après l'envoi ; un envoi resté sans réponse est en suspens tant qu'une relecture de la branche du site ne l'a pas fermé, et rien ne part par-dessus lui ; un envoi ne part que de l'état que le poste vient de noter ; il n'est dit sans suite que sur une avance prouvée de la branche, et aucune branche ne revient à un état qu'elle a déjà porté ; le poste ne croit pas une lecture qui le ferait revenir en arrière ; un compte rendu qui nomme chaque page nouvelle | H26 ★, tranchée |
 | [D05](D05-ne-reecrire-que-ce-qui-change.md) | Ne réécrire que ce qui change | Mêmes entrées, mêmes octets ; registre des copies ; copies orphelines supprimées ; le plan complet avant d'écrire | — |
 | [D06](D06-verification-et-remplacement.md) | Vérification et remplacement | La copie retient des empreintes ; le lecteur les compare à la liste des fichiers du dépôt public ; une liste gardée ne sert qu'à confirmer ; ce qu'une copie montre ou désigne est vérifié comme elle, et d'abord ; un retrait établi est appliqué aussitôt ; après un remplacement, le bandeau donne la source de la note et ses dates | H15 ★, H16 ★, tranchées |
-| [D07](D07-moteurs-de-recherche.md) | Ce que la copie dit aux moteurs de recherche | Sa propre adresse pour référence ; d'où elle vient et de quand elle date, dans la page et dans ses déclarations ; un brouillon n'a pas de copie, donc rien à déclarer | H01 ★, tranchée |
+| [D07](D07-moteurs-de-recherche.md) | Ce que la copie dit aux moteurs de recherche | Sa propre adresse pour référence ; d'où elle vient et de quand elle date, dans la page et dans ses déclarations ; un brouillon n'a pas de copie, donc rien à déclarer | H01 ★, tranchée selon une lecture à confirmer |
 | [D08](D08-anglais.md) | L'anglais | Une traduction, une copie anglaise ; deux mentions ; liens vers le français signalés ; l'avis dit si l'auteur a relu | H35 ★, tranchée |
 | [D09](D09-ce-qui-est-trace-a-l-avance.md) | Ce qui est tracé à l'avance | Dessins, formules et images dans la copie ; diagrammes en texte ; code sans couleurs ; rien n'est demandé à un tiers sans JavaScript | H04 ★, tranchée |
 | [D10](D10-anciennes-adresses.md) | Les anciennes adresses | Pages relais, page introuvable, lecteur qui conduit à la copie ; une adresse dont la copie manque conduit au lecteur | H28 ★, tranchée |
 | [D11](D11-servir-le-site-tel-quel.md) | Servir le site tel quel | Demander à l'hébergeur de ne plus transformer les fichiers ; l'autre voie, garder son outil, reste décrite | — |
 | [D12](D12-ce-que-le-generateur-lit-et-ecrit.md) | Ce que le générateur lit et écrit | Le dépôt public seulement ; garde-fou refait et durci, le même partout, qui refuse aussi un brouillon ; le retrait passe avant la conservation ; une zone réservée ; alertes ; rien de nominatif dans l'historique public | — |
 
-La dernière colonne renvoie aux huit [hypothèses](../elicitation/hypotheses.md) marquées d'une étoile : tant qu'elles n'étaient pas tranchées, la fiche pouvait tomber. Elles le sont toutes depuis le 22 décembre 2026 : six acceptées, et deux rejetées en partie, H01 et H15. Ce que les réponses ne disent pas est supposé dans six hypothèses nouvelles, H128 à H133, que le porteur du projet n'a pas encore lues : six questions du [besoin](../elicitation/besoin.md), 30 à 35, les lui soumettent.
+La dernière colonne renvoie aux huit [hypothèses](../elicitation/hypotheses.md) marquées d'une étoile : tant qu'elles n'étaient pas tranchées, la fiche pouvait tomber. Elles ont toutes reçu leur réponse le 22 décembre 2026 : sept sont acceptées, dont H01 selon une lecture à confirmer, et H15 est rejetée pour une note remplacée. Ce que les réponses ne disent pas est supposé dans huit hypothèses que le porteur du projet n'a pas encore lues : H126, et H128 à H134. Huit questions du [besoin](../elicitation/besoin.md) les lui soumettent : la 28, et les questions 30 à 36.
 
 ## Dans quel ordre les lire
 
@@ -64,7 +64,9 @@ Après son [huitième rapport](../contre-lecture/rapport-codex-huitieme.md), ren
 
 ## Ce que la première réponse du porteur du projet a changé
 
-Le 22 décembre 2026, le porteur du projet a répondu à la première question ouverte du [besoin](../elicitation/besoin.md) : un brouillon ne doit jamais être publié ([journal](../elicitation/journal.md), entrée 16). Quatre fiches ont été reprises. **D12** la première : le garde-fou de publication refuse un brouillon, comme il refuse une note qui n'est pas déclarée publique, et seul le statut `brouillon` en fait un. **D07** : l'hypothèse H01 est tranchée, un brouillon n'a pas de copie, et aucune marque n'est prévue pour écarter une page des moteurs de recherche ; la voie que la contre-lecture proposait, copier en demandant de ne pas retenir, n'est pas suivie. **D02** : les deux notes qui recevraient la même adresse sont des brouillons, et le cas dort tant que leur statut ne change pas. **D05** : deux phrases comptaient 166 fichiers, soit toutes les notes et tous les dessins à en-tête des deux dossiers ; elles ne donnent plus de nombre. Aucune fiche n'est ajoutée, et toutes restent proposées : la réponse tranche une hypothèse, pas les moyens.
+Le 22 décembre 2026, le porteur du projet a répondu à la première question ouverte du [besoin](../elicitation/besoin.md) : un brouillon ne doit jamais être publié ([journal](../elicitation/journal.md), entrée 16). Sept fiches ont été reprises. **D12** la première : le garde-fou de publication refuse un brouillon, comme il refuse une note qui n'est pas déclarée publique. **D03** : le lecteur de notes applique la même condition. **D07** : l'hypothèse H01 a sa réponse, un brouillon n'a pas de copie, et aucune marque n'est prévue pour écarter une page des moteurs de recherche ; la voie que la contre-lecture proposait, copier en demandant de ne pas retenir, n'est pas suivie. **D04** : ce que la chaîne de publication fait d'un brouillon. **D08** : la traduction d'un brouillon n'aurait pas de copie. **D02** : les deux notes de même adresse portent le statut `brouillon`, ce qui ne change rien à leur cas. **D05** : deux phrases comptaient 166 fichiers, soit toutes les notes et tous les dessins à en-tête des deux dossiers ; elles ne donnent plus de nombre. Aucune fiche n'est ajoutée, et toutes restent proposées : la réponse tranche une hypothèse, pas les moyens.
+
+**Ce qui fait un brouillon a été relu le même jour** ([journal](../elicitation/journal.md), entrée 18). L'analyse l'avait d'abord lu comme le statut `brouillon` : 57 notes des deux dossiers perdaient leur copie, et D02 disait endormi le cas des deux notes de même adresse. La chaîne de publication, renforcée dans le coffre à 16 h 12, reconnaît un brouillon au dossier où il est rangé, et les fiches la suivent (H126). D12 et D03 nomment le dossier `brouillons` ; D07 propose aux moteurs les notes au statut `brouillon` comme les autres ; D02 retrouve son cas, à régler avant la mise en service ; D04 ne demande plus rien à la chaîne sur ce point. **C'est une lecture de l'agent** : la question 28 du besoin la soumet.
 
 ## Ce que ses sept autres réponses ont changé
 
@@ -79,6 +81,15 @@ Le même jour, le porteur du projet a répondu aux sept autres questions étoil�
 - **D12** : la page introuvable applique le garde-fou de publication avant de conduire au lecteur.
 
 Quatre fiches n'ont pas changé : D03, D05, D07, D11.
+
+## Ce que sa réponse sur la note sensible a changé
+
+Le même jour encore, le porteur du projet a répondu à la question 9 du [besoin](../elicitation/besoin.md) : effacer le texte d'une note retirée est fait par la chaîne de publication, qui ne copie que les notes publiques ([journal](../elicitation/journal.md), entrée 18, réponse Q15). Deux fiches ont été reprises, sans qu'aucune règle change.
+
+- **D12** : aucune commande d'effacement n'est prévue (H87). La fiche dit ce que la réponse laisse ouvert : la chaîne efface l'historique du dépôt public, pas celui du site, où le texte d'une copie supprimée reste lisible (H134). Sa dernière section dit ce qu'il faudrait si ce n'était pas accepté : des copies servies depuis un dépôt sans historique, ou une branche réécrite à chaque retrait.
+- **D04** : la même réserve, à la conséquence qui porte sur l'historique public du site.
+
+Les dix autres fiches n'ont pas changé pour cette réponse.
 
 ## Du mot du glossaire au moyen technique
 

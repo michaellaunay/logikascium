@@ -16,15 +16,15 @@ Cette analyse applique au projet des copies froides la phase d'analyse de la mé
 Elle a été rédigée par un agent (Claude) à partir du [brief](../brief.md), du [journal d'élicitation](../elicitation/journal.md) et de la lecture de l'existant. Tous les fichiers portent `metadata_verifiees: false` : ils attendent leur relecture.
 
 > [!WARNING]
-> **Rien n'est réalisé.** Les scénarios décrivent le comportement attendu, pas un logiciel existant. Les personnages (Inès, Karim, Sarah) et les faits qu'on leur prête sont inventés. Les dates sont celles d'un calendrier d'exemple : on y fait comme si les copies froides étaient en service depuis le 1er décembre 2026, avec le dépôt public tel qu'il était le 6 décembre 2026. Les notes citées, elles, existent dans le dépôt public, sauf celle du scénario 14, inventée pour ne prêter de fuite à aucune note réelle. **Depuis la réponse du 22 décembre 2026 sur les brouillons, ce calendrier suppose une chose de plus** : qu'aucune note du périmètre n'est un brouillon, leur statut ayant été revu avant la mise en service (prérequis du scénario 19). Aux statuts réels du dépôt public, 57 des 150 notes en sont, dont toutes celles de Kunereti : la note que lit Inès au scénario 2 n'aurait pas de copie. Les textes entre guillemets sont des propositions de libellés. Dans un compte rendu cité, « […] » tient la place des lignes qui ne changent rien au scénario : le compte rendu entier est décrit au [croquis 05](croquis/05-compte-rendu.md).
+> **Rien n'est réalisé.** Les scénarios décrivent le comportement attendu, pas un logiciel existant. Les personnages (Inès, Karim, Sarah) et les faits qu'on leur prête sont inventés. Les dates sont celles d'un calendrier d'exemple : on y fait comme si les copies froides étaient en service depuis le 1er décembre 2026, avec le dépôt public tel qu'il était le 6 décembre 2026. Les notes citées, elles, existent dans le dépôt public, sauf celle du scénario 14, inventée pour ne prêter de fuite à aucune note réelle. Les textes entre guillemets sont des propositions de libellés. Dans un compte rendu cité, « […] » tient la place des lignes qui ne changent rien au scénario : le compte rendu entier est décrit au [croquis 05](croquis/05-compte-rendu.md).
 
 # Cahier des charges
 
 - [Le brief](../brief.md) : la demande, mot pour mot.
-- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après quatorze réponses.
+- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après quinze réponses.
 - [Les hypothèses](../elicitation/hypotheses.md) : ce qu'il a fallu supposer pour écrire la suite.
 
-En une phrase : chaque note des cours et des projets, sauf un brouillon, reçoit sur le site une page qui se lit sans JavaScript, que les moteurs de recherche peuvent retenir, qui dit qu'elle est une copie et de quand elle date, et qui s'efface devant la note du jour dès que le navigateur le permet.
+En une phrase : chaque note publique des cours et des projets reçoit sur le site une page qui se lit sans JavaScript, que les moteurs de recherche peuvent retenir, qui dit qu'elle est une copie et de quand elle date, et qui s'efface devant la note du jour dès que le navigateur le permet.
 
 # Glossaire métier
 
@@ -288,7 +288,7 @@ Aucun de ces points n'était dans le brief ni dans les réponses aux six questio
 | **Le premier jour est un scénario.** Personne ne créait le registre des copies, le plan du site, les consignes aux robots ni la page introuvable | Matrice CRUD | Scénario 19 |
 | **Le compte rendu est un écran**, le seul de l'auteur. Les scénarios le citaient sous des formes différentes | Croquis 05 | Un ordre fixe, ce qui demande d'agir en tête (H70) |
 | **Les pages écrites à la main ne savent pas ce qui existe en anglais** | Croquis 06 | Elles lisent le registre des copies (H69) |
-| **Deux notes réelles recevraient la même adresse** | En appliquant la règle d'adresse aux 166 notes et dessins à en-tête des deux dossiers | Renommer l'une d'elles avant la mise en service ([D02](../decisions/D02-adresses.md)). Depuis le 22 décembre 2026, ces deux notes étant des brouillons, le cas dort tant que leur statut ne change pas |
+| **Deux notes réelles recevraient la même adresse** | En appliquant la règle d'adresse aux 166 notes et dessins à en-tête des deux dossiers | Renommer l'une d'elles avant la mise en service ([D02](../decisions/D02-adresses.md)). |
 
 # Ce que la contre-lecture a fait apparaître
 
@@ -406,13 +406,13 @@ Il a relu une huitième fois, le 22 décembre 2026 ; son rapport a été repris 
 
 # Ce que la première réponse à une question ouverte a fait apparaître
 
-Le 22 décembre 2026, le porteur du projet a répondu à la première question du [besoin](../elicitation/besoin.md) : un brouillon ne doit jamais être publié ([journal](../elicitation/journal.md), entrée 16). Pour l'appliquer, il a fallu relire le statut des notes publiées et l'outillage du coffre :
+Le 22 décembre 2026, le porteur du projet a répondu à la première question du [besoin](../elicitation/besoin.md) : un brouillon ne doit jamais être publié ([journal](../elicitation/journal.md), entrée 16). Pour l'appliquer, il a fallu relire le statut des notes publiées et l'outillage du coffre, deux fois : la chaîne de publication a été renforcée entre les deux lectures (entrée 18).
 
 | Ce qui est apparu | Où | Ce qui a changé |
 | --- | --- | --- |
-| **La chaîne de publication ne lit pas le statut d'une note.** Le dépôt public porte 67 brouillons, dont 57 dans les deux dossiers | [État des lieux](../etat-des-lieux.md), section 9 | Le garde-fou de publication refuse un brouillon, partout où il s'applique, et il est demandé à la chaîne de ne plus en envoyer (H98, H126, H127). L'hypothèse H01 est tranchée |
-| **Renforcer la chaîne ne suffit pas : le statut des notes est à revoir d'abord.** Appliquée telle quelle, la règle retire les 56 notes de Kunereti, dont l'en-tête n'a jamais été relu et vers lesquelles mène la page d'accueil | [État des lieux](../etat-des-lieux.md), section 9 | Un ordre, écrit dans la [mise en place](../mise-en-place.md) : les statuts, puis la chaîne, puis la mise en service. Deux questions de plus, la 28 et la 29 |
-| **Les scénarios supposaient, sans le dire, qu'aucune note n'est un brouillon** : le scénario 2 fait lire la copie d'une note de Kunereti | Scénarios 2 et 19 | Un prérequis de plus dans chacun ; le scénario 14 dit qu'un brouillon est refusé comme une note qui n'est pas déclarée publique |
+| **La chaîne de publication ne lit pas le statut d'une note.** Le dépôt public porte 67 notes au statut `brouillon`, dont 57 dans les deux dossiers | [État des lieux](../etat-des-lieux.md), sections 9 et 11 | Le garde-fou de publication refuse un brouillon, partout où il s'applique (H98). L'hypothèse H01 a sa réponse |
+| **Ce qui fait un brouillon n'était pas dit, et l'analyse a d'abord retenu le mauvais critère.** Elle a lu le statut : 57 notes des deux dossiers perdaient leur copie, dont celles de Kunereti, contre le brief. Le même jour, la chaîne renforcée dans le coffre a retenu le dossier : rien de ce qui est rangé sous `brouillons` n'est publié | [État des lieux](../etat-des-lieux.md), section 11 ; [journal](../elicitation/journal.md), entrée 18 | L'analyse suit la chaîne (H126, H127) : aucune note publique n'est un brouillon, et les 150 notes des deux dossiers ont leur copie. Plus rien n'est demandé au coffre sur ce point. La question 28 soumet cette lecture ; la question 29 est sans objet |
+| **Aucun scénario ne joue un brouillon** : le scénario 14 joue une note qui cesse d'être déclarée publique | Scénarios 14 et 19 | Le scénario 14 dit qu'un brouillon est refusé de même ; le scénario 19 a pour prérequis que le dépôt public n'en porte pas ; l'essai R14 le joue, à la variante D8 |
 | **Le mot « brouillon » avait déjà un emploi** : depuis la huitième contre-lecture, il désignait un fichier que l'auteur garde dans son exemplaire sans le faire suivre par Git | [Glossaire](glossaire.md), mots qui ont deux sens | Ce fichier s'appelle un « fichier de travail » ; le compte rendu de la contre-lecture garde le mot du rapport |
 | **Les deux dossiers sont traduits depuis le 19 décembre 2026.** Le plan plaçait l'anglais en dernier parce qu'aucune de leurs notes ne l'était | [État des lieux](../etat-des-lieux.md), section 9 | Ce que H104 prévoyait s'applique : l'anglais est livré avant la mise en service, ou le site ouvre en français seulement (question 16) |
 
@@ -429,6 +429,17 @@ Le même jour, le porteur du projet a répondu aux sept autres questions étoil�
 | **Treize blocs sont écrits dans un langage de diagramme que le lecteur de notes ne trace pas** : PlantUML, D2, Graphviz, nomnoml | [État des lieux](../etat-des-lieux.md), section 10 | Ils restent du texte, avec ou sans JavaScript, sans la mention des diagrammes (H133). Tracer les diagrammes à l'avance n'est plus une évolution à étudier |
 | **Les mots « aller chercher le markdown » ne disent pas quand.** Lue à la lettre, la réponse ferait télécharger la note à chaque visite | [D06](../decisions/D06-verification-et-remplacement.md) | La page interroge GitHub à chaque ouverture, et ne télécharge la note que si la copie en diffère (H129, question 35) |
 | **Trois mots hors du glossaire étaient entrés dans les scénarios repris** : « porteur », « forme », « lui-même » | [Contrôles](controles.md), tableau de suivi | Reformulés : dans un scénario, le porteur du projet est « l'auteur » |
+
+# Ce que la réponse sur la note sensible a fait apparaître
+
+Le même jour encore, le porteur du projet a répondu à la question 9 du [besoin](../elicitation/besoin.md) : effacer le texte d'une note retirée est fait par la chaîne de publication, qui ne copie que les notes publiques ([journal](../elicitation/journal.md), entrée 18). Pour le vérifier, il a fallu relire cette chaîne :
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **La réponse est exacte du dépôt public, et ne l'est pas du dépôt du site.** La chaîne reconstruit le premier à chaque publication, et en retire une note avec tout son historique. Elle n'écrit pas dans le second, où les copies seront enregistrées : le texte d'une copie supprimée y reste lisible | [État des lieux](../etat-des-lieux.md), section 11 | H87 est tranchée : aucune commande d'effacement. Une hypothèse de plus, H134 : la réponse ne revient pas sur la réponse Q2. Une question de plus, la 36 |
+| **L'effacer ne serait pas une commande de plus.** Il faudrait servir les copies depuis un dépôt sans historique, sous d'autres adresses, ou réécrire à chaque retrait la branche que l'hébergeur sert | [D12](../decisions/D12-ce-que-le-generateur-lit-et-ecrit.md), options écartées ; H123 | Rien : la fiche D12 le dit, dans ce qui la ferait changer |
+| **Une réécriture n'efface pas tout de GitHub** : d'après sa documentation, les enregistrements remplacés restent accessibles par leur empreinte | [État des lieux](../etat-des-lieux.md), section 11 | Rien dans ce projet : le constat est rapporté. Il vaut aussi pour le dépôt public, que la chaîne réécrit à chaque publication |
+| **La chaîne de publication avait changé depuis la lecture du début de l'après-midi** : elle écarte ce qui est rangé sous un dossier `brouillons` | [État des lieux](../etat-des-lieux.md), section 11 | La lecture de la réponse sur les brouillons est corrigée : voir plus haut |
 
 # Contrôles
 

@@ -64,7 +64,7 @@ Règles de ce fichier :
 | sommaire | La liste des copies froides d'un dossier ; le plan des titres à l'intérieur d'une note | « Sommaire » désigne la liste d'un dossier. Pour une note, on dit « table des matières » |
 | dessin | Un schéma fait avec Excalidraw ; ce que le navigateur trace à partir du texte d'un diagramme | « Dessin » désigne le schéma Excalidraw. D'un diagramme, on dit « son tracé » |
 | ancienne adresse | L'adresse qu'avait une copie avant un renommage ; l'adresse d'un lien d'avant ce projet ; l'adresse d'une copie supprimée | Le mot garde le premier sens. Le deuxième est un « ancien lien ». Pour le troisième, on dit « l'adresse qu'avait la copie » |
-| brouillon | Une note dont l'en-tête porte le statut `brouillon` ; un fichier de travail que l'auteur garde dans son exemplaire du dépôt du site, et que Git ne suit pas | Le mot garde le premier sens. Pour le second, on dit « fichier de travail ». **Exception gardée et signalée** : le huitième rapport de Codex emploie le mot au second sens ; le compte rendu qu'en fait la [contre-lecture](../contre-lecture/README.md) le reprend, comme l'entrée 15 du [journal](../elicitation/journal.md), qui ne se réécrit pas |
+| brouillon | Un fichier rangé sous un dossier `brouillons`, que la chaîne de publication n'envoie jamais ; le statut `brouillon` que déclare l'en-tête d'une note ; un fichier de travail que l'auteur garde dans son exemplaire du dépôt du site, et que Git ne suit pas | Le mot garde le premier sens. Pour le deuxième, on dit « une note au statut `brouillon` » : elle est publique si elle passe le garde-fou de publication. Pour le troisième, on dit « fichier de travail ». **Exceptions gardées et signalées** : l'entrée 16 du [journal](../elicitation/journal.md) et les passages datés des [contrôles](controles.md) emploient le mot au deuxième sens, celui que l'analyse lui a donné quelques heures le 22 décembre 2026 ; le huitième rapport de Codex l'emploie au troisième sens ; le compte rendu qu'en fait la [contre-lecture](../contre-lecture/README.md) le reprend, comme l'entrée 15 du [journal](../elicitation/journal.md), qui ne se réécrit pas |
 
 ### Mots qui manquaient
 
@@ -78,7 +78,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Cours** : Note du dossier `cours` : un support d'enseignement, que l'auteur tient à jour.
 
-- **Projet** : Note du dossier `projets` : la présentation, l'analyse ou les scénarios d'un projet de l'auteur. Beaucoup portent aujourd'hui le statut de brouillon : elles n'ont pas de copie froide tant qu'il ne change pas.
+- **Projet** : Note du dossier `projets` : la présentation, l'analyse ou les scénarios d'un projet de l'auteur. Beaucoup portent aujourd'hui le statut `brouillon` : cela ne les prive pas de copie froide.
 
 - **Note d'index** : Note que le coffre fabrique pour un dossier (`_INDEX_cours`, `_INDEX_projets`) : elle range les notes du dossier par thèmes. C'est une note comme les autres : elle a sa copie froide. Le sommaire, lui, est fabriqué par le générateur de copies. Variantes : notes d'index.
 
@@ -88,7 +88,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Garde-fou de publication** : Règle qui dit qu'une note n'est publique que si son en-tête se lit, porte un identifiant et `confidentialite: publique`, si sa propriété `publication` est une liste dont un élément est exactement `notes-publiques`, et si elle n'est pas un brouillon. Elle s'applique note par note, et à un dessin qui porte un en-tête comme à une note, à chaque endroit où l'un ou l'autre est donné à lire. Variantes : garde-fou.
 
-- **Brouillon** : Note dont l'en-tête porte le statut `brouillon` : l'auteur ne la tient pas pour prête. Un brouillon n'est jamais publié : le garde-fou de publication le refuse, et la chaîne de publication ne doit pas l'envoyer au dépôt public.
+- **Brouillon** : Fichier rangé sous un dossier nommé `brouillons`, que ce soit une note, un dessin ou une image. Un brouillon n'est jamais publié : la chaîne de publication ne l'envoie pas au dépôt public, et le garde-fou de publication le refuse. Le statut `brouillon` que déclare une note ne fait pas d'elle un brouillon.
 
 - **Dépôt public** : Le dépôt `NotesPubliques`, sur GitHub, où la publication range les notes publiques et leurs traductions. Il est reconstruit en entier à chaque publication.
 
@@ -180,7 +180,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Compte rendu** : Ce que le générateur de copies écrit à l'écran de l'auteur quand la mise à jour des copies se termine : d'abord ce qui demande d'agir, puis combien de copies créées, refaites, supprimées, inchangées, les pages nouvelles, et si l'envoi a réussi. Variantes : comptes rendus.
 
-- **Retrait** : Décision de l'auteur de ne plus montrer une note. Elle quitte le dépôt public à la publication suivante, et sa copie froide est supprimée par la mise à jour des copies qui suit. Refaire d'une note un brouillon la retire de même. Variantes : retire, retiré, retirée.
+- **Retrait** : Décision de l'auteur de ne plus montrer une note. Elle quitte le dépôt public à la publication suivante, et sa copie froide est supprimée par la mise à jour des copies qui suit. Ranger une note sous un dossier `brouillons` la retire de même. Variantes : retire, retiré, retirée.
 
 - **Envoi** : Transmission à GitHub de ce qui vient d'être préparé : le dépôt public, puis le dépôt du site. GitHub peut le refuser ; le compte rendu dit s'il a réussi. Un envoi dont la réponse ne revient pas est en suspens : il peut encore aboutir tant que la branche que l'hébergeur sert est dans l'état dont il partait. Seule une relecture de cette branche dit s'il est fait ou sans suite : la mise à jour des copies lancée depuis le coffre commence par là, et fait avancer la branche s'il le faut. Rien ne part par-dessus un envoi en suspens. Les copies froides ne partent que par la mise à jour des copies : l'auteur ne les envoie pas lui-même. Variantes : envoie, envoyer, envoyé.
 
@@ -204,7 +204,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Générateur de copies** : Programme qui fabrique les copies froides à partir du dépôt public. Il ne lit jamais le coffre. Variantes : générateur.
 
-- **Chaîne de publication** : Les programmes du coffre qui exécutent la publication et lancent le traducteur automatique. Elle existe déjà ; ce projet lui ajoute une étape, et l'auteur lui demande de ne plus envoyer un brouillon au dépôt public.
+- **Chaîne de publication** : Les programmes du coffre qui exécutent la publication et lancent le traducteur automatique. Elle existe déjà ; ce projet lui ajoute une étape. Depuis le 22 décembre 2026, elle n'envoie aucun brouillon au dépôt public.
 
 - **Traducteur automatique** : Programme du coffre qui produit les traductions à l'aide d'un modèle de langage. Il existe déjà.
 

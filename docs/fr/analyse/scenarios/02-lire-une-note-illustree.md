@@ -32,7 +32,7 @@ Une note n'est pas faite que de texte. Inès, toujours sans JavaScript, ouvre qu
 
 ## Prérequis
 - La mise à jour des copies du 6 décembre 2026 a réussi (scénario 12).
-- La note « Kunereti, l'innovation participative répartie » inclut quatorze dessins et contient un diagramme. Elle n'est pas un brouillon : Michaël a revu son statut avant la mise en service (scénario 19).
+- La note « Kunereti, l'innovation participative répartie » inclut quatorze dessins et contient un diagramme.
 - Le cours « Informatique » donne un lien vers un dessin qui pèse 4,1 Mo une fois tracé.
 - Le cours « Parsing Expression Grammars (PEG) » cite une note « Tests », qui n'est pas publique.
 - La carte des cours est un dessin qui porte un en-tête de note : elle a sa copie froide.

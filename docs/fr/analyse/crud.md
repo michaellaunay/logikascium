@@ -208,7 +208,7 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 - Traduction : « Son chemin, le même que celui de sa note source sous le dossier des traductions » (scénario 18)
 - Traduction : « L'identifiant de sa note source » (scénario 18)
 - Traduction : « L'empreinte de sa note source au moment où elle a été produite » (scénario 11)
-- Traduction : « Ses deux propriétés de publication et son statut, dans un en-tête qui se lit » (scénario 22)
+- Traduction : « Ses deux propriétés de publication, dans un en-tête qui se lit ; les dossiers par lesqu… » (scénario 22)
 - Traduction : « Si son auteur l'a relue : la propriété `metadata_verifiees` de son en-tête (hypothèse H… » (scénario 09)
 - Copie froide : « Sa langue » (scénario 09)
 - Copie froide : « La marque qui écarte des extraits le bandeau, la mention d'un diagramme et le pied de page » (scénario 04)
