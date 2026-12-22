@@ -6,12 +6,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-22
 metadata_verifiees: false
 ---
 # État des lieux
 
-Ce fichier ne contient que des constats : ce qui a été lu ou mesuré le **16 décembre 2026**, et comment. Les constats ajoutés ou corrigés le 17, après la contre-lecture d'un autre modèle, portent leur date. Aucun choix n'y est fait. Les fichiers d'analyse y renvoient quand ils citent un chiffre.
+Ce fichier ne contient que des constats : ce qui a été lu ou mesuré le **16 décembre 2026**, et comment. Les constats ajoutés ou corrigés le 17, après la contre-lecture d'un autre modèle, portent leur date. Ceux des sections 9 et 10, relevés le 22 décembre 2026 après les réponses du porteur du projet, disent sur quel état du dépôt public ils portent. Aucun choix n'y est fait. Les fichiers d'analyse y renvoient quand ils citent un chiffre.
 
 Un constat vieillit. Chaque tableau dit sur quoi il porte : pour le dépôt public, c'est le commit `aa8cec8` (« Traductions », 6 décembre 2026), le dernier publié ce jour-là.
 
@@ -122,7 +122,7 @@ Autres mesures :
 
 Méthode : un programme de comptage écrit pour l'occasion, vérifié par `grep` sur les diagrammes, les liens et les dessins inclus. **Les diagrammes, les liens grisés et les liens vers une partie ont été mesurés de nouveau le 17 décembre 2026**, en exécutant le programme du lecteur lui-même avec sa bibliothèque de mise en forme (marked 12.0.2) : le contre-lecteur avait obtenu d'autres nombres, et les siens étaient les bons. Compter des lignes donnait 983 diagrammes dans 96 notes : douze de ces lignes étaient des exemples écrits dans du code, et un diagramme avait échappé au comptage. Le poids une fois mis en forme est une estimation (bibliothèque Markdown de Python, sans coloration ni habillage de page).
 
-**Deux notes pour un même nom.** Dans `projets/Kunereti/Analyse/`, les fichiers `KR Analyse.md` (l'analyse) et `KR _Analyse.md` (son index) ne diffèrent que par un tiret bas. Une règle d'adresse qui ne garde que les lettres et les chiffres leur donne la même adresse. C'est le seul cas dans les deux dossiers : recompté avec la règle complète de la décision D02, les 166 fichiers qui reçoivent une copie reçoivent 165 adresses. Aucun fichier ne donne un nom vide, ni le nom `index`. Conséquence dans la [décision D02](decisions/D02-adresses.md).
+**Deux notes pour un même nom.** Dans `projets/Kunereti/Analyse/`, les fichiers `KR Analyse.md` (l'analyse) et `KR _Analyse.md` (son index) ne diffèrent que par un tiret bas. Une règle d'adresse qui ne garde que les lettres et les chiffres leur donne la même adresse. C'est le seul cas dans les deux dossiers : recompté avec la règle complète de la décision D02, les 166 fichiers qui reçoivent une copie reçoivent 165 adresses. Aucun fichier ne donne un nom vide, ni le nom `index`. Conséquence dans la [décision D02](decisions/D02-adresses.md). **Le 22 décembre 2026** : ces deux notes sont des brouillons (section 9).
 
 ## 6. Les traductions
 
@@ -131,7 +131,7 @@ Méthode : un programme de comptage écrit pour l'occasion, vérifié par `grep`
 | Une traduction est rangée dans `locale/en/`, sous le même chemin et le même nom de fichier que sa note source | Dépôt public ; outillage du coffre |
 | Elle a son propre identifiant, porte `langue: en`, désigne sa note source par `uid_source` et en retient l'empreinte dans `empreinte_source` (les 32 premiers caractères du SHA-256 du fichier source) | Idem |
 | Son titre et son résumé sont traduits. Les thèmes, le code, les diagrammes et les cibles des liens ne le sont pas | Idem |
-| Elle est produite par un modèle de langage, porte `metadata_verifiees: false` et ne se corrige pas à la main | Idem |
+| Elle est produite par un modèle de langage et porte `metadata_verifiees: false`. Le 16 décembre 2026, elle ne se corrigeait pas à la main ; depuis le 19, une correction faite à la main est gardée (section 10) | Idem ; outillage du coffre, relu le 22 décembre 2026 |
 | Une traduction dont la note source a disparu est supprimée à la publication suivante | Idem |
 | `make traduire=anglais DOSSIER=projets,cours` traduit ces deux dossiers. La commande accepte `POUSSER=1` (publier ensuite), `SIMULER=1`, `LIMITE=20` (nombre de notes) et `BUDGET=500` | `Makefile` du coffre et présentation de ses programmes |
 | `make publier` met aussi les traductions à jour, sauf avec `SANS_TRADUCTION=1`. Si le traducteur échoue, la publication se fait quand même | Idem |
@@ -172,3 +172,36 @@ Vérifié le 16 décembre 2026. Ces règles appartiennent à des tiers et change
 | Node 22.22, npm 9.2, Python 3.14 et `make` sont installés | Commandes `--version` |
 | L'outil qui trace les diagrammes Mermaid hors d'un navigateur (`mmdc`) n'est pas installé. Un navigateur qui sait tourner sans écran (Firefox) l'est, mais **tracer les diagrammes à l'avance n'a pas été essayé** | `which mmdc`, `which firefox` |
 | Le dossier de travail du site contenait, ce jour-là, des fichiers non enregistrés dans Git (deux images) | `git status` |
+
+## 9. Les brouillons, relevés le 22 décembre 2026
+
+Relevé fait après la réponse du porteur du projet à la première question ouverte du [besoin](elicitation/besoin.md) : un brouillon ne doit jamais être publié. Il porte sur deux états du dépôt public : le commit `aa8cec8` du 6 décembre 2026, celui des sections précédentes, et le commit `95bf0a5` du 19 décembre 2026 (`merge(traductions): intégrer les corrections des notes anglaises`), le dernier publié le 22. Entre les deux, aucun fichier français des deux dossiers n'a changé.
+
+| Constat | Comment il a été établi |
+| --- | --- |
+| Dans les deux dossiers, 57 notes portent `statut: brouillon` : un cours, `cours/Projet de modélisation UML.md`, et les 56 notes de `projets/Kunereti/`. Les trois autres notes de `projets/` sont la note d'index (`actif`) et les deux notes de `projets/Lulilo/` (`a-relire`). Dans `cours/`, 89 notes sont `actif` et une `a-relire` | Lecture de l'en-tête de chaque fichier par un lecteur de YAML, aux deux commits : mêmes nombres |
+| Les 56 notes de Kunereti portent `metadata_verifiees: false` : leur en-tête n'a pas été relu. Le cours au statut de brouillon porte `metadata_verifiees: true` | Idem |
+| Des seize dessins à en-tête, les deux cartes sont `actif`. Les quatorze croquis de Kunereti n'ont pas de propriété `statut` | Idem |
+| Dans tout le dépôt public, 67 notes françaises sont des brouillons : les 57 des deux dossiers, les neuf notes « MU26 00 » à « MU26 08 » de `meetup/2026-11-20/`, et une note de `réflexions/`. Les 462 fichiers français à en-tête se répartissent ainsi : 366 `actif`, 67 `brouillon`, 7 `a-relire`, 3 `capture`, 2 `archive`, et 17 sans statut, tous des dessins | Idem |
+| Au commit `95bf0a5`, chaque note des deux dossiers a une traduction : `locale/en/` porte 160 notes, dont 91 sous `cours/` et 59 sous `projets/`. Une traduction porte le statut de sa note source : 57 sont des brouillons, celles des 57 brouillons des deux dossiers. Au commit `aa8cec8`, aucune note des deux dossiers n'était traduite (section 6) | Idem ; chaque traduction comparée à la note française du même chemin |
+| La chaîne de publication ne lit pas le statut. Elle tient une note pour publique sur deux propriétés, `confidentialite: publique` et `publication` qui contient `notes-publiques`. Une note d'un dossier publié qui ne les remplit pas est retirée de tout l'historique du dépôt public | `scripts/osia/publication.py` du coffre (fonction `_publiable`) et `scripts/publier.sh` (étapes 3 et 4), lus le 22 décembre 2026 |
+| Le schéma du coffre donne huit valeurs au statut : `capture`, `a-classer`, `brouillon`, `a-relire`, `actif`, `a-actualiser`, `obsolete`, `archive` | `scripts/osia/schema.yaml`, lu le même jour |
+| La chaîne refuse de publier tant qu'une note d'index n'est pas à jour, et s'arrête quand un lien du dépôt construit cite le nom d'une note qui n'y est pas. La note d'index d'un dossier publié ne liste que les notes que la règle ci-dessus tient pour publiques | `scripts/publier.sh` (étapes 2 et 5), `scripts/osia/verifier_fuites.py` et `scripts/osia/index_map.py`, lus le même jour |
+| Aucune note écrite à la main ne cite un brouillon, hors les brouillons eux-mêmes. Au commit `95bf0a5`, 165 liens mènent d'une note qui n'est pas un brouillon à un brouillon : tous sont dans dix fichiers que le coffre fabrique, les notes d'index et les cartes de `cours`, `projets`, `meetup` et `réflexions`, et les traductions de deux notes d'index. Au commit `aa8cec8`, ils étaient 108, dans les huit premiers | Programme de comptage écrit pour l'occasion : liens entre doubles crochets, hors blocs de code, rapportés à une note par son nom de fichier ou par un autre nom |
+| La page d'accueil porte neuf liens vers des notes des deux dossiers (section 3). Cinq visent trois brouillons de Kunereti : `présentation_kunereti.md` (trois liens), `kunereti.md` et `Analyse/KR Analyse.md` | `grep` sur `index.html` |
+| Avec un garde-fou de publication qui refuserait un brouillon, 109 fichiers des deux dossiers recevraient une copie, aux deux commits : 93 notes, dont 90 cours et 3 notes de projets, et les 16 dessins à en-tête. Aucun des 166 fichiers ne manque aujourd'hui à une autre condition du garde-fou. Les deux notes de même adresse (section 5) sont toutes deux des brouillons | Même lecture des en-têtes ; règle de l'hypothèse H98 |
+
+## 10. Ce que les sept autres réponses ont fait relever, le 22 décembre 2026
+
+Relevé fait après les réponses du porteur du projet aux questions 2 à 8 du [besoin](elicitation/besoin.md), pour savoir ce que l'existant dit déjà de chacune. Il porte sur les deux mêmes commits du dépôt public que la section 9, sur le lecteur de notes tel qu'il est en ligne, et sur trois fichiers d'outillage du coffre. Les blocs sont comptés par un lecteur de Markdown : un bloc écrit en exemple à l'intérieur d'un autre bloc n'en est pas un.
+
+| Constat | Comment il a été établi |
+| --- | --- |
+| Le lecteur de notes trace un diagramme Mermaid avec une bibliothèque, et un dessin Excalidraw avec le traceur du site. Il montre comme une image un fichier PNG, JPEG, GIF, SVG ou WebP. Un bloc dont il ne connaît pas le langage reste un bloc de code : du texte, que la coloration traite comme elle peut | `js/notes-viewer.js` (`rendreMermaid`, `rendreExcalidraw`, la liste des extensions d'image, la fonction de coloration) et `js/excalidraw-svg.js`, lus le 22 décembre 2026 |
+| Les notes des deux dossiers contiennent 27 462 blocs de code. 972 sont des diagrammes Mermaid, dans 94 notes : le nombre de la section 5, retrouvé aux deux commits | Lecteur de Markdown, sur le texte de chaque note sans son en-tête. Une recherche de texte trouve 984 ouvertures de bloc `mermaid` dans 96 notes : douze sont écrites en exemple dans un autre bloc |
+| Treize blocs sont écrits dans un langage de diagramme que le lecteur ne trace pas : huit `plantuml`, deux `d2`, deux `dot` et un `nomnoml`. Ils sont dans quatre cours : `cours/Outils de modélisation textuels.md` (huit), `cours/Projet de modélisation UML.md` (trois), `cours/Projet Encadré.md` et `cours/UML Ecore EMF Plantuml QVT Mermaid PyEcore.md` (un chacun). Le lecteur les affiche déjà en texte | Idem |
+| 16 581 blocs portent le langage `text`, dans 83 notes, et 342 le langage `txt`, dans 6 : c'est là que se trouvent les schémas faits de caractères. Ils se lisent tels quels, avec ou sans JavaScript | Idem |
+| Les deux dossiers portent dix-sept dessins Excalidraw : seize fichiers `.excalidraw.md` et un fichier `.excalidraw`. Quatorze inclusions de dessin sont écrites dans le texte des notes. Les 41 fichiers d'image sont 31 PNG et 10 JPEG : aucune image SVG, et aucune balise SVG écrite dans le texte d'une note | Liste des fichiers ; recherche dans le texte des notes, hors blocs de code |
+| Les 150 notes des deux dossiers déclarent `date_creation` et `date_modification`. Leurs 150 traductions aussi, comme les dix autres traductions publiques. Des seize dessins à en-tête, les deux cartes les déclarent ; les quatorze croquis de Kunereti n'en déclarent aucune. `cours/Docker.md`, la note des exemples, déclare le 27 janvier 2023 et le 31 août 2026 | Lecture de l'en-tête de chaque fichier par un lecteur de YAML, au commit `95bf0a5` |
+| Les 160 traductions publiques portent `metadata_verifiees: false`. Toutes désignent leur note source (`uid_source`) et en retiennent l'empreinte (`empreinte_source`) | Idem |
+| Depuis le 19 décembre 2026, l'outillage du coffre garde une traduction corrigée à la main. `make traduire=anglais MEMORISER=1` range chaque traduction à jour, corrigée ou non, sous l'empreinte de sa note source ; perdue, elle revient telle qu'elle a été relue. Une traduction n'est refaite que si sa note source a changé. Le traducteur automatique écrit `metadata_verifiees: false` dans chaque traduction qu'il produit, avec ce commentaire : « traduction automatique, non relue ». Rien d'autre, dans l'en-tête, ne dit qu'une traduction a été relue | `Makefile`, `scripts/traduire.sh` et `scripts/osia/traduction.py` du coffre (fonctions `memoriser` et `_revue`), lus le 22 décembre 2026 ; la date est celle où ces lignes sont entrées dans le coffre |

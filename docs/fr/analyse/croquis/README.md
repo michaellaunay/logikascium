@@ -84,11 +84,12 @@ Elle porte aujourd'hui dix-sept liens vers le lecteur de notes ([état des lieux
 
 | Ce qui change | Avant | Après |
 | --- | --- | --- |
-| Une note du périmètre est demandée | Il l'affiche | Il conduit d'office à sa copie froide, en gardant la partie visée (hypothèse H28) |
+| Une note du périmètre est demandée | Il l'affiche | Il conduit d'office à sa copie froide, en gardant la partie visée (hypothèse H28, acceptée par la réponse Q13) |
 | Un dossier du périmètre est demandé | Il en affiche la liste | Il conduit d'office à son sommaire (hypothèse H51) |
 | Une note hors périmètre est demandée | Il l'affiche | Inchangé |
+| Une note publique dont la copie manque, confiée par la page introuvable | Sans objet | Il l'affiche, comme une note hors périmètre, et ne reconduit pas à l'adresse de la copie (hypothèse H128) |
 | Sur une copie froide | Sans objet | Il fait la vérification et, s'il le faut, le remplacement ; il change le texte du bandeau ; il met le code en couleurs et trace les diagrammes |
-| Sur une copie anglaise | Sans objet | Il relit la traduction dans le dépôt public, écrit ses libellés en anglais (hypothèse H35) et dit si la traduction est en retard (hypothèse H83) |
+| Sur une copie anglaise | Sans objet | Il relit la traduction dans le dépôt public, écrit ses libellés en anglais (hypothèse H35, acceptée par la réponse Q14) et dit si la traduction est en retard (hypothèse H83) |
 | Un lien vers une note connue sous un autre nom, ou écrite avec d'autres majuscules | Affiché à tort comme un lien mort | Retrouvé (hypothèse H47) |
 | Une note sans en-tête, ou dont l'en-tête ne se lit pas | Il l'affiche | Il la refuse (hypothèse H81) |
 | Un dessin | Tracé tel quel | Nettoyé avant d'être tracé (hypothèse H81) |
@@ -256,6 +257,20 @@ Le 22 décembre 2026, après le [huitième rapport de Codex](../../contre-lectur
 | Un enregistrement sans changement, parti sans avoir pu être relu, laissait « en suspens » l'envoi qu'il fermait | Une phrase de plus à la ligne 6, pour l'envoi qu'un tel enregistrement, retrouvé ensuite, ne laisse plus aboutir (croquis 05, ligne 6) |
 | Une copie anglaise pouvait être gardée alors qu'arrivait, pour une note qu'elle montre en français, une traduction que la règle écarte ; une marque pouvait manquer à l'un de deux passages ; une ancienne page pouvait se contredire | Trois motifs de plus pour une copie qui n'est pas gardée : elle montrait en français une note dont la traduction n'est pas retenue ; une inclusion n'a pas sa marque, ou une marque pas son inclusion ; son lien et ses déclarations ne désignent pas la même copie (croquis 05, ligne 5) |
 | La sortie donnée quand un enregistrement de l'auteur emporte une copie emportait aussi un autre fichier, s'il était préparé | Les quatre gestes ne sont donnés que si rien n'est préparé ; sinon la commande dit de cesser d'abord de préparer, puis de la relancer (croquis 05, ligne 3) |
-| Mettre son exemplaire à jour pouvait effacer un brouillon que Git ne suit pas | Le geste donné est une fusion, et non plus le replacement des enregistrements de l'auteur. La commande annonce l'enregistrement de fusion quand il y en aura un, nomme tout chemin que l'état reçu a changé et que l'exemplaire tient hors de Git, et dit en erreur qu'un exemplaire n'a aucun enregistrement en commun avec l'état reçu (croquis 05, « La commande qui jette ce qui a été préparé ») |
+| Mettre son exemplaire à jour pouvait effacer un fichier de travail que Git ne suit pas | Le geste donné est une fusion, et non plus le replacement des enregistrements de l'auteur. La commande annonce l'enregistrement de fusion quand il y en aura un, nomme tout chemin que l'état reçu a changé et que l'exemplaire tient hors de Git, et dit en erreur qu'un exemplaire n'a aucun enregistrement en commun avec l'état reçu (croquis 05, « La commande qui jette ce qui a été préparé ») |
 
 Ce que l'auteur a vu en reprenant : aucun de ces textes n'est dessiné. Le croquis montre quatorze exemples de compte rendu, et aucun n'est celui d'une lecture que le poste ne croit pas, ni celui de la commande qui jette ce qui a été préparé : ces réponses sont des tableaux de la description. Les exemples M et N, qui montrent un envoi en suspens, sont ceux d'un envoi au dépôt du site, que cette reprise ne change pas : ils ont été relus, texte par texte. **Les libellés nouveaux sont donc à relire dans la description, pas sur l'image.**
+
+## Ce que les réponses du porteur du projet ont changé
+
+Le 22 décembre 2026, le porteur du projet a répondu aux huit questions étoilées du [besoin](../../elicitation/besoin.md). **Un croquis a été redessiné, le 02** : les deux lignes de son état 3. Les descriptions des croquis 01, 03, 05 et 06 ont été reprises sans que leur dessin change.
+
+| Réponse | Ce qui a changé dans les croquis |
+| --- | --- |
+| Un brouillon ne doit jamais être publié (réponse Q7) | L'alerte du compte rendu nomme le statut quand la note refusée est un brouillon (croquis 05, ligne 2) |
+| Après un remplacement, le bandeau donne la source de la note et ses deux dates (réponse Q10) | L'état 3 porte son texte, à quatre retouches près ; l'adresse, écrite en entier, y est le lien. Le pied de page ne rappelle plus la date de copie (croquis 02, état 3 ; croquis 01, zone 12) |
+| Une adresse de la forme retenue doit aboutir, que la copie existe ou non (réponse Q9) | Avec JavaScript, la page introuvable cherche la note et conduit au lecteur de notes : un texte d'attente, « Recherche de la note… », et cinq étapes, qui s'écrivent sans être dessinés (croquis 06, section B) |
+| L'auteur vérifie lui-même ses traductions (réponse Q12) | L'avis d'une traduction relue commence par "Machine translation, reviewed by the author." (croquis 03) |
+| Sans JavaScript, un diagramme se lit en texte (réponse Q8) | Rien : c'est ce que montrait déjà la zone 10 du croquis 01 |
+
+Ce que l'auteur a vu en redessinant : l'adresse de la note est plus longue qu'une ligne du bandeau. Elle est coupée après une barre oblique, et les deux lignes tiennent dans leur cadre ; le dessin a été comparé à celui d'avant, élément par élément, et l'image a été regardée. Sur un téléphone, l'adresse se coupera plus souvent : c'est l'un des points de la question 32 du besoin.

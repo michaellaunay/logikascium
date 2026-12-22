@@ -17,7 +17,7 @@ metadata_verifiees: false
 
 ## Contexte
 
-La date de copie doit rester vraie : « ce texte était celui de la note ce jour-là ». Si chaque mise à jour réécrivait toutes les copies, toutes porteraient la date du jour, l'historique du site grossirait de 166 fichiers à chaque publication, et un moteur de recherche croirait que tout a changé.
+La date de copie doit rester vraie : « ce texte était celui de la note ce jour-là ». Si chaque mise à jour réécrivait toutes les copies, toutes porteraient la date du jour, l'historique du site grossirait d'autant de fichiers qu'il y a de copies à chaque publication, et un moteur de recherche croirait que tout a changé.
 
 Mais la date est écrite dans la copie. Comparer les fichiers ne suffit donc pas : deux copies du même texte faites à deux dates diffèrent.
 
@@ -65,7 +65,7 @@ Il ne porte **aucune date qui change d'elle-même** : relancer une mise à jour 
 
 | Option | Pourquoi |
 | --- | --- |
-| Tout réécrire à chaque fois | Simple. Mais la date de copie ne dirait plus rien, et 166 fichiers changeraient à chaque publication |
+| Tout réécrire à chaque fois | Simple. Mais la date de copie ne dirait plus rien, et toutes les copies changeraient à chaque publication |
 | Dater la copie du jour de modification de la note | Cette date est tenue par l'auteur, à la main ou par ses outils : elle ne dit pas quand la copie a été faite, et une note incluse peut changer sans que la date bouge |
 | Se fier au numéro d'enregistrement du dépôt public | Le dépôt public est reconstruit et poussé en force à chaque publication : ses numéros ne survivent pas (constat C1). Les empreintes des fichiers, elles, ne dépendent que de leur contenu |
 | Ne pas écrire la date dans la page, seulement dans le registre | Sans JavaScript, le bandeau ne pourrait plus dire de quand date la copie : c'est le cœur du brief |

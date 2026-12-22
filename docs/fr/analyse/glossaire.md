@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-20
+date_modification: 2026-12-22
 metadata_verifiees: false
 ---
 # Glossaire métier
@@ -56,12 +56,15 @@ Règles de ce fichier :
 | lecteur | La personne qui lit ; le programme qui affiche une note ; la page `notes.html` | « Lecteur de notes » désigne le programme. Sa page s'appelle « la page du lecteur de notes ». La personne est un « visiteur » |
 | publication | L'opération que lance l'auteur ; une propriété de l'en-tête d'une note | Le mot garde le premier sens. Pour le second, on parle du « garde-fou de publication » |
 | index | La liste des notes d'un dossier ; ce qu'un moteur de recherche enregistre ; le fichier `index.html` ; les notes `_INDEX_…` du coffre | On dit « sommaire » pour la liste et « note d'index » pour les notes du coffre. On évite le mot ailleurs |
+| source | Le fichier de la note sur GitHub, dans le bandeau d'une note remplacée ; la note française dont une traduction est tirée | « Note source » garde le second sens. Le premier se dit « original » partout ailleurs. **Exception gardée et signalée** : le texte du bandeau après un remplacement commence par « Source de cette note sur github.com », parce que c'est la réponse Q10 du porteur du projet, mot pour mot. Sur une copie anglaise, ce mot désigne donc le fichier de la traduction, et l'avis de traduction, juste dessous, désigne la note française |
+| mise à jour | L'opération qui met le site en accord avec le dépôt public ; la dernière modification d'une note, dans le bandeau d'une note remplacée | « Mise à jour des copies » garde le premier sens. D'une note, on dit qu'elle est « modifiée », comme dans sa fiche. **Exception gardée et signalée** : le texte du bandeau après un remplacement dit « mise à jour le », parce que c'est la réponse Q10 mot pour mot |
 | à jour | Une copie identique à son original ; le texte relu sur GitHub pendant la visite ; une traduction qui suit sa note source | « À jour » se dit d'une copie. « Note à jour » nomme le texte relu, que la page affiche à la place de la copie. D'une traduction, on dit qu'elle est « en retard » ou non |
 | copie | La copie froide ; l'exemplaire d'un dépôt sur un poste | « Copie » désigne toujours la copie froide. D'un dépôt, on dit un « exemplaire » |
 | source | Le texte Markdown d'une note ; la note française d'une traduction | « Note source » désigne la seconde. Pour le premier sens, on dit « le texte de la note » |
 | sommaire | La liste des copies froides d'un dossier ; le plan des titres à l'intérieur d'une note | « Sommaire » désigne la liste d'un dossier. Pour une note, on dit « table des matières » |
 | dessin | Un schéma fait avec Excalidraw ; ce que le navigateur trace à partir du texte d'un diagramme | « Dessin » désigne le schéma Excalidraw. D'un diagramme, on dit « son tracé » |
 | ancienne adresse | L'adresse qu'avait une copie avant un renommage ; l'adresse d'un lien d'avant ce projet ; l'adresse d'une copie supprimée | Le mot garde le premier sens. Le deuxième est un « ancien lien ». Pour le troisième, on dit « l'adresse qu'avait la copie » |
+| brouillon | Une note dont l'en-tête porte le statut `brouillon` ; un fichier de travail que l'auteur garde dans son exemplaire du dépôt du site, et que Git ne suit pas | Le mot garde le premier sens. Pour le second, on dit « fichier de travail ». **Exception gardée et signalée** : le huitième rapport de Codex emploie le mot au second sens ; le compte rendu qu'en fait la [contre-lecture](../contre-lecture/README.md) le reprend, comme l'entrée 15 du [journal](../elicitation/journal.md), qui ne se réécrit pas |
 
 ### Mots qui manquaient
 
@@ -75,7 +78,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Cours** : Note du dossier `cours` : un support d'enseignement, que l'auteur tient à jour.
 
-- **Projet** : Note du dossier `projets` : la présentation, l'analyse ou les scénarios d'un projet de l'auteur. Beaucoup sont des brouillons.
+- **Projet** : Note du dossier `projets` : la présentation, l'analyse ou les scénarios d'un projet de l'auteur. Beaucoup portent aujourd'hui le statut de brouillon : elles n'ont pas de copie froide tant qu'il ne change pas.
 
 - **Note d'index** : Note que le coffre fabrique pour un dossier (`_INDEX_cours`, `_INDEX_projets`) : elle range les notes du dossier par thèmes. C'est une note comme les autres : elle a sa copie froide. Le sommaire, lui, est fabriqué par le générateur de copies. Variantes : notes d'index.
 
@@ -83,7 +86,9 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Note publique** : Note que l'auteur a décidé de montrer. Elle satisfait le garde-fou de publication et se trouve dans le dépôt public. Variantes : publique.
 
-- **Garde-fou de publication** : Règle qui dit qu'une note n'est publique que si son en-tête se lit, porte un identifiant et `confidentialite: publique`, et si sa propriété `publication` est une liste dont un élément est exactement `notes-publiques`. Elle s'applique note par note, et à un dessin qui porte un en-tête comme à une note, à chaque endroit où l'un ou l'autre est donné à lire. Variantes : garde-fou.
+- **Garde-fou de publication** : Règle qui dit qu'une note n'est publique que si son en-tête se lit, porte un identifiant et `confidentialite: publique`, si sa propriété `publication` est une liste dont un élément est exactement `notes-publiques`, et si elle n'est pas un brouillon. Elle s'applique note par note, et à un dessin qui porte un en-tête comme à une note, à chaque endroit où l'un ou l'autre est donné à lire. Variantes : garde-fou.
+
+- **Brouillon** : Note dont l'en-tête porte le statut `brouillon` : l'auteur ne la tient pas pour prête. Un brouillon n'est jamais publié : le garde-fou de publication le refuse, et la chaîne de publication ne doit pas l'envoyer au dépôt public.
 
 - **Dépôt public** : Le dépôt `NotesPubliques`, sur GitHub, où la publication range les notes publiques et leurs traductions. Il est reconstruit en entier à chaque publication.
 
@@ -103,7 +108,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Dessin** : Schéma fait avec Excalidraw. Il est tracé à l'avance : dans la copie froide qui le montre, et dans un fichier à lui, où on le voit seul et à sa taille. Trop lourd pour une page, il n'y laisse que son lien. Un dessin qui porte un en-tête de note a aussi sa propre copie froide.
 
-- **Diagramme** : Schéma décrit par un texte. Son tracé est fait par le navigateur et demande JavaScript ; sans JavaScript, on lit son texte, précédé d'une mention qui le dit.
+- **Diagramme** : Schéma décrit par un texte. Son tracé est fait par le navigateur et demande JavaScript ; sans JavaScript, on lit son texte, précédé d'une mention qui le dit. Écrit dans un langage que le lecteur de notes ne sait pas tracer, il reste un texte, avec ou sans JavaScript.
 
 - **Lien** : Dans une copie froide, un lien vers une note mène à la copie froide de cette note quand elle en a une. Sinon il mène à la note sur GitHub ou, avec JavaScript, au lecteur de notes. S'il vise une note qui n'est pas publique, c'est un lien mort.
 
@@ -117,7 +122,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Date de copie** : Jour de la mise à jour des copies qui a écrit cette copie froide pour la dernière fois. Une copie retrouvée inchangée garde sa date. Variantes : dates de copie, copie du.
 
-- **Bandeau de copie** : Mention placée en tête d'une copie froide. Elle dit que la page est une copie, donne la date de copie et le lien vers l'original. Elle ne disparaît jamais ; son texte change selon ce que la vérification a montré. Variantes : bandeau.
+- **Bandeau de copie** : Mention placée en tête d'une copie froide : elle dit que la page est une copie, donne la date de copie et le lien vers l'original. Elle ne disparaît jamais ; son texte change selon ce que la vérification a montré. Après un remplacement, elle dit seulement où est l'original et de quand date la note. Variantes : bandeau.
 
 - **Vérification** : Ce que fait la page, quand JavaScript fonctionne, pour savoir si elle est identique à l'original : elle compare les empreintes qu'elle a retenues (sa note, ce qu'elle inclut, ses dessins) à celles du dépôt public, et regarde si les notes que visent ses liens y sont toujours. Hors le cas où tout est identique, elle ne conclut rien d'une liste qu'elle a gardée : elle en demande une fraîche. Variantes : vérifie, vérifier, vérifié, vérifiée.
 
@@ -141,7 +146,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Page relais** : Page laissée à une ancienne adresse. Elle ne contient qu'un lien vers la nouvelle adresse, et y conduit d'office. Variantes : pages relais.
 
-- **Page introuvable** : Page que le site montre quand une adresse ne mène à rien, par exemple celle qu'avait la copie d'une note retirée. Elle donne les liens vers les sommaires. Variantes : introuvable.
+- **Page introuvable** : Page que le site montre quand une adresse ne mène à rien, par exemple celle qu'avait la copie d'une note retirée. Elle donne les liens vers les sommaires. Quand JavaScript fonctionne et que l'adresse est celle qu'aurait la copie d'une note publique, elle conduit au lecteur de notes, qui affiche cette note. Variantes : introuvable.
 
 - **Déclaration** : Ce qu'une page dit d'elle-même aux moteurs de recherche, en plus de son texte : son titre, sa description, sa langue, son adresse de référence, son autre langue, son auteur, sa licence, son original, sa date de copie. Variantes : déclare, déclarer, déclaré.
 
@@ -155,11 +160,11 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Langue d'affichage** : Langue dans laquelle une page se présente : français ou anglais. La page d'accueil suit la langue que demande le navigateur. Une copie froide a la langue de son adresse et n'en change jamais d'office : pour changer, le visiteur suit un lien. Variantes : affichage anglais, affichage en anglais.
 
-- **Traduction** : Note en anglais que le traducteur automatique a produite à partir d'une note française, et que la publication range dans le dépôt public. Elle n'est pas relue et ne se corrige pas à la main. Variantes : traduite, traduit.
+- **Traduction** : Note en anglais que le traducteur automatique a produite à partir d'une note française, et que la publication range dans le dépôt public. Son auteur peut la relire et la corriger ; elle redevient non relue chaque fois que le traducteur automatique la refait. Variantes : traduite, traduit.
 
 - **Note source** : La note française dont une traduction est tirée. C'est elle qui fait foi. Variantes : notes sources, note française.
 
-- **Avis de traduction** : Mention placée sous le bandeau d'une copie froide anglaise. Elle dit que la traduction est automatique et non relue, que la note française fait référence, et donne le lien vers la copie française. Quand la traduction est en retard, elle le dit aussi. Variantes : avis.
+- **Avis de traduction** : Mention placée sous le bandeau d'une copie froide anglaise. Elle dit que la traduction est automatique, si son auteur l'a relue ou non, que la note française fait référence, et donne le lien vers la copie française. Quand la traduction est en retard, elle le dit aussi. Variantes : avis.
 
 - **Traduction en retard** : Traduction dont la note source a changé depuis qu'elle a été produite. On le sait parce que la traduction retient l'empreinte de sa note source. Variantes : traductions en retard, en retard sur sa note source.
 
@@ -175,7 +180,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Compte rendu** : Ce que le générateur de copies écrit à l'écran de l'auteur quand la mise à jour des copies se termine : d'abord ce qui demande d'agir, puis combien de copies créées, refaites, supprimées, inchangées, les pages nouvelles, et si l'envoi a réussi. Variantes : comptes rendus.
 
-- **Retrait** : Décision de l'auteur de ne plus montrer une note. Elle quitte le dépôt public à la publication suivante, et sa copie froide est supprimée par la mise à jour des copies qui suit. Variantes : retire, retiré, retirée.
+- **Retrait** : Décision de l'auteur de ne plus montrer une note. Elle quitte le dépôt public à la publication suivante, et sa copie froide est supprimée par la mise à jour des copies qui suit. Refaire d'une note un brouillon la retire de même. Variantes : retire, retiré, retirée.
 
 - **Envoi** : Transmission à GitHub de ce qui vient d'être préparé : le dépôt public, puis le dépôt du site. GitHub peut le refuser ; le compte rendu dit s'il a réussi. Un envoi dont la réponse ne revient pas est en suspens : il peut encore aboutir tant que la branche que l'hébergeur sert est dans l'état dont il partait. Seule une relecture de cette branche dit s'il est fait ou sans suite : la mise à jour des copies lancée depuis le coffre commence par là, et fait avancer la branche s'il le faut. Rien ne part par-dessus un envoi en suspens. Les copies froides ne partent que par la mise à jour des copies : l'auteur ne les envoie pas lui-même. Variantes : envoie, envoyer, envoyé.
 
@@ -199,7 +204,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Générateur de copies** : Programme qui fabrique les copies froides à partir du dépôt public. Il ne lit jamais le coffre. Variantes : générateur.
 
-- **Chaîne de publication** : Les programmes du coffre qui exécutent la publication et lancent le traducteur automatique. Elle existe déjà ; ce projet lui ajoute une étape.
+- **Chaîne de publication** : Les programmes du coffre qui exécutent la publication et lancent le traducteur automatique. Elle existe déjà ; ce projet lui ajoute une étape, et l'auteur lui demande de ne plus envoyer un brouillon au dépôt public.
 
 - **Traducteur automatique** : Programme du coffre qui produit les traductions à l'aide d'un modèle de langage. Il existe déjà.
 

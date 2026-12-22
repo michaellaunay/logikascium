@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-22
 metadata_verifiees: false
 crud:
   Copie froide:
@@ -29,6 +29,7 @@ Il y a plus de notes en français qu'en anglais, et c'est assumé. Dans la copie
 ## Acteurs en jeu
 - **Sarah** : la visiteuse.
 - **Hébergeur** : sert les pages.
+- **GitHub** : dit à la page introuvable quels fichiers porte le dépôt public.
 
 ## Prérequis
 - Le cours « Docker » a une traduction (scénario 18) ; le cours « Les namespaces Linux » n'en a pas.
@@ -40,13 +41,15 @@ Il y a plus de notes en français qu'en anglais, et c'est assumé. Dans la copie
 3. Elle revient en arrière, puis ouvre le sommaire anglais des cours. Seul « Docker » y figure, sous la phrase « 1 of 91 courses is available in English. »
 4. Elle clique sur le lien qui suit cette phrase, « See all courses, in French ». L'hébergeur lui sert le sommaire français des cours.
 5. Elle retourne à la page d'accueil, toujours affichée en anglais. Le lien vers le cours sur OSIA, qui n'a pas de traduction, y porte la mention « (in French) » et vise la copie froide française.
-6. Elle tape elle-même l'adresse `/note/en/cours/les-namespaces-linux.html`. Cette copie n'existe pas : l'hébergeur lui sert la page introuvable. Elle est écrite dans les deux langues et donne les liens vers les sommaires.
+6. Elle tape elle-même l'adresse `/note/en/cours/les-namespaces-linux.html`. Cette copie n'existe pas : l'hébergeur lui sert la page introuvable. JavaScript fonctionne sur son poste : la page cherche d'abord, dans le dépôt public, une traduction de ce cours. Il n'y en a pas. La page garde alors son texte : elle est écrite dans les deux langues et donne les liens vers les sommaires.
 
 ## Diagramme de séquence Mermaid
 ```mermaid
 sequenceDiagram
     participant S as Sarah
     participant H as Hébergeur
+    participant P as Page introuvable
+    participant G as GitHub
     S->>H: Clique sur « Les namespaces Linux (in French) »
     H-->>S: Copie froide française
     S->>H: Ouvre le sommaire anglais des cours
@@ -54,9 +57,12 @@ sequenceDiagram
     S->>H: Clique sur « See all courses, in French »
     H-->>S: Sommaire français
     S->>H: Tape une adresse anglaise qui n'existe pas
-    H-->>S: Page introuvable, liens vers les sommaires
+    H-->>S: Page introuvable
+    P->>G: Demande la liste des fichiers du dépôt public
+    G-->>P: Aucune traduction de ce cours
+    P-->>S: Garde son texte, et ses liens vers les sommaires
 ```
 
-C'est la réponse Q5 : pas de traduction, pas de page anglaise. On ne fabrique pas de page anglaise à moitié française, et l'on ne cache pas non plus que la note existe : le lien y mène, en prévenant. La page française, elle, ne dit rien en anglais : Sarah n'a que le bouton de retour de son navigateur (hypothèse H88). La première copie froide anglaise n'existera que le jour où une traduction d'un cours ou d'un projet sera publiée : au 6 décembre 2026, il n'y en a aucune.
+C'est la réponse Q5 : pas de traduction, pas de page anglaise. On ne fabrique pas de page anglaise à moitié française, et l'on ne cache pas non plus que la note existe : le lien y mène, en prévenant. La page française, elle, ne dit rien en anglais : Sarah n'a que le bouton de retour de son navigateur (hypothèse H88). La première copie froide anglaise n'existera que le jour où une traduction d'un cours ou d'un projet sera publiée : au 6 décembre 2026, il n'y en a aucune. La recherche de l'étape 6 vient de la réponse Q9 : une adresse bâtie comme celle d'une copie ne reste sans suite que si aucune note publique n'y répond (hypothèse H128). Si une traduction de ce cours avait été publiée sans avoir encore sa copie, la page aurait conduit Sarah au lecteur de notes, qui la lui aurait affichée.
 
 Cas d'utilisation : « Lire en anglais ». Retour à l'analyse : [analyse.md](../analyse.md).

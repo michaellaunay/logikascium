@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-22
 metadata_verifiees: false
 crud:
   Copie froide:
@@ -37,7 +37,7 @@ Michaël a corrigé le cours « Docker » le 14 décembre, mais la mise à jour 
 3. Le lecteur de notes fait la vérification : l'empreinte de la note dans le dépôt public n'est plus celle que la copie froide a retenue.
 4. Il lit le texte de l'original sur GitHub et le met en forme, sans rien changer encore à l'écran.
 5. Il fait le remplacement : la note à jour prend la place du texte de la copie froide. La page reste sur la partie que Karim lisait, repérée par son titre et, quand ce titre se répète, par son rang.
-6. Le bandeau change de texte : « **Note à jour.** Vous lisez la note relue sur GitHub le 15 décembre 2026 à 9 h 12. La copie de cette page datait du 1er décembre 2026. »
+6. Le bandeau change de texte : « Source de cette note sur github.com : `https://github.com/michaellaunay/NotesPubliques/blob/master/cours/Docker.md`, créée le 27 janvier 2023 et mise à jour le 14 décembre 2026. » Il ne parle plus de la copie froide.
 7. La fiche de la note indique maintenant « modifiée le 14 décembre 2026 ».
 8. Karim poursuit sa lecture. L'adresse de la page n'a pas changé.
 
@@ -56,9 +56,9 @@ sequenceDiagram
     G-->>L: Texte du 14 décembre
     L->>L: Met la note en forme
     L-->>K: Remplacement, à l'endroit où il lisait
-    L-->>K: Bandeau « Note à jour. La copie datait du 1er décembre »
+    L-->>K: Bandeau « Source de cette note sur github.com », ses deux dates
 ```
 
-C'est la réponse Q3 : la note à jour, d'office. Le remplacement ne se fait qu'une fois la note prête, pour que Karim ne voie jamais une page vide. La page ne propose pas de revenir à la copie froide (hypothèse H19). Une copie change aussi quand ce qu'elle inclut a changé, ou quand un de ses liens ne mène plus au même endroit : la vérification porte sur tout cela.
+C'est la réponse Q3 : la note à jour, d'office. Le remplacement ne se fait qu'une fois la note prête, pour que Karim ne voie jamais une page vide. La page ne propose pas de revenir à la copie froide (hypothèse H19). Le texte du bandeau est celui que l'auteur a donné le 22 décembre 2026 (réponse Q10) : l'adresse de l'original, écrite en entier, puis la date de création et la date de modification que porte son en-tête (hypothèse H130). Jusque-là, le bandeau rappelait la date de copie. Une copie change aussi quand ce qu'elle inclut a changé, ou quand un de ses liens ne mène plus au même endroit : la vérification porte sur tout cela.
 
 Cas d'utilisation : « Lire la note à jour ». Retour à l'analyse : [analyse.md](../analyse.md).

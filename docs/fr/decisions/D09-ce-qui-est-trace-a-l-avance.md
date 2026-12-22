@@ -8,16 +8,18 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-19
+date_modification: 2026-12-22
 metadata_verifiees: false
 ---
 # D09 : ce qui est tracé à l'avance, et ce qui attend le navigateur
 
-**Statut** : proposée. **Fonde** : scénarios 1, 2, 5, 7 ; hypothèses H04 ★, H05, H06, H07, H08, H31, H50, H64, H76, H77, H78, H99, H100, H108.
+**Statut** : proposée. **Fonde** : scénarios 1, 2, 5, 7 ; hypothèses H04 ★, H05, H06, H07, H08, H31, H50, H64, H76, H77, H78, H99, H100, H108, H133 ; réponse Q8.
 
 ## Contexte
 
 Une note n'est pas que du texte. Les deux dossiers contiennent 972 diagrammes dans 94 notes, 17 dessins, 41 fichiers d'image dont aucun n'est montré aujourd'hui par une note du périmètre (un seul est visé par un lien), des formules dans 8 notes, du code dans presque toutes ([état des lieux](../etat-des-lieux.md), section 5). Tout tracer à l'avance alourdit les pages et les outils ; ne rien tracer laisse des trous dans la copie.
+
+**Le 22 décembre 2026, le porteur du projet a tranché H04** (réponse Q8 du [journal](../elicitation/journal.md)) : c'est le lecteur de notes qui met les diagrammes en forme, dans le navigateur ; ce qu'il ne sait pas lire, parce que JavaScript est coupé ou que le format lui est inconnu, se lit en texte. La décision ci-dessous le proposait pour les diagrammes ; elle le dit maintenant aussi des formats que le lecteur ne connaît pas. Treize blocs des deux dossiers sont dans ce cas ([état des lieux](../etat-des-lieux.md), section 10).
 
 ## Décision proposée
 
@@ -32,10 +34,12 @@ Une note n'est pas que du texte. Les deux dossiers contiennent 972 diagrammes da
 | Liens vers une image ou un autre fichier | Vers l'image, posée sur le site ; vers un autre fichier, sur GitHub. Si le fichier manque, lien mort (H100) | Inchangé | Un cours renvoie ainsi à une image qui existe ; le lecteur l'affiche aujourd'hui en grisé, comme une note non publiée |
 | Notes incluses dans une autre | Incluses | Inchangé | Leur empreinte est retenue ([D06](D06-verification-et-remplacement.md)) |
 | Images | Posées sur le site (H06). Une image dont le fichier manque est remplacée par son texte, suivi de « (image introuvable) » | Inchangé | Une copie qui irait chercher ses images chez GitHub ne se lirait plus quand GitHub ne répond pas. Aujourd'hui la règle n'a rien à poser : la seule image qu'une note du périmètre veut montrer vise un fichier absent |
-| Dessins Excalidraw | Tracés dans la page, à sa largeur et sans limite de hauteur, avec un texte de remplacement (H50). Chacun est un lien vers le dessin seul, tracé dans un fichier à lui avec ses dimensions réelles (H76). Au-delà de 300 ko, la copie n'en donne que le lien et le poids (H05) | Le panneau d'agrandissement du lecteur de notes | Seize dessins pèsent de 5 à 41 ko ; le dix-septième, 4,1 Mo. Le lecteur borne aujourd'hui la hauteur d'un dessin à celle de l'écran et compte sur son panneau pour agrandir : sans JavaScript, un grand dessin ne se lirait pas |
+| Dessins Excalidraw | Tracés dans la page, à sa largeur et sans limite de hauteur, avec un texte de remplacement (H50). Chacun est un lien vers le dessin seul, tracé dans un fichier à lui avec ses dimensions réelles (H76). Au-delà de 300 ko, la copie n'en donne que le lien et le poids (H05) | Le panneau d'agrandissement du lecteur de notes | Seize dessins pèsent de 5 à 41 ko ; le dix-septième, 4,1 Mo. Le lecteur borne aujourd'hui la hauteur d'un dessin à celle de l'écran et compte sur son panneau pour agrandir : sans JavaScript, un grand dessin ne se lirait pas. La réponse Q8 cite Excalidraw parmi ce que le lecteur interprète : l'analyse garde le tracé à l'avance, et pose la question (H133) |
 | Formules | Tracées (H07) | Inchangé | Une formule non tracée est illisible |
 | Code | Lisible, sans couleurs (H07) | Mis en couleurs, une fois la coloration réparée (H78) : elle ne fonctionne pas aujourd'hui | Colorer à l'avance alourdit les pages les plus longues ; un code sans couleurs reste du code |
-| **Diagrammes** | **Leur texte**, précédé de la mention « **Diagramme** : son tracé demande JavaScript. En voici le texte. » (H04 ★). La mention est écartée des extraits, comme le bandeau | Tracés à la place du texte | Leur tracé demande un navigateur |
+| **Diagrammes** | **Leur texte**, précédé de la mention « **Diagramme** : son tracé demande JavaScript. En voici le texte. » (H04 ★, acceptée par la réponse Q8). La mention est écartée des extraits, comme le bandeau | Tracés à la place du texte | Leur tracé demande un navigateur |
+| Blocs écrits dans un langage de diagramme que le lecteur ne connaît pas | Leur texte, dans un bloc de code, sans la mention des diagrammes | Inchangé | Réponse Q8 : un format inconnu se lit en texte. Treize blocs aujourd'hui : PlantUML, D2, Graphviz et nomnoml (H133) |
+| Schémas faits de caractères | Tels quels, dans leur bloc de texte | Inchangé | Ce sont déjà des textes : rien n'est à tracer |
 | Caractères et feuilles de style | Servis par le site, y compris ceux des formules (H77) | Inchangé | La page du lecteur de notes les demande aujourd'hui à deux services tiers avant d'exécuter le moindre programme |
 
 Chaque mise à jour mesure le poids de chaque copie telle qu'elle est servie, avant toute compression, et nomme celles qui dépassent 2 Mo (H08). Le résumé et la table des matières sont en tête de la page ([croquis 01](../analyse/croquis/01-copie-froide.md), zones 5 et 6) : un robot qui s'arrête à 2 Mo les a lus.
@@ -44,7 +48,8 @@ Chaque mise à jour mesure le poids de chaque copie telle qu'elle est servie, av
 
 | Option | Pourquoi |
 | --- | --- |
-| Tracer les diagrammes à l'avance | C'est ce que le visiteur sans JavaScript préférerait. Il faut pour cela piloter un navigateur sans écran. Le poste de l'auteur en a un qui sait le faire, mais **l'essai n'a pas été fait** : ni la durée pour 972 diagrammes, ni le poids des tracés ne sont connus. La première version de cette fiche écartait l'option sur une affirmation non vérifiée ; la mesure est maintenant inscrite au lot 0 : le temps et le poids d'un premier tracé complet, puis d'une mise à jour où trois diagrammes ont changé. Si elle est bonne, c'est la première évolution : tracer chaque diagramme dans un fichier à part, nommé d'après son contenu, pour ne refaire que ceux qui changent |
+| Tracer les diagrammes à l'avance | C'est ce que le visiteur sans JavaScript préférerait. Il faut pour cela piloter un navigateur sans écran. Le poste de l'auteur en a un qui sait le faire, mais **l'essai n'a pas été fait** : ni la durée pour 972 diagrammes, ni le poids des tracés ne sont connus. La première version de cette fiche écartait l'option sur une affirmation non vérifiée ; la mesure a ensuite été inscrite au lot 0. **Écartée par la réponse Q8, le 22 décembre 2026** : un diagramme que le navigateur ne trace pas se lit en texte. La mesure est retirée du lot 0 ; si la question revenait, c'est par elle qu'il faudrait commencer |
+| Donner aussi les dessins en texte sans JavaScript, comme le ferait la réponse Q8 lue à la lettre | Le texte d'un dessin est une liste de coordonnées : il ne se lit pas. Et le programme de mise en forme trace un dessin sans navigateur : le tracer à l'avance ne demande aucun outil de plus. **À confirmer par le porteur du projet** (H133 ; [besoin](../elicitation/besoin.md), question 31) |
 | Masquer les diagrammes sans JavaScript | Un trou dans le cours, sans explication. Le texte d'un diagramme se lit, et un moteur de recherche le lit aussi |
 | Colorer le code à l'avance | Les pages de code s'alourdiraient nettement (estimation, non mesurée), et le cours le plus long dépasse déjà ce qu'un robot lit |
 | Laisser les images chez GitHub | Voir le tableau |
@@ -52,11 +57,12 @@ Chaque mise à jour mesure le poids de chaque copie telle qu'elle est servie, av
 
 ## Conséquences
 
-- **Sans JavaScript, 94 notes montrent des diagrammes en texte** : 38 cours (911 diagrammes) et 56 notes de projets (61), où le diagramme est le plus souvent celui d'un scénario. Le compte est celui des blocs que le programme de mise en forme reconnaît ; le premier, fait en comptant des lignes, donnait 983 diagrammes dans 96 notes, parce qu'il prenait pour des diagrammes des exemples écrits dans du code (contre-lecture du 17 décembre 2026). Trois cours sont très chargés : « Open Spec » (361 diagrammes), « Les transformers » (220), « Les CNN et RNN » (141). C'est le point faible de la proposition, et la raison de l'étoile de H04.
+- **Sans JavaScript, 94 notes montrent des diagrammes en texte** : 38 cours (911 diagrammes) et 56 notes de projets (61), où le diagramme est le plus souvent celui d'un scénario. Le compte est celui des blocs que le programme de mise en forme reconnaît ; le premier, fait en comptant des lignes, donnait 983 diagrammes dans 96 notes, parce qu'il prenait pour des diagrammes des exemples écrits dans du code (contre-lecture du 17 décembre 2026). Trois cours sont très chargés : « Open Spec » (361 diagrammes), « Les transformers » (220), « Les CNN et RNN » (141). C'est le point faible de la proposition, et la raison de l'étoile de H04. Le porteur du projet l'a accepté le 22 décembre 2026 (réponse Q8).
 - Les bibliothèques qui colorent le code et tracent les diagrammes sont servies par le site ([D03](D03-un-seul-programme-de-mise-en-forme.md)). Tant que JavaScript ne s'exécute pas, la page ne demande rien qu'à l'hébergeur (H77).
 - Un dessin se lit sans JavaScript, mais moins bien qu'avec : pas de panneau, seulement le dessin seul dans le navigateur, qui fait défiler et agrandit.
 - Un diagramme en texte et le même diagramme tracé n'ont pas la même hauteur : avec JavaScript, la page s'allonge ou se raccourcit pendant le chargement. Le lecteur de notes attend la fin du tracé pour remettre la page sur la partie lue.
 
 ## Ce qui la ferait changer
 
-- La réponse à H04 ★. Si les diagrammes doivent se voir sans JavaScript, le navigateur sans écran entre dans l'outillage, et la mise à jour prend plus d'une minute la première fois.
+- La réponse à H04 ★ est venue le 22 décembre 2026 : sans JavaScript, un diagramme se lit en texte. Si les diagrammes devaient un jour se voir sans JavaScript, le navigateur sans écran entrerait dans l'outillage, et la mise à jour prendrait plus d'une minute la première fois.
+- La réponse à la question 31 du [besoin](../elicitation/besoin.md). Si les dessins doivent eux aussi se lire en texte sans JavaScript, H05, H50 et H76 tombent : le générateur ne trace plus rien, aucun fichier de dessin n'est posé sur le site, et le scénario 2 est à reprendre.

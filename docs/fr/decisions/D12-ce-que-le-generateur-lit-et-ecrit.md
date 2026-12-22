@@ -13,7 +13,7 @@ metadata_verifiees: false
 ---
 # D12 : ce que le générateur a le droit de lire et d'écrire
 
-**Statut** : proposée. **Fonde** : scénarios 12, 14, 16, 18, 21, 22 ; hypothèses H27, H60, H61, H64, H72, H73, H77, H81, H82, H85, H87, H94, H98, H100, H106, H109, H115, H118, H121 ; réponse Q2.
+**Statut** : proposée. **Fonde** : scénarios 12, 14, 16, 18, 21, 22 ; hypothèses H27, H60, H61, H64, H72, H73, H77, H81, H82, H85, H87, H94, H98, H100, H106, H109, H115, H118, H121, H126, H127, H128 ; réponses Q2, Q7 et Q9.
 
 ## Contexte
 
@@ -28,7 +28,7 @@ Ce qu'il lit :
 | Règle | Détail |
 | --- | --- |
 | Le dépôt public, et lui seul | Tel que la publication vient de le construire, ou tel qu'il est sur GitHub. **Jamais le coffre** (H27) |
-| Le garde-fou de publication, une seconde fois | Chaque note doit porter un identifiant, `confidentialite: publique`, et une propriété `publication` qui soit une liste dont un élément est exactement `notes-publiques` (H98). Un identifiant est un texte d'une seule ligne, sans espace, de 1 à 64 caractères : une liste, un nombre ou une valeur vide n'en sont pas un. Une note dont l'en-tête manque ou ne se lit pas est écartée, et le compte rendu la nomme (H81). Un dessin qui porte un en-tête suit la même règle, qu'il soit montré seul ou inclus. Le lecteur de notes applique un garde-fou voisin (constat C3), mais il affiche aujourd'hui une note sans en-tête, trace un dessin sans lire le sien, et se contente d'un texte qui contient les mots attendus : il est durci de la même façon |
+| Le garde-fou de publication, une seconde fois | Chaque note doit porter un identifiant, `confidentialite: publique`, une propriété `publication` qui soit une liste dont un élément est exactement `notes-publiques`, et un statut qui ne soit pas `brouillon` (H98 ; réponse Q7 du 22 décembre 2026). Seul ce statut fait un brouillon : une note sans statut, ou d'un autre statut, n'en est pas un (H126). Un identifiant est un texte d'une seule ligne, sans espace, de 1 à 64 caractères : une liste, un nombre ou une valeur vide n'en sont pas un. Une note dont l'en-tête manque ou ne se lit pas est écartée, et le compte rendu la nomme (H81). Un dessin qui porte un en-tête suit la même règle, qu'il soit montré seul ou inclus. Le lecteur de notes applique un garde-fou voisin (constat C3), mais il affiche aujourd'hui une note sans en-tête, trace un dessin sans lire le sien, et se contente d'un texte qui contient les mots attendus : il est durci de la même façon. La page introuvable applique le même garde-fou avant de conduire au lecteur de notes une adresse dont la copie manque : aucun nom de fichier non vérifié ne s'écrit dans une adresse (H128) |
 | Ce que ce contrôle ne voit pas | Une note déclarée publique par erreur. Il lit la même déclaration que la chaîne de publication : il protège d'une panne de la chaîne, pas d'une erreur de l'auteur. Contre elle, il n'y a que le compte rendu, qui nomme chaque page nouvelle (H73) |
 | Une note non publique trouvée dans le dépôt public | Pas de copie ; la copie qui existait est supprimée ; **alerte** en tête du compte rendu, qui rappelle que la note est encore lisible sur GitHub, et son ancienne copie dans l'historique du dépôt du site ; fin de commande en erreur (scénario 14). Le nom de la note ne s'affiche qu'à l'écran de l'auteur : le message de l'enregistrement, public, dit seulement « 1 alerte » (H61). La note n'entre ni dans un sommaire, ni dans le registre des copies, ni dans le plan du site |
 | Une traduction | Le garde-fou s'applique à elle et à sa note source. Une traduction dont la note source n'est pas publique donne la même alerte |
@@ -68,13 +68,15 @@ Ce dont il n'a pas besoin :
 
 ## Conséquences
 
-- **Le texte d'une copie retirée reste dans l'historique du dépôt du site.** C'est accepté par la réponse Q2. Le jour où ce ne serait pas acceptable, il faudrait réécrire cet historique à la main : la question est ouverte dans le [besoin](../elicitation/besoin.md) (question 7), et aucune commande n'est prévue pour cela (H87).
+- **Le texte d'une copie retirée reste dans l'historique du dépôt du site.** C'est accepté par la réponse Q2. Le jour où ce ne serait pas acceptable, il faudrait réécrire cet historique à la main : la question est ouverte dans le [besoin](../elicitation/besoin.md) (question 9), et aucune commande n'est prévue pour cela (H87).
 - Une copie retirée peut aussi rester un temps chez les moteurs de recherche et dans les archives du web : cela ne dépend pas du site.
 - Sans JavaScript, le navigateur du visiteur ne s'adresse qu'au site. **C'est une règle nouvelle** (H77) : la page du lecteur de notes demande aujourd'hui ses caractères et deux feuilles de style à deux services tiers, avant d'exécuter le moindre programme. Avec JavaScript, il s'adresse à GitHub, comme aujourd'hui, et à lui seul si les bibliothèques sont servies par le site ([D03](D03-un-seul-programme-de-mise-en-forme.md)).
 - Une alerte n'empêche pas l'envoi du reste : les autres copies ne sont pas retenues par l'erreur d'une note.
+- **Un brouillon est refusé comme une note qui n'est pas déclarée publique** : pas de copie, celle qui existait supprimée, la même alerte, qui nomme son statut, et une commande qui se termine en erreur. Aux statuts du 19 décembre 2026, 57 notes des deux dossiers sont dans ce cas ([état des lieux](../etat-des-lieux.md), section 9) : tant que la chaîne de publication en envoie, l'alerte revient à chaque mise à jour. C'est à elle de ne plus en envoyer, et à l'auteur de revoir d'abord le statut de celles qu'il veut garder en ligne (H127, [mise en place](../mise-en-place.md)).
 - Sous Node, le nettoyage demande une bibliothèque qui imite un navigateur. Elle est à tenir à jour comme les autres ([D03](D03-un-seul-programme-de-mise-en-forme.md)).
 
 ## Ce qui la ferait changer
 
-- Une réponse à la question 7 du besoin : s'il faut pouvoir effacer une copie de l'historique, une commande de purge est à spécifier, avec ses risques.
+- Une réponse à la question 9 du besoin : s'il faut pouvoir effacer une copie de l'historique, une commande de purge est à spécifier, avec ses risques.
+- La réponse à la question 28 du besoin : si d'autres statuts que `brouillon` doivent être refusés, ou une note sans statut, la liste entre dans le garde-fou, au même endroit (H126).
 - Un périmètre élargi à des dossiers où des notes incluent des notes d'autres dossiers : la règle sur les notes incluses s'applique telle quelle, mais le nombre de dépendances à suivre augmente.

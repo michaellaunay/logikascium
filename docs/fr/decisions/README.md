@@ -19,20 +19,20 @@ Une fiche se lit en deux minutes : le contexte, la décision, les options écart
 
 | N° | Sujet | En une ligne | Dépend d'abord de |
 | --- | --- | --- | --- |
-| [D01](D01-une-note-une-adresse.md) | Une note, une adresse | La copie froide est la page de la note ; avec JavaScript, la même page se vérifie et se remplace | H15 ★, H28 ★ |
-| [D02](D02-adresses.md) | Où vivent les copies | Tout sous `/note/`, avec la langue puis le dossier ; nom tiré du nom du fichier | H09 ★ |
+| [D01](D01-une-note-une-adresse.md) | Une note, une adresse | La copie froide est la page de la note ; avec JavaScript, la même page se vérifie et se remplace | H15 ★, H28 ★, tranchées |
+| [D02](D02-adresses.md) | Où vivent les copies | Tout sous `/note/`, avec la langue puis le dossier ; nom tiré du nom du fichier ; la règle se lit dans les deux sens | H09 ★, tranchée |
 | [D03](D03-un-seul-programme-de-mise-en-forme.md) | Un seul programme de mise en forme | Le même JavaScript et les mêmes bibliothèques dans le navigateur et dans le générateur ; neuf corrections du lecteur actuel | — |
-| [D04](D04-mise-a-jour-a-la-publication.md) | La mise à jour suit la publication | Dernière étape de `make publier POUSSER=1`, dans un exemplaire réservé du dépôt du site ; publier et mettre à jour forment un tour de publication, et les tours passent un par un ; rien ne part sans avoir été refait depuis GitHub dans la même commande ; la question est reposée à GitHub après l'envoi ; un envoi resté sans réponse est en suspens tant qu'une relecture de la branche du site ne l'a pas fermé, et rien ne part par-dessus lui ; un envoi ne part que de l'état que le poste vient de noter ; il n'est dit sans suite que sur une avance prouvée de la branche, et aucune branche ne revient à un état qu'elle a déjà porté ; le poste ne croit pas une lecture qui le ferait revenir en arrière ; un compte rendu qui nomme chaque page nouvelle | H26 ★ |
+| [D04](D04-mise-a-jour-a-la-publication.md) | La mise à jour suit la publication | Dernière étape de `make publier POUSSER=1`, dans un exemplaire réservé du dépôt du site ; publier et mettre à jour forment un tour de publication, et les tours passent un par un ; rien ne part sans avoir été refait depuis GitHub dans la même commande ; la question est reposée à GitHub après l'envoi ; un envoi resté sans réponse est en suspens tant qu'une relecture de la branche du site ne l'a pas fermé, et rien ne part par-dessus lui ; un envoi ne part que de l'état que le poste vient de noter ; il n'est dit sans suite que sur une avance prouvée de la branche, et aucune branche ne revient à un état qu'elle a déjà porté ; le poste ne croit pas une lecture qui le ferait revenir en arrière ; un compte rendu qui nomme chaque page nouvelle | H26 ★, tranchée |
 | [D05](D05-ne-reecrire-que-ce-qui-change.md) | Ne réécrire que ce qui change | Mêmes entrées, mêmes octets ; registre des copies ; copies orphelines supprimées ; le plan complet avant d'écrire | — |
-| [D06](D06-verification-et-remplacement.md) | Vérification et remplacement | La copie retient des empreintes ; le lecteur les compare à la liste des fichiers du dépôt public ; une liste gardée ne sert qu'à confirmer ; ce qu'une copie montre ou désigne est vérifié comme elle, et d'abord ; un retrait établi est appliqué aussitôt | H15 ★, H16 ★ |
-| [D07](D07-moteurs-de-recherche.md) | Ce que la copie dit aux moteurs de recherche | Sa propre adresse pour référence ; d'où elle vient et de quand elle date, dans la page et dans ses déclarations | H01 ★ |
-| [D08](D08-anglais.md) | L'anglais | Une traduction, une copie anglaise ; deux mentions ; liens vers le français signalés | H35 ★ |
-| [D09](D09-ce-qui-est-trace-a-l-avance.md) | Ce qui est tracé à l'avance | Dessins, formules et images dans la copie ; diagrammes en texte ; code sans couleurs ; rien n'est demandé à un tiers sans JavaScript | H04 ★ |
-| [D10](D10-anciennes-adresses.md) | Les anciennes adresses | Pages relais, page introuvable, lecteur qui conduit à la copie | H28 ★ |
+| [D06](D06-verification-et-remplacement.md) | Vérification et remplacement | La copie retient des empreintes ; le lecteur les compare à la liste des fichiers du dépôt public ; une liste gardée ne sert qu'à confirmer ; ce qu'une copie montre ou désigne est vérifié comme elle, et d'abord ; un retrait établi est appliqué aussitôt ; après un remplacement, le bandeau donne la source de la note et ses dates | H15 ★, H16 ★, tranchées |
+| [D07](D07-moteurs-de-recherche.md) | Ce que la copie dit aux moteurs de recherche | Sa propre adresse pour référence ; d'où elle vient et de quand elle date, dans la page et dans ses déclarations ; un brouillon n'a pas de copie, donc rien à déclarer | H01 ★, tranchée |
+| [D08](D08-anglais.md) | L'anglais | Une traduction, une copie anglaise ; deux mentions ; liens vers le français signalés ; l'avis dit si l'auteur a relu | H35 ★, tranchée |
+| [D09](D09-ce-qui-est-trace-a-l-avance.md) | Ce qui est tracé à l'avance | Dessins, formules et images dans la copie ; diagrammes en texte ; code sans couleurs ; rien n'est demandé à un tiers sans JavaScript | H04 ★, tranchée |
+| [D10](D10-anciennes-adresses.md) | Les anciennes adresses | Pages relais, page introuvable, lecteur qui conduit à la copie ; une adresse dont la copie manque conduit au lecteur | H28 ★, tranchée |
 | [D11](D11-servir-le-site-tel-quel.md) | Servir le site tel quel | Demander à l'hébergeur de ne plus transformer les fichiers ; l'autre voie, garder son outil, reste décrite | — |
-| [D12](D12-ce-que-le-generateur-lit-et-ecrit.md) | Ce que le générateur lit et écrit | Le dépôt public seulement ; garde-fou refait et durci, le même partout ; le retrait passe avant la conservation ; une zone réservée ; alertes ; rien de nominatif dans l'historique public | — |
+| [D12](D12-ce-que-le-generateur-lit-et-ecrit.md) | Ce que le générateur lit et écrit | Le dépôt public seulement ; garde-fou refait et durci, le même partout, qui refuse aussi un brouillon ; le retrait passe avant la conservation ; une zone réservée ; alertes ; rien de nominatif dans l'historique public | — |
 
-La dernière colonne renvoie aux huit [hypothèses](../elicitation/hypotheses.md) marquées d'une étoile : tant qu'elles ne sont pas tranchées, la fiche peut tomber.
+La dernière colonne renvoie aux huit [hypothèses](../elicitation/hypotheses.md) marquées d'une étoile : tant qu'elles n'étaient pas tranchées, la fiche pouvait tomber. Elles le sont toutes depuis le 22 décembre 2026 : six acceptées, et deux rejetées en partie, H01 et H15. Ce que les réponses ne disent pas est supposé dans six hypothèses nouvelles, H128 à H133, que le porteur du projet n'a pas encore lues : six questions du [besoin](../elicitation/besoin.md), 30 à 35, les lui soumettent.
 
 ## Dans quel ordre les lire
 
@@ -62,6 +62,24 @@ Après son [septième rapport](../contre-lecture/rapport-codex-septieme.md), ren
 
 Après son [huitième rapport](../contre-lecture/rapport-codex-huitieme.md), rendu et traité le 22 décembre 2026, cinq fiches ont été reprises. **D04** la première : pour le dépôt public, le poste ne tient un état pour acquis que de ce qu'il a publié, et aucune lecture ne l'écrit, ce qui renverse ce que la reprise précédente retenait pour un état jamais vu ; tant qu'un envoi des notes attend sa réponse, aucune copie ne change ; la liste des envois et les états acquis sont un seul fichier ; l'admission d'une réécriture prend deux noms entiers, et le poste garde les états que le site a quittés ; le classement d'un envoi resté sans réponse a une ligne de plus, pour une fermeture retrouvée au redémarrage ; chaque programme qui lance un client Git lui passe le fichier du verrou ; et l'auteur met son exemplaire à jour par une fusion, qui ne rejoue aucun de ses enregistrements et ne met rien de côté. Quatre autres ont changé de contenu : D05 (un fichier peut tenir plusieurs rôles auprès d'une copie, et y avoir deux usages), D06 (une note déplacée passe par la vérification de ce qu'elle montre ; l'identifiant de chaque source est comparé ; une traduction arrivée est lue, et le passage français retiré si elle est écartée ; une seule vérification écrit dans la page), D08 (une copie qui se contredit n'est jamais gardée ; le choix de la langue d'une inclusion est refait avant qu'une copie soit gardée), D12 (ce que le générateur relit avant de garder une copie : ce choix, et une marque pour chaque inclusion). **Cinq propositions du contre-lecteur ne sont pas suivies telles quelles**, et la [contre-lecture](../contre-lecture/README.md) dit pourquoi ; deux sont aux options écartées de D04 : replacer les enregistrements de l'auteur en comparant aussi les états par lesquels ce geste passe, et préparer la mise à jour à part. Le tableau ci-dessous n'a gagné aucune ligne ; quatre ont été reprises.
 
+## Ce que la première réponse du porteur du projet a changé
+
+Le 22 décembre 2026, le porteur du projet a répondu à la première question ouverte du [besoin](../elicitation/besoin.md) : un brouillon ne doit jamais être publié ([journal](../elicitation/journal.md), entrée 16). Quatre fiches ont été reprises. **D12** la première : le garde-fou de publication refuse un brouillon, comme il refuse une note qui n'est pas déclarée publique, et seul le statut `brouillon` en fait un. **D07** : l'hypothèse H01 est tranchée, un brouillon n'a pas de copie, et aucune marque n'est prévue pour écarter une page des moteurs de recherche ; la voie que la contre-lecture proposait, copier en demandant de ne pas retenir, n'est pas suivie. **D02** : les deux notes qui recevraient la même adresse sont des brouillons, et le cas dort tant que leur statut ne change pas. **D05** : deux phrases comptaient 166 fichiers, soit toutes les notes et tous les dessins à en-tête des deux dossiers ; elles ne donnent plus de nombre. Aucune fiche n'est ajoutée, et toutes restent proposées : la réponse tranche une hypothèse, pas les moyens.
+
+## Ce que ses sept autres réponses ont changé
+
+Le même jour, le porteur du projet a répondu aux sept autres questions étoilées ([journal](../elicitation/journal.md), entrée 17). Huit fiches ont été reprises.
+
+- **D06** : après un remplacement, le bandeau prend le texte qu'il a donné, la source de la note sur GitHub et ses deux dates ; ni le bandeau ni le pied de page ne donnent alors la date de copie (H15, rejetée sur ce point ; H130). Masquer la copie d'une note qui n'est plus à sa place est accepté (H16). La note n'est téléchargée que si la copie diffère de l'original : c'est une lecture de ses réponses, à confirmer (H129).
+- **D10** et **D02** : la forme des adresses est acceptée, à une condition qui ajoute un comportement. Une adresse de cette forme, pour une note publique qui n'a pas encore sa copie, ne reste pas sans suite quand JavaScript fonctionne : la page introuvable cherche la note, et conduit au lecteur de notes (H09, H128). La règle des adresses doit donc se lire dans les deux sens.
+- **D09** : le texte d'un diagramme suffit sans JavaScript (H04). Tracer les diagrammes à l'avance passe des évolutions à étudier aux options écartées. Les dessins restent tracés à l'avance : à confirmer (H133).
+- **D08** : apprendre l'anglais au lecteur de notes est dans le périmètre (H35). L'avis de traduction dit si l'auteur a relu la traduction (H132).
+- **D04** : les copies s'écrivent sur la branche servie sans relecture de plus (H26).
+- **D01** : un ancien lien conduit d'office à la copie (H28) ; la fiche dit le seul cas où le lecteur affiche encore une note du périmètre.
+- **D12** : la page introuvable applique le garde-fou de publication avant de conduire au lecteur.
+
+Quatre fiches n'ont pas changé : D03, D05, D07, D11.
+
 ## Du mot du glossaire au moyen technique
 
 Les scénarios n'emploient que les mots du [glossaire](../analyse/glossaire.md). Les fiches nomment aussi les moyens techniques, pour qui réalisera.
@@ -74,7 +92,7 @@ Les scénarios n'emploient que les mots du [glossaire](../analyse/glossaire.md).
 | Marque qui écarte le bandeau des extraits | Attribut `data-nosnippet` |
 | Plan du site | Fichier `sitemap.xml` |
 | Consignes aux robots | Fichier `robots.txt` |
-| Page introuvable | Fichier `404.html`, servi avec le code 404 |
+| Page introuvable | Fichier `404.html`, servi avec le code 404. Sa recherche d'une note sans copie (H128) : le chemin lu dans `location.pathname`, puis les mêmes appels à GitHub que la vérification d'une copie |
 | Page relais | Page HTML à rafraîchissement immédiat (`meta http-equiv="refresh"`) |
 | Empreinte | Pour une note : l'empreinte que Git donne à son fichier. Pour une page : un condensé SHA-256 |
 | Registre des copies | Fichier `note/registre.json` |

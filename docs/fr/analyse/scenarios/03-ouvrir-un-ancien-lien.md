@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-22
 metadata_verifiees: false
 crud:
   Sommaire:
@@ -60,6 +60,6 @@ sequenceDiagram
     L-->>I: Conduit à /note/fr/cours/docker.html
 ```
 
-C'est un scénario d'échec : sans JavaScript, la page ne peut pas lire sa propre adresse, donc pas deviner la note voulue. Le mieux qu'elle puisse faire est de ne pas laisser Inès dans une impasse. Avec JavaScript, un même cours n'a plus qu'une adresse (hypothèse H28), et l'ancien lien y conduit même quand GitHub ne répond pas (hypothèse H103).
+C'est un scénario d'échec : sans JavaScript, la page ne peut pas lire sa propre adresse, donc pas deviner la note voulue. Le mieux qu'elle puisse faire est de ne pas laisser Inès dans une impasse. Avec JavaScript, un même cours n'a plus qu'une adresse (hypothèse H28, acceptée par la réponse Q13), et l'ancien lien y conduit même quand GitHub ne répond pas (hypothèse H103). Le lecteur de notes n'affiche plus une note du périmètre que dans un cas : quand sa copie froide manque, et que la page introuvable, qui a trouvé la note dans le dépôt public, la lui confie (hypothèse H128).
 
 Cas d'utilisation : « Lire une note sans JavaScript ». Retour à l'analyse : [analyse.md](../analyse.md).

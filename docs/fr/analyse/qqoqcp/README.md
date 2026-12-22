@@ -31,24 +31,24 @@ La troisième colonne, mise bout à bout, donne [objets.md](../objets.md).
 | Fiche | Scénario | « Non dit » dans le tableau | Points repris | Hypothèses concernées |
 | --- | --- | ---: | ---: | --- |
 | [01](01.md) | Lire un cours sans JavaScript | 3 | 4 | H08, H48, H49, H108 |
-| [02](02.md) | Lire une note illustrée sans JavaScript | 2 | 3 | H04, H05, H50 |
-| [03](03.md) | Ouvrir un ancien lien vers le lecteur de notes | 1 | 3 | H51, H103 |
+| [02](02.md) | Lire une note illustrée sans JavaScript | 2 | 3 | H04, H05, H50, H133 |
+| [03](03.md) | Ouvrir un ancien lien vers le lecteur de notes | 1 | 3 | H51, H103, H128 |
 | [04](04.md) | Retenir la copie d'un cours | 3 | 4 | H08, H40, H42, H52, H105 |
 | [05](05.md) | Lire une copie identique à l'original | 1 | 2 | H53 |
-| [06](06.md) | Lire une note modifiée depuis sa copie | 1 | 4 | H54, H99 |
+| [06](06.md) | Lire une note modifiée depuis sa copie | 1 | 5 | H54, H99, H130 |
 | [07](07.md) | Lire une copie quand GitHub ne répond pas | 0 | 2 | H55 |
 | [08](08.md) | Ouvrir la copie d'une note retirée entre-temps | 1 | 4 | H16, H20, H110 |
 | [09](09.md) | Lire un cours en anglais | 0 | 3 | H53, H56, H57 |
-| [10](10.md) | Suivre un lien vers une note non traduite | 1 | 2 | H58, H68 |
+| [10](10.md) | Suivre un lien vers une note non traduite | 1 | 3 | H58, H68, H128 |
 | [11](11.md) | Lire une traduction en retard sur sa note source | 1 | 3 | H59 |
 | [12](12.md) | Publier des notes et mettre à jour leurs copies | 1 | 6 | H25, H60, H61, H62, H107, H111, H112 |
 | [13](13.md) | Reprendre une mise à jour des copies qui a échoué | 0 | 8 | H63, H94, H95, H107, H114, H116, H120, H125 |
-| [14](14.md) | Refuser une note qui n'est pas publique | 0 | 4 | H64, H81, H94, H109 |
+| [14](14.md) | Refuser une note qui n'est pas publique | 0 | 5 | H64, H81, H94, H109, H126, H127 |
 | [15](15.md) | Changer la présentation des copies | 0 | 4 | H65, H106, H116, H119, H122 |
-| [16](16.md) | Retirer une note du domaine public | 0 | 4 | H87, H96 |
+| [16](16.md) | Retirer une note du domaine public | 0 | 5 | H87, H96, H128 |
 | [17](17.md) | Renommer une note déjà copiée | 1 | 2 | H66, H67 |
 | [18](18.md) | Livrer la traduction d'un cours | 0 | 3 | H24, H68, H102 |
-| [19](19.md) | Mettre les copies froides en service | 3 | 10 | H41, H96, H104, H106, H113, H116, H117, H122, H125 |
+| [19](19.md) | Mettre les copies froides en service | 3 | 11 | H41, H96, H104, H106, H113, H116, H117, H122, H125, H127 |
 | [20](20.md) | Constater quelle adresse un moteur de recherche a retenue | 3 | 3 | H44, H92 |
 | [21](21.md) | Arrêter une mise à jour qui supprimerait trop de copies | 1 | 4 | H16, H72 |
 | [22](22.md) | Écarter une traduction dont l'en-tête ne se lit pas | 1 | 4 | H63, H81, H94, H98, H102 |
@@ -69,6 +69,8 @@ Les deux colonnes de nombres sont recomptées dans les fiches par `make verifier
 - **Aucun point de plus, le 21 décembre 2026**, après la sixième : quatre points existants ont été repris. Un envoi n'est dit sans suite que si l'état relu descend de celui d'où il est parti, et la mise à jour des copies ne ferme un envoi des notes que sur une preuve (13, H116 et H120) ; l'exemplaire de Michaël qui a changé pendant l'envoi (15 et 19, H106).
 - **Un point de plus, le 22 décembre 2026**, après la septième : une lecture en retard du dépôt public, que le poste ne croit pas (fiche 13, hypothèse H125). Trois points existants ont été repris : la preuve du départ d'un envoi passe avant ce que la branche montre (13, H116) ; et l'exemplaire de Michaël, dont la commande constate après coup qu'il a changé pendant qu'elle y écrivait, et qu'il ne met à jour que lorsque rien n'y est préparé hors des copies (15 et 19, H106 et H122).
 - **Aucun point de plus, le même jour**, après la huitième : cinq points existants ont été repris. L'étape 8 de la mise en service est une publication, parce que le poste ne croit, du dépôt public, que ce qu'il y a publié (19, H125) ; une lecture que le poste ne croit pas n'est plus seulement une lecture en retard, et tant qu'un envoi des notes attend sa réponse aucune copie ne change (13, H120 et H125) ; et Michaël met son exemplaire à jour par une fusion (15 et 19, H122).
+- **Trois points de plus, le même jour**, après ses sept autres réponses : ce que dit le bandeau d'une note remplacée, dont il a donné le texte (fiche 06, hypothèse H130) ; et ce que fait la page introuvable quand JavaScript fonctionne, pour une note sans traduction et pour une note retirée (fiches 10 et 16, H128). Un point existant a été repris : que le texte d'un diagramme suffise sans JavaScript n'est plus à trancher (fiche 02, hypothèses H04 et H133).
+- **Deux points de plus, le 22 décembre 2026**, après la réponse du porteur du projet sur les brouillons : le brouillon, que le scénario 14 dit refusé comme une note qui n'est pas déclarée publique, et qu'aucune étape ne joue (fiche 14, hypothèses H126 et H127) ; et ce qui se passe s'il en reste un le jour de la mise en service (19, H127). La fiche 14 dit aussi que la note porte son statut, en plus de ses deux propriétés de publication.
 
 ## Limite
 

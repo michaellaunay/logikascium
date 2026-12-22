@@ -8,18 +8,20 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-19
+date_modification: 2026-12-22
 metadata_verifiees: false
 ---
 # D10 : les anciennes adresses continuent de mener quelque part
 
-**Statut** : proposée. **Fonde** : scénarios 3, 8, 10, 14, 16, 17, 21 ; hypothèses H12, H13, H28 ★, H29, H51, H66, H67, H69, H75, H84, H86, H103, H109, H115.
+**Statut** : proposée. **Fonde** : scénarios 3, 8, 10, 14, 16, 17, 21 ; hypothèses H12, H13, H28 ★, H29, H51, H66, H67, H69, H75, H84, H86, H103, H109, H115, H128 ; réponses Q9 et Q13.
 
 ## Contexte
 
 Des liens vers les notes circulent déjà, sous la forme `notes.html?note=cours/Docker.md` ; le lecteur de notes s'interdit de les casser (constat C13). Demain, une note renommée changera d'adresse, et une note retirée n'en aura plus.
 
 L'hébergeur ne sait pas rediriger d'une adresse à une autre : il sert des fichiers (constat C12). Tout doit donc se faire avec des pages.
+
+**Le 22 décembre 2026, le porteur du projet a tranché H28** (réponse Q13 du [journal](../elicitation/journal.md)) : un ancien lien vers le lecteur conduit d'office à la copie, puisque la copie s'affiche puis va chercher la note sur GitHub. Le même jour, sa réponse Q9 a ajouté un cas que cette fiche ne prévoyait pas : l'adresse d'une note qui n'a pas encore sa copie doit, elle aussi, savoir aller chercher la note (H128).
 
 ## Décision proposée
 
@@ -39,6 +41,7 @@ L'hébergeur ne sait pas rediriger d'une adresse à une autre : il sert des fich
 | Deux notes pour un même identifiant | La mise à jour s'arrête et les nomme : elle ne peut plus dire laquelle a été renommée (H86) | |
 | Note retirée | L'adresse qu'avait sa copie répond « introuvable ». L'hébergeur sert la **page introuvable** du site, qui donne les liens vers les sommaires et ne cite pas la note (H13). Ses pages relais disparaissent avec elle | 16 |
 | Adresse qui n'a jamais existé | La même page introuvable | 10 |
+| Adresse de la forme de celle d'une copie, pour une note publique qui n'a pas, ou pas encore, de copie | L'hébergeur sert la page introuvable, avec la réponse « introuvable ». **Avec JavaScript, elle cherche la note** : elle demande à GitHub la liste des fichiers du dépôt public, y trouve le fichier dont le chemin donne cette adresse par la règle de [D02](D02-adresses.md), lit son en-tête et lui applique le garde-fou de publication. Si la note passe, elle conduit au lecteur de notes, qui lit le Markdown sur GitHub et l'affiche, en gardant la partie visée ; elle lui dit que la copie manque, et il ne reconduit pas à l'adresse de la copie. Sinon, et sans JavaScript, elle reste la page introuvable, sans rien nommer (H128, réponse Q9). Un dessin à en-tête, qui a sa copie comme une note, suit la même règle : le lecteur le trace | 10, 16 |
 
 Les textes exacts sont au [croquis 06](../analyse/croquis/06-pages-de-secours.md).
 
@@ -56,6 +59,8 @@ Une page relais est une page HTML d'une ligne : un rafraîchissement immédiat v
 | Garder les pages relais un an seulement | Un lien dans un message de forum vit plus longtemps, et une page relais ne coûte rien |
 | Réserver pour toujours une adresse à la note qui l'a portée, ou faire trancher l'auteur quand une autre note la reprend (proposé par la contre-lecture) | Un lien diffusé ne mènerait jamais à une autre note que celle qu'il visait. Mais la nouvelle note devrait porter une autre adresse que celle de son nom, ou attendre un arbitrage. H66 garde la règle simple, et le compte rendu nomme chaque page relais remplacée pour que l'auteur le voie. **À trancher avec H66** |
 | Entre plusieurs notes de même nom de fichier, prendre la première de la liste, comme le lecteur le fait aujourd'hui (`js/notes-viewer.js`, fonction `resoudre`) | Un ancien lien conduirait d'office à une autre note que celle qu'il visait, sans que rien le dise. Les deux dossiers n'ont pas deux notes de même nom aujourd'hui : la règle ne coûte rien, et vaut pour le jour où il y en aura (contre-lecture de la reprise) |
+| Afficher la note dans la page introuvable, sans changer d'adresse, quand la copie manque | L'adresse demandée resterait à l'écran. Mais il faudrait une troisième page qui sache afficher une note, avec sa fiche, sa table des matières et ses liens ; le lecteur de notes le fait déjà, et un sommaire qui se corrige y conduit déjà pour une note sans copie ([croquis 04](../analyse/croquis/04-sommaire.md)). **À confirmer par le porteur du projet** (H128 ; [besoin](../elicitation/besoin.md), question 30) |
+| Laisser une adresse sans copie à la page introuvable, comme avant la réponse Q9 | Écarté par cette réponse : une adresse de la forme retenue doit aboutir, que la copie existe ou non |
 | Interroger GitHub avant de chercher dans le registre, comme le lecteur le fait aujourd'hui | C'était la première version de cette fiche. Un ancien lien ne serait arrivé nulle part quand GitHub ne répond pas, ou refuse de répondre à une salle de cours qui l'a trop interrogé |
 
 ## Conséquences
@@ -64,9 +69,13 @@ Une page relais est une page HTML d'une ligne : un rafraîchissement immédiat v
 - Le registre des copies doit pouvoir être lu par une page : c'est un fichier du site ([D05](D05-ne-reecrire-que-ce-qui-change.md)). Il garde, pour chaque copie, les chemins que sa note a portés depuis la mise en service (H103) ; un renommage fait avant n'y est pas.
 - Le lecteur de notes et le générateur calculent une adresse avec la même règle ([D02](D02-adresses.md)) : elle est écrite une fois, dans le programme commun ([D03](D03-un-seul-programme-de-mise-en-forme.md)).
 - Une note renommée puis retirée ne laisse rien : ni copie, ni page relais.
-- La page introuvable sert pour tout le site, pas seulement pour les notes.
+- La page introuvable sert pour tout le site, pas seulement pour les notes. Elle ne cherche une note que pour une adresse de la forme de celle d'une copie, `/note/`, une langue, des dossiers et un nom en `.html` : pour toute autre adresse, et pour celle d'un sommaire, elle ne demande rien à GitHub.
+- **Une adresse de la forme retenue aboutit toujours quand JavaScript fonctionne** (réponse Q9) : à la copie, ou, tant qu'elle manque, à la note dans le lecteur de notes. L'essai T44 de la [recette](../recette.md) le constate pour chaque note publique du dépôt public d'essai. Sans JavaScript, une adresse sans copie reste sans texte : rien, sur ce site, ne peut aller chercher une note sans programme.
+- La page introuvable et le lecteur de notes ne se renvoient pas le visiteur. Le lecteur ne conduit à une copie que si le registre la connaît ; quand il vient de la page introuvable, il affiche la note lui-même, même si le registre annonce une copie que l'hébergeur ne sert pas encore.
+- La recherche coûte au plus deux questions à GitHub, comme une vérification, et une lecture de la note. Elle n'a lieu que pour une adresse sans fichier : un robot qui exécute JavaScript et suit des adresses fausses en pose autant ; la réponse reste « introuvable », et aucune de ces adresses n'est dans le plan du site.
 
 ## Ce qui la ferait changer
 
-- La réponse à H28 ★ : si les anciens liens doivent continuer d'afficher la note dans le lecteur, la page du lecteur déclare l'adresse de la copie comme adresse de référence, et le visiteur n'est pas déplacé.
+- La réponse à H28 ★ est venue le 22 décembre 2026 : un ancien lien conduit d'office à la copie. Dans l'autre sens, la page du lecteur aurait déclaré l'adresse de la copie comme adresse de référence, sans déplacer le visiteur.
+- La réponse à la question 30 du [besoin](../elicitation/besoin.md) : si la note doit s'afficher à l'adresse demandée, la page introuvable apprend à afficher une note ; si la règle doit s'en tenir au périmètre, elle doit pouvoir le lire.
 - Un changement d'hébergeur : de vraies redirections remplaceraient les pages relais.

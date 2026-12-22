@@ -8,16 +8,16 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-22
 metadata_verifiees: false
 ---
 # D02 : où vivent les copies, et sous quelles adresses
 
-**Statut** : proposée. **Fonde** : scénarios 1, 2, 4, 9, 17, 18, 21 ; hypothèses H03, H06, H09 ★, H10, H11, H49, H76, H84.
+**Statut** : proposée. **Fonde** : scénarios 1, 2, 4, 9, 17, 18, 21 ; hypothèses H03, H06, H09 ★, H10, H11, H49, H76, H84, H128 ; réponse Q9.
 
 ## Contexte
 
-Une adresse donnée à un moteur de recherche se change mal : c'est la décision la plus coûteuse à défaire, et c'est pourquoi H09 est marquée d'une étoile. Par ailleurs le générateur de copies supprime des fichiers (copies orphelines) : il lui faut une zone du site où il soit seul à écrire.
+Une adresse donnée à un moteur de recherche se change mal : c'est la décision la plus coûteuse à défaire, et c'est pourquoi H09 est marquée d'une étoile. **Le porteur du projet a accepté cette forme le 22 décembre 2026** (réponse Q9 du [journal](../elicitation/journal.md)), à une condition : un essai doit montrer qu'une telle adresse aboutit toujours, à la copie de la note, ou, tant que la copie manque, à une page capable d'aller chercher la note. Par ailleurs le générateur de copies supprime des fichiers (copies orphelines) : il lui faut une zone du site où il soit seul à écrire.
 
 ## Décision proposée
 
@@ -56,11 +56,12 @@ Trois règles de plus :
 
 - **même nom dans les deux langues** : la copie anglaise prend le nom de sa note source (H10). Le titre d'une traduction est retraduit par un modèle, il peut changer d'une fois sur l'autre ;
 - **pas de numéro ajouté en silence** : si deux notes devaient recevoir la même adresse, la mise à jour s'arrête avant d'avoir rien écrit et nomme les deux (H11). Elle s'arrête de même si le nom tiré d'un fichier est vide (`!.md` ne donnerait rien), ou s'il est `index` : ce serait l'adresse du sommaire de son dossier. Aucun fichier du périmètre n'est dans ce cas aujourd'hui ;
-- **le périmètre est un réglage** : une liste de dossiers dans un fichier du dépôt du site (H03).
+- **le périmètre est un réglage** : une liste de dossiers dans un fichier du dépôt du site (H03) ;
+- **la règle se lit dans les deux sens** : elle donne l'adresse d'une note, et sert aussi à retrouver la note d'une adresse. Quand aucun fichier ne répond à une adresse de cette forme, la page introuvable applique la règle au chemin de chaque fichier du dépôt public, et retient celui qui donne cette adresse ([D10](D10-anciennes-adresses.md), H128). Elle est écrite une fois, dans le programme commun ([D03](D03-un-seul-programme-de-mise-en-forme.md)). Dans ce sens-là, deux fichiers peuvent donner la même adresse : la page n'en choisit aucun.
 
 ## Un cas réel à régler avant la mise en service
 
-La règle a été appliquée, le 16 décembre 2026, aux 166 fichiers du périmètre qui reçoivent une copie ; le compte a été refait après l'ajout des ligatures. Elle donne 165 adresses : deux notes reçoivent la même.
+La règle a été appliquée, le 16 décembre 2026, aux 166 notes et dessins à en-tête des deux dossiers, qui recevaient tous une copie ce jour-là ; le compte a été refait après l'ajout des ligatures. Elle donne 165 adresses : deux notes reçoivent la même.
 
 | Fichier | Titre de la note | Adresse |
 | --- | --- | --- |
@@ -68,6 +69,8 @@ La règle a été appliquée, le 16 décembre 2026, aux 166 fichiers du périmè
 | `projets/Kunereti/Analyse/KR _Analyse.md` | Index de l'analyse de Kunereti | La même |
 
 **Proposition** : renommer la seconde dans le coffre avant la mise en service, par exemple en `KR Index de l'analyse.md`. Quatre notes la citent ; Obsidian met leurs liens à jour. Sans ce renommage, la première mise à jour s'arrête et nomme les deux notes : c'est le comportement voulu (H11), et le [scénario 19](../analyse/scenarios/19-mettre-en-service.md) en fait un prérequis.
+
+**Depuis le 22 décembre 2026, le cas dort.** Ces deux notes sont des brouillons, et un brouillon n'a pas de copie (réponse Q7) : aux statuts d'aujourd'hui, les 109 fichiers qui reçoivent une copie reçoivent 109 adresses ([état des lieux](../etat-des-lieux.md), section 9). Il se réveille le jour où le statut des deux notes change, et la mise à jour s'arrête alors comme il est dit ci-dessus : le renommage reste à faire avant ce jour.
 
 **Autre proposition, celle de la contre-lecture** : une exception déclarée. Le fichier de réglage du site donne, pour l'identifiant de la seconde note, le nom que porte son adresse, par exemple `kr-index-analyse` ; sa traduction en hérite. Rien n'est renommé dans le coffre, et les liens déjà diffusés vers cette note par le lecteur tiennent. Le prix : le nom du fichier ne dit plus tout de l'adresse, et le réglage porte une ligne à ne pas oublier. Toute autre collision arrête la mise à jour, comme aujourd'hui. **À trancher par le propriétaire du site, avec H11.**
 
@@ -91,9 +94,11 @@ La troisième voie est de garder le tiret bas dans les adresses : voir les optio
 
 - Les adresses sont longues pour les notes rangées profondément (`/note/fr/projets/kunereti/analyse/…`). C'est le prix d'une adresse qui se lit.
 - Renommer un fichier change son adresse. Les liens déjà diffusés tiennent grâce aux pages relais.
+- **Une adresse de cette forme aboutit, que la copie existe ou non** (réponse Q9) : c'est l'essai T44 de la [recette](../recette.md). Il calcule l'adresse de chaque note publique du dépôt public d'essai, et constate qu'elle mène à la copie, qui s'affiche puis interroge GitHub, ou, quand la copie manque, au lecteur de notes, qui affiche la note. Ce second chemin demande JavaScript.
 - Les quatre fichiers dont le nom commence par un tiret bas (`_INDEX_…`) reçoivent une adresse qui n'en a plus : tant qu'il transforme le site, l'hébergeur ne sert pas un fichier dont le nom commence ainsi (voir [D11](D11-servir-le-site-tel-quel.md)).
 - Chaque niveau de dossier a son sommaire : une adresse dont on retire la fin mène toujours quelque part. Le sommaire d'un dossier liste toutes ses notes, sous-dossier par sous-dossier, et chaque copie porte un fil d'Ariane (H84).
 
 ## Ce qui la ferait changer
 
-- Un avis contraire du porteur du projet sur la forme des adresses, **avant** la mise en service. Après, chaque changement coûte une page relais par copie.
+- Le porteur du projet a accepté la forme des adresses le 22 décembre 2026. Un avis contraire reste possible **avant** la mise en service ; après, chaque changement coûte une page relais par copie.
+- La réponse à la question 30 du [besoin](../elicitation/besoin.md), sur ce que fait une adresse dont la copie manque (H128).

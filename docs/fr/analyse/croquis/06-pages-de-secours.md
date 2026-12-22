@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-16
+date_modification: 2026-12-22
 metadata_verifiees: false
 ---
 # Croquis 06 : les trois pages de secours
@@ -42,6 +42,8 @@ L'hébergeur la sert, avec la réponse « introuvable », pour toute adresse du 
 
 Elle ne sait pas quelle langue attendait le visiteur : elle est écrite dans les deux.
 
+Sans JavaScript, elle n'est que ce texte. Avec JavaScript, elle fait une chose de plus depuis la réponse Q9 du porteur du projet : pour une adresse de la forme de celle d'une copie, elle cherche la note avant de dire qu'il n'y a rien (hypothèse H128). Le tableau qui suit donne son texte ; celui d'après, cette recherche.
+
 | Zone | Texte exact | Ce qui se passe |
 | --- | --- | --- |
 | Français | « **Page introuvable** », puis « Cette adresse ne mène à aucune page du site. Si vous cherchiez une note, son auteur l'a peut-être retirée ou renommée. » | |
@@ -49,7 +51,25 @@ Elle ne sait pas quelle langue attendait le visiteur : elle est écrite dans les
 | Anglais | "**Page not found**", puis "This address does not lead to any page of this site. If you were looking for a note, its author may have withdrawn or renamed it." | |
 | Liens anglais | "Courses (in French)", "Projects (in French)", "Home" | Sans JavaScript, ils mènent aux sommaires français : un sommaire anglais n'existe que s'il y a une traduction. Avec JavaScript, la page lit le registre des copies ; si le sommaire anglais existe, le lien y mène et perd sa mention (hypothèse H69) |
 
-Elle ne cite jamais la note que le visiteur cherchait : elle ne la connaît pas, et le titre d'une note retirée n'a plus à être montré.
+### Quand l'adresse est celle d'une note qui n'a pas encore sa copie
+
+Une adresse a la forme de celle d'une copie quand elle s'écrit `/note/`, une langue, des dossiers, puis un nom en `.html`. Pour toute autre adresse, celle d'un sommaire comprise, la page ne cherche rien.
+
+| Étape | Ce que fait la page, avec JavaScript | Ce que lit le visiteur |
+| --- | --- | --- |
+| 1 | Elle reconnaît la forme de l'adresse | « Recherche de la note… », et en anglais "Looking for the note…", à la place du texte de la page introuvable |
+| 2 | Elle demande à GitHub la liste des fichiers du dépôt public, comme le fait la vérification d'une copie. Elle y cherche le fichier dont le chemin donne cette adresse par la règle des adresses ([décision D02](../../decisions/D02-adresses.md)) : sous `locale/en/` pour une adresse anglaise | Le même texte, huit secondes au plus |
+| 3 | Elle lit l'en-tête de ce fichier et lui applique le garde-fou de publication ; pour une traduction, elle vérifie aussi qu'elle désigne la note française de son chemin, et que celle-ci est publique (hypothèse H102) | Le même texte |
+| 4 | La note passe : la page conduit au lecteur de notes, en gardant la partie visée, et lui dit que la copie manque | Le lecteur de notes affiche la note, lue sur GitHub. La barre d'adresse montre l'adresse du lecteur |
+| 4 bis | Aucun fichier ne donne cette adresse, ou deux la donnent ; la note ne passe pas le garde-fou ; GitHub n'a pas répondu en huit secondes, ou a refusé | Le texte de la page introuvable, tel qu'il est écrit plus haut. Rien n'est nommé |
+
+Cette recherche n'est pas dessinée : à l'écran, c'est une ligne de texte à la place de celui de la page.
+
+Le lecteur de notes qui arrive ainsi affiche la note lui-même : il ne reconduit pas à l'adresse de la copie, même si le registre des copies en annonce une que l'hébergeur ne sert pas encore. Sans cela, le visiteur tournerait entre les deux pages.
+
+L'hébergeur a répondu « introuvable » avant que la page cherche : un moteur de recherche ne retient pas cette adresse, et elle n'est pas dans le plan du site. La note y entre avec sa copie, à la mise à jour suivante.
+
+Que la note cherchée existe ou non, la page ne la cite jamais : le titre d'une note retirée n'a plus à être montré, et le nom d'un fichier que le garde-fou refuse ne s'écrit ni dans la page, ni dans une adresse.
 
 Ses liens nomment les deux dossiers du périmètre : elle est écrite à la main. Si le périmètre change, comme au scénario 21, elle est à retoucher à la main elle aussi ; les pages relais des anciens sommaires évitent, en attendant, que ses liens ne mènent à rien.
 
@@ -66,7 +86,7 @@ La page ne peut pas dire quelle note était demandée : sans JavaScript, elle ne
 
 Le message que la page d'accueil affiche sans JavaScript reçoit les deux mêmes liens (scénario 19, étape 6, hypothèse H71).
 
-Avec JavaScript, il n'y a rien à dessiner : le lecteur de notes comprend la demande comme aujourd'hui, consulte le registre des copies et conduit d'office à la copie froide, en gardant la partie visée (scénario 3, étapes 6 et 7, hypothèse H28).
+Avec JavaScript, il n'y a rien à dessiner : le lecteur de notes comprend la demande comme aujourd'hui, consulte le registre des copies et conduit d'office à la copie froide, en gardant la partie visée (scénario 3, étapes 6 et 7, hypothèse H28, acceptée par la réponse Q13). Il ne le fait pas quand il vient de la page introuvable : la copie manque, et c'est lui qui affiche la note (hypothèse H128).
 
 ## Scénarios
 

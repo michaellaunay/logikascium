@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-22
 metadata_verifiees: false
 crud:
   Copie froide:
@@ -32,7 +32,7 @@ Une note n'est pas faite que de texte. Inès, toujours sans JavaScript, ouvre qu
 
 ## Prérequis
 - La mise à jour des copies du 6 décembre 2026 a réussi (scénario 12).
-- La note « Kunereti, l'innovation participative répartie » inclut quatorze dessins et contient un diagramme.
+- La note « Kunereti, l'innovation participative répartie » inclut quatorze dessins et contient un diagramme. Elle n'est pas un brouillon : Michaël a revu son statut avant la mise en service (scénario 19).
 - Le cours « Informatique » donne un lien vers un dessin qui pèse 4,1 Mo une fois tracé.
 - Le cours « Parsing Expression Grammars (PEG) » cite une note « Tests », qui n'est pas publique.
 - La carte des cours est un dessin qui porte un en-tête de note : elle a sa copie froide.
@@ -64,6 +64,6 @@ sequenceDiagram
     H-->>I: Copie froide d'un dessin, tracé dans la page
 ```
 
-Le texte d'un diagramme n'est pas son dessin : c'est ce que le scénario concède, et l'hypothèse H04 en discute. Les deux dossiers comptent 972 diagrammes, dont 722 dans trois cours. Un dessin, lui, est tracé avant d'arriver sur le site. Ce qu'il perd sans JavaScript, c'est le panneau d'agrandissement du lecteur de notes : Inès agrandit avec son navigateur (hypothèse H76). La copie d'un dessin ne déclare que ce que son dessin porte : sans résumé ni date dans son en-tête, elle n'en invente pas (hypothèse H101). Un lien vers une image, enfin, mène à cette image, que le site sert (hypothèse H100).
+Le texte d'un diagramme n'est pas son dessin : c'est ce que le scénario concède, et que l'auteur a accepté le 22 décembre 2026 (réponse Q8, hypothèse H04). Les deux dossiers comptent 972 diagrammes, dont 722 dans trois cours. Un dessin, lui, est tracé avant d'arriver sur le site : la réponse Q8 cite aussi les dessins, et l'analyse garde ce tracé en posant la question (hypothèse H133). Ce qu'il perd sans JavaScript, c'est le panneau d'agrandissement du lecteur de notes : Inès agrandit avec son navigateur (hypothèse H76). La copie d'un dessin ne déclare que ce que son dessin porte : sans résumé ni date dans son en-tête, elle n'en invente pas (hypothèse H101). Un lien vers une image, enfin, mène à cette image, que le site sert (hypothèse H100).
 
 Cas d'utilisation : « Lire une note sans JavaScript ». Retour à l'analyse : [analyse.md](../analyse.md).

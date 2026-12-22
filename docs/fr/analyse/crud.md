@@ -143,7 +143,7 @@ elles disent où une relecture est utile.
 - Scénario 09, Traduction : étape(s) 6, 9
 - Scénario 09, Sommaire : étape(s) 2
 - Scénario 09, Langue d'affichage : étape(s) 2
-- Scénario 10, Traduction : étape(s) 5
+- Scénario 10, Traduction : étape(s) 5, 6
 - Scénario 10, Copie froide : étape(s) 5, 6
 - Scénario 10, Sommaire : étape(s) 6
 - Scénario 11, Traduction : étape(s) 8
@@ -190,7 +190,7 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 | Page relais | le générateur de copies | Copie froide, Sommaire | 4 |
 | Plan du site | le générateur de copies | Copie froide, Sommaire, Page d'accueil | 3 |
 | Consignes aux robots | l'auteur, une fois, à la mise en service | Plan du site | 2 |
-| Page introuvable | l'auteur, une fois, à la mise en service | Sommaire, Registre des copies | 2 |
+| Page introuvable | l'auteur, une fois, à la mise en service | Sommaire, Registre des copies, Note publique, Traduction | 3 |
 | Compte rendu | le générateur de copies | Copie froide, Note publique, Registre des copies | 18 |
 | Image | l'auteur ; le générateur de copies la pose sur le site | rien | 1 |
 | Dessin | l'auteur ; le générateur de copies le trace | Copie froide | 5 |
@@ -208,8 +208,8 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 - Traduction : « Son chemin, le même que celui de sa note source sous le dossier des traductions » (scénario 18)
 - Traduction : « L'identifiant de sa note source » (scénario 18)
 - Traduction : « L'empreinte de sa note source au moment où elle a été produite » (scénario 11)
-- Traduction : « Ses deux propriétés de publication, dans un en-tête qui se lit » (scénario 22)
-- Traduction : « Le fait qu'elle n'est pas relue » (scénario 09)
+- Traduction : « Ses deux propriétés de publication et son statut, dans un en-tête qui se lit » (scénario 22)
+- Traduction : « Si son auteur l'a relue : la propriété `metadata_verifiees` de son en-tête (hypothèse H… » (scénario 09)
 - Copie froide : « Sa langue » (scénario 09)
 - Copie froide : « La marque qui écarte des extraits le bandeau, la mention d'un diagramme et le pied de page » (scénario 04)
 - Copie froide : « La déclaration : auteur, date de modification de la note, licence, original, date de copie » (scénario 04)

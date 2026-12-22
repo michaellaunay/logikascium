@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-18
+date_modification: 2026-12-22
 metadata_verifiees: false
 crud:
   Note publique:
@@ -65,7 +65,7 @@ Le stage est pourvu : Michaël retire la note « Lulilo : sujet de stage ». Ell
 4. Il les supprime toutes les deux. Il enlève leurs lignes des sommaires français et anglais, leurs adresses du plan du site et leurs entrées du registre des copies. Il supprime du site l'image que seule cette note montrait, la page relais qui menait à la note, et le sommaire anglais des projets, qui n'a plus rien à lister.
 5. Il refait la copie froide de la note « Lulilo : note de présentation » : le lien vers la note retirée y devient un lien mort.
 6. Il envoie le tout au dépôt du site et écrit le compte rendu, que Michaël lit : « Copies froides : 0 créée, 1 refaite, 2 supprimées, 165 inchangées. Anglais : 1 des 91 cours, 0 des 58 projets. […] Envoi au dépôt du site : fait. Pour savoir si l'hébergeur a suivi : `make copies EN_LIGNE=1` ». Quelques minutes plus tard, Michaël tape cette commande : elle lui répond que le site sert ce que la mise à jour a envoyé, et que les adresses retirées ne répondent plus.
-7. Un visiteur ouvre l'adresse qu'avait la copie, `/note/fr/projets/lulilo/lulilo-sujet-de-stage.html`. L'hébergeur lui sert la page introuvable, qui donne les liens vers les sommaires.
+7. Un visiteur ouvre l'adresse qu'avait la copie, `/note/fr/projets/lulilo/lulilo-sujet-de-stage.html`. L'hébergeur lui sert la page introuvable, qui donne les liens vers les sommaires. Si JavaScript fonctionne sur son poste, la page cherche d'abord la note dans le dépôt public : elle n'y est plus, et la page garde son texte, sans nommer la note.
 8. Le robot d'un moteur de recherche revient sur cette adresse et reçoit la même réponse, « introuvable ». Le moteur de recherche cesse de proposer la page, dans un délai qui lui appartient.
 
 ## Diagramme de séquence Mermaid
@@ -86,6 +86,6 @@ sequenceDiagram
     Note over H: L'adresse de la copie supprimée répond « introuvable »
 ```
 
-C'est la réponse Q2 : la copie froide disparaît à la mise à jour, et ici la mise à jour suit la publication dans la même commande. Le retrait ne laisse pas de page d'excuse à l'adresse de la copie supprimée : un moteur de recherche doit comprendre que la page n'existe plus. Le registre des copies ne garde rien de la note retirée, pas même son adresse, qui en dit le titre. Le texte de la copie reste lisible dans l'historique du dépôt du site : la réponse Q2 l'accepte. Le compte rendu dit que les copies sont envoyées, pas que le site a suivi : c'est l'hébergeur qui met le site en ligne, et c'est la commande de l'étape 6 qui le constate (hypothèse H96). Le jour où la note à retirer sera sensible, il n'y aura qu'un moyen, que cette spécification ne couvre pas : réécrire l'historique du dépôt du site (hypothèse H87).
+C'est la réponse Q2 : la copie froide disparaît à la mise à jour, et ici la mise à jour suit la publication dans la même commande. Le retrait ne laisse pas de page d'excuse à l'adresse de la copie supprimée : un moteur de recherche doit comprendre que la page n'existe plus. La recherche que fait la page introuvable n'y change rien : l'hébergeur a déjà répondu « introuvable », et une note retirée ou devenue privée n'est ni affichée ni nommée (hypothèse H128). Le registre des copies ne garde rien de la note retirée, pas même son adresse, qui en dit le titre. Le texte de la copie reste lisible dans l'historique du dépôt du site : la réponse Q2 l'accepte. Le compte rendu dit que les copies sont envoyées, pas que le site a suivi : c'est l'hébergeur qui met le site en ligne, et c'est la commande de l'étape 6 qui le constate (hypothèse H96). Le jour où la note à retirer sera sensible, il n'y aura qu'un moyen, que cette spécification ne couvre pas : réécrire l'historique du dépôt du site (hypothèse H87).
 
 Cas d'utilisation : « Retirer ou renommer une note ». Retour à l'analyse : [analyse.md](../analyse.md).

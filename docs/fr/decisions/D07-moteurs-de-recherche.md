@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-20
+date_modification: 2026-12-22
 metadata_verifiees: false
 ---
 # D07 : ce que la copie dit aux moteurs de recherche
 
-**Statut** : proposée. **Fonde** : scénarios 4, 16, 17, 19, 20 ; hypothèses H01 ★, H08, H18, H30, H34, H39 à H43, H52, H71, H74, H92, H101, H105, H109, H115, H121 ; réponse Q4.
+**Statut** : proposée. **Fonde** : scénarios 4, 16, 17, 19, 20 ; hypothèses H01 ★, H08, H18, H30, H34, H39 à H43, H52, H71, H74, H92, H101, H105, H109, H115, H121 ; réponses Q4 et Q7.
 
 ## Contexte
 
@@ -59,21 +59,21 @@ Ce qui entoure les copies :
 | Laisser le bandeau servir d'extrait | Tous les résultats du site commenceraient par « Copie du… » : contraire à la réponse Q4 |
 | Mettre la mention de copie dans le titre de la page | Idem |
 | Un plan du site par langue | Inutile à cette taille : un fichier suffit jusqu'à 50 000 adresses |
-| Donner la date de copie pour date de dernier changement, dans le plan du site | C'était la première version de cette fiche. La date de copie change aussi quand le modèle de page ou le programme change ([D05](D05-ne-reecrire-que-ce-qui-change.md)) : ce jour-là, le plan aurait dit que 150 pages ont changé. Google ne tient compte de cette date que si elle se vérifie dans la page, et demande qu'elle soit celle d'un changement notable |
+| Donner la date de copie pour date de dernier changement, dans le plan du site | C'était la première version de cette fiche. La date de copie change aussi quand le modèle de page ou le programme change ([D05](D05-ne-reecrire-que-ce-qui-change.md)) : ce jour-là, le plan aurait dit que toutes les pages ont changé. Google ne tient compte de cette date que si elle se vérifie dans la page, et demande qu'elle soit celle d'un changement notable |
 
 ## Conséquences
 
 - **Un moteur peut préférer la page de GitHub** : c'est le scénario 20. Le même texte existe aux deux endroits, et l'adresse de référence n'est qu'un signal : le cours de l'auteur le rappelle (§ 6.6). Le plan du site, les liens de la page d'accueil et les liens entre copies poussent tous dans le même sens ; rien ne le garantit. La copie ne s'aide pas : elle dit elle-même que l'original fait foi, parce que le brief veut qu'elle se présente comme une copie.
 - **Ce que les données structurées valent.** `isBasedOn`, `sdDatePublished` et `translationOfWork` sont définies par schema.org ; aucun moteur ne documente ce qu'il en fait. Elles disent vrai, sans promesse d'effet. Ce qui compte pour le brief est ce qui se lit dans la page.
 - **Ce que le projet livre se constate sans moteur de recherche** : une page qui répond, qui se lit sans rien exécuter, que l'on atteint par des liens qui portent un texte, même quand GitHub ne répond pas. Ce qu'un moteur en fait ne se promet pas. Google sait exécuter JavaScript : la raison pour laquelle il ne propose pas les notes aujourd'hui n'est pas établie (H74, mesure du lot 0).
-- **Le constat se fait à la main**, sur dix notes choisies à l'avance : sept cours et trois notes de projets, plus une note traduite dès qu'il en existe une. Un premier relevé est fait juste avant la mise en service, puis un mois et trois mois après (H92). Pour chaque adresse, il dit si le moteur la connaît, s'il l'a visitée, s'il l'a retenue, et quelle adresse il a choisie pour référence.
+- **Le constat se fait à la main**, sur dix notes choisies à l'avance : sept cours et trois notes de projets, plus une note traduite dès qu'il en existe une. Un premier relevé est fait juste avant la mise en service, puis un mois et trois mois après (H92). Pour chaque adresse, il dit si le moteur la connaît, s'il l'a visitée, s'il l'a retenue, et quelle adresse il a choisie pour référence. Aux statuts du 19 décembre 2026, ces trois notes de projets sont les seules qui aient une copie : on ne les choisit pas.
 - **Une copie dépasse 2 Mo** : celle du cours sur OSIA, environ 2,3 Mo. Google ne lit que les 2 premiers Mo d'une page : la fin de ce cours ne sera pas lue. La copie est publiée entière quand même, et le compte rendu la nomme à chaque mise à jour (H08). La découper est une décision d'auteur.
-- **Les brouillons sont proposés comme le reste** (H01 ★) : 57 notes, soit 56 des 59 notes de `projets/` et un cours. Les écarter des moteurs laisserait 93 notes, dont 3 de `projets/` : c'est Kunereti presque entier qui sortirait des résultats. Les 88 notes dont l'en-tête n'a pas été relu sont un autre ensemble, qui ne décide de rien ici.
+- **Un brouillon n'est pas proposé, parce qu'il n'a pas de copie** (réponse Q7 du 22 décembre 2026, qui tranche H01 ★) : un brouillon ne doit jamais être publié, et le garde-fou de publication le refuse ([D12](D12-ce-que-le-generateur-lit-et-ecrit.md)). Aucune marque n'est donc prévue pour demander à un moteur d'écarter une page. Aux statuts du 19 décembre 2026, 57 notes sont des brouillons, soit 56 des 59 notes de `projets/` et un cours : il reste 93 notes, dont 3 de `projets/`, et Kunereti entier n'a pas de copie tant que le statut de ses notes ne change pas. Les 88 notes dont l'en-tête n'a pas été relu sont un autre ensemble ; les 56 notes de Kunereti en font partie ([état des lieux](../etat-des-lieux.md), section 9).
 - Les libellés de la page d'accueil sont posés par JavaScript : un robot qui n'exécute rien y voit des liens sans texte. Les rendre lisibles sans JavaScript n'est pas demandé : de la page d'accueil, ce projet ne retouche que les adresses de ses liens vers les notes et son message sans JavaScript. Le plan du site y supplée.
 - Les règles des moteurs de recherche changent sans préavis. Celles qui sont citées ici ont été vérifiées le 16 décembre 2026 ([état des lieux](../etat-des-lieux.md), section 7) : à revérifier au moment de réaliser.
 
 ## Ce qui la ferait changer
 
-- La réponse à H01 ★ : si les brouillons ne doivent pas être proposés, ils reçoivent `noindex` et sortent du plan du site, ou ne sont pas copiés du tout. La contre-lecture propose la première voie, avec des exceptions nommées pour les notes qui présentent Kunereti. Cette marque ne rend rien privé : la page reste servie.
+- La réponse à H01 ★ est venue le 22 décembre 2026 : un brouillon n'est pas copié du tout. La contre-lecture proposait de le copier en demandant aux moteurs de l'écarter (`noindex`), avec des exceptions nommées pour les notes qui présentent Kunereti. Cette voie n'est pas retenue : la marque ne rend rien privé, la page resterait servie, et un brouillon ne doit pas être publié. Ce qui peut encore déplacer la fiche est la réponse à la question 28 du [besoin](../elicitation/besoin.md) : quels statuts, au juste, font un brouillon.
 - La réponse à H40 : si les robots des assistants ne sont pas les bienvenus, les consignes aux robots les nomment.
 - Quelques semaines d'observation : si les moteurs retiennent GitHub plutôt que le site, il n'y a pas de réglage de plus à tourner dans le logiciel. Hors du projet, l'auteur peut encore : faire pointer vers le site les liens qu'il maîtrise (son profil, la présentation du dépôt public, ses autres sites) ; donner l'adresse du site comme site web du dépôt public ; attendre, car un moteur revoit ses choix. Il ne peut pas interdire à un moteur de retenir une page de GitHub.

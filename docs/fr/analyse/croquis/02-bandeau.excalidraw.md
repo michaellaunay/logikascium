@@ -35,9 +35,9 @@ Le texte n'est pas retouché ; la page ne saute pas. ^cf0013
 
 L'original a changé, ou il a été déplacé : remplacement (scénarios 6 et 21). ^cf0015
 
-Note à jour. Vous lisez la note relue sur GitHub le 15 décembre 2026 à 9 h 12. La copie de ^cf0017
+Source de cette note sur github.com : https://github.com/michaellaunay/NotesPubliques/blob/ ^cf0017
 
-cette page datait du 1er décembre 2026. ^cf0018
+master/cours/Docker.md, créée le 27 janvier 2023 et mise à jour le 14 décembre 2026. ^cf0018
 
 Le texte est remplacé par la note à jour ; la page reste sur la partie lue. ^cf0019
 
@@ -655,7 +655,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 349.75,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 756,
+   "width": 764.4,
    "height": 17.5,
    "seed": 5017,
    "groupIds": [],
@@ -667,9 +667,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "Note à jour. Vous lisez la note relue sur GitHub le 15 décembre 2026 à 9 h 12. La copie de",
-   "rawText": "Note à jour. Vous lisez la note relue sur GitHub le 15 décembre 2026 à 9 h 12. La copie de",
-   "originalText": "Note à jour. Vous lisez la note relue sur GitHub le 15 décembre 2026 à 9 h 12. La copie de",
+   "text": "Source de cette note sur github.com : https://github.com/michaellaunay/NotesPubliques/blob/",
+   "rawText": "Source de cette note sur github.com : https://github.com/michaellaunay/NotesPubliques/blob/",
+   "originalText": "Source de cette note sur github.com : https://github.com/michaellaunay/NotesPubliques/blob/",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -692,7 +692,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 367.25,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 327.6,
+   "width": 705.6,
    "height": 17.5,
    "seed": 5018,
    "groupIds": [],
@@ -704,9 +704,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "cette page datait du 1er décembre 2026.",
-   "rawText": "cette page datait du 1er décembre 2026.",
-   "originalText": "cette page datait du 1er décembre 2026.",
+   "text": "master/cours/Docker.md, créée le 27 janvier 2023 et mise à jour le 14 décembre 2026.",
+   "rawText": "master/cours/Docker.md, créée le 27 janvier 2023 et mise à jour le 14 décembre 2026.",
+   "originalText": "master/cours/Docker.md, créée le 27 janvier 2023 et mise à jour le 14 décembre 2026.",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,

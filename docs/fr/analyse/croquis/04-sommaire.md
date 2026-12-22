@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-19
+date_modification: 2026-12-22
 metadata_verifiees: false
 ---
 # Croquis 04 : les sommaires, en français et en anglais
@@ -65,7 +65,7 @@ Il n'est pas dessiné : c'est le même écran, avec une liste de dossiers à la 
 
 ## Avec JavaScript
 
-Un sommaire suit la règle des copies (hypothèse H32) : le lecteur de notes fait la vérification, puis corrige la liste. La mention de date change comme le bandeau de copie : elle garde le jour du sommaire tant que la liste est celle du sommaire.
+Un sommaire suit la règle des copies (hypothèse H32) : le lecteur de notes fait la vérification, puis corrige la liste. La mention de date change comme le bandeau de copie : elle garde le jour du sommaire tant que la liste est celle du sommaire. Ses textes ne changent pas avec la réponse Q10 du porteur du projet, qui porte sur le bandeau d'une note remplacée : un sommaire n'a ni fichier source, ni date de création. C'est une supposition, et la question est posée (hypothèse H131 ; [besoin](../../elicitation/besoin.md), question 33).
 
 | Ce que la vérification montre | Mention de date | Liste |
 | --- | --- | --- |
