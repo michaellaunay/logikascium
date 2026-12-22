@@ -19,7 +19,9 @@ Verifie :
    cible, et que tout lien ecrit s'affiche en lien ; la cible est decoupee
    en chemin, question et titre vise avant d'etre decodee, comme dans un
    navigateur : un diese ecrit par son code fait partie du chemin ; une barre
-   finale annonce un dossier, et un lien relatif ne pose pas de question ;
+   finale annonce un dossier, comme un dernier segment fait d'un point ou de
+   deux ; un lien relatif ne pose pas de question, et n'ecrit pas une barre
+   oblique par son code ; la cible d'une image est un fichier d'image ;
 4. que les hypotheses sont numerotees sans trou ni doublon, et que toute
    hypothese (H12), decision (D04), tout scenario (S07) et tout essai de la
    recette (R03, T2) cite existe ;
@@ -28,7 +30,8 @@ Verifie :
    n'existe sans son scenario ;
 6. que chaque essai de la recette est cite dans un lot de lots.md, et un seul
    (colonne << Essais >> du tableau d'ensemble, reconnu a ses titres) ; qu'un
-   lot ne cite aucun essai que la recette n'a pas ;
+   lot ne cite aucun essai que la recette n'a pas, et n'en cite aucun deux
+   fois, pas plus qu'un scenario ;
 7. que la recette n'est pas vide, qu'aucun essai n'y a deux lignes, que chaque
    ligne d'essai est dans le tableau prevu pour elle, reconnu a ses titres,
    qu'elle a autant de cellules que ce tableau a de colonnes, et qu'aucune de
@@ -55,7 +58,8 @@ Verifie :
     et << Scenarios >> d'un lot ;
 12. qu'aucune decision ni aucun scenario n'a deux fichiers ;
 13. qu'un tableau en est un : aucune ligne qui commence par une barre verticale
-    ne reste hors d'un tableau qui s'affiche ; toute ligne d'un tableau, dans
+    ne reste hors d'un tableau qui s'affiche, qu'elle commence ainsi dans le
+    fichier ou seulement a l'affichage ; toute ligne d'un tableau, dans
     tout fichier, a autant de cellules que le tableau a de colonnes ; chaque
     ligne d'un tableau attendu (essais, hypotheses, lots, demonstrations, index
     des fiches) porte un identifiant lisible ; aucune cellule obligatoire
@@ -111,8 +115,8 @@ Les rapports de contre-lecture et les dessins ne passent que les controles 1
 et 2 : les premiers sont gardes tels qu'ils ont ete rendus et citent les
 fautes qu'ils denoncent, les seconds sont fabriques.
 
-Le programme eprouver_verifier.py (make eprouver) rejoue cent douze
-specifications faussees expres et s'assure que chacune est refusee, puis six
+Le programme eprouver_verifier.py (make eprouver) rejoue cent vingt-quatre
+specifications faussees expres et s'assure que chacune est refusee, puis neuf
 retouches que rien n'interdit, et s'assure que chacune est acceptee.
 
 Ce que le programme ne verifie pas : qu'un renvoi est pertinent, ni qu'une
@@ -135,12 +139,14 @@ try:
 except ImportError:
     sys.exit("PyYAML est requis : sudo apt install python3-yaml")
 
-from lecture import Document, decouper, dit_quelque_chose, est_un_trait, refuses
+from lecture import Document, barre_codee, decouper, dit_quelque_chose, est_un_trait, refuses
 
 RACINE = Path(__file__).resolve().parent.parent
 # Ecrit avec des codes de caracteres pour que ce fichier ne contienne pas lui-meme la suite cherchee.
 ACCOLADES = re.compile("\x7b[\x7b\x25]")
 BINAIRES = {".png", ".jpg", ".jpeg", ".gif", ".pdf", ".ico", ".woff", ".woff2"}
+# Ce qu'une image peut viser : un fichier qu'un navigateur affiche en image.
+IMAGES = {".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"}
 AILLEURS = re.compile(r"^(https?:|mailto:)")
 
 # Les titres auxquels le programme reconnait les tableaux qu'il lit.
@@ -337,6 +343,9 @@ def main():
             fautes.append(f"{rel}:{n} : image dans {ou} : ce qu'elle nomme ne se lit que là où elle ne s'affiche pas")
         for n in doc.ailleurs:
             fautes.append(f"{rel}:{n} : ligne de tableau dans une citation ou une liste : un tableau ne s'y écrit pas")
+        for n, extrait in doc.barres_vues:
+            fautes.append(f"{rel}:{n} : ligne qui s'affiche comme une ligne de tableau, hors de tout tableau "
+                          f"(« {extrait} »)")
         for n, extrait in doc.html:
             if extrait.startswith("<!--"):
                 fautes.append(f"{rel} : commentaire HTML, dont le texte ne s'affiche pas (ligne {n})")
@@ -360,13 +369,20 @@ def main():
             vise = (f.parent / chemin).resolve() if chemin else f.resolve()
             if question:
                 fautes.append(f"{rel} : lien vers « {cible} », qui pose une question à un fichier du dépôt")
+            elif barre_codee(cible):
+                fautes.append(f"{rel} : lien vers « {cible} », dont le chemin écrit une barre oblique par son code : "
+                              "un navigateur n'y lit pas un séparateur")
             elif not vise.exists():
                 fautes.append(f"{rel} : lien vers « {cible} », qui n'existe pas")
             elif barre_finale and not vise.is_dir():
                 fautes.append(f"{rel} : lien vers « {cible} », qui mène à un fichier alors que sa barre finale "
-                              "annonce un dossier")
+                              "annonce un dossier" + ("" if cible.partition("#")[0].partition("?")[0].endswith("/")
+                                                      else " : un navigateur retire le point qui la suit"))
             elif titre_vise and vise in par_chemin and not cite_tel_quel(par_chemin[vise]):
                 ancres_a_voir.append((rel, cible, par_chemin[vise], titre_vise))
+        for cible in dict.fromkeys(doc.images):
+            if cible and not AILLEURS.match(cible) and Path(decouper(cible)[0]).suffix.lower() not in IMAGES:
+                fautes.append(f"{rel} : image dont la cible, « {cible} », n'est pas un fichier d'image")
 
     for rel, cible, vise, titre_vise in ancres_a_voir:
         if titre_vise not in lu(vise).ancres():
@@ -544,9 +560,16 @@ def main():
                                   "séparés par une virgule et une espace")
             numeros_lots.append(int(c[0]))
             # Un essai, un scenario : ceux que la cellule affiche, pas ceux que cache la cible d'un lien.
-            for e in sorted(set(re.findall(r"\b([RT][0-9]+)\b", l.visibles[TITRES_LOTS.index("Essais")])), key=rang):
+            cites_e = re.findall(r"\b([RT][0-9]+)\b", l.visibles[TITRES_LOTS.index("Essais")])
+            cites_s = re.findall(r"\b([0-9]+)\b", l.visibles[TITRES_LOTS.index("Scénarios")])
+            # Les numeros se comparent avant d'etre reunis : un numero ecrit deux fois est une faute, pas un de moins.
+            for e in sorted({x for x in cites_e if cites_e.count(x) > 1}, key=rang):
+                fautes.append(f"lots.md : le lot {c[0]} cite deux fois l'essai {e}")
+            for s in sorted({x for x in cites_s if cites_s.count(x) > 1}, key=int):
+                fautes.append(f"lots.md : le lot {c[0]} cite deux fois le scénario {s}")
+            for e in sorted(set(cites_e), key=rang):
                 vus.setdefault(e, []).append(c[0])
-            for s in sorted(set(re.findall(r"\b([0-9]+)\b", l.visibles[TITRES_LOTS.index("Scénarios")])), key=int):
+            for s in sorted(set(cites_s), key=int):
                 lots_du_scenario.setdefault(int(s), []).append(c[0])
         if numeros_lots != list(range(len(numeros_lots))):
             fautes.append("lots.md : lots numérotés avec trou, doublon ou désordre")

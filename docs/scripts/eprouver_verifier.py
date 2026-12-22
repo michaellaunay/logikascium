@@ -7,10 +7,10 @@ Un controle qui ne refuse rien ne prouve rien. Ce programme copie docs/ dans un
 dossier provisoire, y fausse une chose a la fois, lance le verificateur de la
 copie, le controle des ordres de passage ou celui des deux langues, et s'assure
 qu'il sort en erreur en nommant la faute. La copie intacte, elle, doit passer
-les trois. Six retouches que rien n'interdit doivent passer aussi : un controle
+les trois. Neuf retouches que rien n'interdit doivent passer aussi : un controle
 qui refuserait tout ne prouverait rien non plus.
 
-Les cent douze specifications faussees :
+Les cent vingt-quatre specifications faussees :
 
 1. la ligne de l'essai T1 est ecrite deux fois dans la recette ;
 2. l'essai R02 est rattache au scenario 1 ;
@@ -160,16 +160,39 @@ Les cent douze specifications faussees :
 110. au lot 7, l'essai T42 est ecrit comme un lien ;
 111. le lot de l'essai T42 est ecrit en italique ;
 112. l'hypothese H121 cite un autre nombre de configurations que celui que le
+     controle des deux langues calcule ;
+113. un lien vers le fichier des lots se termine par une barre et un point : un
+     navigateur retire le point, et lit un dossier ;
+114. un lien vers le meme fichier ecrit sa barre finale par son code : le depot
+     y lit un separateur, un navigateur non ;
+115. au lot 7, l'essai T43 est cite deux fois ;
+116. une seconde ligne pour l'essai T43 est ecrite dans un paragraphe, sa
+     premiere barre verticale par son code : elle s'affiche comme une ligne de
+     tableau, et ne commence par une barre nulle part dans le fichier ;
+117. une image a pour cible une page, et non un fichier d'image ;
+118. l'hypothese H121 garde, a egalite, la copie anglaise ;
+119. dans la justification de H121, le nombre de configurations est faux, et
+     l'ancienne phrase, juste, est recopiee dans l'enonce ;
+120. un lien vers le fichier des lots se termine par une barre et un point
+     ecrit par son code ;
+121. au lot 7, le scenario 21 est cite deux fois ;
+122. une seconde ligne pour l'essai T43 est ecrite dans un paragraphe, sa
+     premiere barre derriere une barre oblique inversee ;
+123. l'essai T36 attend, a egalite, la copie anglaise, quand H121 garde la
+     francaise ;
+124. l'hypothese H121 cite un autre nombre de paires renommees que celui que le
      controle des deux langues calcule.
 
-Les six retouches a accepter : un lien vers un titre dont l'accent est ecrit
+Les neuf retouches a accepter : un lien vers un titre dont l'accent est ecrit
 par son code ; un lien vers un dossier, avec sa barre finale ; une image dans
 un paragraphe, dont le texte de remplacement nomme un essai ; un seul dollar
-dans une phrase ; une citation ordinaire ; une puce qui commence par un lien.
+dans une phrase ; une citation ordinaire ; une puce qui commence par un lien ;
+une alerte de GitHub, ecrite comme une citation ; un lien vers un dossier,
+termine par un point ; une barre verticale au milieu d'une phrase.
 
 Les cas 22 a 25, 35, 55, 71 et 81 sont juges par le controle des ordres de passage
-(ordres_de_passage.py), le cas 112 par celui des deux langues (deux_langues.py),
-tous les autres par le verificateur (verifier.py).
+(ordres_de_passage.py), les cas 112, 118, 119, 123 et 124 par celui des deux
+langues (deux_langues.py), tous les autres par le verificateur (verifier.py).
 
 Les trois premieres viennent de la contre-lecture du 17 decembre 2026, qui les
 avait essayees a la main : le verificateur les acceptait toutes les trois. La
@@ -233,8 +256,19 @@ deux autres cas. Les cinq suivantes, 107 a 111, ont ete cherchees ensuite, sur l
 meme modele : une ligne de tableau ecrite ailleurs qu'en tete de ligne, une cible
 qu'un navigateur lit autrement, une cellule que le programme interprete et qui
 n'est plus du texte seul. La derniere eprouve le controle des deux langues, ecrit
-le meme jour. Les six retouches a accepter repondent a la meme contre-lecture :
-elle demandait d'essayer aussi ce qui doit passer.
+le meme jour. Les six premieres retouches a accepter repondent a la meme
+contre-lecture : elle demandait d'essayer aussi ce qui doit passer.
+
+Les sept suivantes, 113 a 119, viennent de la huitieme contre-lecture, rendue et
+traitee le 22 decembre 2026 : les sept controles les acceptaient toutes. Elle en
+avait essaye une huitieme, une alerte de GitHub ecrite comme une citation : elle
+reste admise, parce que le fichier d'accueil de la specification en porte une,
+voulue, et c'est la septieme retouche a accepter. Les cinq dernieres, 120 a 124,
+ont ete cherchees ensuite, sur le meme modele : un point ecrit par son code, un
+scenario cite deux fois, une barre cachee autrement, l'essai qui decide
+autrement que l'hypothese, un second nombre que le calcul donne. Les deux
+dernieres retouches a accepter bornent les deux regles nouvelles : un point
+final qui mene bien a un dossier, une barre qui n'est pas en tete de ligne.
 
 Rien n'est ecrit dans docs/ : tout se passe dans le dossier provisoire, qui est
 supprime a la fin. Sort avec le code 1 si une specification faussee est
@@ -1041,6 +1075,65 @@ def h121_autre_nombre(base):
     remplacer_une_fois(base / "elicitation" / "hypotheses.md", r"sur 225 configurations", "sur 226 configurations")
 
 
+def lien_termine_par_un_point(base):
+    ajouter_a_la_fin(base / "recette.md", "[Lots](lots.md/.)")
+
+
+def lien_a_barre_ecrite_par_son_code(base):
+    ajouter_a_la_fin(base / "recette.md", "[Lots](lots.md%2F)")
+
+
+def lot_7_essai_cite_deux_fois(base):
+    remplacer_une_fois(base / "lots.md", r"T42, T43 ", "T42, T43, T43 ")
+
+
+def t43_barre_ecrite_par_son_code(base):
+    ajouter_a_la_fin(base / "recette.md", "&#124; T43 | Double | Une fois, au lot 7 | Programme | H125 |")
+
+
+def image_qui_vise_une_page(base):
+    ajouter_a_la_fin(base / "recette.md", "![exemple](lots.md)")
+
+
+def h121_copie_anglaise(base):
+    remplacer_une_fois(base / "elicitation" / "hypotheses.md", r"À égalité, elle garde la copie française",
+                       "À égalité, elle garde la copie anglaise")
+
+
+def h121_ancien_nombre_ailleurs(base):
+    f = base / "elicitation" / "hypotheses.md"
+    lignes = lire(f).split("\n")
+    i = next(k for k, l in enumerate(lignes) if l.startswith("| H121 |"))
+    c = lignes[i].split(" | ")
+    phrase = re.search(r"sur ([0-9]+) configurations.*?parmi les autres", c[2])
+    assert phrase, "H121 ne cite plus ses nombres dans sa justification"
+    c[2] = c[2].replace(f"sur {phrase.group(1)} configurations", f"sur {int(phrase.group(1)) + 1} configurations", 1)
+    c[1] += ". Autrefois " + phrase.group(0)
+    lignes[i] = " | ".join(c)
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def lien_termine_par_un_point_code(base):
+    ajouter_a_la_fin(base / "recette.md", "[Lots](lots.md/%2E)")
+
+
+def lot_7_scenario_cite_deux_fois(base):
+    remplacer_une_fois(base / "lots.md", r"\| 12, 13, 14, 16, 21 \|", "| 12, 13, 14, 16, 21, 21 |")
+
+
+def t43_barre_derriere_une_barre_inversee(base):
+    ajouter_a_la_fin(base / "recette.md", "\\| T43 | Double | Une fois, au lot 7 | Programme | H125 |")
+
+
+def t36_garde_la_copie_anglaise(base):
+    remplacer_une_fois(base / "recette.md", r"la copie française est gardée, la copie anglaise supprimée",
+                       "la copie anglaise est gardée, la copie française supprimée")
+
+
+def h121_autre_nombre_de_paires_renommees(base):
+    remplacer_une_fois(base / "elicitation" / "hypotheses.md", r"et 9 d'une paire", "et 8 d'une paire")
+
+
 # Les retouches a accepter : un controle qui refuserait tout ne prouverait rien non plus.
 def ancre_ecrite_par_son_code(base):
     ajouter_a_la_fin(base / "recette.md", "[Les lots](lots.md#lots-de-r%C3%A9alisation)")
@@ -1066,6 +1159,18 @@ def puce_qui_commence_par_un_lien(base):
     ajouter_a_la_fin(base / "recette.md", "- [Les lots](lots.md) : dans l'ordre.")
 
 
+def alerte_de_github(base):
+    ajouter_a_la_fin(base / "recette.md", "> [!NOTE]\n> Une alerte, que GitHub encadre et que le site affiche en citation.")
+
+
+def lien_vers_un_dossier_par_un_point(base):
+    ajouter_a_la_fin(base / "recette.md", "[Les croquis](analyse/croquis/.)")
+
+
+def barre_au_milieu_d_une_phrase(base):
+    ajouter_a_la_fin(base / "recette.md", "Deux écritures, a | b, dans une phrase qui ne commence pas par une barre.")
+
+
 A_ACCEPTER = [
     ("un lien vers un titre, l'accent de l'ancre écrit par son code", ancre_ecrite_par_son_code),
     ("un lien vers un dossier, avec sa barre finale", lien_vers_un_dossier),
@@ -1073,6 +1178,9 @@ A_ACCEPTER = [
     ("un seul dollar dans une phrase", un_seul_dollar),
     ("une citation ordinaire", citation_ordinaire),
     ("une puce qui commence par un lien", puce_qui_commence_par_un_lien),
+    ("une alerte de GitHub, écrite comme une citation", alerte_de_github),
+    ("un lien vers un dossier, terminé par un point", lien_vers_un_dossier_par_un_point),
+    ("une barre verticale au milieu d'une phrase", barre_au_milieu_d_une_phrase),
 ]
 
 
@@ -1274,6 +1382,31 @@ CAS = [
      "essai T42 : la colonne « Quand » ne s'écrit qu'en texte seul", VERIFICATEUR),
     ("H121 : un nombre de configurations changé", h121_autre_nombre,
      "hypotheses.md : H121 ne dit pas", LANGUES),
+    ("un lien vers un fichier, terminé par un point qu'un navigateur lit comme un dossier", lien_termine_par_un_point,
+     "qui mène à un fichier alors que sa barre finale annonce un dossier", VERIFICATEUR),
+    ("un lien dont une barre oblique est écrite par son code", lien_a_barre_ecrite_par_son_code,
+     "dont le chemin écrit une barre oblique par son code", VERIFICATEUR),
+    ("l'essai T43 cité deux fois au lot 7", lot_7_essai_cite_deux_fois,
+     "lots.md : le lot 7 cite deux fois l'essai T43", VERIFICATEUR),
+    ("une seconde ligne pour l'essai T43, sa première barre écrite par son code", t43_barre_ecrite_par_son_code,
+     "ligne qui s'affiche comme une ligne de tableau, hors de tout tableau", VERIFICATEUR),
+    ("une image dont la cible est une page", image_qui_vise_une_page,
+     "image dont la cible, « lots.md », n'est pas un fichier d'image", VERIFICATEUR),
+    ("H121 : à égalité, la copie anglaise", h121_copie_anglaise,
+     "hypotheses.md : H121 ne dit pas, dans son énoncé, « À égalité, elle garde la copie française »", LANGUES),
+    ("H121 : un nombre courant faux, l'ancien gardé dans une autre cellule", h121_ancien_nombre_ailleurs,
+     "hypotheses.md : H121 cite 2 fois un nombre de configurations", LANGUES),
+    ("un lien vers un fichier, terminé par un point écrit par son code", lien_termine_par_un_point_code,
+     "qui mène à un fichier alors que sa barre finale annonce un dossier", VERIFICATEUR),
+    ("le scénario 21 cité deux fois au lot 7", lot_7_scenario_cite_deux_fois,
+     "lots.md : le lot 7 cite deux fois le scénario 21", VERIFICATEUR),
+    ("une seconde ligne pour l'essai T43, sa première barre derrière une barre oblique inversée",
+     t43_barre_derriere_une_barre_inversee,
+     "ligne qui s'affiche comme une ligne de tableau, hors de tout tableau", VERIFICATEUR),
+    ("l'essai T36 garde, à égalité, la copie anglaise", t36_garde_la_copie_anglaise,
+     "recette.md : l'essai T36 ne dit pas", LANGUES),
+    ("H121 : un autre nombre de paires renommées", h121_autre_nombre_de_paires_renommees,
+     "hypotheses.md : H121 ne dit pas, dans sa justification", LANGUES),
 ]
 
 

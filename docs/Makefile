@@ -15,8 +15,10 @@
 #                   fichier, et à un titre s'il en vise un ; rien n'est caché (ni balise ni commentaire
 #                   HTML hors du code, ni caractère qui ne se voit pas, ni lettre d'un autre alphabet,
 #                   ni écriture que GitHub ou le site lisent autrement que du texte) ; une image
-#                   n'est pas du texte, et n'a sa place ni dans une cellule ni dans un titre ; une
-#                   cible de lien se découpe avant de se décoder, comme dans un navigateur
+#                   n'est pas du texte, n'a sa place ni dans une cellule ni dans un titre, et vise un
+#                   fichier d'image ; une cible de lien se découpe avant de se décoder, et son chemin se
+#                   lit segment par segment, comme dans un navigateur ; un lot ne cite pas deux fois le
+#                   même essai ; une ligne qui s'affiche comme une ligne de tableau est dans un tableau
 #   make eprouver   fausse une copie de la spécification, une faute à la fois, et s'assure que le
 #                   vérificateur, le contrôle des ordres de passage ou celui des deux langues refuse
 #                   chacune : un contrôle qui ne refuse rien ne prouve rien ; puis s'assure que des
@@ -25,7 +27,9 @@
 #                   et s'arrête en erreur si le tableau de la décision D04 cite d'autres nombres,
 #                   d'autres règles ou d'autres titres de colonnes, ou s'il ne s'affiche plus en tableau
 #   make langues    recalcule toutes les configurations d'une paire de copies, française et anglaise,
-#                   et s'arrête en erreur si l'hypothèse H121 cite d'autres nombres
+#                   puis le choix final, dans les deux ordres de lecture, et s'arrête en erreur si
+#                   l'hypothèse H121 cite d'autres nombres, les cite ailleurs que dans sa justification,
+#                   ou garde à égalité une autre copie que l'essai T36
 #   make controle   les sept
 #
 # scripts/lecture.py est la lecture du Markdown commune à verifier, à ordres et à langues : ni cible ni commande.

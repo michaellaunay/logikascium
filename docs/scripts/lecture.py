@@ -11,13 +11,21 @@ CommonMark avec les tableaux, et travaille sur ce que ce lecteur en tire.
 La septieme (22 decembre 2026) a montre ce que cette lecture laissait encore
 passer : le texte qui remplace une image comptait pour du texte affiche, une
 cible de lien etait decodee avant d'etre decoupee, et une ligne de tableau
-ecrite dans une citation n'etait pas cherchee.
+ecrite dans une citation n'etait pas cherchee. La huitieme (22 decembre 2026) en
+a montre quatre de plus : un chemin termine par un point, qu'un navigateur lit
+comme un dossier ; une barre oblique ecrite par son code, qu'il ne lit pas
+comme un separateur ; une ligne qui s'affiche comme une ligne de tableau sans
+commencer, dans le fichier, par une barre verticale ; une image dont la cible
+n'est pas une image.
 
 - Un titre est un titre qui s'affiche : pas une ligne de diese ecrite dans un
   bloc de code.
 - Un tableau ne compte que s'il s'affiche en tableau. Une ligne qui commence
   par une barre verticale et ne s'affiche dans aucun tableau est une ligne
-  egaree : elle est rendue a part, avec son numero.
+  egaree : elle est rendue a part, avec son numero. Il en va de meme d'une
+  ligne qui s'affiche avec une barre verticale en tete sans en avoir une dans
+  le fichier, parce que la barre y est ecrite par son code ou derriere une
+  barre oblique inversee : le lecteur y voit la meme chose.
 - Une cellule a deux lectures. Ce qui est ecrit sert a lire un identifiant,
   qui doit etre ecrit tel quel, sans gras ni lien. Ce qui se voit sert a savoir
   si la cellule dit quelque chose, et ce qu'elle nomme : ni la cible d'un
@@ -34,7 +42,11 @@ ecrite dans une citation n'etait pas cherchee.
   parentheses qui en contient d'autres, titre, chevrons, definition a part,
   meme ecrite sur deux lignes. Sa cible est rendue telle qu'elle est ecrite :
   c'est decouper() qui en separe le chemin, la question et le titre vise,
-  avant de decoder chacun, comme le fait un navigateur. Un lien defini a part et jamais employe ne
+  avant de decoder chacun, comme le fait un navigateur. Un chemin se lit
+  segment par segment, comme une adresse et non comme un chemin du poste : un
+  dernier segment vide, ou fait d'un ou deux points, annonce un dossier ; une
+  barre oblique ecrite par son code ne separe rien pour un navigateur, et
+  n'est donc pas admise. Un lien defini a part et jamais employe ne
   s'affiche pas : il compte pour ce qu'il vise, pas pour un lien que le
   lecteur peut suivre. Un lien ecrit qui ne s'affiche pas en lien, parce que
   sa cible contient une espace ou que son nom n'est defini nulle part, est
@@ -93,6 +105,8 @@ AUTREMENT = ("~", "{:", "$$", "[^", "*[")
 # Une ligne de tableau ecrite dans une citation ou dans une liste : les marques, puis une barre verticale.
 AILLEURS_QU_EN_TETE = re.compile(r"\s*(?:(?:>|[-*+]|[0-9]{1,9}[.)])[ \t]*)+\|")
 CASE_A_COCHER = re.compile(r"\[[ xX]\](?:\s|$)")
+# Un segment de chemin qu'un navigateur retire : un point ou deux, ecrits tels quels ou par leur code.
+POINTS = re.compile(r"(?:\.|%2e){1,2}", re.I)
 
 
 def cellules(ligne):
@@ -152,11 +166,34 @@ def decouper(cible):
 
     Le decoupage se fait avant le decodage, comme dans un navigateur : un diese ou un point d'interrogation
     ecrit par son code fait partie du chemin, et ne separe rien. La barre finale est gardee a part : elle
-    annonce un dossier.
+    annonce un dossier. Un dernier segment fait d'un point ou de deux, ecrits tels quels ou par leur code,
+    l'annonce aussi : un navigateur le retire et garde la barre qui le precede.
     """
     reste, _, titre_vise = cible.partition("#")
     chemin, question, _ = reste.partition("?")
-    return unquote(chemin), bool(question), unquote(titre_vise), chemin.endswith("/")
+    dernier = chemin.rsplit("/", 1)[-1]
+    annonce = bool(chemin) and (dernier == "" or POINTS.fullmatch(dernier) is not None)
+    return unquote(chemin), bool(question), unquote(titre_vise), annonce
+
+
+def barre_codee(cible):
+    """Vrai si le chemin d'une cible relative ecrit une barre oblique par son code : le depot y lit un
+    separateur une fois le code decode, un navigateur n'en lit pas, et ils ne visent plus le meme fichier."""
+    chemin = cible.partition("#")[0].partition("?")[0]
+    return re.search(r"%2f", chemin, re.I) is not None
+
+
+def lignes_vues(jetons):
+    """Ce qu'un lecteur voit d'une suite de jetons en ligne, ligne par ligne, code compris."""
+    lignes, courante = [], []
+    for j in jetons or []:
+        if j.type in ("text", "code_inline"):
+            courante.append(j.content)
+        elif j.type in ("softbreak", "hardbreak"):
+            lignes.append("".join(courante))
+            courante = []
+    lignes.append("".join(courante))
+    return lignes
 
 
 def liens_de(jetons):
@@ -257,6 +294,9 @@ class Document:
     liens_vus   [(texte visible, cible)] pour les liens qui s'affichent : ceux que le lecteur peut suivre
     liens       toutes les cibles, telles qu'elles sont ecrites : liens qui s'affichent, images, liens definis
                 a part
+    images      les cibles des images, telles qu'elles sont ecrites
+    barres_vues [(numero de ligne, extrait)] pour chaque ligne qui s'affiche, hors de tout tableau, avec une
+                barre verticale en tete
     remplace    [(numero de ligne, texte)] pour le texte qui remplace chaque image
     images_ou   [(numero de ligne, "une cellule de tableau" ou "un titre")] pour chaque image ecrite la ou les
                 programmes lisent des numeros
@@ -276,7 +316,7 @@ class Document:
         self.env = {}
         self.jetons = LECTEUR.parse(corps, self.env)
         self.titres, self.tableaux, self.liens, self.liens_vus, self.html, self.restes = [], [], [], [], [], []
-        self.autrement, self.remplace, self.images_ou = [], [], []
+        self.autrement, self.remplace, self.images_ou, self.images, self.barres_vues = [], [], [], [], []
         self.en_code, self.en_tableau = set(), set()
         self._ancres = None
         morceaux, tableau, ligne, dans_les_titres = [], None, None, False
@@ -320,6 +360,11 @@ class Document:
                 morceaux.append(vu)
                 self.liens_vus.extend(trouves)
                 self.liens.extend([cible for _, cible in trouves] + images)
+                self.images.extend(images)
+                if ligne is None:
+                    for rang, vue in enumerate(lignes_vues(j.children)):
+                        if vue.lstrip().startswith("|"):
+                            self.barres_vues.append((numero + rang, vue.strip()[:60]))
                 for e in j.children or []:
                     if e.type == "html_inline":
                         self.html.append((numero, e.content.strip()))
