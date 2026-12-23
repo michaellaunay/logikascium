@@ -107,12 +107,14 @@ Verifie :
     Git, chaque empreinte que portait son dernier enregistrement est encore
     dans le fichier, inchangee et dans le meme ordre ;
 19. qu'une reponse du porteur du projet est citee par l'hypothese qu'elle
-    tranche : une colonne << Tranche >> remplie commence par le jour de
-    l'entree du journal ou se lit la reponse, nomme une reponse que le journal
-    porte, et la cite en entier, d'un guillemet a l'autre ; quand la question
-    du journal nomme des hypotheses, elles seules citent sa reponse ; toute
-    reponse donnee apres le jour ou le fichier des hypotheses a ete cree est
-    citee ainsi par une hypothese au moins ;
+    tranche : une colonne << Tranche >> remplie commence par un jour, nomme
+    une reponse que le journal porte, et la cite en entier, d'un guillemet a
+    l'autre ; elle peut en citer plusieurs, et chacune est jugee : ses mots, et
+    le jour sous lequel elle est citee, le dernier que la colonne ecrit avant
+    elle, qui est celui de l'entree du journal ou elle se lit ; quand la
+    question du journal nomme des hypotheses, elles seules citent sa reponse ;
+    toute reponse donnee apres le jour ou le fichier des hypotheses a ete cree
+    est citee ainsi par une hypothese au moins ;
 20. qu'une decision et les hypotheses disent la meme chose de ce qui les lie :
     la ligne << Fonde >> d'une fiche de decision cite chaque hypothese dont la
     colonne << Pese sur >> nomme cette decision, et n'en cite aucune autre.
@@ -574,17 +576,20 @@ def main():
         if l.titres != TITRES_HYPOTHESES or l.ecrites != len(l.titres) or not dit_quelque_chose(l.visibles[4]):
             continue
         nom, tranche = l.brutes[0].split()[0], " ".join(l.visibles[4].split())
-        jour_ecrit = re.match(r"([0-9]{1,2})(?:er)? ([a-zéû]+) ([0-9]{4}) : ", tranche)
-        if not jour_ecrit:
+        jours_ecrits = list(re.finditer(r"([0-9]{1,2})(?:er)? ([a-zéû]+) ([0-9]{4}) : ", tranche))
+        commence_par_un_jour = bool(jours_ecrits) and jours_ecrits[0].start() == 0
+        if not commence_par_un_jour:
             fautes.append(f"hypothèse {nom} : la colonne « Tranché » ne commence pas par le jour de la réponse")
-        cite = re.search(r"Réponse (Q[0-9]+) du journal : « ", tranche)
-        if not cite:
+        cites = list(re.finditer(r"Réponse (Q[0-9]+) du journal : « ", tranche))
+        if not cites:
             fautes.append(f"hypothèse {nom} : la colonne « Tranché » ne cite pas la réponse qui la tranche, sous la "
                           "forme « Réponse Q… du journal : », suivie de ses mots entre guillemets")
-        elif cite.group(1) not in reponses:
-            fautes.append(f"hypothèse {nom} : la colonne « Tranché » cite la réponse {cite.group(1)}, que le journal "
-                          "ne porte pas")
-        else:
+        # Une colonne peut citer plusieurs reponses : chacune est jugee, et non la premiere seule.
+        for cite in cites:
+            if cite.group(1) not in reponses:
+                fautes.append(f"hypothèse {nom} : la colonne « Tranché » cite la réponse {cite.group(1)}, que le "
+                              "journal ne porte pas")
+                continue
             mots, jour, nommees = reponses[cite.group(1)]
             suite = tranche[cite.end():]
             if not any(suite.startswith(m + " »") for m in mots):
@@ -593,10 +598,13 @@ def main():
                               "l'autre")
                 continue
             citees.add(cite.group(1))
-            if jour_ecrit:
-                j, mois, annee = jour_ecrit.groups()
+            # Le jour sous lequel une reponse est citee est le dernier que la colonne ecrit avant elle.
+            avant = [x for x in jours_ecrits if x.end() <= cite.start()]
+            if commence_par_un_jour and avant:
+                j, mois, annee = avant[-1].groups()
                 if (int(annee), MOIS.get(mois, 0), int(j)) != jour:
-                    fautes.append(f"hypothèse {nom} : la colonne « Tranché » commence par le {j} {mois} {annee}, qui "
+                    ou = "commence par le" if avant[-1].start() == 0 else "écrit, avant de la citer, le"
+                    fautes.append(f"hypothèse {nom} : la colonne « Tranché » {ou} {j} {mois} {annee}, qui "
                                   f"n'est pas le jour de l'entrée du journal où se lit la réponse {cite.group(1)}")
             if nommees and nom not in nommees:
                 fautes.append(f"hypothèse {nom} : la colonne « Tranché » cite la réponse {cite.group(1)}, que le "

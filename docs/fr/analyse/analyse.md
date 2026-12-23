@@ -21,7 +21,7 @@ Elle a été rédigée par un agent (Claude) à partir du [brief](../brief.md), 
 # Cahier des charges
 
 - [Le brief](../brief.md) : la demande, mot pour mot.
-- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après quinze réponses.
+- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après trente réponses.
 - [Les hypothèses](../elicitation/hypotheses.md) : ce qu'il a fallu supposer pour écrire la suite.
 
 En une phrase : chaque note publique des cours et des projets reçoit sur le site une page qui se lit sans JavaScript, que les moteurs de recherche peuvent retenir, qui dit qu'elle est une copie et de quand elle date, et qui s'efface devant la note du jour dès que le navigateur le permet.
@@ -271,7 +271,7 @@ Dix situations n'ont pas de scénario. Chacune a une règle, et la plupart un es
 
 # Ce que l'écriture des scénarios a fait apparaître
 
-Aucun de ces points n'était dans le brief ni dans les réponses aux six questions. On ne les voit qu'en déroulant les étapes une à une. Chacun a reçu une réponse par défaut dans les [hypothèses](../elicitation/hypotheses.md) ; aucun n'était tranché quand ce tableau a été écrit. Deux le sont depuis le 22 décembre 2026 : H16 et H35.
+Aucun de ces points n'était dans le brief ni dans les réponses aux six questions. On ne les voit qu'en déroulant les étapes une à une. Chacun a reçu une réponse par défaut dans les [hypothèses](../elicitation/hypotheses.md) ; aucun n'était tranché quand ce tableau a été écrit. Deux le sont depuis le 22 décembre 2026 : H16 et H35. Trois autres depuis le 23 : H47, H100 et H106, acceptées ; et la dernière ligne a reçu sa réponse, qui écarte le renommage.
 
 | Ce qui est apparu | En écrivant | Réponse par défaut |
 | --- | --- | --- |
@@ -283,12 +283,12 @@ Aucun de ces points n'était dans le brief ni dans les réponses aux six questio
 | **Un dessin peut être une note.** Seize des dix-sept dessins portent un en-tête, et la page d'accueil pointe sur l'un d'eux | Scénario 2 | Un dessin qui porte un en-tête a sa copie (H02) |
 | **Sans JavaScript, un lien vers une note hors périmètre serait une impasse** | Scénario 1 | Il mène à GitHub (H31) |
 | **Le bandeau doit donner le jour et l'heure de la vérification.** Sans eux, « vérifié » ne veut rien dire sur une page restée ouverte | Scénario 5 | Jour et heure du poste du visiteur (H53). Depuis la réponse Q10, le bandeau ne les donne plus après un remplacement (H130) |
-| **Il faut deux commandes de plus** : une pour reprendre après un échec, une pour qui travaille sur le site sans publier | Scénarios 13 et 15 | `make copies POUSSER=1` dans le coffre, `make copies` dans le dépôt du site (H23, H25). La seconde y prend aussi `POUSSER=1`, depuis que l'auteur n'envoie plus lui-même ce qu'il a préparé (H106) |
-| **Le lecteur d'aujourd'hui grise à tort 44 liens** sur 53, dont 30 sont le même : il ne retrouve une note ni par ses autres noms, ni sans tenir compte des majuscules, et il prend un lien vers une image pour un lien vers une note. Une copie figerait ces faux liens morts et les donnerait tels quels aux moteurs de recherche | Scénario 2, en cherchant un exemple de lien mort | Retrouver une note comme Obsidian le fait (H47) ; mener à l'image (H100) |
+| **Il faut deux commandes de plus** : une pour reprendre après un échec, une pour qui travaille sur le site sans publier | Scénarios 13 et 15 | `make copies POUSSER=1` dans le coffre, `make copies` dans le dépôt du site (H23, H25). La seconde y prend aussi `POUSSER=1`, depuis que l'auteur n'envoie plus lui-même ce qu'il a préparé (H106, acceptée par la réponse Q28) |
+| **Le lecteur d'aujourd'hui grise à tort 44 liens** sur 53, dont 30 sont le même : il ne retrouve une note ni par ses autres noms, ni sans tenir compte des majuscules, et il prend un lien vers une image pour un lien vers une note. Une copie figerait ces faux liens morts et les donnerait tels quels aux moteurs de recherche | Scénario 2, en cherchant un exemple de lien mort | Retrouver une note comme Obsidian le fait (H47) ; mener à l'image (H100). Ce sont deux des neuf corrections que la réponse Q18 accepte |
 | **Le premier jour est un scénario.** Personne ne créait le registre des copies, le plan du site, les consignes aux robots ni la page introuvable | Matrice CRUD | Scénario 19 |
 | **Le compte rendu est un écran**, le seul de l'auteur. Les scénarios le citaient sous des formes différentes | Croquis 05 | Un ordre fixe, ce qui demande d'agir en tête (H70) |
 | **Les pages écrites à la main ne savent pas ce qui existe en anglais** | Croquis 06 | Elles lisent le registre des copies (H69) |
-| **Deux notes réelles recevraient la même adresse** | En appliquant la règle d'adresse aux 166 notes et dessins à en-tête des deux dossiers | Renommer l'une d'elles avant la mise en service ([D02](../decisions/D02-adresses.md)). |
+| **Deux notes réelles recevraient la même adresse** | En appliquant la règle d'adresse aux 166 notes et dessins à en-tête des deux dossiers | Renommer l'une d'elles avant la mise en service : c'était la réponse par défaut. Le porteur du projet a choisi de ne pas s'en occuper (réponse Q21) : une seule des deux a sa copie, celle dont le chemin vient le premier ([D02](../decisions/D02-adresses.md), H137) |
 
 # Ce que la contre-lecture a fait apparaître
 
@@ -478,6 +478,20 @@ Le 23 décembre 2026, le contre-lecteur a relu la neuvième reprise ; son rappor
 | **Le modèle des ordres de passage ne dit pas tout ce que ses nombres laissent croire** : une fin dite n'est pas une fin sue ; une lecture en retard au moment du constat laisse dix fins muettes sur cent sept ; et des preuves remises dans le désordre, tant que la chaîne publie sans le tour, ne sont pas jouées | [D04](../decisions/D04-mise-a-jour-a-la-publication.md), essai T27 | Le modèle n'est pas étendu : la fiche écrit ces trois limites, et la question 24 dit la première (H111) |
 | **Les contrôles acceptaient onze spécifications faussées de plus, et s'arrêtaient sans message sur une douzième** : parmi elles, une réponse du porteur du projet réduite à un mot, un faux titre d'entrée glissé devant le journal, une entrée réécrite dont on retire l'empreinte | [Contrôles](controles.md) | Les douze sont refusées : une réponse se cite en entier ; le journal est gardé depuis son chapeau, et ses empreintes sont comparées au dernier enregistrement du dépôt. **Un vingtième contrôle** compare ce qu'une fiche de décision dit la fonder à ce que les hypothèses disent peser sur elle : une comparaison faite à la main y avait trouvé un écart deux fois de suite. Cent cinquante-trois spécifications faussées sont rejouées, et quatorze retouches qui doivent passer |
 
+# Ce que quinze réponses de plus ont fait apparaître
+
+Le 23 décembre 2026, le porteur du projet a répondu aux questions 10 à 23 et 25 du [besoin](../elicitation/besoin.md) ([journal](../elicitation/journal.md), entrée 21). La plupart de ces réponses confirment ce que l'analyse proposait, ou choisissent entre deux voies qu'elle présentait. Trois s'appuient sur un fait que l'existant ne montre pas, et une quatrième sur un fait qu'il ne montre qu'en partie : il a fallu aller les lire.
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **Trois réponses comptent sur GitHub, ou sur le coffre, pour une chose qu'ils ne font pas.** GitHub ne règle pas la visite des robots sur le site, qui n'a pas de consignes ; il ne choisit pas entre deux notes de même adresse, puisque c'est la mise à jour des copies qui écrit le fichier servi ; et le `Makefile` du coffre ne fait pas attendre une commande qu'une autre ait fini | [État des lieux](../etat-des-lieux.md), section 14 ; [journal](../elicitation/journal.md), constats C40, C42 et C45 | Ce que chaque réponse décide est appliqué, et ce qu'elle suppose est dit dans la question qui la suit. H40 est gardée, et la question 41 soumet cette lecture ; H137 écrit la règle que GitHub ne donne pas, et la question 39 la soumet ; H107 n'est pas tranchée, et la question 21 reste posée |
+| **Deux notes de même adresse n'arrêtent plus la mise à jour : il faut donc dire laquelle est servie.** Sans règle, ce serait la dernière traitée, et elle pourrait changer d'une mise à jour à l'autre. Le cas n'est pas à venir : deux notes de Kunereti le présentent, parce que la règle d'adresse rapproche deux noms qu'Obsidian distingue | [D02](../decisions/D02-adresses.md), [croquis 05](croquis/05-compte-rendu.md), [croquis 06](croquis/06-pages-de-secours.md), essais T14, T36, T44 et T45 | H11 est rejetée pour ce cas, et H137 écrite : l'adresse va à la note dont le chemin vient le premier ; l'autre n'a pas de copie, sa traduction non plus, et le compte rendu la nomme à chaque mise à jour. Aujourd'hui, c'est la note d'index de l'analyse de Kunereti qui reste sans page. Deux arrêts demeurent : un nom qui ne donne aucune adresse, et un nom qui donne celle d'un sommaire |
+| **Le bandeau court ne dit plus de quelle note la page est la copie, ni que l'original fait foi.** Et la rédaction retenue n'écrivait que trois des six textes qui parlent de la copie | [Croquis 02](croquis/02-bandeau.md), [D01](../decisions/D01-une-note-une-adresse.md), [D06](../decisions/D06-verification-et-remplacement.md), scénarios 1, 5, 7, 9 et 11 | H14 est rejetée, et H138 écrite : les trois textes manquants sont de l'agent, sur le même modèle, et la question 40 les soumet. À l'écran, « Conforme à la version GitHub » remplace « à jour » ; les noms des états du bandeau ne changent pas |
+| **Les deux CV restent des liens, et le site sera pourtant servi tel quel.** La documentation de l'hébergeur ne dit pas ce que deviennent de tels liens sans son outil | [D11](../decisions/D11-servir-le-site-tel-quel.md), essai T10 ; [journal](../elicitation/journal.md), constat C46 | La recommandation de les remplacer est retirée. L'essai T10 en décide, sur une copie du dépôt d'abord : si les deux CV n'y sont plus servis tels quels, le site réel ne change pas, et le porteur du projet choisit |
+| **La liste des notes publiques ne viendra pas de ce projet.** La réponse la laisse au coffre, qui ne la publie pas : ses notes d'index ne donnent ni les chemins, ni les identifiants, ni les autres noms ; et un lien mort n'arrête pas sa chaîne | [D06](../decisions/D06-verification-et-remplacement.md) ; [journal](../elicitation/journal.md), constats C43 et C44 | Rien : les deux limites de H80 demeurent, et la fiche dit ce que cette liste lèverait si le coffre la publiait un jour |
+| **Une hypothèse peut recevoir deux réponses, et les contrôles n'en jugeaient qu'une.** H91 et H98 en citent deux du même jour ; H16, une de chaque jour | [Contrôles](controles.md) | Le contrôle des réponses citées juge chaque citation d'une colonne « Tranché », sous le jour écrit juste avant elle. Cinq spécifications faussées de plus sont rejouées, cent cinquante-huit en tout, et quinze retouches qui doivent passer |
+
+Trois des questions rappelées au porteur du projet n'ont pas de réponse : la 24, la 26 et la 27. Sa réponse numérotée 24 portait sur la question 25 : la liste qui lui avait été rappelée passait de 23 à 25, et son affichage l'avait renumérotée ([journal](../elicitation/journal.md), entrée 21).
 # Contrôles
 
 Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle. Deux fichiers sont fabriqués par un programme et ne s'éditent pas à la main.
@@ -489,7 +503,7 @@ Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle.
 | Chaque objet est-il créé, lu, modifié et supprimé quelque part ? | [crud.md](crud.md) | `make crud` |
 | Chaque scénario a-t-il un écran ? Un texte déborde-t-il d'un croquis ? | [croquis/](croquis/README.md) | un agent, à relire ; `make croquis` pour les débordements |
 | Les liens, les numéros, les tableaux et les en-têtes sont-ils cohérents, tels qu'ils s'affichent ? | Tous | `make verifier` |
-| Les contrôles refusent-ils une spécification faussée, et acceptent-ils ce que rien n'interdit ? | Une copie provisoire, faussée cent cinquante-trois fois, et retouchée quatorze fois | `make eprouver` |
+| Les contrôles refusent-ils une spécification faussée, et acceptent-ils ce que rien n'interdit ? | Une copie provisoire, faussée cent cinquante-huit fois, et retouchée quinze fois | `make eprouver` |
 | Les nombres que cite la décision D04 sont-ils ceux que donne le modèle ? | [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | `make ordres` |
 | Les nombres que cite l'hypothèse H121, et la langue qu'elle garde à égalité, sont-ils ceux que donne l'énumération des deux langues ? | [Hypothèses](../elicitation/hypotheses.md) | `make langues` |
 

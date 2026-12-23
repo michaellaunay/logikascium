@@ -306,3 +306,14 @@ Le 23 décembre 2026, le contre-lecteur a relu la neuvième reprise. **Aucun cro
 | Un fichier seulement annoncé à Git (remarque 29) | Croquis 05, même tableau : un arrêt de plus, avec son texte |
 
 Ce que l'auteur a vu en relisant : la description du croquis 05 donnait encore, pour un fichier rangé sous un dossier `brouillons`, son chemin, alors que l'hypothèse H127 venait de dire que l'alerte ne nomme aucun fichier. C'est le défaut de la reprise précédente, au même croquis, et c'est encore une relecture qui l'a montré.
+
+## Ce que les réponses du 23 décembre 2026 ont changé
+
+Le porteur du projet a répondu à quinze questions de plus ([journal](../../elicitation/journal.md), entrée 21). **Quatre dessins ont été repris** : 01, 02 et 03 pour le texte du bandeau, 05 pour une ligne du compte rendu. Les descriptions des croquis 01, 02, 03, 05 et 06 ont suivi.
+
+| Réponse | Ce qui a changé dans les croquis |
+| --- | --- |
+| Le bandeau prend la rédaction courte (réponse Q23) | Croquis 02 : les états 1, 2 et 4 tiennent en une phrase après la date, suivie du lien « Consulter l'original sur GitHub » ; l'état 2 dit la copie « conforme », et non plus « à jour » ; le tableau des textes anglais suit. La section qui comparait les deux rédactions dit maintenant d'où vient chaque texte, et ce qui est de l'agent (hypothèse H138 ; [besoin](../../elicitation/besoin.md), question 40). Croquis 01, zone 3, et croquis 03, zone 2 : le même texte d'arrivée. Les trois dessins sont refaits |
+| Deux notes de même adresse n'arrêtent plus la mise à jour (réponse Q21) | Croquis 05 : la ligne 3 ne porte plus cet arrêt, et donne le texte des deux arrêts que l'hypothèse H11 garde ; une ligne 12 ter nomme la note qui n'a pas de copie et celle qui a reçu l'adresse ; l'exemple F du dessin la montre. Croquis 06 : la page introuvable retient la même note que la mise à jour (hypothèse H137 ; question 39) |
+
+Ce que l'auteur a vu en relisant : dans les dessins, le retrait des lignes d'un compte rendu est fait de deux espaces insécables, que le traceur garde ; une ligne ajoutée avec deux espaces ordinaires se traçait sans retrait. Aucun contrôle ne le voit : c'est l'image, relue, qui l'a montré.

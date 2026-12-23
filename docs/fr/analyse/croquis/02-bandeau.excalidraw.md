@@ -15,9 +15,9 @@ Les cinq textes du bandeau de copie ^cf0001
 
 À l'arrivée. C'est aussi ce que lit tout programme qui n'exécute pas JavaScript. ^cf0003
 
-Copie du 1er décembre 2026. Cette page est une copie de la note « Docker » que son auteur ^cf0005
+Copie du 1er décembre 2026. Elle peut être périmée. ^cf0005
 
-publie sur GitHub. Elle n'est pas forcément à jour : l'original sur GitHub fait foi. ^cf0006
+Consulter l'original sur GitHub ^cf0006
 
 Le texte est celui de la copie froide. ^cf0007
 
@@ -25,9 +25,9 @@ Le texte est celui de la copie froide. ^cf0007
 
 La vérification a réussi : la copie est identique à l'original (scénario 5). ^cf0009
 
-Copie du 1er décembre 2026, à jour. Vérifié le 8 décembre 2026 à 15 h 32 : cette page est ^cf0011
+Copie du 1er décembre 2026. Conforme à la version GitHub vérifiée le 8 décembre 2026 à 15 h 32. ^cf0011
 
-identique à l'original sur GitHub. ^cf0012
+Consulter l'original sur GitHub ^cf0012
 
 Le texte n'est pas retouché ; la page ne saute pas. ^cf0013
 
@@ -45,9 +45,9 @@ Le texte est remplacé par la note à jour ; la page reste sur la partie lue. ^c
 
 GitHub n'a pas répondu en huit secondes, ou a refusé de répondre (scénario 7). ^cf0021
 
-Copie du 1er décembre 2026, non vérifiée. Cette page n'a pas pu vérifier qu'elle est à jour. ^cf0023
+Copie du 1er décembre 2026. Elle n'a pas pu être vérifiée. ^cf0023
 
-L'original sur GitHub fait foi. ^cf0024
+Consulter l'original sur GitHub ^cf0024
 
 Le texte reste celui de la copie froide. Pas de nouvel essai tant que la page reste ouverte. ^cf0025
 
@@ -227,7 +227,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 90.75,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 747.6,
+   "width": 428.4,
    "height": 17.5,
    "seed": 5005,
    "groupIds": [],
@@ -239,9 +239,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "Copie du 1er décembre 2026. Cette page est une copie de la note « Docker » que son auteur",
-   "rawText": "Copie du 1er décembre 2026. Cette page est une copie de la note « Docker » que son auteur",
-   "originalText": "Copie du 1er décembre 2026. Cette page est une copie de la note « Docker » que son auteur",
+   "text": "Copie du 1er décembre 2026. Elle peut être périmée.",
+   "rawText": "Copie du 1er décembre 2026. Elle peut être périmée.",
+   "originalText": "Copie du 1er décembre 2026. Elle peut être périmée.",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -264,7 +264,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 108.25,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 705.6,
+   "width": 260.4,
    "height": 17.5,
    "seed": 5006,
    "groupIds": [],
@@ -276,9 +276,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "publie sur GitHub. Elle n'est pas forcément à jour : l'original sur GitHub fait foi.",
-   "rawText": "publie sur GitHub. Elle n'est pas forcément à jour : l'original sur GitHub fait foi.",
-   "originalText": "publie sur GitHub. Elle n'est pas forcément à jour : l'original sur GitHub fait foi.",
+   "text": "Consulter l'original sur GitHub",
+   "rawText": "Consulter l'original sur GitHub",
+   "originalText": "Consulter l'original sur GitHub",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -441,7 +441,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 220.25,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 747.6,
+   "width": 798,
    "height": 17.5,
    "seed": 5011,
    "groupIds": [],
@@ -453,9 +453,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "Copie du 1er décembre 2026, à jour. Vérifié le 8 décembre 2026 à 15 h 32 : cette page est",
-   "rawText": "Copie du 1er décembre 2026, à jour. Vérifié le 8 décembre 2026 à 15 h 32 : cette page est",
-   "originalText": "Copie du 1er décembre 2026, à jour. Vérifié le 8 décembre 2026 à 15 h 32 : cette page est",
+   "text": "Copie du 1er décembre 2026. Conforme à la version GitHub vérifiée le 8 décembre 2026 à 15 h 32.",
+   "rawText": "Copie du 1er décembre 2026. Conforme à la version GitHub vérifiée le 8 décembre 2026 à 15 h 32.",
+   "originalText": "Copie du 1er décembre 2026. Conforme à la version GitHub vérifiée le 8 décembre 2026 à 15 h 32.",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -478,7 +478,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 237.75,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 285.6,
+   "width": 260.4,
    "height": 17.5,
    "seed": 5012,
    "groupIds": [],
@@ -490,9 +490,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "identique à l'original sur GitHub.",
-   "rawText": "identique à l'original sur GitHub.",
-   "originalText": "identique à l'original sur GitHub.",
+   "text": "Consulter l'original sur GitHub",
+   "rawText": "Consulter l'original sur GitHub",
+   "originalText": "Consulter l'original sur GitHub",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -869,7 +869,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 479.25,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 772.8,
+   "width": 487.2,
    "height": 17.5,
    "seed": 5023,
    "groupIds": [],
@@ -881,9 +881,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "Copie du 1er décembre 2026, non vérifiée. Cette page n'a pas pu vérifier qu'elle est à jour.",
-   "rawText": "Copie du 1er décembre 2026, non vérifiée. Cette page n'a pas pu vérifier qu'elle est à jour.",
-   "originalText": "Copie du 1er décembre 2026, non vérifiée. Cette page n'a pas pu vérifier qu'elle est à jour.",
+   "text": "Copie du 1er décembre 2026. Elle n'a pas pu être vérifiée.",
+   "rawText": "Copie du 1er décembre 2026. Elle n'a pas pu être vérifiée.",
+   "originalText": "Copie du 1er décembre 2026. Elle n'a pas pu être vérifiée.",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -918,9 +918,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "L'original sur GitHub fait foi.",
-   "rawText": "L'original sur GitHub fait foi.",
-   "originalText": "L'original sur GitHub fait foi.",
+   "text": "Consulter l'original sur GitHub",
+   "rawText": "Consulter l'original sur GitHub",
+   "originalText": "Consulter l'original sur GitHub",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,

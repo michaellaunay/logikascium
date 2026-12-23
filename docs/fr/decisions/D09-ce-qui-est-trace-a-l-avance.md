@@ -13,7 +13,7 @@ metadata_verifiees: false
 ---
 # D09 : ce qui est tracé à l'avance, et ce qui attend le navigateur
 
-**Statut** : proposée. **Fonde** : scénarios 1, 2, 5, 7 ; hypothèses H04 ★, H05, H06, H07, H08, H31, H50, H64, H76, H77, H78, H99, H100, H108, H133 ; réponse Q8.
+**Statut** : proposée. **Fonde** : scénarios 1, 2, 5, 7 ; hypothèses H04 ★, H05, H06, H07, H08, H31, H50, H64, H76, H77, H78, H99, H100, H108, H133 ; réponses Q8 et Q17.
 
 ## Contexte
 
@@ -42,7 +42,7 @@ Une note n'est pas que du texte. Les deux dossiers contiennent 972 diagrammes da
 | Schémas faits de caractères | Tels quels, dans leur bloc de texte | Inchangé | Ce sont déjà des textes : rien n'est à tracer |
 | Caractères et feuilles de style | Servis par le site, y compris ceux des formules (H77) | Inchangé | La page du lecteur de notes les demande aujourd'hui à deux services tiers avant d'exécuter le moindre programme |
 
-Chaque mise à jour mesure le poids de chaque copie telle qu'elle est servie, avant toute compression, et nomme celles qui dépassent 2 Mo (H08). Le résumé et la table des matières sont en tête de la page ([croquis 01](../analyse/croquis/01-copie-froide.md), zones 5 et 6) : un robot qui s'arrête à 2 Mo les a lus.
+Chaque mise à jour mesure le poids de chaque copie telle qu'elle est servie, avant toute compression, et nomme celles qui dépassent 2 Mo (H08). Le plus long des cours n'est pas découpé pour autant : le porteur du projet accepte que sa fin ne soit pas lue par un robot (réponse Q17). Le résumé et la table des matières sont en tête de la page ([croquis 01](../analyse/croquis/01-copie-froide.md), zones 5 et 6) : un robot qui s'arrête à 2 Mo les a lus.
 
 ## Options écartées
 

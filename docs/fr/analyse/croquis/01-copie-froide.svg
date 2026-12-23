@@ -7,8 +7,8 @@
 <text x="80" y="78" font-family="Cascadia, Consolas, monospace" font-size="13" fill="#1971c2" text-anchor="start" opacity="1"><tspan x="80" dy="11.700000000000001">Notes &gt; Cours &gt; Docker</tspan></text>
 <text x="14" y="116.25" font-family="Cascadia, Consolas, monospace" font-size="16" fill="#e03131" text-anchor="start" opacity="1"><tspan x="14" dy="14.4">3</tspan></text>
 <rect x="80" y="104.25" width="772" height="59" rx="14.75" fill="#fff3bf" fill-opacity="1" stroke="#f08c00" stroke-width="1" stroke-linejoin="round" opacity="1"/>
-<text x="92" y="116.25" font-family="Cascadia, Consolas, monospace" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1"><tspan x="92" dy="12.6">Copie du 1er décembre 2026. Cette page est une copie de la note « Docker » que son auteur</tspan></text>
-<text x="92" y="133.75" font-family="Cascadia, Consolas, monospace" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1"><tspan x="92" dy="12.6">publie sur GitHub. Elle n'est pas forcément à jour : l'original sur GitHub fait foi.</tspan></text>
+<text x="92" y="116.25" font-family="Cascadia, Consolas, monospace" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1"><tspan x="92" dy="12.6">Copie du 1er décembre 2026. Elle peut être périmée.</tspan></text>
+<text x="92" y="133.75" font-family="Cascadia, Consolas, monospace" font-size="14" fill="#1e1e1e" text-anchor="start" opacity="1"><tspan x="92" dy="12.6">Consulter l'original sur GitHub</tspan></text>
 <text x="14" y="189.25" font-family="Cascadia, Consolas, monospace" font-size="16" fill="#e03131" text-anchor="start" opacity="1"><tspan x="14" dy="14.4">4</tspan></text>
 <text x="80" y="181.25" font-family="Cascadia, Consolas, monospace" font-size="28" fill="#1e1e1e" text-anchor="start" opacity="1"><tspan x="80" dy="25.2">Docker</tspan></text>
 <text x="14" y="240.25" font-family="Cascadia, Consolas, monospace" font-size="16" fill="#e03131" text-anchor="start" opacity="1"><tspan x="14" dy="14.4">5</tspan></text>

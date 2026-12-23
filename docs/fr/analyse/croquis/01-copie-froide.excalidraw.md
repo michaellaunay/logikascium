@@ -21,9 +21,9 @@ Notes > Cours > Docker ^cf0007
 
 3 ^cf0008
 
-Copie du 1er décembre 2026. Cette page est une copie de la note « Docker » que son auteur ^cf0010
+Copie du 1er décembre 2026. Elle peut être périmée. ^cf0010
 
-publie sur GitHub. Elle n'est pas forcément à jour : l'original sur GitHub fait foi. ^cf0011
+Consulter l'original sur GitHub ^cf0011
 
 4 ^cf0012
 
@@ -428,7 +428,7 @@ Copie du 1er décembre 2026 · Original sur GitHub · Sommaire des cours · Lice
    "y": 116.25,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 747.6,
+   "width": 428.4,
    "height": 17.5,
    "seed": 5010,
    "groupIds": [],
@@ -440,9 +440,9 @@ Copie du 1er décembre 2026 · Original sur GitHub · Sommaire des cours · Lice
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "Copie du 1er décembre 2026. Cette page est une copie de la note « Docker » que son auteur",
-   "rawText": "Copie du 1er décembre 2026. Cette page est une copie de la note « Docker » que son auteur",
-   "originalText": "Copie du 1er décembre 2026. Cette page est une copie de la note « Docker » que son auteur",
+   "text": "Copie du 1er décembre 2026. Elle peut être périmée.",
+   "rawText": "Copie du 1er décembre 2026. Elle peut être périmée.",
+   "originalText": "Copie du 1er décembre 2026. Elle peut être périmée.",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -465,7 +465,7 @@ Copie du 1er décembre 2026 · Original sur GitHub · Sommaire des cours · Lice
    "y": 133.75,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 705.6,
+   "width": 260.4,
    "height": 17.5,
    "seed": 5011,
    "groupIds": [],
@@ -477,9 +477,9 @@ Copie du 1er décembre 2026 · Original sur GitHub · Sommaire des cours · Lice
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "publie sur GitHub. Elle n'est pas forcément à jour : l'original sur GitHub fait foi.",
-   "rawText": "publie sur GitHub. Elle n'est pas forcément à jour : l'original sur GitHub fait foi.",
-   "originalText": "publie sur GitHub. Elle n'est pas forcément à jour : l'original sur GitHub fait foi.",
+   "text": "Consulter l'original sur GitHub",
+   "rawText": "Consulter l'original sur GitHub",
+   "originalText": "Consulter l'original sur GitHub",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,

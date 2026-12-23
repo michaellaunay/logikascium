@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-23
 metadata_verifiees: false
 ---
 # Croquis 01 : une copie froide, sans JavaScript
@@ -29,7 +29,7 @@ La présentation est celle du lecteur de notes d'aujourd'hui : même en-tête, m
 | --- | --- | --- | --- |
 | 1 | En-tête du site | « Accueil », « Prestation », « Notes », « Contact » : ceux du lecteur de notes. À droite, « English » quand la copie anglaise existe | « Notes » mène au sommaire général, `/note/fr/`, et non au lecteur de notes, qui n'affiche rien sans JavaScript. « English » mène à la copie anglaise de la même note (scénario 9). Une note sans traduction n'a ni ce lien ni aucune mention en anglais (hypothèse H88) |
 | 2 | Fil d'Ariane | « Notes > Cours > Docker » | Chaque niveau est un lien vers son sommaire, sauf le dernier (hypothèse H84). Pour une note rangée plus bas : « Notes > Projets > Kunereti > Analyse > … » |
-| 3 | Bandeau de copie | « **Copie du 1er décembre 2026.** Cette page est une copie de la note « Docker » que son auteur publie sur GitHub. Elle n'est pas forcément à jour : l'original sur GitHub fait foi. » | Les mots « original sur GitHub » mènent à la note sur GitHub. Le bandeau ne disparaît jamais. Le jour est celui où cette copie a été écrite : une copie retrouvée identique à la publication suivante garde le sien (scénario 12, étape 6). Le bandeau est marqué pour ne pas servir d'extrait à un moteur de recherche. Avec JavaScript, son texte change : [croquis 02](02-bandeau.md) |
+| 3 | Bandeau de copie | « **Copie du 1er décembre 2026.** Elle peut être périmée. », puis le lien « Consulter l'original sur GitHub » | Le lien mène à la note sur GitHub. C'est la rédaction courte, retenue le 23 décembre 2026 (réponse Q23, hypothèse H138). Le bandeau ne disparaît jamais. Le jour est celui où cette copie a été écrite : une copie retrouvée identique à la publication suivante garde le sien (scénario 12, étape 6). Le bandeau est marqué pour ne pas servir d'extrait à un moteur de recherche. Avec JavaScript, son texte change : [croquis 02](02-bandeau.md) |
 | 4 | Titre | Le titre de la note : « Docker » | C'est aussi le titre que la page déclare aux moteurs de recherche. La copie d'un dessin sans titre prend pour titre le nom de son fichier (hypothèse H76) |
 | 5 | Fiche de la note | Le résumé, puis « Type », « Statut », « Niveau », « Langue », « Créée le », « Modifiée le » ; « Vérifiée le » et « Support » quand l'en-tête les porte ; les thèmes ; « Source : » quand la note en cite une : comme aujourd'hui. S'y ajoutent « Auteur : » et « Licence : » | Les valeurs sont celles de l'en-tête, telles quelles (« intermediaire » y est écrit sans accent). Les dates sont écrites en clair, de la même façon sur tous les postes (hypothèse H79) : le lecteur de notes les affiche aujourd'hui sous une forme brute. La licence est celle que porte l'en-tête ; à défaut, celle du dépôt public, CC BY-SA 4.0 (hypothèse H43). Son nom mène au texte de la licence |
 | 6 | Table des matières | « Table des matières », puis les titres de parties | Chaque titre mène à sa partie, dans la page. Le lecteur de notes l'intitule aujourd'hui « Sommaire » : ce mot désigne désormais la liste d'un dossier (hypothèse H90) |

@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-23
 metadata_verifiees: false
 crud:
   Plan du site:
@@ -57,6 +57,6 @@ sequenceDiagram
     Note over M: Il note le constat et ne change rien
 ```
 
-C'est le critère de réussite du besoin, et le seul qu'aucun programme ne peut vérifier : il se constate, à la main, des semaines après. Une adresse de référence est une demande, pas un ordre ; un moteur de recherche qui trouve deux fois le même texte choisit seul lequel il propose. La copie froide ne lui facilite pas la tâche : elle dit elle-même que l'original fait foi, parce que le brief exige qu'elle se présente comme une copie. Ce scénario en est le prix possible. Ce que l'auteur pourrait faire de plus sort de cette spécification, et la [décision D07](../../decisions/D07-moteurs-de-recherche.md) le liste.
+C'est le critère de réussite du besoin, et le seul qu'aucun programme ne peut vérifier : il se constate, à la main, des semaines après. Une adresse de référence est une demande, pas un ordre ; un moteur de recherche qui trouve deux fois le même texte choisit seul lequel il propose. La copie froide ne lui facilite pas la tâche : elle dit elle-même qu'elle est une copie, peut-être périmée, et mène à l'original, parce que le brief exige qu'elle se présente ainsi. Ce scénario en est le prix possible. Ce que l'auteur pourrait faire de plus sort de cette spécification, et la [décision D07](../../decisions/D07-moteurs-de-recherche.md) le liste.
 
 Cas d'utilisation : « Faire retenir une note par un moteur de recherche ». Retour à l'analyse : [analyse.md](../analyse.md).

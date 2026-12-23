@@ -8,18 +8,18 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-23
 metadata_verifiees: false
 ---
 # D01 : une note, une adresse
 
-**Statut** : proposée. **Fonde** : scénarios 1, 4, 5, 6, 20 ; hypothèses H14, H15 ★, H28 ★, H48, H74, H77, H90, H128, H130 ; réponses Q3, Q4, Q9, Q10 et Q13.
+**Statut** : proposée. **Fonde** : scénarios 1, 4, 5, 6, 20 ; hypothèses H14, H15 ★, H28 ★, H48, H74, H77, H90, H128, H130, H138 ; réponses Q3, Q4, Q9, Q10, Q13 et Q23.
 
 ## Contexte
 
 Le brief pose deux exigences qui tirent en sens contraire : un texte déjà écrit dans la page, pour les robots et les navigateurs sans JavaScript ; et la note du jour, pour le visiteur dont le navigateur le permet (réponse Q3). Le lecteur de notes d'aujourd'hui ne sait faire que la seconde.
 
-Le 22 décembre 2026, le porteur du projet a tranché les deux étoiles de cette fiche ([journal](../elicitation/journal.md), entrée 17). Un ancien lien vers le lecteur conduit d'office à la copie, puisque la copie s'affiche puis se vérifie : « c'est le but du cache », dit sa réponse Q13 (H28, acceptée). Et le bandeau ne disparaît pas, mais il change de sujet après un remplacement : il donne la source de la note et ses dates, sans plus parler de la copie (réponse Q10 ; H15, rejetée sur ce point).
+Le 22 décembre 2026, le porteur du projet a tranché les deux étoiles de cette fiche ([journal](../elicitation/journal.md), entrée 17). Un ancien lien vers le lecteur conduit d'office à la copie, puisque la copie s'affiche puis se vérifie : « c'est le but du cache », dit sa réponse Q13 (H28, acceptée). Et le bandeau ne disparaît pas, mais il change de sujet après un remplacement : il donne la source de la note et ses dates, sans plus parler de la copie (réponse Q10 ; H15, rejetée sur ce point). Le 23 décembre 2026, il a retenu pour les autres textes du bandeau la rédaction courte que la contre-lecture proposait (réponse Q23 ; H14, rejetée ; H138, pour les textes que cette rédaction ne donnait pas).
 
 ## Décision proposée
 
@@ -56,7 +56,7 @@ Ce que contient une copie froide, de haut en bas :
 ## Conséquences
 
 - Le visiteur avec JavaScript voit d'abord la copie, puis, une ou deux secondes après, la note du jour si elle a changé. Le texte peut donc changer sous ses yeux : c'est pourquoi la page garde sa place. Le bandeau change de texte au même moment. Depuis la réponse Q10, il ne dit plus en toutes lettres que le texte vient d'être remplacé : il donne la source de la note et le jour de sa mise à jour, et c'est à ce changement que le visiteur le voit (H130).
-- Un robot qui exécute JavaScript voit ce que voit un visiteur : la copie, puis la note à jour si elle a changé (H74). Les deux sont la même note à des dates différentes, sous la même adresse et le même titre ; rien n'est fait pour le reconnaître. S'il n'obtient pas de réponse de GitHub, il lit la copie sous le bandeau « non vérifiée ».
+- Un robot qui exécute JavaScript voit ce que voit un visiteur : la copie, puis la note à jour si elle a changé (H74). Les deux sont la même note à des dates différentes, sous la même adresse et le même titre ; rien n'est fait pour le reconnaître. S'il n'obtient pas de réponse de GitHub, il lit la copie sous le bandeau qui dit qu'elle n'a pas pu être vérifiée.
 - Le lecteur de notes devient un programme à deux usages : afficher une note hors périmètre comme aujourd'hui, et accompagner une copie froide. Il garde le premier pour une note du périmètre dont la copie manque (H128).
 
 ## Ce qui la ferait changer

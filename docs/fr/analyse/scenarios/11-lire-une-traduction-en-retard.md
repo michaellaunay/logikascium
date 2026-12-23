@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-17
+date_modification: 2026-12-23
 metadata_verifiees: false
 crud:
   Copie froide:
@@ -44,7 +44,7 @@ Michaël a corrigé le cours « Docker » et l'a publié sans attendre que la tr
 3. Elle lit l'avis de traduction, qui a une phrase de plus : « **Machine translation, not reviewed.** The French original is the reference. The French note has changed since this translation was made. »
 4. Dans la partie sur les volumes, une phrase lui paraît fausse.
 5. Elle clique sur « French original ». Elle arrive en haut de la copie froide française et y retrouve la partie sur les volumes ; le passage y a été corrigé le 5 janvier.
-6. Elle revient à la copie anglaise. Le lecteur de notes a fait la vérification : « **Copy made on 5 January 2027, up to date.** Checked on 7 January 2027 at 10:05 am: this page is identical to the note on GitHub. » L'avis de traduction, lui, n'a pas changé : la traduction est toujours en retard sur sa note source.
+6. Elle revient à la copie anglaise. Le lecteur de notes a fait la vérification : « **Copy made on 5 January 2027.** Matches the GitHub version checked on 7 January 2027 at 10:05 am. » L'avis de traduction, lui, n'a pas changé : la traduction est toujours en retard sur sa note source.
 7. Le 9 janvier, Michaël relance la traduction de ses cours. Le traducteur automatique refait la traduction du cours « Docker » à partir de la note source corrigée, et la mise à jour des copies refait la copie anglaise.
 8. Sarah rouvre la copie froide anglaise. L'avis de traduction n'a plus que ses deux premières phrases : la traduction n'est plus en retard.
 
@@ -63,12 +63,12 @@ sequenceDiagram
     S->>H: Revient à la copie anglaise
     L->>G: Vérification de la traduction
     G-->>L: Empreintes identiques
-    L-->>S: Bandeau « up to date », l'avis reste
+    L-->>S: Bandeau « Matches the GitHub version », l'avis reste
     Note over S,H: Le 9 janvier, la traduction est refaite
     S->>H: Rouvre la copie froide anglaise
     H-->>S: Avis de traduction sans la phrase de retard
 ```
 
-« À jour » et « en retard » ne parlent pas de la même chose, et la page doit pouvoir dire les deux à la fois : cette copie est identique à ce qui est publié, et ce qui est publié est une traduction que sa note source a dépassée. Le retard se constate sans rien demander à personne : la traduction retient l'empreinte de sa note source. La copie anglaise a été refaite le 5 janvier alors que la traduction n'avait pas bougé, parce que son avis de traduction devait changer. Si la mise à jour des copies avait échoué ce jour-là, la copie anglaise serait restée celle du 20 décembre, sans la troisième phrase. Avec JavaScript, la page l'aurait ajoutée elle-même : elle voit dans le dépôt public que la note source a changé, la relit, et refait le calcul du traducteur automatique. Elle retirerait la phrase de la même façon si la note source revenait à son texte d'avant (hypothèse H83).
+« Conforme » et « en retard » ne parlent pas de la même chose, et la page doit pouvoir dire les deux à la fois : cette copie est identique à ce qui est publié, et ce qui est publié est une traduction que sa note source a dépassée. Le retard se constate sans rien demander à personne : la traduction retient l'empreinte de sa note source. La copie anglaise a été refaite le 5 janvier alors que la traduction n'avait pas bougé, parce que son avis de traduction devait changer. Si la mise à jour des copies avait échoué ce jour-là, la copie anglaise serait restée celle du 20 décembre, sans la troisième phrase. Avec JavaScript, la page l'aurait ajoutée elle-même : elle voit dans le dépôt public que la note source a changé, la relit, et refait le calcul du traducteur automatique. Elle retirerait la phrase de la même façon si la note source revenait à son texte d'avant (hypothèse H83).
 
 Cas d'utilisation : « Lire en anglais ». Retour à l'analyse : [analyse.md](../analyse.md).

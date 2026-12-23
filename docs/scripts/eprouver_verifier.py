@@ -233,9 +233,17 @@ Les cent cinquante-trois specifications faussees :
 152. la ligne << Fonde >> de la decision D05 ne cite plus l'hypothese H136, qui
      dit peser sur elle ;
 153. la ligne << Fonde >> de la decision D11 cite une hypothese de plus, H02,
-     qui ne dit pas peser sur elle.
+     qui ne dit pas peser sur elle ;
+154. dans la seconde reponse que cite la colonne << Tranche >> de H91, une
+     faute de frappe du porteur du projet est corrigee ;
+155. la seconde reponse que cite H91 porte un numero que le journal n'a pas ;
+156. la colonne << Tranche >> de H08 cite, a la suite de la sienne et en entier,
+     une reponse que le journal donne a une question sur une autre hypothese ;
+157. la seconde reponse que cite H16 est d'un autre jour que la premiere, et
+     le jour qui la precedait est retire ;
+158. le jour qui precede la seconde reponse de H16 est change en un autre.
 
-Les quatorze retouches a accepter : un lien vers un titre dont l'accent est ecrit
+Les quinze retouches a accepter : un lien vers un titre dont l'accent est ecrit
 par son code ; un lien vers un dossier, avec sa barre finale ; une image dans
 un paragraphe, dont le texte de remplacement nomme un essai ; un seul dollar
 dans une phrase ; une citation ordinaire ; une puce qui commence par un lien ;
@@ -244,7 +252,8 @@ termine par un point ; une barre verticale au milieu d'une phrase ; une entree
 de plus au journal, avec son empreinte ; un lien vers un programme entier ; une
 adresse ecrite dans du code ; le verdict d'une colonne << Tranche >> retouche
 apres la citation, qui reste entiere ; une hypothese qui dit peser sur une
-decision de plus, que la fiche cite a son tour.
+decision de plus, que la fiche cite a son tour ; un jour ecrit dans une colonne
+<< Tranche >> apres la derniere reponse qu'elle cite.
 
 Les cas 22 a 25, 35, 55, 71 et 81 sont juges par le controle des ordres de passage
 (ordres_de_passage.py), les cas 112, 118, 119, 123, 124, 128 a 130, 138 et 139
@@ -359,6 +368,14 @@ qu'une fiche de decision dit la fonder et ce que les hypotheses disent peser
 sur elle sont deux listes tenues a la main, qu'une comparaison faite a la main
 avait trouvees en desaccord deux reprises de suite. La quatorzieme retouche a
 accepter le borne : les deux listes completees ensemble passent.
+
+Les cas 154 a 158 eprouvent une extension du controle des reponses citees,
+faite le 23 decembre 2026 pour les quinze reponses recues ce jour-la : une
+colonne << Tranche >> peut citer plusieurs reponses, et le verificateur ne
+jugeait que la premiere. Les cinq etaient acceptees avant l'extension. Chaque
+reponse citee l'est sous un jour, le dernier que la colonne ecrit avant elle :
+la quinzieme retouche a accepter borne cette regle, un jour ecrit apres la
+derniere reponse citee ne datant aucune reponse.
 
 Rien n'est ecrit dans docs/ : tout se passe dans le dossier provisoire, qui est
 supprime a la fin. Sort avec le code 1 si une specification faussee est
@@ -1335,6 +1352,30 @@ def h87_reponse_tronquee(base):
     tranche_de(base, "H87", lambda t: t.replace(" dans le dépot NotesPubliques »", " »", 1))
 
 
+def h91_seconde_reponse_retouchee(base):
+    """Dans la seconde reponse que cite H91, une faute de frappe du porteur du projet est corrigee."""
+    tranche_de(base, "H91", lambda t: t.replace("marche trés bien", "marche très bien", 1))
+
+
+def h91_seconde_reponse_inconnue(base):
+    tranche_de(base, "H91", lambda t: t.replace("Réponse Q29 du", "Réponse Q99 du", 1))
+
+
+def h08_seconde_reponse_d_une_autre_hypothese(base):
+    """Une seconde reponse, citee en entier a la suite de la premiere, que le journal donne a une question sur H40."""
+    tranche_de(base, "H08", lambda t: t.rstrip() + ". Réponse Q16 du [journal](journal.md) : « Actuellement le site est "
+               "une gitpage donc la politique de traitement par les robots est de toute façon encadré par github » ")
+
+
+def h16_seconde_reponse_sans_son_jour(base):
+    """La seconde reponse que cite H16 est d'un autre jour que la premiere : le jour qui la precedait est retire."""
+    tranche_de(base, "H16", lambda t: t.replace("**23 décembre 2026 : inchangée.**", "**Inchangée.**", 1))
+
+
+def h16_seconde_reponse_sous_un_autre_jour(base):
+    tranche_de(base, "H16", lambda t: t.replace("**23 décembre 2026 : inchangée.**", "**21 décembre 2026 : inchangée.**", 1))
+
+
 def h121_egalite_anglaise_apres_deux_points(base):
     remplacer_une_fois(base / "elicitation" / "hypotheses.md", r"À égalité, elle garde la copie française",
                        "À égalité, elle garde la copie française selon la règle abandonnée. À égalité : elle garde "
@@ -1414,7 +1455,7 @@ def fonde_de(base, decision, retoucher):
 
 
 def d05_fonde_sans_h136(base):
-    fonde_de(base, "D05", lambda l: l.replace(", H136.", ".", 1))
+    fonde_de(base, "D05", lambda l: l.replace("H124, H136,", "H124,", 1))
 
 
 def d11_fonde_avec_h02(base):
@@ -1481,6 +1522,11 @@ def h35_verdict_retouche(base):
     tranche_de(base, "H35", lambda t: t.rstrip() + ", lot 9 ")
 
 
+def h40_jour_ecrit_apres_la_citation(base):
+    """Un jour ecrit apres la derniere reponse citee ne date aucune reponse."""
+    tranche_de(base, "H40", lambda t: t.rstrip() + ". Relu le 24 décembre 2026 : rien à changer ")
+
+
 def h02_pese_sur_d11_et_d11_la_cite(base):
     """Une hypothese dit peser sur une decision de plus, et la fiche la cite : les deux listes s'accordent."""
     d11_fonde_avec_h02(base)
@@ -1508,6 +1554,7 @@ A_ACCEPTER = [
     ("une adresse écrite dans du code", adresse_dans_du_code),
     ("H35 : le verdict retouché après la citation, restée entière", h35_verdict_retouche),
     ("H02 dit peser sur D11, et la fiche de D11 la cite", h02_pese_sur_d11_et_d11_la_cite),
+    ("H40 : un jour écrit après la dernière réponse citée", h40_jour_ecrit_apres_la_citation),
 ]
 
 
@@ -1792,6 +1839,16 @@ CAS = [
      "l'hypothèse H136 dit peser sur elle", VERIFICATEUR),
     ("D11 : une hypothèse de plus dans la ligne « Fonde », qui ne dit pas peser sur elle", d11_fonde_avec_h02,
      "cite l'hypothèse H02, qui ne dit pas peser sur elle", VERIFICATEUR),
+    ("H91 : la seconde réponse citée, retouchée", h91_seconde_reponse_retouchee,
+     "cite la réponse Q29 autrement", VERIFICATEUR),
+    ("H91 : une seconde réponse que le journal ne porte pas", h91_seconde_reponse_inconnue,
+     "cite la réponse Q99, que le journal ne porte pas", VERIFICATEUR),
+    ("H08 : une seconde réponse, donnée à une question sur une autre hypothèse", h08_seconde_reponse_d_une_autre_hypothese,
+     "cite la réponse Q16, que le journal donne à une question sur H40", VERIFICATEUR),
+    ("H16 : la seconde réponse sans son jour", h16_seconde_reponse_sans_son_jour,
+     "commence par le 22 décembre 2026, qui n'est pas le jour de l'entrée du journal où se lit la réponse Q24", VERIFICATEUR),
+    ("H16 : la seconde réponse sous un autre jour", h16_seconde_reponse_sous_un_autre_jour,
+     "écrit, avant de la citer, le 21 décembre 2026, qui n'est pas le jour de l'entrée du journal où se lit la réponse Q24", VERIFICATEUR),
 ]
 
 

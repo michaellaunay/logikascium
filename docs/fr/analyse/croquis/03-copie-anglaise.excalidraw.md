@@ -21,9 +21,9 @@ Notes > Courses > Docker ^cf0007
 
 2 ^cf0008
 
-Copy made on 20 December 2026. This page is a copy of the note “Docker”, which its author ^cf0010
+Copy made on 20 December 2026. It may be out of date. ^cf0010
 
-publishes on GitHub. It may be out of date: the latest version is on GitHub. ^cf0011
+View the published translation on GitHub ^cf0011
 
 3 ^cf0012
 
@@ -402,7 +402,7 @@ Copy made on 20 December 2026 · Note on GitHub · Courses index · Licence CC B
    "y": 116.25,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 747.6,
+   "width": 445.2,
    "height": 17.5,
    "seed": 5010,
    "groupIds": [],
@@ -414,9 +414,9 @@ Copy made on 20 December 2026 · Note on GitHub · Courses index · Licence CC B
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "Copy made on 20 December 2026. This page is a copy of the note “Docker”, which its author",
-   "rawText": "Copy made on 20 December 2026. This page is a copy of the note “Docker”, which its author",
-   "originalText": "Copy made on 20 December 2026. This page is a copy of the note “Docker”, which its author",
+   "text": "Copy made on 20 December 2026. It may be out of date.",
+   "rawText": "Copy made on 20 December 2026. It may be out of date.",
+   "originalText": "Copy made on 20 December 2026. It may be out of date.",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -439,7 +439,7 @@ Copy made on 20 December 2026 · Note on GitHub · Courses index · Licence CC B
    "y": 133.75,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 638.4,
+   "width": 336,
    "height": 17.5,
    "seed": 5011,
    "groupIds": [],
@@ -451,9 +451,9 @@ Copy made on 20 December 2026 · Note on GitHub · Courses index · Licence CC B
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "publishes on GitHub. It may be out of date: the latest version is on GitHub.",
-   "rawText": "publishes on GitHub. It may be out of date: the latest version is on GitHub.",
-   "originalText": "publishes on GitHub. It may be out of date: the latest version is on GitHub.",
+   "text": "View the published translation on GitHub",
+   "rawText": "View the published translation on GitHub",
+   "originalText": "View the published translation on GitHub",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
