@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-23
 metadata_verifiees: false
 ---
 # Objets
@@ -74,7 +74,7 @@ Sa note source.
 | L'empreinte de sa note source au moment où elle a été produite | Savoir si elle est en retard | 11 |
 | Ses deux propriétés de publication, dans un en-tête qui se lit ; les dossiers par lesquels passe son chemin | Appliquer le garde-fou de publication | 22 |
 | Sa langue, qui doit être celle de son dossier (hypothèse H102), son titre et son résumé traduits | Sommaire anglais, titre de la copie ; écarter une traduction rangée dans le dossier d'une autre langue | 09, 18 |
-| Si son auteur l'a relue : la propriété `metadata_verifiees` de son en-tête (hypothèse H132) | L'avis de traduction, qui le dit | 09 |
+| La propriété `metadata_verifiees` de son en-tête (hypothèse H132) | L'avis de traduction, qui cesse de dire "not reviewed" quand elle vaut `true` ; ce qu'elle atteste d'une relecture attend la réponse à la question 34 du besoin | 09 |
 
 ### Copie froide
 
@@ -190,7 +190,7 @@ Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| En tête, ce qui demande à l'auteur d'agir : note non publique trouvée dans le dépôt public (son chemin, la propriété fautive) ; retrait qui attend ; arrêt avant une suppression massive (le nombre, le total, la commande qui confirme, avec ses six caractères de contrôle, et le chemin du relevé qui nomme chaque copie) ; site qui a des copies et plus de périmètre, ou dont le réglage ne se lit pas ; copies changées depuis leur préparation, quand l'auteur demandait leur envoi ; dépôt qui a changé pendant l'envoi, ou juste après ; attente dépassée, et la commande à relancer selon que des notes sont parties ou non ; note écartée ; envoi refusé, envoi qui n'est pas parti, contrôle de départ qui n'a pas pu être mis en place, envoi en suspens faute de réponse, avec la raison pour laquelle il n'a pas pu être fermé ; publication des notes à reprendre ; constat resté sans réponse, avec ce qui était parti : rien, le seul enregistrement sans changement, ou les copies ; lecture que le poste ne croit pas, avec ce qui a été lu, le dernier état qu'il tient pour acquis et, pour la branche du site, le geste qui l'admet ; dans l'exemplaire de l'auteur, conflit resté à résoudre, ou enregistrement de l'auteur qui touche à la zone des copies | Que l'auteur ne puisse pas ne pas le voir | 13, 14, 21, 22 |
+| En tête, ce qui demande à l'auteur d'agir : note non publique trouvée dans le dépôt public (son chemin, la propriété fautive) ; retrait qui attend ; arrêt avant une suppression massive (le nombre, le total, la commande qui confirme, avec ses six caractères de contrôle, et le chemin du relevé qui nomme chaque copie) ; site qui a des copies et plus de périmètre, ou dont le réglage ne se lit pas ; copies changées depuis leur préparation, quand l'auteur demandait leur envoi ; dépôt qui a changé pendant l'envoi, ou juste après ; attente dépassée, et la commande à relancer selon que des notes sont parties ou non ; note écartée ; envoi refusé, envoi qui n'est pas parti, contrôle de départ qui n'a pas pu être mis en place, envoi en suspens faute de réponse, avec la raison pour laquelle il n'a pas pu être fermé ; publication des notes à reprendre ; constat resté sans réponse, avec ce qui était parti : rien, le seul enregistrement sans changement, ou les copies ; lecture que le poste ne croit pas, avec ce qui a été lu, le dernier état qu'il tient pour acquis et, pour la branche du site, le geste qui l'admet ; dans l'exemplaire de l'auteur, conflit resté à résoudre, conflit que la mise à jour de cet exemplaire rencontrerait, avec ses chemins, ou enregistrement de l'auteur qui touche à la zone des copies | Que l'auteur ne puisse pas ne pas le voir | 13, 14, 21, 22 |
 | Le nombre de copies créées, refaites, supprimées, inchangées | Ce que la mise à jour a fait | 12, 13, 15, 16, 17, 18, 19, 21, 22 |
 | Les pages nouvelles, par le chemin de leur note | Dernière occasion de voir une note mise en ligne par erreur | 12, 19 |
 | La raison d'une réfection générale | Que la nouvelle date de toutes les copies ne soit pas une surprise | 15 |

@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-23
 metadata_verifiees: false
 ---
 # Croquis
@@ -271,7 +271,23 @@ Le 22 décembre 2026, le porteur du projet a répondu aux huit questions étoil�
 | Effacer le texte d'une note sensible est fait par la chaîne de publication (réponse Q15) | Rien. L'alerte du croquis 05 dit déjà que l'ancienne copie d'une note refusée reste dans l'historique du dépôt du site ; la ligne 7, qui compte les copies supprimées, ne le dit pas. Faut-il qu'elle le rappelle : c'est la question 36 du besoin (hypothèse H134) |
 | Après un remplacement, le bandeau donne la source de la note et ses deux dates (réponse Q10) | L'état 3 porte son texte, à quatre retouches près ; l'adresse, écrite en entier, y est le lien. Le pied de page ne rappelle plus la date de copie (croquis 02, état 3 ; croquis 01, zone 12) |
 | Une adresse de la forme retenue doit aboutir, que la copie existe ou non (réponse Q9) | Avec JavaScript, la page introuvable cherche la note et conduit au lecteur de notes : un texte d'attente, « Recherche de la note… », et cinq étapes, qui s'écrivent sans être dessinés (croquis 06, section B) |
-| L'auteur vérifie lui-même ses traductions (réponse Q12) | L'avis d'une traduction relue commence par "Machine translation, reviewed by the author." (croquis 03) |
+| L'auteur vérifie lui-même ses traductions (réponse Q12) | L'avis d'une traduction relue commence par "Machine translation, reviewed by the author." (croquis 03). Depuis la neuvième contre-lecture, ces mots attendent que l'auteur ait dit par quoi il atteste une relecture : d'ici là, l'avis perd seulement "not reviewed" |
 | Sans JavaScript, un diagramme se lit en texte (réponse Q8) | Rien : c'est ce que montrait déjà la zone 10 du croquis 01 |
 
 Ce que l'auteur a vu en redessinant : l'adresse de la note est plus longue qu'une ligne du bandeau. Elle est coupée après une barre oblique, et les deux lignes tiennent dans leur cadre ; le dessin a été comparé à celui d'avant, élément par élément, et l'image a été regardée. Sur un téléphone, l'adresse se coupera plus souvent : c'est l'un des points de la question 32 du besoin.
+
+## Ce que la neuvième contre-lecture a changé
+
+Le 23 décembre 2026, le contre-lecteur a relu la huitième reprise, et ce que les réponses du porteur du projet avaient fait reprendre. **Aucun croquis n'a été redessiné** : ce qui change s'écrit dans les tableaux des descriptions, et aucun des six dessins ne portait un texte repris, ce qu'une recherche dans leurs fichiers a confirmé. Les descriptions des croquis 02, 03, 05 et 06 ont été reprises.
+
+| Remarque de la [contre-lecture](../../contre-lecture/README.md) | Ce qui a changé dans les croquis |
+| --- | --- |
+| Une copie masquée ne nomme plus la note (remarque 5) | Croquis 02, état 5 : rien d'autre ne nomme plus la note, ni le titre de l'onglet, ni le dernier niveau du fil d'Ariane, ni le lien du pied de page vers l'original, ni ce que la page déclare aux moteurs de recherche, ni l'avis de traduction d'une copie anglaise. Le dessin montre le bandeau, dont le texte ne change pas |
+| Une seule date dans l'en-tête ; ce que valent les dates d'une traduction (remarque 4) | Croquis 02, état 3 : la phrase avec la seule date de création, puis avec la seule date de modification, dans les deux langues. Les dates d'une traduction sont recopiées de la note française, et la description le dit. Le dessin montre la phrase à deux dates |
+| Dire qu'une traduction a été relue (remarque 6) | Croquis 03, zone 3 : quand l'en-tête d'une traduction déclare `metadata_verifiees: true`, l'avis perd "not reviewed" ; les mots "reviewed by the author" attendent la réponse à la question 34 du [besoin](../../elicitation/besoin.md). Le dessin montre l'avis d'une traduction non relue |
+| Ce qui attend derrière un envoi des notes (remarque 31) | Croquis 05, ligne 6 : trois nombres tirés du registre des copies et de la liste des fichiers, sans qu'aucune note soit mise en forme, et ce que ce décompte ne voit pas |
+| Entre deux postes, le retard se dit sans se corriger (remarque 35) | Croquis 05 : quand une lecture que le poste ne croit pas arrive après un envoi de la même commande, le compte rendu dit de relancer la mise à jour depuis l'autre poste |
+| La mise à jour de l'exemplaire de l'auteur (remarques 27 et 28) | Croquis 05, la commande qui jette ce qui a été préparé : quatre arrêts de plus avant d'écrire, pour un fichier retouché sans être enregistré, un conflit prévu, avec ses chemins, une zone des copies qui ne serait pas celle de l'état reçu, et un Git trop ancien ; le geste donné devient `make copies FUSIONNER=`, suivi du nom entier de l'état reçu ; quatre lignes disent ce que cette commande répond : la réussite, un état qui n'est pas le dernier reçu, une branche qui n'a pas bougé, un enregistrement sorti de la branche |
+| La page introuvable et le lecteur de notes (remarques 5, 8, 16, 18 et 20) | Croquis 06, la recherche d'une note qui n'a pas encore sa copie : la page retire d'abord de la liste les chemins qui passent par un dossier `brouillons` ; elle remet au lecteur de notes le chemin exact, la langue, l'identifiant, le nom de la publication, et le fait que la copie manque ; le lecteur ne cherche rien d'autre, et son refus ne nomme rien ; une adresse anglaise n'est cherchée qu'une fois le lot 9 livré ; la page n'est pas servie quand un fichier répond encore à l'adresse ; ne rien nommer s'entend des adresses que le site fabrique. Cette recherche n'est pas dessinée |
+
+Ce que l'auteur a vu en relisant : le croquis 05 donnait encore, pour ce qui attend derrière un envoi des notes, les trois nombres de la version d'avant, alors que la décision D04 venait d'être reprise. Aucun contrôle ne compare le texte d'un croquis à la décision qu'il illustre : c'est une relecture qui l'a montré.

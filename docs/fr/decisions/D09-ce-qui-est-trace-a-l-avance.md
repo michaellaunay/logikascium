@@ -8,7 +8,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-23
 metadata_verifiees: false
 ---
 # D09 : ce qui est tracé à l'avance, et ce qui attend le navigateur
@@ -37,7 +37,7 @@ Une note n'est pas que du texte. Les deux dossiers contiennent 972 diagrammes da
 | Dessins Excalidraw | Tracés dans la page, à sa largeur et sans limite de hauteur, avec un texte de remplacement (H50). Chacun est un lien vers le dessin seul, tracé dans un fichier à lui avec ses dimensions réelles (H76). Au-delà de 300 ko, la copie n'en donne que le lien et le poids (H05) | Le panneau d'agrandissement du lecteur de notes | Seize dessins pèsent de 5 à 41 ko ; le dix-septième, 4,1 Mo. Le lecteur borne aujourd'hui la hauteur d'un dessin à celle de l'écran et compte sur son panneau pour agrandir : sans JavaScript, un grand dessin ne se lirait pas. La réponse Q8 cite Excalidraw parmi ce que le lecteur interprète : l'analyse garde le tracé à l'avance, et pose la question (H133) |
 | Formules | Tracées (H07) | Inchangé | Une formule non tracée est illisible |
 | Code | Lisible, sans couleurs (H07) | Mis en couleurs, une fois la coloration réparée (H78) : elle ne fonctionne pas aujourd'hui | Colorer à l'avance alourdit les pages les plus longues ; un code sans couleurs reste du code |
-| **Diagrammes** | **Leur texte**, précédé de la mention « **Diagramme** : son tracé demande JavaScript. En voici le texte. » (H04 ★, acceptée par la réponse Q8). La mention est écartée des extraits, comme le bandeau | Tracés à la place du texte | Leur tracé demande un navigateur |
+| **Diagrammes** | **Leur texte**, précédé de la mention « **Diagramme** : son tracé demande JavaScript. En voici le texte. » (H04 ★, acceptée par la réponse Q8). La mention est écartée des extraits, comme le bandeau | Tracés à la place du texte, **une fois le tracé réussi** : un diagramme dont le texte est fautif, ou une bibliothèque qui ne se charge pas, laisse le texte et sa mention en place, et le reste de la page n'en souffre pas (neuvième contre-lecture ; [D06](D06-verification-et-remplacement.md), étape 7) | Leur tracé demande un navigateur. Le lecteur d'aujourd'hui remplace le bloc de texte avant de tracer, et lance les tracés sans en attendre la fin : un diagramme fautif perd son texte, et la page ne sait ni qu'un tracé a échoué, ni quand sa hauteur a cessé de changer (`js/notes-viewer.js`, fonction `rendreMermaid`, lue le 23 décembre 2026) |
 | Blocs écrits dans un langage de diagramme que le lecteur ne connaît pas | Leur texte, dans un bloc de code, sans la mention des diagrammes | Inchangé | Réponse Q8 : un format inconnu se lit en texte. Treize blocs aujourd'hui : PlantUML, D2, Graphviz et nomnoml (H133) |
 | Schémas faits de caractères | Tels quels, dans leur bloc de texte | Inchangé | Ce sont déjà des textes : rien n'est à tracer |
 | Caractères et feuilles de style | Servis par le site, y compris ceux des formules (H77) | Inchangé | La page du lecteur de notes les demande aujourd'hui à deux services tiers avant d'exécuter le moindre programme |

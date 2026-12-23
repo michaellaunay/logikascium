@@ -87,6 +87,7 @@ qu'elle s'y affiche en tableau ou non.
 
 Demande markdown-it-py (paquet python3-markdown-it).
 """
+import hashlib
 import re
 import sys
 import unicodedata
@@ -181,6 +182,47 @@ def barre_codee(cible):
     separateur une fois le code decode, un navigateur n'en lit pas, et ils ne visent plus le meme fichier."""
     chemin = cible.partition("#")[0].partition("?")[0]
     return re.search(r"%2f", chemin, re.I) is not None
+
+
+def segment_vide(cible):
+    """Vrai si le chemin d'une cible relative ecrit deux barres obliques de suite. Un navigateur y lit un
+    segment vide, et c'est lui qu'un double point retire, a la place du dossier qui precede ; le depot n'y lit
+    qu'une barre. Les deux ne visent plus le meme fichier."""
+    chemin = cible.partition("#")[0].partition("?")[0]
+    return "//" in chemin
+
+
+ENTREE = re.compile(r"^## Entrée ([0-9]+), ([0-9]{1,2})(?:er)? ([a-zéû]+) ([0-9]{4}) :")
+MOIS = {"janvier": 1, "février": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7, "août": 8,
+        "septembre": 9, "octobre": 10, "novembre": 11, "décembre": 12}
+
+
+class Entree:
+    """Une entree du journal : son numero, son jour (annee, mois, jour), sa premiere et sa derniere ligne dans
+    le fichier, et son texte, du titre a la ligne qui precede l'entree suivante."""
+    __slots__ = ("numero", "jour", "debut", "fin", "texte")
+
+    def __init__(self, numero, jour, debut, fin, texte):
+        self.numero, self.jour, self.debut, self.fin, self.texte = numero, jour, debut, fin, texte
+
+
+def entrees_du_journal(brut):
+    """Les entrees d'un journal, dans l'ordre du fichier. Une entree commence a un titre de deuxieme niveau
+    de la forme << Entrée 3, 16 décembre 2026 : >>, et va jusqu'au titre de l'entree suivante."""
+    lignes = brut.split("\n")
+    debuts = [(i, ENTREE.match(l)) for i, l in enumerate(lignes)]
+    debuts = [(i, m) for i, m in debuts if m and m.group(3) in MOIS]
+    trouve = []
+    for k, (i, m) in enumerate(debuts):
+        fin = debuts[k + 1][0] if k + 1 < len(debuts) else len(lignes)
+        jour = (int(m.group(4)), MOIS[m.group(3)], int(m.group(2)))
+        trouve.append(Entree(int(m.group(1)), jour, i + 1, fin, "\n".join(lignes[i:fin]).rstrip()))
+    return trouve
+
+
+def empreinte(texte):
+    """L'empreinte d'une entree du journal : celle de son texte, tel qu'il est ecrit."""
+    return hashlib.sha256(texte.encode("utf-8")).hexdigest()
 
 
 def lignes_vues(jetons):

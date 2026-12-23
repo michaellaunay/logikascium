@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-23
 metadata_verifiees: false
 ---
 # Fiches QQOQCP
@@ -48,7 +48,7 @@ La troisième colonne, mise bout à bout, donne [objets.md](../objets.md).
 | [16](16.md) | Retirer une note du domaine public | 0 | 5 | H87, H96, H128, H134 |
 | [17](17.md) | Renommer une note déjà copiée | 1 | 2 | H66, H67 |
 | [18](18.md) | Livrer la traduction d'un cours | 0 | 3 | H24, H68, H102 |
-| [19](19.md) | Mettre les copies froides en service | 3 | 11 | H41, H96, H104, H106, H113, H116, H117, H122, H125, H127 |
+| [19](19.md) | Mettre les copies froides en service | 3 | 11 | H41, H96, H104, H106, H113, H116, H117, H122, H125, H126, H127 |
 | [20](20.md) | Constater quelle adresse un moteur de recherche a retenue | 3 | 3 | H44, H92 |
 | [21](21.md) | Arrêter une mise à jour qui supprimerait trop de copies | 1 | 4 | H16, H72 |
 | [22](22.md) | Écarter une traduction dont l'en-tête ne se lit pas | 1 | 4 | H63, H81, H94, H98, H102 |
@@ -72,6 +72,7 @@ Les deux colonnes de nombres sont recomptées dans les fiches par `make verifier
 - **Trois points de plus, le même jour**, après ses sept autres réponses : ce que dit le bandeau d'une note remplacée, dont il a donné le texte (fiche 06, hypothèse H130) ; et ce que fait la page introuvable quand JavaScript fonctionne, pour une note sans traduction et pour une note retirée (fiches 10 et 16, H128). Un point existant a été repris : que le texte d'un diagramme suffise sans JavaScript n'est plus à trancher (fiche 02, hypothèses H04 et H133).
 - **Deux points de plus, le 22 décembre 2026**, après la réponse du porteur du projet sur les brouillons : le brouillon, que le scénario 14 dit refusé comme une note qui n'est pas déclarée publique, et qu'aucune étape ne joue (fiche 14, hypothèses H126 et H127) ; et ce qui se passe s'il en reste un le jour de la mise en service (19, H127). La fiche 14 dit aussi que la note porte son statut, en plus de ses deux propriétés de publication.
 - **Aucun point de plus, le même jour**, après sa réponse sur la note sensible : trois points existants ont été repris. L'historique du dépôt du site, où le texte d'une copie supprimée reste lisible, et que la chaîne de publication n'efface pas (fiche 16, hypothèses H87 et H134) ; et le brouillon, qui se reconnaît à son dossier et non plus à son statut (14 et 19, H126 et H127). La fiche 14 ne dit plus que la note porte son statut : le garde-fou lit les dossiers par lesquels passe son chemin.
+- **Aucun point de plus, le 23 décembre 2026**, après la neuvième contre-lecture : trois points existants ont été repris. L'historique : pour une note publiée par erreur, plus rien n'est supposé accepté, et le scénario ne dit plus ce que la chaîne de publication fait de l'historique du dépôt public (fiche 16, hypothèses H87 et H134). Et le brouillon, le jour de la mise en service : un prérequis de plus, la confirmation de ce qui en fait un (19, H126). Et la liste gardée : la limite de cinq minutes est proposée, non acceptée (08, H20). La fiche 08 dit aussi, à la question « Comment ? », que plus rien dans la page ne nomme la note masquée.
 
 ## Limite
 

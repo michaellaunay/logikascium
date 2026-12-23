@@ -3,7 +3,7 @@
 
     python3 scripts/ordres_de_passage.py [langue]        (ou : make ordres)
 
-La decision D04 donne, dans un tableau, vingt-huit nombres : ce programme les
+La decision D04 donne, dans un tableau, cinquante nombres : ce programme les
 recalcule, lit ce tableau, et sort en erreur si un nombre cite n'est pas celui
 qu'il trouve, si une ligne ne porte pas le libelle de sa regle, si les titres
 des colonnes ne sont pas ceux qu'il attend, ou si le tableau ne se lit plus.
@@ -27,20 +27,30 @@ Chaque regle est jouee depuis deux sites de depart :
 - D : le retrait ramene le site a son etat de depart. La note retiree venait
   d'etre publiee, et la mise a jour qui suit le retrait n'a rien a envoyer.
 
-Cinq regles sont comparees :
+Sept regles sont comparees :
 
 - renonce : la seconde, trouvant le tour pris, s'arrete. C'etait la regle
   ecrite le 17 decembre 2026 ;
-- attend : la seconde publie, puis attend le tour pour mettre a jour ;
+- attend : la seconde publie, puis attend le tour pour mettre a jour. Le poste
+  a note cette publication : la premiere la croit, et repart sur elle ;
+- attend, publication non notee : la meme, quand la chaine n'a pas encore note
+  sa publication (H114, H125). La premiere ne la croit pas : elle s'arrete, et
+  le dit ; la mise a jour de la seconde, qui attendait le tour, fait le reste ;
 - un tour : la seconde attend le tour avant meme de publier (H107) ;
 - deux postes, sans constat : pas de tour commun ; un envoi qui n'est pas force
   est refuse si la branche a bouge, et la mise a jour repart une fois (H95).
   C'etait la regle ecrite le 18 decembre 2026 ;
 - deux postes : la meme, avec le constat apres l'envoi (H111) et deux reprises.
+  C'etait la regle ecrite le 19 decembre 2026 : le premier poste y repart sur
+  la publication du second ;
+- deux postes, avec la memoire du poste : la meme, mais un poste ne croit, du
+  depot public, que ce qu'il y a publie (H125). Devant la publication de
+  l'autre, il ne repart pas : il s'arrete, et le dit.
 
-Pour chaque ordre de passage, trois questions. A la fin, le site montre-t-il
-autre chose que le depot public sans qu'aucune commande l'ait dit ? Un envoi
-a-t-il porte un etat plus ancien que le depot public du moment ? Une commande
+Pour chaque ordre de passage, quatre questions. A la fin, le site montre-t-il
+autre chose que le depot public sans qu'aucune commande l'ait dit ? Le
+montre-t-il alors qu'une commande s'est arretee en le disant ? Un envoi a-t-il
+porte un etat plus ancien que le depot public du moment ? Une commande
 a-t-elle renonce, en le disant ?
 
 Ce que le modele ne dit pas : la frequence de ces ordres ; une commande qui
@@ -56,22 +66,27 @@ from lecture import Document, cellules, est_un_trait
 
 RACINE = Path(__file__).resolve().parent.parent
 
-# nom, libelle dans D04, tour commun, ce que fait la seconde devant un tour pris, constat apres l'envoi, reprises
+# nom, libelle dans D04, tour commun, ce que fait la seconde devant un tour pris, constat apres l'envoi, reprises,
+# memoire du poste (H125)
 REGLES = (
-    ("renonce", "La seconde s'arrête (version du 17 décembre)", True, "renonce", False, 1),
-    ("attend", "La seconde publie, puis attend le tour pour mettre à jour", True, "attend", True, 2),
-    ("un tour", "La seconde attend le tour avant de publier", True, "tour", True, 2),
+    ("renonce", "La seconde s'arrête (version du 17 décembre)", True, "renonce", False, 1, False),
+    ("attend", "La seconde publie, puis attend le tour pour mettre à jour", True, "attend", True, 2, False),
+    ("attend, publication non notée", "La seconde publie sans que le poste l'ait noté, puis attend le tour",
+     True, "attend", True, 2, True),
+    ("un tour", "La seconde attend le tour avant de publier", True, "tour", True, 2, False),
     ("deux postes, sans constat", "Deux postes, sans constat après l'envoi (version du 18 décembre)",
-     False, None, False, 1),
-    ("deux postes", "Deux postes, avec le constat après l'envoi", False, None, True, 2),
+     False, None, False, 1, False),
+    ("deux postes", "Deux postes, avec le constat après l'envoi (version du 19 décembre)", False, None, True, 2, False),
+    ("deux postes, avec la mémoire", "Deux postes, avec le constat et la mémoire du poste", False, None, True, 2, True),
 )
 DEPARTS = (("A", "Le retrait change le site"), ("D", "Le retrait le ramène à son état de départ"))
 INDIFFERENT = "L'un ou l'autre"
 TITRES = ("Règle", "Site de départ", "Ordres de passage", "Le site finit en retard, sans que rien le dise",
-          "Un envoi porte des pages déjà périmées", "Une commande renonce, en le disant")
+          "Le site finit en retard, une commande l'ayant dit", "Un envoi porte des pages déjà périmées",
+          "Une commande renonce, en le disant")
 
 
-def ordres(tour_commun, seconde, constat, reprises_max, site_depart):
+def ordres(tour_commun, seconde, constat, reprises_max, site_depart, memoire=False):
     """Enumere tous les ordres de passage. Rend la liste des mondes finaux.
 
     Un monde : (depot public, site, numero de la branche du site, qui tient le tour,
@@ -85,8 +100,12 @@ def ordres(tour_commun, seconde, constat, reprises_max, site_depart):
         pas, base, bati, reprises = commande
 
         def repartir():
-            """Jette ce qui a ete fabrique et repart de ce que GitHub donne a cet instant (H95, H111)."""
-            if reprises >= reprises_max:  # elle renonce, et le dit
+            """Jette ce qui a ete fabrique et repart de ce que GitHub donne a cet instant (H95, H111).
+
+            Avec la memoire du poste (H125), une commande ne repart pas sur une publication qu'elle n'a pas
+            faite : le depot public n'est plus celui dont elle a fabrique, elle s'arrete, et le dit.
+            """
+            if (memoire and bati != source) or reprises >= reprises_max:  # elle renonce, et le dit
                 libre = None if (tour_commun and tour == qui) else tour
                 return (source, site, revision, libre, perimes, True), ("fin", base, bati, reprises)
             return monde, ("v", revision, source, reprises + 1)
@@ -154,16 +173,18 @@ def ordres(tour_commun, seconde, constat, reprises_max, site_depart):
 
 
 def bilan(finaux):
-    """(ordres, fins en retard sans le dire, ordres avec un envoi perime, ordres ou une commande renonce)."""
+    """(ordres, fins en retard sans le dire, fins en retard dites, ordres avec un envoi perime, ordres ou une
+    commande renonce)."""
     return (len(finaux), sum(1 for m in finaux if m[0] != m[1] and not m[5]),
+            sum(1 for m in finaux if m[0] != m[1] and m[5]),
             sum(1 for m in finaux if m[4] > 0), sum(1 for m in finaux if m[5]))
 
 
 def lignes_attendues():
-    """Les lignes que le tableau de D04 doit porter : (libelle de la regle, site de depart, quatre nombres)."""
+    """Les lignes que le tableau de D04 doit porter : (libelle de la regle, site de depart, cinq nombres)."""
     attendues, ecarts = [], []
-    for nom, libelle, tour_commun, seconde, constat, reprises in REGLES:
-        trouves = [bilan(ordres(tour_commun, seconde, constat, reprises, lettre)) for lettre, _ in DEPARTS]
+    for nom, libelle, tour_commun, seconde, constat, reprises, memoire in REGLES:
+        trouves = [bilan(ordres(tour_commun, seconde, constat, reprises, lettre, memoire)) for lettre, _ in DEPARTS]
         if tour_commun:
             if trouves[0] != trouves[1]:
                 ecarts.append(f"règle « {nom} » : les deux sites de départ ne donnent pas les mêmes nombres, "
@@ -190,14 +211,15 @@ def tableau_cite(langue):
     egares = [l for l in doc.egarees() if l.brutes and l.brutes[0] == TITRES[0] and l.ecrites == len(TITRES)]
     if len(affiches) + len(egares) != 1:
         return None, (f"{len(affiches) + len(egares)} tableau(x) dont la première colonne s'intitule "
-                      f"« {TITRES[0]} » et qui a six colonnes")
+                      f"« {TITRES[0]} » et qui a {len(TITRES)} colonnes")
     if egares:
         n, titres = egares[0].numero, egares[0].brutes
         if tuple(titres) != TITRES:
             return None, "les titres des colonnes ne sont pas ceux que le modèle attend : " + " | ".join(titres)
         trait = cellules(doc.lignes[n]) if n < len(doc.lignes) else None
         if trait is None or len(trait) != len(TITRES) or not est_un_trait(trait):
-            return None, "la ligne de tirets, sous les titres, n'a pas six colonnes : ce n'est plus un tableau"
+            return None, (f"la ligne de tirets, sous les titres, n'a pas {len(TITRES)} colonnes : "
+                          "ce n'est plus un tableau")
         return None, f"ses lignes ne s'affichent pas en tableau (ligne {n})"
     if affiches[0].titres != TITRES:
         return None, ("les titres des colonnes ne sont pas ceux que le modèle attend : "
@@ -209,10 +231,10 @@ def tableau_cite(langue):
 def main():
     langue = sys.argv[1] if len(sys.argv) > 1 else "fr"
     attendues, ecarts = lignes_attendues()
-    print("Deux commandes qui se croisent : ordres de passage, fins en retard sans le dire, "
+    print("Deux commandes qui se croisent : ordres de passage, fins en retard sans le dire, fins en retard dites, "
           "ordres avec un envoi périmé, ordres où une commande renonce en le disant.")
     for nom, libelle, depart, trouve in attendues:
-        print(f"  {nom:<26} {depart:<42} {trouve[0]:>5} {trouve[1]:>3} {trouve[2]:>5} {trouve[3]:>4}")
+        print(f"  {nom:<30} {depart:<42} {trouve[0]:>5} {trouve[1]:>3} {trouve[2]:>3} {trouve[3]:>5} {trouve[4]:>4}")
     citees, pourquoi = tableau_cite(langue)
     nombres = 0
     if citees is None:
@@ -234,7 +256,7 @@ def main():
                 ecarts.append(f"ligne {rang + 1} du tableau : le site de départ cité est « {c[1]} », "
                               f"attendu « {depart} »")
             if not all(x.isascii() and x.isdigit() for x in c[2:]):
-                ecarts.append(f"ligne {rang + 1} du tableau : les quatre dernières cellules ne sont pas des nombres")
+                ecarts.append(f"ligne {rang + 1} du tableau : les cinq dernières cellules ne sont pas des nombres")
                 continue
             cite = tuple(int(x) for x in c[2:])
             nombres += len(cite)

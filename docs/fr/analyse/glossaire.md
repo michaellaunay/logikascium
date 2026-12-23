@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-23
 metadata_verifiees: false
 ---
 # Glossaire métier
@@ -78,7 +78,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Cours** : Note du dossier `cours` : un support d'enseignement, que l'auteur tient à jour.
 
-- **Projet** : Note du dossier `projets` : la présentation, l'analyse ou les scénarios d'un projet de l'auteur. Beaucoup portent aujourd'hui le statut `brouillon` : cela ne les prive pas de copie froide.
+- **Projet** : Note du dossier `projets` : la présentation, l'analyse ou les scénarios d'un projet de l'auteur. Beaucoup portent aujourd'hui le statut `brouillon` : cela ne les prive pas de copie froide, selon la définition du brouillon que l'analyse retient, et qui reste à confirmer.
 
 - **Note d'index** : Note que le coffre fabrique pour un dossier (`_INDEX_cours`, `_INDEX_projets`) : elle range les notes du dossier par thèmes. C'est une note comme les autres : elle a sa copie froide. Le sommaire, lui, est fabriqué par le générateur de copies. Variantes : notes d'index.
 
@@ -88,7 +88,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Garde-fou de publication** : Règle qui dit qu'une note n'est publique que si son en-tête se lit, porte un identifiant et `confidentialite: publique`, si sa propriété `publication` est une liste dont un élément est exactement `notes-publiques`, et si elle n'est pas un brouillon. Elle s'applique note par note, et à un dessin qui porte un en-tête comme à une note, à chaque endroit où l'un ou l'autre est donné à lire. Variantes : garde-fou.
 
-- **Brouillon** : Fichier rangé sous un dossier nommé `brouillons`, que ce soit une note, un dessin ou une image. Un brouillon n'est jamais publié : la chaîne de publication ne l'envoie pas au dépôt public, et le garde-fou de publication le refuse. Le statut `brouillon` que déclare une note ne fait pas d'elle un brouillon.
+- **Brouillon** : Fichier rangé sous un dossier nommé `brouillons`, que ce soit une note, un dessin ou une image. Un brouillon n'est jamais publié : la chaîne de publication ne l'envoie pas au dépôt public, et le garde-fou de publication le refuse. Le statut `brouillon` que déclare une note ne fait pas d'elle un brouillon. Cette définition est celle que l'analyse retient, avec la chaîne de publication ; l'auteur ne l'a pas confirmée, et aucune copie n'est mise en service avant qu'il l'ait fait.
 
 - **Dépôt public** : Le dépôt `NotesPubliques`, sur GitHub, où la publication range les notes publiques et leurs traductions. Il est reconstruit en entier à chaque publication.
 
@@ -164,7 +164,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Note source** : La note française dont une traduction est tirée. C'est elle qui fait foi. Variantes : notes sources, note française.
 
-- **Avis de traduction** : Mention placée sous le bandeau d'une copie froide anglaise. Elle dit que la traduction est automatique, si son auteur l'a relue ou non, que la note française fait référence, et donne le lien vers la copie française. Quand la traduction est en retard, elle le dit aussi. Variantes : avis.
+- **Avis de traduction** : Mention placée sous le bandeau d'une copie froide anglaise. Elle dit que la traduction est automatique, et qu'elle n'a pas été relue tant que son en-tête ne déclare pas le contraire ; que la note française fait référence ; et elle donne le lien vers la copie française. Quand la traduction est en retard, elle le dit aussi. Variantes : avis.
 
 - **Traduction en retard** : Traduction dont la note source a changé depuis qu'elle a été produite. On le sait parce que la traduction retient l'empreinte de sa note source. Variantes : traductions en retard, en retard sur sa note source.
 

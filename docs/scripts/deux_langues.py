@@ -54,6 +54,14 @@ celui qui garde la copie de la langue prioritaire. Il le fait deux fois, la
 paire lue dans un ordre puis dans l'autre, et s'assure que les memes copies
 sont gardees : le choix ne depend que de la configuration.
 
+Une note renommee sans que son adresse change, comme Oeuvre ecrit avec ou sans
+ligature, n'est pas une famille de plus. Ses deux copies restent liees l'une a
+l'autre, a des adresses qui sont encore celles du plan ; aucune n'est admise,
+parce que la note n'est plus au meme chemin (H115). C'est l'une des seize
+configurations du dernier etat de la premiere famille : mise en forme en echec
+des deux cotes, aucune ancienne copie admise. La neuvieme contre-lecture a
+demande ce cas ; la recette le joue (T26, onzieme cas, et T36).
+
 Ce que le programme ne dit pas : que le futur generateur suit cette regle. La
 recette l'essaie (T36). Il n'enumere pas non plus ce qu'une copie montre par
 inclusion, ni les fichiers qu'elle partage avec une autre (H115).
@@ -67,8 +75,12 @@ Sort en erreur :
   ancien nombre garde dans une autre cellule ne tient pas lieu du nombre
   courant ;
 - si l'enonce de H121 ne garde pas, a egalite, la copie de la langue
-  prioritaire, ou si la ligne le dit d'une autre langue ;
-- si l'essai T36 de la recette n'attend pas le meme choix.
+  prioritaire, si la ligne le dit d'une autre langue, ou si elle le dit plus
+  d'une fois, quelle que soit la casse : un ancien choix garde a cote du
+  choix courant ne tient pas lieu de lui ;
+- si l'essai T36 de la recette n'attend pas le meme choix dans ce que l'on
+  constate, ou si sa ligne dit plus d'une fois quelle copie est gardee et
+  laquelle est supprimee, dans cette cellule ou dans une autre.
 """
 import re
 import sys
@@ -88,7 +100,10 @@ RENOMMEE = ("mal liee", "mal liee")
 LANGUES = ("française", "anglaise")
 PRIORITAIRE = "française"
 NOMBRES = re.compile(r"sur [0-9]+ configurations")
-EGALITE = re.compile(r"À égalité, elle garde la copie (\w+)")
+# Toute phrase qui dit quelle copie est gardee a egalite, quelle que soit sa casse et ou qu'elle soit ecrite.
+EGALITE = re.compile(r"égalité\b[^.;:]*?\bcopie (\w+)", re.I)
+# Tout constat de la forme attendue dans l'essai T36, quel que soit l'ordre des deux langues.
+CONSTAT = re.compile(r"la copie (\w+) est gardée, la copie (\w+) supprimée", re.I)
 
 
 def candidates(ancien, passe, admise):
@@ -201,16 +216,27 @@ def main():
                           "seule, dans sa justification : un ancien nombre ne tient pas lieu du nombre courant")
         if choix not in c[1]:
             ecarts.append(f"hypotheses.md : H121 ne dit pas, dans son énoncé, « {choix} »")
-        autres = sorted(set(EGALITE.findall(partout)) - {PRIORITAIRE})
+        dits = EGALITE.findall(partout)
+        autres = sorted(set(dits) - {PRIORITAIRE})
         if autres:
             ecarts.append(f"hypotheses.md : H121 garde aussi, à égalité, la copie {', '.join(autres)}")
+        if len(dits) != 1:
+            ecarts.append(f"hypotheses.md : H121 dit {len(dits)} fois quelle copie elle garde à égalité, attendu "
+                          "une seule, dans son énoncé : un ancien choix ne tient pas lieu du choix courant")
     autre = next(x for x in LANGUES if x != PRIORITAIRE)
     constat = f"la copie {PRIORITAIRE} est gardée, la copie {autre} supprimée"
     t = ligne_de(RACINE / langue / "recette.md", r"T36")
     if t is None:
         ecarts.append("recette.md : la ligne de l'essai T36 ne se lit pas dans son tableau")
-    elif constat not in " | ".join(t):
-        ecarts.append(f"recette.md : l'essai T36 ne dit pas « {constat} », le choix que H121 fait à égalité")
+    else:
+        constats = [m.group(0).lower() for m in CONSTAT.finditer(" | ".join(t))]
+        if len(t) < 2 or constat not in t[1]:
+            ecarts.append(f"recette.md : l'essai T36 ne dit pas, dans ce que l'on constate, « {constat} », le choix "
+                          "que H121 fait à égalité")
+        if len(constats) != 1:
+            ecarts.append(f"recette.md : l'essai T36 dit {len(constats)} fois quelle copie est gardée et laquelle "
+                          "est supprimée, attendu une seule, dans ce que l'on constate : un ancien résultat ne "
+                          "tient pas lieu du résultat courant")
     print(f"{langue}/ : {r['total']} configurations de deux langues, dont {r['produites']} depuis un état que le "
           f"générateur produit et {r['renommees']} depuis une paire renommée ; {r['egal_familles']} et "
           f"{r['egal_autres']} égalité(s) ; choix final calculé dans les deux ordres ; {len(ecarts)} écart(s).")

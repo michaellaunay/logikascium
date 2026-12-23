@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-23
 metadata_verifiees: false
 ---
 # Croquis 03 : une copie froide anglaise
@@ -22,7 +22,7 @@ La copie froide anglaise du cours « Docker », à l'adresse `/note/en/cours/doc
 Elle porte deux mentions, l'une sous l'autre, qui ne disent pas la même chose :
 
 - le **bandeau de copie** dit que la page est une copie, et de quand ;
-- l'**avis de traduction** dit que le texte est une traduction automatique, si son auteur l'a relue, et où est la note qui fait foi (réponses Q6 et Q12).
+- l'**avis de traduction** dit que le texte est une traduction automatique, et où est la note qui fait foi ; il dira aussi que son auteur l'a relue, une fois confirmé par quoi une relecture s'atteste (réponses Q6 et Q12, hypothèse H132).
 
 ## Zones
 
@@ -30,7 +30,7 @@ Elle porte deux mentions, l'une sous l'autre, qui ne disent pas la même chose :
 | --- | --- | --- | --- |
 | 1 | En-tête du site | "Home", "Services", "Notes", "Contact". À droite, « Français » | « Français » mène à la copie froide française de la même note. "Notes" mène au sommaire général anglais, `/note/en/` |
 | 2 | Bandeau de copie | "**Copy made on 20 December 2026.** This page is a copy of the note “Docker”, which its author publishes on GitHub. It may be out of date: the latest version is on GitHub." | Les mots "on GitHub" de la dernière phrase mènent à la traduction, dans le dépôt public. Avec JavaScript, le texte change comme au [croquis 02](02-bandeau.md) |
-| 3 | Avis de traduction | "**Machine translation, not reviewed.** The French original is the reference." | Les mots "French original" mènent à la copie froide française (scénario 9, étape 9). L'avis reste quand le bandeau change. Quand l'en-tête de la traduction déclare `metadata_verifiees: true`, les premiers mots deviennent "**Machine translation, reviewed by the author.**" : l'auteur vérifie lui-même ses traductions (réponse Q12, hypothèse H132). Aucune des 160 traductions publiques ne le déclare le 19 décembre 2026 |
+| 3 | Avis de traduction | "**Machine translation, not reviewed.** The French original is the reference." | Les mots "French original" mènent à la copie froide française (scénario 9, étape 9). L'avis reste quand le bandeau change. Quand l'en-tête de la traduction déclare `metadata_verifiees: true`, les premiers mots deviennent "**Machine translation.**", sans "not reviewed" ; ils ne deviennent "**Machine translation, reviewed by the author.**" qu'une fois confirmé que c'est ainsi que l'auteur atteste une relecture (réponse Q12, hypothèse H132, question 34 du [besoin](../../elicitation/besoin.md)). Aucune des 160 traductions publiques ne le déclare le 19 décembre 2026 |
 | 4 | Avis de traduction, quand la traduction est en retard | "**Machine translation, not reviewed.** The French original is the reference. The French note has changed since this translation was made." | La troisième phrase est écrite par la mise à jour des copies, qui compare l'empreinte que la traduction a retenue à celle de sa note source (scénario 11). Avec JavaScript, la page ne s'en tient à ce que dit la copie que si ni la traduction ni la note française n'ont changé depuis. Dès que l'une a changé, elle lit l'en-tête de la traduction du jour et la note française, refait le calcul du traducteur automatique, et ajoute la phrase ou la retire : une mise à jour qui a échoué ne laisse pas une traduction en retard se dire à jour, et une traduction refaite ne garde pas sa phrase de retard (hypothèse H83). La phrase disparaît quand la traduction est refaite : avec JavaScript, dès que la nouvelle traduction est publiée ; sans JavaScript, à la mise à jour des copies qui suit |
 | 5 | Fiche de la note | Le résumé traduit, puis "Type", "Status", "Level", "Language", "Created", "Modified", les thèmes, "Author:", "Licence:" | Les libellés sont en anglais. Les valeurs sont celles que porte la traduction : « cours », « actif », « intermediaire » restent en français, parce que le traducteur automatique ne traduit que le titre et le résumé (hypothèse H56). Les dates sont écrites en clair, à l'anglaise (hypothèse H79) |
 | 6 | Lien vers une note sans traduction | « Les namespaces Linux », suivi de "(in French)" | Le lien mène à la copie froide française (scénario 10). Son texte est celui que porte la traduction. La page française ainsi atteinte ne porte aucune mention en anglais : le visiteur a été prévenu avant de cliquer (hypothèse H88) |

@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-23
 metadata_verifiees: false
 crud:
   Copie froide:
@@ -38,7 +38,7 @@ Michaël a retiré une note, mais la mise à jour des copies n'a pas abouti : la
 1. Karim ouvre son marque-page, `/note/fr/projets/lulilo/lulilo-sujet-de-stage.html`.
 2. L'hébergeur lui sert la copie froide, avec son bandeau de copie.
 3. Le lecteur de notes fait la vérification : la note n'est plus dans le dépôt public.
-4. Il masque le titre, la fiche de la note, la table des matières et le texte. Le bandeau change de texte : « **Cette note n'est plus publiée à cette adresse.** Son auteur l'a retirée ou renommée ; la copie qui se trouvait ici a été masquée. » Un lien suit : « Sommaire des projets ».
+4. Il masque le titre, la fiche de la note, la table des matières et le texte ; plus rien dans la page ne nomme la note. Le bandeau change de texte : « **Cette note n'est plus publiée à cette adresse.** Son auteur l'a retirée ou renommée ; la copie qui se trouvait ici a été masquée. » Un lien suit : « Sommaire des projets ».
 5. Karim clique sur « Sommaire des projets ». L'hébergeur lui sert le sommaire, qui date du 12 janvier (scénario 15) et cite encore la note.
 6. Le lecteur de notes fait la vérification du sommaire et en enlève la ligne de la note.
 

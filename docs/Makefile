@@ -24,13 +24,18 @@
 #                   chacune : un contrôle qui ne refuse rien ne prouve rien ; puis s'assure que des
 #                   retouches que rien n'interdit sont acceptées
 #   make ordres     recalcule, sur un modèle réduit, ce qui arrive quand deux commandes se croisent,
-#                   et s'arrête en erreur si le tableau de la décision D04 cite d'autres nombres,
+#                   sous sept règles, et s'arrête en erreur si le tableau de la décision D04 cite d'autres nombres,
 #                   d'autres règles ou d'autres titres de colonnes, ou s'il ne s'affiche plus en tableau
 #   make langues    recalcule toutes les configurations d'une paire de copies, française et anglaise,
 #                   puis le choix final, dans les deux ordres de lecture, et s'arrête en erreur si
 #                   l'hypothèse H121 cite d'autres nombres, les cite ailleurs que dans sa justification,
 #                   ou garde à égalité une autre copie que l'essai T36
 #   make controle   les sept
+#   make journal    garde l'empreinte des entrées du journal d'élicitation qui n'en ont pas encore, dans
+#                   fr/elicitation/journal.sha256, sans jamais en changer une : à lancer quand une entrée
+#                   est arrêtée, avant de l'enregistrer. `make verifier` refuse ensuite qu'une entrée gardée
+#                   change, et qu'une entrée reste sans empreinte. N'est pas dans `make controle`, qui ne
+#                   doit rien écrire dans l'élicitation
 #
 # scripts/lecture.py est la lecture du Markdown commune à verifier, à ordres et à langues : ni cible ni commande.
 # Elle confie le Markdown à markdown-it-py, réglé sur CommonMark avec les tableaux.
@@ -43,7 +48,7 @@
 LANGUE ?= fr
 PYTHON ?= python3
 
-.PHONY: suivi crud croquis verifier eprouver ordres langues controle
+.PHONY: suivi crud croquis verifier eprouver ordres langues controle journal
 
 suivi:
 	$(PYTHON) scripts/suivi_glossaire.py $(LANGUE)
@@ -67,3 +72,6 @@ langues:
 	$(PYTHON) scripts/deux_langues.py $(LANGUE)
 
 controle: suivi crud croquis verifier eprouver ordres langues
+
+journal:
+	$(PYTHON) scripts/sceller_journal.py $(LANGUE)

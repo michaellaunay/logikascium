@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-23
 metadata_verifiees: false
 ---
 # Croquis 06 : les trois pages de secours
@@ -58,18 +58,20 @@ Une adresse a la forme de celle d'une copie quand elle s'écrit `/note/`, une la
 | Étape | Ce que fait la page, avec JavaScript | Ce que lit le visiteur |
 | --- | --- | --- |
 | 1 | Elle reconnaît la forme de l'adresse | « Recherche de la note… », et en anglais "Looking for the note…", à la place du texte de la page introuvable |
-| 2 | Elle demande à GitHub la liste des fichiers du dépôt public, comme le fait la vérification d'une copie. Elle y cherche le fichier dont le chemin donne cette adresse par la règle des adresses ([décision D02](../../decisions/D02-adresses.md)) : sous `locale/en/` pour une adresse anglaise | Le même texte, huit secondes au plus |
+| 2 | Elle demande à GitHub la liste des fichiers du dépôt public, comme le fait la vérification d'une copie. Elle en retire les chemins qui passent par un dossier `brouillons`, puis y cherche le fichier dont le chemin donne cette adresse par la règle des adresses ([décision D02](../../decisions/D02-adresses.md)) : sous `locale/en/` pour une adresse anglaise | Le même texte, huit secondes au plus |
 | 3 | Elle lit l'en-tête de ce fichier et lui applique le garde-fou de publication ; pour une traduction, elle vérifie aussi qu'elle désigne la note française de son chemin, et que celle-ci est publique (hypothèse H102) | Le même texte |
-| 4 | La note passe : la page conduit au lecteur de notes, en gardant la partie visée, et lui dit que la copie manque | Le lecteur de notes affiche la note, lue sur GitHub. La barre d'adresse montre l'adresse du lecteur |
+| 4 | La note passe : la page conduit au lecteur de notes, en gardant la partie visée et en prenant la place de sa propre entrée dans l'historique du navigateur. Elle lui remet le chemin exact du fichier, la langue, l'identifiant lu, le nom de la publication, et le fait que la copie manque | Le lecteur de notes vérifie de nouveau, puis affiche la note, lue sur GitHub. La barre d'adresse montre l'adresse du lecteur |
 | 4 bis | Aucun fichier ne donne cette adresse, ou deux la donnent ; la note ne passe pas le garde-fou ; GitHub n'a pas répondu en huit secondes, ou a refusé | Le texte de la page introuvable, tel qu'il est écrit plus haut. Rien n'est nommé |
 
 Cette recherche n'est pas dessinée : à l'écran, c'est une ligne de texte à la place de celui de la page.
 
-Le lecteur de notes qui arrive ainsi affiche la note lui-même : il ne reconduit pas à l'adresse de la copie, même si le registre des copies en annonce une que l'hébergeur ne sert pas encore. Sans cela, le visiteur tournerait entre les deux pages.
+Le lecteur de notes qui arrive ainsi affiche la note lui-même : il ne reconduit pas à l'adresse de la copie, même si le registre des copies en annonce une que l'hébergeur ne sert pas encore. Sans cela, le visiteur tournerait entre les deux pages. Il ne cherche rien d'autre que ce que la page lui a remis : le fichier à ce chemin exact, sans repli par nom, dans une liste qui est celle de la publication nommée ou une liste fraîche, et seulement s'il porte l'identifiant annoncé et passe le garde-fou. S'il refuse, son message ne nomme rien : ni titre, ni fil d'Ariane tiré du chemin (hypothèse H128, neuvième contre-lecture).
+
+Une adresse anglaise n'est cherchée qu'une fois le lot 9 livré : avant lui, la page garde son texte (hypothèse H104). Et la page n'est pas servie quand un fichier répond encore à l'adresse : l'ancienne copie d'une note retirée, dont une autre note a pris le chemin, est masquée par sa propre vérification, sans que rien conduise à la nouvelle ([décision D10](../../decisions/D10-anciennes-adresses.md)).
 
 L'hébergeur a répondu « introuvable » avant que la page cherche : un moteur de recherche ne retient pas cette adresse, et elle n'est pas dans le plan du site. La note y entre avec sa copie, à la mise à jour suivante.
 
-Que la note cherchée existe ou non, la page ne la cite jamais : le titre d'une note retirée n'a plus à être montré, et le nom d'un fichier que le garde-fou refuse ne s'écrit ni dans la page, ni dans une adresse.
+Que la note cherchée existe ou non, la page ne la cite jamais : le titre d'une note retirée n'a plus à être montré, et le nom d'un fichier que le garde-fou refuse ne s'écrit ni dans la page, ni dans une adresse que le site fabrique. Ce que le visiteur a tapé reste dans sa barre d'adresse : la page n'y peut rien.
 
 Ses liens nomment les deux dossiers du périmètre : elle est écrite à la main. Si le périmètre change, comme au scénario 21, elle est à retoucher à la main elle aussi ; les pages relais des anciens sommaires évitent, en attendant, que ses liens ne mènent à rien.
 

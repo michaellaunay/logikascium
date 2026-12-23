@@ -209,7 +209,7 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 - Traduction : « L'identifiant de sa note source » (scénario 18)
 - Traduction : « L'empreinte de sa note source au moment où elle a été produite » (scénario 11)
 - Traduction : « Ses deux propriétés de publication, dans un en-tête qui se lit ; les dossiers par lesqu… » (scénario 22)
-- Traduction : « Si son auteur l'a relue : la propriété `metadata_verifiees` de son en-tête (hypothèse H… » (scénario 09)
+- Traduction : « La propriété `metadata_verifiees` de son en-tête (hypothèse H132) » (scénario 09)
 - Copie froide : « Sa langue » (scénario 09)
 - Copie froide : « La marque qui écarte des extraits le bandeau, la mention d'un diagramme et le pied de page » (scénario 04)
 - Copie froide : « La déclaration : auteur, date de modification de la note, licence, original, date de copie » (scénario 04)

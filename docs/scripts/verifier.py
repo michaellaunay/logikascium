@@ -20,8 +20,10 @@ Verifie :
    en chemin, question et titre vise avant d'etre decodee, comme dans un
    navigateur : un diese ecrit par son code fait partie du chemin ; une barre
    finale annonce un dossier, comme un dernier segment fait d'un point ou de
-   deux ; un lien relatif ne pose pas de question, et n'ecrit pas une barre
-   oblique par son code ; la cible d'une image est un fichier d'image ;
+   deux ; un lien relatif ne pose pas de question, n'ecrit pas une barre
+   oblique par son code, et n'en ecrit pas deux de suite : un navigateur y lit
+   un segment vide, que le depot ne lit pas ; la cible d'une image est un
+   fichier d'image ;
 4. que les hypotheses sont numerotees sans trou ni doublon, et que toute
    hypothese (H12), decision (D04), tout scenario (S07) et tout essai de la
    recette (R03, T2) cite existe ;
@@ -87,7 +89,18 @@ Verifie :
     suivie de deux-points, deux dollars qui se suivent, deux dollars dans un
     meme paragraphe ou une meme cellule, un crochet suivi d'un accent
     circonflexe, un asterisque suivi d'un crochet, une case a cocher en tete
-    d'une puce.
+    d'une puce ;
+18. que le journal ne se reecrit pas : ses entrees sont numerotees sans trou,
+    et chacune est encore, lettre pour lettre, celle dont l'empreinte a ete
+    gardee dans elicitation/journal.sha256 le jour ou elle a ete arretee ; une
+    entree sans empreinte est une faute, que make journal repare, et une
+    empreinte sans entree aussi ;
+19. qu'une reponse du porteur du projet est citee par l'hypothese qu'elle
+    tranche : une colonne << Tranche >> remplie commence par le jour de la
+    reponse, nomme une reponse que le journal porte, et la cite entre
+    guillemets dans les mots du journal ; toute reponse donnee apres le jour ou
+    le fichier des hypotheses a ete cree est citee ainsi par une hypothese au
+    moins.
 
 Les controles 4 a 8 ne dependent plus de la presence d'essais : une recette
 vide, ou un tableau qui ne se lit plus, est une faute et non un silence.
@@ -115,12 +128,13 @@ Les rapports de contre-lecture et les dessins ne passent que les controles 1
 et 2 : les premiers sont gardes tels qu'ils ont ete rendus et citent les
 fautes qu'ils denoncent, les seconds sont fabriques.
 
-Le programme eprouver_verifier.py (make eprouver) rejoue cent vingt-quatre
-specifications faussees expres et s'assure que chacune est refusee, puis neuf
+Le programme eprouver_verifier.py (make eprouver) rejoue cent trente-quatre
+specifications faussees expres et s'assure que chacune est refusee, puis dix
 retouches que rien n'interdit, et s'assure que chacune est acceptee.
 
 Ce que le programme ne verifie pas : qu'un renvoi est pertinent, ni qu'une
-cellule dit quelque chose de juste. Il dit que << S02 >> existe, pas que
+cellule dit quelque chose de juste. Il dit qu'une reponse est citee dans ses
+mots, pas qu'elle est bien lue, ni que le verdict ecrit devant elle est le bon. Il dit que << S02 >> existe, pas que
 l'hypothese qui le cite pese vraiment sur lui ; qu'un essai dit quoi faire et
 quoi constater, pas que ce constat prouve ce qu'il annonce ; qu'un lot a une
 demonstration, pas qu'elle montre ce que ses essais constatent. Il ne suit pas
@@ -139,7 +153,8 @@ try:
 except ImportError:
     sys.exit("PyYAML est requis : sudo apt install python3-yaml")
 
-from lecture import Document, barre_codee, decouper, dit_quelque_chose, est_un_trait, refuses
+from lecture import (Document, barre_codee, decouper, dit_quelque_chose, empreinte, entrees_du_journal, est_un_trait,
+                     refuses, segment_vide)
 
 RACINE = Path(__file__).resolve().parent.parent
 # Ecrit avec des codes de caracteres pour que ce fichier ne contienne pas lui-meme la suite cherchee.
@@ -151,6 +166,7 @@ AILLEURS = re.compile(r"^(https?:|mailto:)")
 
 # Les titres auxquels le programme reconnait les tableaux qu'il lit.
 TITRES_HYPOTHESES = ("#", "Ce qui est supposé", "Pourquoi ce choix par défaut", "Pèse sur", "Tranché")
+TITRES_REPONSES = ("#", "Question", "Pourquoi elle compte", "Réponse")
 TITRES_ESSAIS_R = ("N°", "Scénario", "Préparer", "Faire", "Constater", "Qui")
 TITRES_ESSAIS_T = ("N°", "Ce que l'on constate", "Quand", "Qui", "Vient de")
 TITRES_LOTS = ("Lot", "Ce qu'il livre", "Scénarios", "Essais", "Décisions")
@@ -372,6 +388,9 @@ def main():
             elif barre_codee(cible):
                 fautes.append(f"{rel} : lien vers « {cible} », dont le chemin écrit une barre oblique par son code : "
                               "un navigateur n'y lit pas un séparateur")
+            elif segment_vide(cible):
+                fautes.append(f"{rel} : lien vers « {cible} », dont le chemin écrit deux barres obliques de suite : "
+                              "un navigateur y lit un segment vide, que le dépôt ne lit pas")
             elif not vise.exists():
                 fautes.append(f"{rel} : lien vers « {cible} », qui n'existe pas")
             elif barre_finale and not vise.is_dir():
@@ -419,6 +438,68 @@ def main():
             if not l.brutes or not re.fullmatch(r"H[0-9]+\b.*", l.brutes[0]):
                 fautes.append("hypotheses.md : ligne illisible dans le tableau des hypothèses "
                               f"(« {(l.brutes or [''])[0][:30]} »)")
+
+    # 18. le journal ne se reecrit pas : chaque entree garde l'empreinte prise le jour ou elle a ete arretee
+    journal = base / "elicitation" / "journal.md"
+    entrees = entrees_du_journal(textes.get(journal, ""))
+    if [e.numero for e in entrees] != list(range(1, len(entrees) + 1)):
+        fautes.append("journal.md : entrées numérotées avec trou, doublon ou désordre")
+    fichier_des_empreintes, gardees = journal.with_name("journal.sha256"), {}
+    if not fichier_des_empreintes.exists():
+        fautes.append("journal.sha256 : le fichier des empreintes du journal manque (make journal le fait)")
+    else:
+        for n, ligne in enumerate(fichier_des_empreintes.read_text(encoding="utf-8").splitlines(), 1):
+            m = re.fullmatch(r"([0-9]+) ([0-9a-f]{64})", ligne)
+            if not m or int(m.group(1)) in gardees:
+                fautes.append(f"journal.sha256:{n} : ligne illisible, ou entrée citée deux fois")
+            else:
+                gardees[int(m.group(1))] = m.group(2)
+        for e in entrees:
+            if e.numero not in gardees:
+                fautes.append(f"journal.md : l'entrée {e.numero} n'a pas d'empreinte gardée (make journal l'ajoute)")
+            elif gardees[e.numero] != empreinte(e.texte):
+                fautes.append(f"journal.md : l'entrée {e.numero} n'est plus celle dont l'empreinte a été gardée : "
+                              "dans le journal on ajoute, on ne réécrit pas")
+        for n in sorted(set(gardees) - {e.numero for e in entrees}):
+            fautes.append(f"journal.md : l'entrée {n}, dont l'empreinte est gardée, n'y est plus")
+
+    # 19. une reponse du porteur du projet est citee, mot pour mot, par l'hypothese qu'elle tranche
+    reponses, lignes_reponses = {}, lu(journal).identifiees(r"Q[0-9]+")
+    if [l.brutes[0] for l in lignes_reponses] != [f"Q{n}" for n in range(1, len(lignes_reponses) + 1)]:
+        fautes.append("journal.md : réponses numérotées avec trou, doublon ou désordre")
+    for l in lignes_reponses:
+        ou = [e for e in entrees if e.debut <= l.numero <= e.fin]
+        if l.titres != TITRES_REPONSES or l.ecrites != len(TITRES_REPONSES) or not ou:
+            fautes.append(f"journal.md : la réponse {l.brutes[0]} n'est pas dans un tableau aux titres attendus "
+                          f"({' | '.join(TITRES_REPONSES)}), sous une entrée")
+        else:
+            reponses[l.brutes[0]] = (" ".join(l.visibles[3].split()), ou[0].jour)
+    cree = re.search(r"^date_creation: ([0-9]{4})-([0-9]{2})-([0-9]{2})$", textes.get(base / "elicitation" / "hypotheses.md", ""),
+                     re.M)
+    depuis = tuple(int(x) for x in cree.groups()) if cree else (0, 0, 0)
+    citees = set()
+    for l in lignes_hyp:
+        if l.titres != TITRES_HYPOTHESES or l.ecrites != len(l.titres) or not dit_quelque_chose(l.visibles[4]):
+            continue
+        nom, tranche = l.brutes[0].split()[0], " ".join(l.visibles[4].split())
+        if not re.match(r"[0-9]{1,2}(?:er)? [a-zéû]+ [0-9]{4} : ", tranche):
+            fautes.append(f"hypothèse {nom} : la colonne « Tranché » ne commence pas par le jour de la réponse")
+        cite = re.search(r"Réponse (Q[0-9]+) du journal : « (.+?) »", tranche)
+        if not cite:
+            fautes.append(f"hypothèse {nom} : la colonne « Tranché » ne cite pas la réponse qui la tranche, sous la "
+                          "forme « Réponse Q… du journal : », suivie de ses mots entre guillemets")
+        elif cite.group(1) not in reponses:
+            fautes.append(f"hypothèse {nom} : la colonne « Tranché » cite la réponse {cite.group(1)}, que le journal "
+                          "ne porte pas")
+        elif cite.group(2) not in reponses[cite.group(1)][0]:
+            fautes.append(f"hypothèse {nom} : la colonne « Tranché » cite la réponse {cite.group(1)} autrement "
+                          "qu'elle n'est écrite au journal")
+        else:
+            citees.add(cite.group(1))
+    for q, (_, jour) in sorted(reponses.items(), key=lambda x: int(x[0][1:])):
+        if jour > depuis and q not in citees:
+            fautes.append(f"journal.md : la réponse {q}, donnée après l'écriture des hypothèses, n'est citée mot "
+                          "pour mot dans la colonne « Tranché » d'aucune d'elles")
 
     # 12. une decision, un scenario : un seul fichier
     fiches_decisions = sorted(p.name for p in (base / "decisions").glob("D[0-9][0-9]-*.md"))
