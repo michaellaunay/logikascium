@@ -65,7 +65,7 @@ Une adresse a la forme de celle d'une copie quand elle s'écrit `/note/`, une la
 
 Cette recherche n'est pas dessinée : à l'écran, c'est une ligne de texte à la place de celui de la page.
 
-Le lecteur de notes qui arrive ainsi affiche la note lui-même : il ne reconduit pas à l'adresse de la copie, même si le registre des copies en annonce une que l'hébergeur ne sert pas encore. Sans cela, le visiteur tournerait entre les deux pages. Il ne cherche rien d'autre que ce que la page lui a remis : le fichier à ce chemin exact, sans repli par nom, dans une liste qui est celle de la publication nommée ou une liste fraîche, et seulement s'il porte l'identifiant annoncé et passe le garde-fou. S'il refuse, son message ne nomme rien : ni titre, ni fil d'Ariane tiré du chemin (hypothèse H128, neuvième contre-lecture).
+Le lecteur de notes qui arrive ainsi affiche la note lui-même : il ne reconduit pas à l'adresse de la copie, même si le registre des copies en annonce une que l'hébergeur ne sert pas encore. Sans cela, le visiteur tournerait entre les deux pages. Il ne cherche rien d'autre que ce que la page lui a remis, et le cherche dans la publication du moment : il demande à GitHub où en est le dépôt public, garde la liste remise si c'est la même publication, prend celle du moment sinon, et y lit le fichier à ce chemin exact, sans repli par nom, seulement s'il porte l'identifiant annoncé et passe le garde-fou. S'il refuse, ou si GitHub ne répond pas, son message ne nomme rien : ni titre, ni fil d'Ariane tiré du chemin. L'adresse qu'il garde à l'écran porte ce que la page a vérifié : rechargée après un changement de publication, elle conduit à la copie de cette note si le registre la connaît, jamais à une note du même nom (hypothèse H128, dixième contre-lecture).
 
 Une adresse anglaise n'est cherchée qu'une fois le lot 9 livré : avant lui, la page garde son texte (hypothèse H104). Et la page n'est pas servie quand un fichier répond encore à l'adresse : l'ancienne copie d'une note retirée, dont une autre note a pris le chemin, est masquée par sa propre vérification, sans que rien conduise à la nouvelle ([décision D10](../../decisions/D10-anciennes-adresses.md)).
 
@@ -88,7 +88,7 @@ La page ne peut pas dire quelle note était demandée : sans JavaScript, elle ne
 
 Le message que la page d'accueil affiche sans JavaScript reçoit les deux mêmes liens (scénario 19, étape 6, hypothèse H71).
 
-Avec JavaScript, il n'y a rien à dessiner : le lecteur de notes comprend la demande comme aujourd'hui, consulte le registre des copies et conduit d'office à la copie froide, en gardant la partie visée (scénario 3, étapes 6 et 7, hypothèse H28, acceptée par la réponse Q13). Il ne le fait pas quand il vient de la page introuvable : la copie manque, et c'est lui qui affiche la note (hypothèse H128).
+Avec JavaScript, il n'y a rien à dessiner : le lecteur de notes comprend la demande comme aujourd'hui, consulte le registre des copies et conduit d'office à la copie froide, en gardant la partie visée (scénario 3, étapes 6 et 7, hypothèse H28, acceptée par la réponse Q13 sous une réserve que la question 35 du besoin expose). Il ne le fait pas quand il vient de la page introuvable : la copie manque, et c'est lui qui affiche la note (hypothèse H128).
 
 ## Scénarios
 

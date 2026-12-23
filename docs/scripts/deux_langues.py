@@ -101,9 +101,9 @@ LANGUES = ("française", "anglaise")
 PRIORITAIRE = "française"
 NOMBRES = re.compile(r"sur [0-9]+ configurations")
 # Toute phrase qui dit quelle copie est gardee a egalite, quelle que soit sa casse et ou qu'elle soit ecrite.
-EGALITE = re.compile(r"égalité\b[^.;:]*?\bcopie (\w+)", re.I)
+EGALITE = re.compile(r"égalité\b[^.;]*?\bcopie (\w+)", re.I)
 # Tout constat de la forme attendue dans l'essai T36, quel que soit l'ordre des deux langues.
-CONSTAT = re.compile(r"la copie (\w+) est gardée, la copie (\w+) supprimée", re.I)
+CONSTAT = re.compile(r"la copie (\w+) est gardée(?:,| et) la copie (\w+) supprimée", re.I)
 
 
 def candidates(ancien, passe, admise):

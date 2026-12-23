@@ -22,8 +22,10 @@ Verifie :
    finale annonce un dossier, comme un dernier segment fait d'un point ou de
    deux ; un lien relatif ne pose pas de question, n'ecrit pas une barre
    oblique par son code, et n'en ecrit pas deux de suite : un navigateur y lit
-   un segment vide, que le depot ne lit pas ; la cible d'une image est un
-   fichier d'image ;
+   un segment vide, que le depot ne lit pas ; son chemin, une fois son code
+   lu, ne porte aucun caractere de commande ; un lien ne vise pas une partie
+   d'un fichier dont ce controle ne lit pas les titres, mais le fichier
+   entier ; la cible d'une image est un fichier d'image ;
 4. que les hypotheses sont numerotees sans trou ni doublon, et que toute
    hypothese (H12), decision (D04), tout scenario (S07) et tout essai de la
    recette (R03, T2) cite existe ;
@@ -89,18 +91,31 @@ Verifie :
     suivie de deux-points, deux dollars qui se suivent, deux dollars dans un
     meme paragraphe ou une meme cellule, un crochet suivi d'un accent
     circonflexe, un asterisque suivi d'un crochet, une case a cocher en tete
-    d'une puce ;
-18. que le journal ne se reecrit pas : ses entrees sont numerotees sans trou,
-    et chacune est encore, lettre pour lettre, celle dont l'empreinte a ete
-    gardee dans elicitation/journal.sha256 le jour ou elle a ete arretee ; une
-    entree sans empreinte est une faute, que make journal repare, et une
-    empreinte sans entree aussi ;
+    d'une puce ; ni une adresse ecrite nue (www. ou http), dont GitHub fait
+    un lien qu'aucun controle ne suit : elle s'ecrit dans un lien, ou en
+    code ;
+18. que le journal ne se reecrit pas : ses entrees sont numerotees sans trou ;
+    sous son titre, il ne porte que des entrees, chacune ouverte par un titre
+    de la forme attendue ; son chapeau, du titre a la premiere entree, et
+    chacune de ses entrees sont encore, lettre pour lettre, ceux dont
+    l'empreinte a ete gardee dans elicitation/journal.sha256, le chapeau sous
+    le numero 0 ; ce fichier porte ses lignes dans l'ordre, de 0 a la derniere
+    entree, sans trou ; une entree sans empreinte est une faute, que make
+    journal ne repare que pour les dernieres entrees, et une empreinte sans
+    entree aussi ; chaque morceau se termine par sa derniere ligne de texte,
+    suivie d'une ligne vide au plus ; et, quand le dossier est dans un depot
+    Git, chaque empreinte que portait son dernier enregistrement est encore
+    dans le fichier, inchangee et dans le meme ordre ;
 19. qu'une reponse du porteur du projet est citee par l'hypothese qu'elle
-    tranche : une colonne << Tranche >> remplie commence par le jour de la
-    reponse, nomme une reponse que le journal porte, et la cite entre
-    guillemets dans les mots du journal ; toute reponse donnee apres le jour ou
-    le fichier des hypotheses a ete cree est citee ainsi par une hypothese au
-    moins.
+    tranche : une colonne << Tranche >> remplie commence par le jour de
+    l'entree du journal ou se lit la reponse, nomme une reponse que le journal
+    porte, et la cite en entier, d'un guillemet a l'autre ; quand la question
+    du journal nomme des hypotheses, elles seules citent sa reponse ; toute
+    reponse donnee apres le jour ou le fichier des hypotheses a ete cree est
+    citee ainsi par une hypothese au moins ;
+20. qu'une decision et les hypotheses disent la meme chose de ce qui les lie :
+    la ligne << Fonde >> d'une fiche de decision cite chaque hypothese dont la
+    colonne << Pese sur >> nomme cette decision, et n'en cite aucune autre.
 
 Les controles 4 a 8 ne dependent plus de la presence d'essais : une recette
 vide, ou un tableau qui ne se lit plus, est une faute et non un silence.
@@ -128,9 +143,9 @@ Les rapports de contre-lecture et les dessins ne passent que les controles 1
 et 2 : les premiers sont gardes tels qu'ils ont ete rendus et citent les
 fautes qu'ils denoncent, les seconds sont fabriques.
 
-Le programme eprouver_verifier.py (make eprouver) rejoue cent trente-quatre
-specifications faussees expres et s'assure que chacune est refusee, puis dix
-retouches que rien n'interdit, et s'assure que chacune est acceptee.
+Le programme eprouver_verifier.py (make eprouver) rejoue cent cinquante-trois
+specifications faussees expres et s'assure que chacune est refusee, puis
+quatorze retouches que rien n'interdit, et s'assure que chacune est acceptee.
 
 Ce que le programme ne verifie pas : qu'un renvoi est pertinent, ni qu'une
 cellule dit quelque chose de juste. Il dit qu'une reponse est citee dans ses
@@ -138,13 +153,17 @@ mots, pas qu'elle est bien lue, ni que le verdict ecrit devant elle est le bon. 
 l'hypothese qui le cite pese vraiment sur lui ; qu'un essai dit quoi faire et
 quoi constater, pas que ce constat prouve ce qu'il annonce ; qu'un lot a une
 demonstration, pas qu'elle montre ce que ses essais constatent. Il ne suit pas
-les liens qui sortent du depot, ni les ancres d'un fichier qui n'est pas dans
-<langue>/.
+les liens qui sortent du depot, ni les titres vises dans un rapport de
+contre-lecture, garde tel qu'il a ete rendu. La comparaison au depot Git ne
+porte que sur ce qui n'est pas encore enregistre : le journal et ses
+empreintes reecrits ensemble, puis enregistres, s'accordent de nouveau, et
+seul l'historique du depot le montre.
 
 Demande PyYAML et markdown-it-py (paquets python3-yaml et python3-markdown-it).
 Sort en erreur s'il trouve quelque chose.
 """
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -153,8 +172,8 @@ try:
 except ImportError:
     sys.exit("PyYAML est requis : sudo apt install python3-yaml")
 
-from lecture import (Document, barre_codee, decouper, dit_quelque_chose, empreinte, entrees_du_journal, est_un_trait,
-                     refuses, segment_vide)
+from lecture import (MOIS, Document, barre_codee, blancs_de_trop, chapeau_du_journal, decouper, dit_quelque_chose,
+                     empreinte, entrees_du_journal, est_un_trait, refuses, segment_vide)
 
 RACINE = Path(__file__).resolve().parent.parent
 # Ecrit avec des codes de caracteres pour que ce fichier ne contienne pas lui-meme la suite cherchee.
@@ -272,6 +291,32 @@ def identite(f, entete, premiers_titres):
     return fautes
 
 
+def entre_guillemets(texte):
+    """Les passages qu'un texte met entre guillemets, chacun en entier, sans ceux qu'un autre contient."""
+    trouve, debut, profondeur = [], 0, 0
+    for i, c in enumerate(texte):
+        if c == "«":
+            if profondeur == 0:
+                debut = i + 1
+            profondeur += 1
+        elif c == "»" and profondeur:
+            profondeur -= 1
+            if profondeur == 0:
+                trouve.append(texte[debut:i].strip())
+    return trouve
+
+
+def enregistrees_dans_le_depot(fichier):
+    """Les lignes d'un fichier dans le dernier enregistrement du depot Git qui le suit, ou None s'il n'y en a
+    pas : pas de depot ici, pas de client Git, ou un fichier qui n'a jamais ete enregistre."""
+    try:
+        r = subprocess.run(["git", "-C", str(fichier.parent), "show", f"HEAD:./{fichier.name}"],
+                           capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout.splitlines() if r.returncode == 0 else None
+
+
 def cite_tel_quel(f):
     """Vrai pour un fichier qu'on ne controle pas ligne a ligne : un dessin, dont le texte est fabrique, et un
     rapport de contre-lecteur, garde tel qu'il a ete rendu, qui cite entre guillemets les fichiers qu'il a lus."""
@@ -382,7 +427,16 @@ def main():
                 fautes.append(f"{rel} : lien sans cible")
                 continue
             chemin, question, titre_vise, barre_finale = decouper(cible)
-            vise = (f.parent / chemin).resolve() if chemin else f.resolve()
+            if any(ord(c) < 32 or ord(c) == 127 for c in chemin):
+                fautes.append(f"{rel} : lien vers « {cible!r} », dont le chemin porte, une fois son code lu, un "
+                              "caractère de commande : aucun fichier ne s'appelle ainsi")
+                continue
+            try:
+                vise = (f.parent / chemin).resolve() if chemin else f.resolve()
+                existe = vise.exists()
+            except (OSError, ValueError):
+                fautes.append(f"{rel} : lien vers « {cible!r} », dont le chemin ne se lit pas")
+                continue
             if question:
                 fautes.append(f"{rel} : lien vers « {cible} », qui pose une question à un fichier du dépôt")
             elif barre_codee(cible):
@@ -391,7 +445,7 @@ def main():
             elif segment_vide(cible):
                 fautes.append(f"{rel} : lien vers « {cible} », dont le chemin écrit deux barres obliques de suite : "
                               "un navigateur y lit un segment vide, que le dépôt ne lit pas")
-            elif not vise.exists():
+            elif not existe:
                 fautes.append(f"{rel} : lien vers « {cible} », qui n'existe pas")
             elif barre_finale and not vise.is_dir():
                 fautes.append(f"{rel} : lien vers « {cible} », qui mène à un fichier alors que sa barre finale "
@@ -399,6 +453,9 @@ def main():
                                                       else " : un navigateur retire le point qui la suit"))
             elif titre_vise and vise in par_chemin and not cite_tel_quel(par_chemin[vise]):
                 ancres_a_voir.append((rel, cible, par_chemin[vise], titre_vise))
+            elif titre_vise and vise not in par_chemin and not vise.is_dir():
+                fautes.append(f"{rel} : lien vers « {cible} », qui vise une partie d'un fichier dont ce contrôle ne "
+                              "lit pas les titres : le lien se fait vers le fichier entier")
         for cible in dict.fromkeys(doc.images):
             if cible and not AILLEURS.match(cible) and Path(decouper(cible)[0]).suffix.lower() not in IMAGES:
                 fautes.append(f"{rel} : image dont la cible, « {cible} », n'est pas un fichier d'image")
@@ -439,31 +496,64 @@ def main():
                 fautes.append("hypotheses.md : ligne illisible dans le tableau des hypothèses "
                               f"(« {(l.brutes or [''])[0][:30]} »)")
 
-    # 18. le journal ne se reecrit pas : chaque entree garde l'empreinte prise le jour ou elle a ete arretee
+    # 18. le journal ne se reecrit pas : chaque morceau garde l'empreinte prise le jour ou il a ete arrete
     journal = base / "elicitation" / "journal.md"
-    entrees = entrees_du_journal(textes.get(journal, ""))
+    brut_du_journal = textes.get(journal, "")
+    entrees = entrees_du_journal(brut_du_journal)
     if [e.numero for e in entrees] != list(range(1, len(entrees) + 1)):
         fautes.append("journal.md : entrées numérotées avec trou, doublon ou désordre")
-    fichier_des_empreintes, gardees = journal.with_name("journal.sha256"), {}
+    # Un titre que le lecteur voit et que le programme ne compte pas ouvrirait un texte que rien ne garde.
+    titres_du_journal = lu(journal).titres if journal in textes else []
+    if not titres_du_journal or titres_du_journal[0][0] != 1:
+        fautes.append("journal.md : le fichier ne commence pas par son titre")
+    debuts = {e.debut for e in entrees}
+    for _, texte, numero in titres_du_journal[1:]:
+        if numero not in debuts:
+            fautes.append(f"journal.md:{numero} : « {texte[:60]} » est un titre, et n'ouvre aucune entrée : sous son "
+                          "titre, le journal n'a que des entrées, écrites « ## Entrée 3, 16 décembre 2026 : … »")
+    fichier_des_empreintes, gardees, ecrites = journal.with_name("journal.sha256"), {}, []
+    compare = "non comparé au dépôt Git"
     if not fichier_des_empreintes.exists():
         fautes.append("journal.sha256 : le fichier des empreintes du journal manque (make journal le fait)")
     else:
-        for n, ligne in enumerate(fichier_des_empreintes.read_text(encoding="utf-8").splitlines(), 1):
-            m = re.fullmatch(r"([0-9]+) ([0-9a-f]{64})", ligne)
+        ecrites = fichier_des_empreintes.read_text(encoding="utf-8").splitlines()
+        for n, ligne in enumerate(ecrites, 1):
+            m = re.fullmatch(r"(0|[1-9][0-9]*) ([0-9a-f]{64})", ligne)
             if not m or int(m.group(1)) in gardees:
                 fautes.append(f"journal.sha256:{n} : ligne illisible, ou entrée citée deux fois")
             else:
                 gardees[int(m.group(1))] = m.group(2)
+        if list(gardees) != list(range(len(gardees))):
+            fautes.append("journal.sha256 : les empreintes ne se suivent pas de 0, celle du chapeau, à la dernière "
+                          "entrée, sans trou ni désordre")
+        if 0 not in gardees:
+            fautes.append("journal.sha256 : l'empreinte du chapeau du journal, numéro 0, manque")
+        elif gardees[0] != empreinte(chapeau_du_journal(brut_du_journal)):
+            fautes.append("journal.md : le chapeau, du titre à la première entrée, n'est plus celui dont l'empreinte "
+                          "a été gardée : dans le journal on ajoute, on ne réécrit pas")
         for e in entrees:
             if e.numero not in gardees:
-                fautes.append(f"journal.md : l'entrée {e.numero} n'a pas d'empreinte gardée (make journal l'ajoute)")
+                fautes.append(f"journal.md : l'entrée {e.numero} n'a pas d'empreinte gardée (make journal ajoute celles des "
+                              "dernières entrées, et ne comble pas un trou)")
             elif gardees[e.numero] != empreinte(e.texte):
                 fautes.append(f"journal.md : l'entrée {e.numero} n'est plus celle dont l'empreinte a été gardée : "
                               "dans le journal on ajoute, on ne réécrit pas")
-        for n in sorted(set(gardees) - {e.numero for e in entrees}):
+        for n in sorted(set(gardees) - {e.numero for e in entrees} - {0}):
             fautes.append(f"journal.md : l'entrée {n}, dont l'empreinte est gardée, n'y est plus")
+        for n in blancs_de_trop(brut_du_journal, entrees):
+            morceau = "le chapeau" if n == 0 else f"l'entrée {n}"
+            fautes.append(f"journal.md : {morceau} ne se termine pas par sa dernière ligne de texte, sans espace "
+                          "après elle, suivie d'une ligne vide au plus")
+        # Les deux fichiers reecrits ensemble s'accordent encore : seul le depot dit ce qui etait garde.
+        enregistrees = enregistrees_dans_le_depot(fichier_des_empreintes)
+        if enregistrees is not None:
+            reste = iter(ecrites)
+            if not all(ligne in reste for ligne in enregistrees):
+                fautes.append("journal.sha256 : une empreinte que le dernier enregistrement du dépôt portait a été "
+                              "changée, retirée ou déplacée")
+            compare = f"comparé aux {len(enregistrees)} empreinte(s) du dernier enregistrement du dépôt Git"
 
-    # 19. une reponse du porteur du projet est citee, mot pour mot, par l'hypothese qu'elle tranche
+    # 19. une reponse du porteur du projet est citee, en entier, par l'hypothese qu'elle tranche
     reponses, lignes_reponses = {}, lu(journal).identifiees(r"Q[0-9]+")
     if [l.brutes[0] for l in lignes_reponses] != [f"Q{n}" for n in range(1, len(lignes_reponses) + 1)]:
         fautes.append("journal.md : réponses numérotées avec trou, doublon ou désordre")
@@ -473,7 +563,9 @@ def main():
             fautes.append(f"journal.md : la réponse {l.brutes[0]} n'est pas dans un tableau aux titres attendus "
                           f"({' | '.join(TITRES_REPONSES)}), sous une entrée")
         else:
-            reponses[l.brutes[0]] = (" ".join(l.visibles[3].split()), ou[0].jour)
+            # Ses mots, le jour de son entree, et les hypotheses que sa question nomme.
+            reponses[l.brutes[0]] = (entre_guillemets(" ".join(l.visibles[3].split())), ou[0].jour,
+                                     set(re.findall(r"\bH[0-9]+\b", l.visibles[1])))
     cree = re.search(r"^date_creation: ([0-9]{4})-([0-9]{2})-([0-9]{2})$", textes.get(base / "elicitation" / "hypotheses.md", ""),
                      re.M)
     depuis = tuple(int(x) for x in cree.groups()) if cree else (0, 0, 0)
@@ -482,21 +574,34 @@ def main():
         if l.titres != TITRES_HYPOTHESES or l.ecrites != len(l.titres) or not dit_quelque_chose(l.visibles[4]):
             continue
         nom, tranche = l.brutes[0].split()[0], " ".join(l.visibles[4].split())
-        if not re.match(r"[0-9]{1,2}(?:er)? [a-zéû]+ [0-9]{4} : ", tranche):
+        jour_ecrit = re.match(r"([0-9]{1,2})(?:er)? ([a-zéû]+) ([0-9]{4}) : ", tranche)
+        if not jour_ecrit:
             fautes.append(f"hypothèse {nom} : la colonne « Tranché » ne commence pas par le jour de la réponse")
-        cite = re.search(r"Réponse (Q[0-9]+) du journal : « (.+?) »", tranche)
+        cite = re.search(r"Réponse (Q[0-9]+) du journal : « ", tranche)
         if not cite:
             fautes.append(f"hypothèse {nom} : la colonne « Tranché » ne cite pas la réponse qui la tranche, sous la "
                           "forme « Réponse Q… du journal : », suivie de ses mots entre guillemets")
         elif cite.group(1) not in reponses:
             fautes.append(f"hypothèse {nom} : la colonne « Tranché » cite la réponse {cite.group(1)}, que le journal "
                           "ne porte pas")
-        elif cite.group(2) not in reponses[cite.group(1)][0]:
-            fautes.append(f"hypothèse {nom} : la colonne « Tranché » cite la réponse {cite.group(1)} autrement "
-                          "qu'elle n'est écrite au journal")
         else:
+            mots, jour, nommees = reponses[cite.group(1)]
+            suite = tranche[cite.end():]
+            if not any(suite.startswith(m + " »") for m in mots):
+                fautes.append(f"hypothèse {nom} : la colonne « Tranché » cite la réponse {cite.group(1)} autrement "
+                              "qu'elle n'est écrite au journal : ses mots se citent en entier, d'un guillemet à "
+                              "l'autre")
+                continue
             citees.add(cite.group(1))
-    for q, (_, jour) in sorted(reponses.items(), key=lambda x: int(x[0][1:])):
+            if jour_ecrit:
+                j, mois, annee = jour_ecrit.groups()
+                if (int(annee), MOIS.get(mois, 0), int(j)) != jour:
+                    fautes.append(f"hypothèse {nom} : la colonne « Tranché » commence par le {j} {mois} {annee}, qui "
+                                  f"n'est pas le jour de l'entrée du journal où se lit la réponse {cite.group(1)}")
+            if nommees and nom not in nommees:
+                fautes.append(f"hypothèse {nom} : la colonne « Tranché » cite la réponse {cite.group(1)}, que le "
+                              f"journal donne à une question sur {', '.join(sorted(nommees))}")
+    for q, (_, jour, _) in sorted(reponses.items(), key=lambda x: int(x[0][1:])):
         if jour > depuis and q not in citees:
             fautes.append(f"journal.md : la réponse {q}, donnée après l'écriture des hypothèses, n'est citée mot "
                           "pour mot dans la colonne « Tranché » d'aucune d'elles")
@@ -508,6 +613,27 @@ def main():
         combien = sum(1 for n in fiches_decisions if n[:3] == d)
         if combien > 1:
             fautes.append(f"décision {d} : {combien} fichiers")
+    # 20. une decision et les hypotheses disent la meme chose de ce qui les lie
+    pese = {}
+    for l in lignes_hyp:
+        if l.titres == TITRES_HYPOTHESES and l.ecrites == len(l.titres):
+            nom = f"H{int(re.match(r'H([0-9]+)', l.brutes[0]).group(1)):02d}"
+            for d in re.findall(r"\bD[0-9]{2}\b", l.visibles[3]):
+                pese.setdefault(d, set()).add(nom)
+    for n in fiches_decisions:
+        d = n[:3]
+        ligne = next((x for x in textes.get(base / "decisions" / n, "").split("\n") if "**Fonde**" in x), None)
+        dit = re.search(r"\bhypothèses? ([^;.]*)", ligne) if ligne else None
+        if not dit:
+            fautes.append(f"décision {d} : aucune ligne « Fonde » ne dit sur quelles hypothèses elle repose")
+            continue
+        fonde = set()
+        for a, b in re.findall(r"\bH([0-9]+)(?: ★)?(?: à H([0-9]+))?", dit.group(1)):
+            fonde.update(f"H{k:02d}" for k in range(int(a), int(b or a) + 1))
+        for h in sorted(pese.get(d, set()) - fonde, key=lambda x: int(x[1:])):
+            fautes.append(f"décision {d} : l'hypothèse {h} dit peser sur elle, et sa ligne « Fonde » ne la cite pas")
+        for h in sorted(fonde - pese.get(d, set()), key=lambda x: int(x[1:])):
+            fautes.append(f"décision {d} : sa ligne « Fonde » cite l'hypothèse {h}, qui ne dit pas peser sur elle")
     scenarios = sorted((base / "analyse" / "scenarios").glob("[0-9]*.md"))
     num_scenarios = {s.name[:2] for s in scenarios}
     for n in sorted(num_scenarios):
@@ -744,6 +870,7 @@ def main():
     print(f"{langue}/ : {len(fichiers)} fichiers Markdown, {len(numeros)} hypothèses, "
           f"{len(decisions)} décisions, {len(scenarios)} scénarios, {len(essais)} essais ; "
           f"{transformes} fichiers de docs/ passés au contrôle des caractères réservés ; {len(fautes)} faute(s).")
+    print(f"{langue}/ : fichier des empreintes du journal {compare}.")
     for x in fautes:
         print("  " + x)
     sys.exit(1 if fautes else 0)

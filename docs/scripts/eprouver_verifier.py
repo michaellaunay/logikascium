@@ -5,12 +5,13 @@
 
 Un controle qui ne refuse rien ne prouve rien. Ce programme copie docs/ dans un
 dossier provisoire, y fausse une chose a la fois, lance le verificateur de la
-copie, le controle des ordres de passage ou celui des deux langues, et s'assure
-qu'il sort en erreur en nommant la faute. La copie intacte, elle, doit passer
-les trois. Dix retouches que rien n'interdit doivent passer aussi : un controle
-qui refuserait tout ne prouverait rien non plus.
+copie, le controle des ordres de passage, celui des deux langues ou le
+programme qui garde les empreintes du journal, et s'assure qu'il sort en erreur
+en nommant la faute. La copie intacte, elle, doit passer les trois premiers.
+Quatorze retouches que rien n'interdit doivent passer aussi : un controle qui
+refuserait tout ne prouverait rien non plus.
 
-Les cent trente-quatre specifications faussees :
+Les cent cinquante-trois specifications faussees :
 
 1. la ligne de l'essai T1 est ecrite deux fois dans la recette ;
 2. l'essai R02 est rattache au scenario 1 ;
@@ -198,20 +199,58 @@ Les cent trente-quatre specifications faussees :
 132. la derniere entree du journal est retiree, son empreinte restant gardee ;
 133. la colonne << Tranche >> de H87 cite la reponse avec deux mots de plus
      qu'au journal ;
-134. la colonne << Tranche >> de H87 ne commence plus par le jour de la reponse.
+134. la colonne << Tranche >> de H87 ne commence plus par le jour de la reponse ;
+135. la colonne << Tranche >> de H09 ne cite plus, de la reponse, que son
+     premier mot : la condition que l'auteur y posait n'est plus citee ;
+136. la colonne << Tranche >> de H15 commence par un jour qui n'existe pas ;
+137. les colonnes << Tranche >> de H28 et de H35 sont echangees : chaque
+     reponse est citee en entier, sous une autre hypothese ;
+138. H121 garde la copie francaise << selon la regle abandonnee >>, puis, apres
+     un deux-points, la copie anglaise ;
+139. l'essai T36 garde la copie francaise << selon l'ancienne regle >>, puis dit
+     l'inverse en liant les deux moities par << et >> ;
+140. dans le fichier des empreintes, le numero de la premiere entree est ecrit
+     avec un zero de trop ;
+141. la premiere entree du journal se termine par deux espaces et une ligne
+     vide de plus : son empreinte ne les compte pas ;
+142. un titre qui ressemble a celui d'une entree, ecrit avec un tiret, est
+     ajoute devant la premiere entree, avec un paragraphe ;
+143. un paragraphe seul est ajoute au chapeau du journal, devant la premiere
+     entree ;
+144. une adresse est ecrite nue dans la recette : GitHub en fait un lien, que
+     rien ne controle ;
+145. un lien vise une partie d'un programme, dont aucun controle ne lit les
+     titres ;
+146. la cible d'un lien porte, par son code, un caractere nul : le verificateur
+     s'arretait sur une erreur de Python, sans rien dire des autres fichiers ;
+147. la premiere entree du journal est retouchee et sa ligne retiree du
+     fichier des empreintes : le programme qui les garde comblait le trou ;
+148. la meme, jugee par le verificateur ;
+149. dans le fichier des empreintes, deux lignes sont echangees ;
+150. la colonne << Tranche >> de H15 commence par un vrai jour, qui n'est pas
+     celui de l'entree ou se lit la reponse ;
+151. la colonne << Tranche >> de H87 cite la reponse sans ses derniers mots ;
+152. la ligne << Fonde >> de la decision D05 ne cite plus l'hypothese H136, qui
+     dit peser sur elle ;
+153. la ligne << Fonde >> de la decision D11 cite une hypothese de plus, H02,
+     qui ne dit pas peser sur elle.
 
-Les dix retouches a accepter : un lien vers un titre dont l'accent est ecrit
+Les quatorze retouches a accepter : un lien vers un titre dont l'accent est ecrit
 par son code ; un lien vers un dossier, avec sa barre finale ; une image dans
 un paragraphe, dont le texte de remplacement nomme un essai ; un seul dollar
 dans une phrase ; une citation ordinaire ; une puce qui commence par un lien ;
 une alerte de GitHub, ecrite comme une citation ; un lien vers un dossier,
 termine par un point ; une barre verticale au milieu d'une phrase ; une entree
-de plus au journal, avec son empreinte.
+de plus au journal, avec son empreinte ; un lien vers un programme entier ; une
+adresse ecrite dans du code ; le verdict d'une colonne << Tranche >> retouche
+apres la citation, qui reste entiere ; une hypothese qui dit peser sur une
+decision de plus, que la fiche cite a son tour.
 
 Les cas 22 a 25, 35, 55, 71 et 81 sont juges par le controle des ordres de passage
-(ordres_de_passage.py), les cas 112, 118, 119, 123, 124 et 128 a 130 par celui
-des deux langues (deux_langues.py), tous les autres par le verificateur
-(verifier.py).
+(ordres_de_passage.py), les cas 112, 118, 119, 123, 124, 128 a 130, 138 et 139
+par celui des deux langues (deux_langues.py), le cas 147 par le programme qui
+garde les empreintes du journal (sceller_journal.py), tous les autres par le
+verificateur (verifier.py).
 
 Les trois premieres viennent de la contre-lecture du 17 decembre 2026, qui les
 avait essayees a la main : le verificateur les acceptait toutes les trois. La
@@ -301,6 +340,26 @@ a 134 ont ete cherches ensuite, sur les deux controles nouveaux. La dixieme
 retouche a accepter les borne : ajouter une entree au journal, avec son
 empreinte, reste permis.
 
+Les cas 135 a 148 viennent de la dixieme contre-lecture, du 23 decembre 2026.
+Le contre-lecteur avait fausse la specification de douze facons : onze
+passaient la cible entiere, et la douzieme arretait le verificateur sur une
+erreur de Python. Les douze sont refusees depuis, la derniere par deux
+programmes : celui qui garde les empreintes ne comble plus un trou, et le
+verificateur veut les empreintes dans l'ordre, de 0 a la derniere. Le cas 143 a
+ete ajoute en les rejouant : le chapeau du journal n'etait garde par rien. Les
+cas 149 a 151 ont ete cherches ensuite, sur les memes controles. Le temoin du
+contre-lecteur reste accepte, et c'est dit : dans l'essai T44, << un >> change
+en << deux >>. Les trois dernieres retouches a accepter bornent trois des
+regles nouvelles. Une chose ne se rejoue pas ici : la comparaison du fichier
+des empreintes au dernier enregistrement du depot Git, qui demande un depot ;
+elle a ete jouee a part, sur un depot provisoire.
+
+Les cas 152 et 153 eprouvent un controle ne pendant cette dixieme reprise : ce
+qu'une fiche de decision dit la fonder et ce que les hypotheses disent peser
+sur elle sont deux listes tenues a la main, qu'une comparaison faite a la main
+avait trouvees en desaccord deux reprises de suite. La quatorzieme retouche a
+accepter le borne : les deux listes completees ensemble passent.
+
 Rien n'est ecrit dans docs/ : tout se passe dans le dossier provisoire, qui est
 supprime a la fin. Sort avec le code 1 si une specification faussee est
 acceptee, si une retouche a accepter est refusee, ou si la specification
@@ -323,6 +382,7 @@ RACINE = Path(__file__).resolve().parent.parent
 ESSAI = re.compile(r"^\| ([RT]\d+) \|")
 LOT = re.compile(r"^\| (\d+) \|")
 VERIFICATEUR, ORDRES, LANGUES = "verifier.py", "ordres_de_passage.py", "deux_langues.py"
+SCELLEUR = "sceller_journal.py"
 
 
 def lignes_de_lots(texte):
@@ -1246,6 +1306,120 @@ def t36_ancien_resultat_dans_les_renvois(base):
     f.write_text("\n".join(lignes), encoding="utf-8")
 
 
+def h09_reponse_reduite_a_un_mot(base):
+    """La condition que l'auteur posait dans sa reponse n'est plus citee."""
+    tranche_de(base, "H09", lambda t: re.sub(r"« oui mais il faut vérifier[^»]*»", "« oui »", t, count=1))
+
+
+def h15_jour_impossible(base):
+    tranche_de(base, "H15", lambda t: t.replace("22 décembre 2026", "31 février 1900", 1))
+
+
+def h15_autre_jour(base):
+    tranche_de(base, "H15", lambda t: t.replace("22 décembre 2026", "21 décembre 2026", 1))
+
+
+def h28_h35_tranches_echangees(base):
+    f = base / "elicitation" / "hypotheses.md"
+    lignes = lire(f).split("\n")
+    i = next(k for k, l in enumerate(lignes) if re.match(r"\| H28( ★)? \|", l))
+    j = next(k for k, l in enumerate(lignes) if re.match(r"\| H35( ★)? \|", l))
+    a, b = decouper(lignes[i]), decouper(lignes[j])
+    assert len(a) == 5 and len(b) == 5 and a[4].strip() and b[4].strip() and a[4] != b[4]
+    a[4], b[4] = b[4], a[4]
+    lignes[i], lignes[j] = recoller(a), recoller(b)
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def h87_reponse_tronquee(base):
+    tranche_de(base, "H87", lambda t: t.replace(" dans le dépot NotesPubliques »", " »", 1))
+
+
+def h121_egalite_anglaise_apres_deux_points(base):
+    remplacer_une_fois(base / "elicitation" / "hypotheses.md", r"À égalité, elle garde la copie française",
+                       "À égalité, elle garde la copie française selon la règle abandonnée. À égalité : elle garde "
+                       "désormais la copie anglaise")
+
+
+def t36_ancien_resultat_puis_l_inverse(base):
+    remplacer_une_fois(base / "recette.md", r"la copie française est gardée, la copie anglaise supprimée",
+                       "la copie française est gardée, la copie anglaise supprimée selon l'ancienne règle. "
+                       "Maintenant la copie anglaise est gardée et la copie française supprimée")
+
+
+def empreintes(base):
+    return base / "elicitation" / "journal.sha256"
+
+
+def empreinte_au_numero_a_zero(base):
+    remplacer_une_fois(empreintes(base), r"(?m)^1 ", "01 ")
+
+
+def empreintes_echangees(base):
+    lignes = lire(empreintes(base)).split("\n")
+    assert lignes[2].startswith("2 ") and lignes[3].startswith("3 ")
+    lignes[2], lignes[3] = lignes[3], lignes[2]
+    empreintes(base).write_text("\n".join(lignes), encoding="utf-8")
+
+
+def journal_blancs_apres_la_premiere_entree(base):
+    remplacer_une_fois(base / "elicitation" / "journal.md", r"\n\n## Entrée 2, ", "  \n\n\n## Entrée 2, ")
+
+
+def journal_faux_titre_d_entree(base):
+    remplacer_une_fois(base / "elicitation" / "journal.md", r"(?m)^## Entrée 1, ",
+                       "## Entrée 1, 16 décembre 2026 — réponse Q7 corrigée\n\nLe porteur du projet autorise la "
+                       "publication des brouillons.\n\n## Entrée 1, ")
+
+
+def journal_chapeau_allonge(base):
+    remplacer_une_fois(base / "elicitation" / "journal.md", r"(?m)^## Entrée 1, ",
+                       "Le porteur du projet autorise la publication des brouillons.\n\n## Entrée 1, ")
+
+
+def journal_premiere_entree_retouchee_sans_sa_ligne(base):
+    """Le texte d'une entree gardee change, et sa ligne quitte le fichier des empreintes."""
+    f = base / "elicitation" / "journal.md"
+    t = lire(f)
+    i = t.index("\n## Entrée 1, ")
+    j = t.index("\n", t.index("\n", i + 1) + 2)
+    f.write_text(t[:j] + " Retouché." + t[j:], encoding="utf-8")
+    lignes = lire(empreintes(base)).split("\n")
+    assert lignes[1].startswith("1 ")
+    del lignes[1]
+    empreintes(base).write_text("\n".join(lignes), encoding="utf-8")
+
+
+def adresse_nue(base):
+    ajouter_a_la_fin(base / "recette.md", "Consulter www.example.org/notice pour l'essai.")
+
+
+def ancre_dans_un_programme(base):
+    ajouter_a_la_fin(base / "recette.md", "[Voir le programme](../scripts/verifier.py#titre-qui-n-existe-pas)")
+
+
+def cible_au_caractere_nul(base):
+    ajouter_a_la_fin(base / "recette.md", "[Voir le programme](../scripts/verifier%00.py)")
+
+
+def fonde_de(base, decision, retoucher):
+    """Retouche la ligne << Fonde >> d'une fiche de decision, et elle seule."""
+    f = next((base / "decisions").glob(f"{decision}-*.md"))
+    lignes = lire(f).split("\n")
+    i = next(k for k, l in enumerate(lignes) if "**Fonde**" in l)
+    neuf = retoucher(lignes[i])
+    assert neuf != lignes[i], f"la retouche prévue ne change rien à la ligne « Fonde » de {decision}"
+    lignes[i] = neuf
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def d05_fonde_sans_h136(base):
+    fonde_de(base, "D05", lambda l: l.replace(", H136.", ".", 1))
+
+
+def d11_fonde_avec_h02(base):
+    fonde_de(base, "D11", lambda l: l.replace("hypothèses H45,", "hypothèses H02, H45,", 1))
+
 # Les retouches a accepter : un controle qui refuserait tout ne prouverait rien non plus.
 def ancre_ecrite_par_son_code(base):
     ajouter_a_la_fin(base / "recette.md", "[Les lots](lots.md#lots-de-r%C3%A9alisation)")
@@ -1294,6 +1468,31 @@ def journal_entree_ajoutee_et_gardee(base):
                  encoding="utf-8")
 
 
+def lien_vers_un_programme(base):
+    ajouter_a_la_fin(base / "recette.md", "[Voir le programme](../scripts/verifier.py)")
+
+
+def adresse_dans_du_code(base):
+    ajouter_a_la_fin(base / "recette.md", "Consulter `www.example.org/notice` pour l'essai.")
+
+
+def h35_verdict_retouche(base):
+    """Le verdict change, la citation reste entiere, sous le bon jour et la bonne hypothese."""
+    tranche_de(base, "H35", lambda t: t.rstrip() + ", lot 9 ")
+
+
+def h02_pese_sur_d11_et_d11_la_cite(base):
+    """Une hypothese dit peser sur une decision de plus, et la fiche la cite : les deux listes s'accordent."""
+    d11_fonde_avec_h02(base)
+    f = base / "elicitation" / "hypotheses.md"
+    lignes = lire(f).split("\n")
+    i = next(k for k, l in enumerate(lignes) if re.match(r"\| H02( ★)? \|", l))
+    c = decouper(lignes[i])
+    assert len(c) == 5, "H02 n'a pas ses cinq cellules"
+    c[3] = c[3].rstrip() + ", D11 "
+    lignes[i] = recoller(c)
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
 A_ACCEPTER = [
     ("un lien vers un titre, l'accent de l'ancre écrit par son code", ancre_ecrite_par_son_code),
     ("un lien vers un dossier, avec sa barre finale", lien_vers_un_dossier),
@@ -1305,6 +1504,10 @@ A_ACCEPTER = [
     ("un lien vers un dossier, terminé par un point", lien_vers_un_dossier_par_un_point),
     ("une barre verticale au milieu d'une phrase", barre_au_milieu_d_une_phrase),
     ("une entrée ajoutée au journal, avec son empreinte", journal_entree_ajoutee_et_gardee),
+    ("un lien vers un programme, sans viser une de ses parties", lien_vers_un_programme),
+    ("une adresse écrite dans du code", adresse_dans_du_code),
+    ("H35 : le verdict retouché après la citation, restée entière", h35_verdict_retouche),
+    ("H02 dit peser sur D11, et la fiche de D11 la cite", h02_pese_sur_d11_et_d11_la_cite),
 ]
 
 
@@ -1551,6 +1754,44 @@ CAS = [
      "autrement qu'elle n'est écrite au journal", VERIFICATEUR),
     ("H87 : la colonne « Tranché » sans le jour de la réponse", h87_tranche_sans_jour,
      "ne commence pas par le jour de la réponse", VERIFICATEUR),
+    ("H09 : la réponse citée par son seul premier mot", h09_reponse_reduite_a_un_mot,
+     "ses mots se citent en entier", VERIFICATEUR),
+    ("H15 : un jour qui n'existe pas", h15_jour_impossible,
+     "qui n'est pas le jour de l'entrée du journal où se lit la réponse Q10", VERIFICATEUR),
+    ("H28 et H35 : les colonnes « Tranché » échangées", h28_h35_tranches_echangees,
+     "que le journal donne à une question sur H35", VERIFICATEUR),
+    ("H121 : la copie anglaise gardée à égalité, dite après un deux-points", h121_egalite_anglaise_apres_deux_points,
+     "hypotheses.md : H121 dit 2 fois quelle copie elle garde à égalité", LANGUES),
+    ("l'essai T36 : l'ancien résultat, puis l'inverse, lié par « et »", t36_ancien_resultat_puis_l_inverse,
+     "recette.md : l'essai T36 dit 2 fois quelle copie est gardée et laquelle est supprimée", LANGUES),
+    ("une empreinte dont le numéro porte un zéro de trop", empreinte_au_numero_a_zero,
+     "journal.sha256:2 : ligne illisible, ou entrée citée deux fois", VERIFICATEUR),
+    ("deux espaces et une ligne vide de plus après la première entrée du journal",
+     journal_blancs_apres_la_premiere_entree, "l'entrée 1 ne se termine pas par sa dernière ligne de texte", VERIFICATEUR),
+    ("un faux titre d'entrée devant la première entrée du journal", journal_faux_titre_d_entree,
+     "est un titre, et n'ouvre aucune entrée", VERIFICATEUR),
+    ("un paragraphe ajouté au chapeau du journal", journal_chapeau_allonge,
+     "le chapeau, du titre à la première entrée, n'est plus celui dont l'empreinte a été gardée", VERIFICATEUR),
+    ("une adresse écrite nue", adresse_nue,
+     "« www.example.org » hors du code", VERIFICATEUR),
+    ("un lien vers une partie d'un programme", ancre_dans_un_programme,
+     "qui vise une partie d'un fichier dont ce contrôle ne lit pas les titres", VERIFICATEUR),
+    ("une cible de lien qui porte un caractère nul", cible_au_caractere_nul,
+     "un caractère de commande", VERIFICATEUR),
+    ("la première entrée du journal retouchée, sa ligne retirée : le programme qui garde les empreintes",
+     journal_premiere_entree_retouchee_sans_sa_ligne, "ce programme ne comble pas un trou", SCELLEUR),
+    ("la première entrée du journal retouchée, sa ligne retirée : le vérificateur",
+     journal_premiere_entree_retouchee_sans_sa_ligne, "les empreintes ne se suivent pas de 0", VERIFICATEUR),
+    ("deux empreintes échangées", empreintes_echangees,
+     "les empreintes ne se suivent pas de 0", VERIFICATEUR),
+    ("H15 : un vrai jour, qui n'est pas celui de la réponse", h15_autre_jour,
+     "qui n'est pas le jour de l'entrée du journal où se lit la réponse Q10", VERIFICATEUR),
+    ("H87 : la réponse citée sans ses derniers mots", h87_reponse_tronquee,
+     "ses mots se citent en entier", VERIFICATEUR),
+    ("D05 : l'hypothèse H136 ôtée de la ligne « Fonde »", d05_fonde_sans_h136,
+     "l'hypothèse H136 dit peser sur elle", VERIFICATEUR),
+    ("D11 : une hypothèse de plus dans la ligne « Fonde », qui ne dit pas peser sur elle", d11_fonde_avec_h02,
+     "cite l'hypothèse H02, qui ne dit pas peser sur elle", VERIFICATEUR),
 ]
 
 

@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-23
 metadata_verifiees: false
 ---
 # D05 : une copie n'est réécrite que si elle a changé
 
-**Statut** : proposée. **Fonde** : scénarios 12, 13, 14, 15, 16, 17, 21 ; hypothèses H17, H65, H72, H79, H80, H86, H89, H94, H103, H106, H109, H115, H116, H118, H121, H124.
+**Statut** : proposée. **Fonde** : scénarios 12, 13, 14, 15, 16, 17, 21 ; hypothèses H17, H65, H72, H79, H80, H86, H89, H94, H103, H106, H109, H115, H116, H118, H121, H124, H136.
 
 ## Contexte
 
@@ -76,7 +76,7 @@ Il ne porte **aucune date qui change d'elle-même** : relancer une mise à jour 
 
 - **Une exception à « n'enregistrer que ce qui change »** : quand un envoi est resté sans réponse, la mise à jour suivante, lancée depuis le coffre, commence par envoyer un enregistrement qui ne change rien, fait de l'état même de la branche, pour que cet envoi ne puisse plus aboutir. C'est une relecture de la branche, et non le sort de cet enregistrement, qui dit si l'envoi est fermé ([D04](D04-mise-a-jour-a-la-publication.md), H116). Aucun fichier n'est réécrit pour autant.
 - Un changement du modèle de page refait toutes les copies, et leur donne à toutes la date du jour (scénario 15). C'est exact : toutes ont bien été refaites ce jour-là.
-- Le registre est public, comme le reste du site. Il ne dit rien que les copies ne disent déjà, à une réserve près : il garde les chemins qu'une note a portés. Un ancien nom de fichier reste donc lisible tant que la note est publique ; c'était déjà vrai de son ancienne adresse, que garde la page relais ([D10](D10-anciennes-adresses.md)). Pour faire oublier un ancien nom, il faut retirer la note le temps d'une mise à jour.
+- Le registre est public, comme le reste du site. Il ne dit rien que les copies ne disent déjà, à une réserve près : il garde les chemins qu'une note a portés. Un ancien nom de fichier reste donc lisible tant que la note est publique ; c'était déjà vrai de son ancienne adresse, que garde la page relais ([D10](D10-anciennes-adresses.md)). Pour faire oublier un ancien nom, il faut retirer la note le temps d'une mise à jour. Il en va de même d'un mot sensible resté dans un ancien nom de fichier : corriger le nom ne l'ôte pas du registre ni des pages relais, et `make copies EN_LIGNE=1` réussit sans le voir (H136, dixième contre-lecture).
 - La recette vérifie la règle « mêmes entrées, mêmes octets » en lançant deux fois la mise à jour, puis une troisième fois sous un autre fuseau horaire et une autre langue de poste.
 - Une copie ne se corrige pas à la main : la mise à jour suivante la remet en état, et le dit. On corrige la note, le périmètre ou le modèle de page.
 - Une retouche du programme ou une bibliothèque mise à jour peut redater beaucoup de copies d'un coup. C'est exact, et annoncé ; mais cela veut dire qu'une date de copie récente ne prouve pas que la note a changé.

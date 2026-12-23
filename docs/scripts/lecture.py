@@ -103,6 +103,8 @@ ENTETE = re.compile(r"\A---\n.*?\n---\n", re.S)
 BARRE = re.compile(r"(?<!\\)\|")
 # Ce que GitHub ou le site lisent autrement que du texte, hors du code.
 AUTREMENT = ("~", "{:", "$$", "[^", "*[")
+# Une adresse que GitHub reconnait seule, et dont il fait un lien : aucun controle ne la suit.
+ADRESSE_NUE = re.compile(r"(?<![^\s*_~(])(?:www\.|https?://)[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+")
 # Une ligne de tableau ecrite dans une citation ou dans une liste : les marques, puis une barre verticale.
 AILLEURS_QU_EN_TETE = re.compile(r"\s*(?:(?:>|[-*+]|[0-9]{1,9}[.)])[ \t]*)+\|")
 CASE_A_COCHER = re.compile(r"\[[ xX]\](?:\s|$)")
@@ -223,6 +225,36 @@ def entrees_du_journal(brut):
 def empreinte(texte):
     """L'empreinte d'une entree du journal : celle de son texte, tel qu'il est ecrit."""
     return hashlib.sha256(texte.encode("utf-8")).hexdigest()
+
+
+def chapeau_du_journal(brut):
+    """Le chapeau d'un journal : de son titre a la ligne qui precede sa premiere entree, sans l'en-tete du
+    fichier, dont la date change a chaque reprise. Il dit les regles du fichier, et se garde comme une entree,
+    sous le numero 0."""
+    lignes = brut.split("\n")
+    entrees = entrees_du_journal(brut)
+    premiere = entrees[0].debut - 1 if entrees else len(lignes)
+    titre = next((i for i, l in enumerate(lignes[:premiere]) if l.startswith("# ")), None)
+    return "" if titre is None else "\n".join(lignes[titre:premiere]).rstrip()
+
+
+def blancs_de_trop(brut, entrees):
+    """Les numeros des morceaux d'un journal, 0 pour le chapeau, qui ne se terminent pas par leur derniere
+    ligne de texte, sans espace apres elle, suivie d'une ligne vide au plus : celle qui precede le titre de
+    l'entree suivante, ou la fin du fichier. L'empreinte d'un morceau ne compte pas ces blancs : sans cette
+    regle, on en ajouterait sans qu'elle change."""
+    lignes = brut.split("\n")
+    fins = ([(0, entrees[0].debut - 1)] if entrees else []) + [(e.numero, e.fin) for e in entrees]
+    trouve = []
+    for numero, fin in fins:
+        # lignes[fin - 1] est la derniere ligne du morceau : du texte sans espace final, ou une ligne vide que
+        # precede une telle ligne.
+        derniere = lignes[fin - 1] if fin >= 1 else ""
+        if derniere == "" and fin >= 2:
+            derniere = lignes[fin - 2]
+        if not derniere.strip() or derniere != derniere.rstrip():
+            trouve.append(numero)
+    return trouve
 
 
 def lignes_vues(jetons):
@@ -415,6 +447,14 @@ class Document:
                 if reste:
                     self.restes.append((numero, hors_code[max(0, reste.start() - 25):reste.end() + 25]))
                 self.autrement.extend((numero, ecriture) for ecriture in AUTREMENT if ecriture in hors_code)
+                dans_un_lien = 0
+                for e in j.children or []:
+                    if e.type == "link_open":
+                        dans_un_lien += 1
+                    elif e.type == "link_close":
+                        dans_un_lien -= 1
+                    elif e.type == "text" and not dans_un_lien:
+                        self.autrement.extend((numero, m.group(0)) for m in ADRESSE_NUE.finditer(e.content))
                 if "$$" not in hors_code and hors_code.count("$") > 1:
                     self.autrement.append((numero, "$ … $"))
                 self.remplace.extend((numero, texte) for texte in remplacements(j.children))

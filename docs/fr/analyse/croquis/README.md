@@ -291,3 +291,18 @@ Le 23 décembre 2026, le contre-lecteur a relu la huitième reprise, et ce que l
 | La page introuvable et le lecteur de notes (remarques 5, 8, 16, 18 et 20) | Croquis 06, la recherche d'une note qui n'a pas encore sa copie : la page retire d'abord de la liste les chemins qui passent par un dossier `brouillons` ; elle remet au lecteur de notes le chemin exact, la langue, l'identifiant, le nom de la publication, et le fait que la copie manque ; le lecteur ne cherche rien d'autre, et son refus ne nomme rien ; une adresse anglaise n'est cherchée qu'une fois le lot 9 livré ; la page n'est pas servie quand un fichier répond encore à l'adresse ; ne rien nommer s'entend des adresses que le site fabrique. Cette recherche n'est pas dessinée |
 
 Ce que l'auteur a vu en relisant : le croquis 05 donnait encore, pour ce qui attend derrière un envoi des notes, les trois nombres de la version d'avant, alors que la décision D04 venait d'être reprise. Aucun contrôle ne compare le texte d'un croquis à la décision qu'il illustre : c'est une relecture qui l'a montré.
+
+## Ce que la dixième contre-lecture a changé
+
+Le 23 décembre 2026, le contre-lecteur a relu la neuvième reprise. **Aucun croquis n'a été redessiné** : une recherche dans les fichiers des six dessins s'est assurée qu'aucun ne portait un texte repris. Les descriptions des croquis 03, 05 et 06 ont été reprises.
+
+| Remarque de la [contre-lecture](../../contre-lecture/README.md) | Ce qui a changé dans les croquis |
+| --- | --- |
+| Ce que l'alerte nomme d'un dossier `brouillons` (remarque 3) | Croquis 05, ligne 2 : une alerte par dossier, qui dit combien de fichiers il porte et n'en nomme aucun ; la version d'avant donnait le chemin de chaque fichier |
+| Une traduction relue qui en inclut une qui ne l'est pas (remarque 12) | Croquis 03, zone 3 : son avis s'en tient à "**Machine translation.**", que la convention de relecture soit confirmée ou non. Le dessin montre l'avis d'une traduction non relue |
+| Le lecteur de notes vérifie sur la publication du moment ; l'adresse rouverte (remarques 14 et 16) | Croquis 06, la recherche d'une note qui n'a pas encore sa copie : à chaque ouverture, le lecteur de notes demande où en est le dépôt public ; rouverte après un changement de publication, l'adresse ne mène qu'à la copie de la note qu'elle nomme. Cette recherche n'est pas dessinée |
+| La réserve de la réponse sur le téléchargement (remarque 17) | Croquis 06 : l'hypothèse H28 est dite acceptée sous la réserve de la question 35 du [besoin](../../elicitation/besoin.md) |
+| Le règlement d'un conflit dans un second exemplaire (remarque 28) | Croquis 05, la commande qui jette ce qui a été préparé : l'arrêt sur un conflit donne le geste entier à taper dans l'autre exemplaire, et ce qu'il faut lire avant d'enregistrer |
+| Un fichier seulement annoncé à Git (remarque 29) | Croquis 05, même tableau : un arrêt de plus, avec son texte |
+
+Ce que l'auteur a vu en relisant : la description du croquis 05 donnait encore, pour un fichier rangé sous un dossier `brouillons`, son chemin, alors que l'hypothèse H127 venait de dire que l'alerte ne nomme aucun fichier. C'est le défaut de la reprise précédente, au même croquis, et c'est encore une relecture qui l'a montré.
