@@ -91,9 +91,9 @@ Verifie :
     suivie de deux-points, deux dollars qui se suivent, deux dollars dans un
     meme paragraphe ou une meme cellule, un crochet suivi d'un accent
     circonflexe, un asterisque suivi d'un crochet, une case a cocher en tete
-    d'une puce ; ni une adresse ecrite nue (www. ou http), dont GitHub fait
-    un lien qu'aucun controle ne suit : elle s'ecrit dans un lien, ou en
-    code ;
+    d'une puce ; ni une adresse ecrite nue (www. ou http), ni une adresse
+    de courriel ecrite nue, dont GitHub fait un lien qu'aucun controle ne
+    suit : elle s'ecrit dans un lien, ou en code ;
 18. que le journal ne se reecrit pas : ses entrees sont numerotees sans trou ;
     sous son titre, il ne porte que des entrees, chacune ouverte par un titre
     de la forme attendue ; son chapeau, du titre a la premiere entree, et
@@ -106,18 +106,34 @@ Verifie :
     suivie d'une ligne vide au plus ; et, quand le dossier est dans un depot
     Git, chaque empreinte que portait son dernier enregistrement est encore
     dans le fichier, inchangee et dans le meme ordre ;
-19. qu'une reponse du porteur du projet est citee par l'hypothese qu'elle
-    tranche : une colonne << Tranche >> remplie commence par un jour, nomme
-    une reponse que le journal porte, et la cite en entier, d'un guillemet a
-    l'autre ; elle peut en citer plusieurs, et chacune est jugee : ses mots, et
-    le jour sous lequel elle est citee, le dernier que la colonne ecrit avant
-    elle, qui est celui de l'entree du journal ou elle se lit ; quand la
-    question du journal nomme des hypotheses, elles seules citent sa reponse ;
-    toute reponse donnee apres le jour ou le fichier des hypotheses a ete cree
-    est citee ainsi par une hypothese au moins ;
+19. qu'une reponse du porteur du projet est citee par les hypotheses qu'elle
+    tranche, et par elles seules : une colonne << Tranche >> remplie commence
+    par un jour, nomme une reponse que le journal porte, et la cite en entier,
+    d'un guillemet a l'autre ; elle peut en citer plusieurs, et chacune est
+    jugee : ses mots, et le jour sous lequel elle est citee, le dernier que la
+    colonne ecrit avant elle, de quelque facon qu'il soit ponctue, qui est
+    celui de l'entree du journal ou elle se lit ; les mots << Reponse Q... >> n'y
+    sont ecrits que pour citer ainsi, une forme que le programme ne lit pas
+    etant une faute et non un silence ; quand la question du journal nomme des
+    hypotheses, elles seules citent sa reponse ; le journal dit lui-meme, dans
+    un tableau << Reponse | Hypotheses qui la citent >>, quelles hypotheses
+    citent chaque reponse, la derniere ligne ecrite pour une reponse
+    l'emportant, et les deux listes se comparent dans les deux sens ; toute
+    reponse donnee apres le jour ou le fichier des hypotheses a ete cree a sa
+    ligne, et est citee ainsi par une hypothese au moins ;
 20. qu'une decision et les hypotheses disent la meme chose de ce qui les lie :
     la ligne << Fonde >> d'une fiche de decision cite chaque hypothese dont la
-    colonne << Pese sur >> nomme cette decision, et n'en cite aucune autre.
+    colonne << Pese sur >> nomme cette decision, et n'en cite aucune autre ;
+21. qu'une liste numerotee porte les numeros que le lecteur affiche : il ne
+    retient que le premier numero d'une liste et compte ensuite de un en un,
+    si bien qu'un numero saute ou repete s'affiche autrement qu'il est ecrit ;
+22. que le texte du bandeau de copie n'a qu'une source : hors des rapports de
+    contre-lecture et du journal, tout texte qui commence, en gras, par
+    << Copie du >> ou << Copy made on >> porte une date et rien d'autre dans sa
+    partie en gras, et se poursuit, dates et heures mises a part, comme l'un
+    des textes des deux tableaux d'etats du croquis 02 ; la section de ce
+    croquis qui rappelle les redactions d'avant n'est pas comparee, ni un
+    texte abrege par des points de suspension.
 
 Les controles 4 a 8 ne dependent plus de la presence d'essais : une recette
 vide, ou un tableau qui ne se lit plus, est une faute et non un silence.
@@ -145,9 +161,9 @@ Les rapports de contre-lecture et les dessins ne passent que les controles 1
 et 2 : les premiers sont gardes tels qu'ils ont ete rendus et citent les
 fautes qu'ils denoncent, les seconds sont fabriques.
 
-Le programme eprouver_verifier.py (make eprouver) rejoue cent cinquante-trois
-specifications faussees expres et s'assure que chacune est refusee, puis
-quatorze retouches que rien n'interdit, et s'assure que chacune est acceptee.
+Le programme eprouver_verifier.py (make eprouver) rejoue des specifications
+faussees expres et s'assure que chacune est refusee, puis des retouches que
+rien n'interdit, et s'assure que chacune est acceptee : il en dit le nombre.
 
 Ce que le programme ne verifie pas : qu'un renvoi est pertinent, ni qu'une
 cellule dit quelque chose de juste. Il dit qu'une reponse est citee dans ses
@@ -188,6 +204,7 @@ AILLEURS = re.compile(r"^(https?:|mailto:)")
 # Les titres auxquels le programme reconnait les tableaux qu'il lit.
 TITRES_HYPOTHESES = ("#", "Ce qui est supposé", "Pourquoi ce choix par défaut", "Pèse sur", "Tranché")
 TITRES_REPONSES = ("#", "Question", "Pourquoi elle compte", "Réponse")
+TITRES_RATTACHEMENTS = ("Réponse", "Hypothèses qui la citent")
 TITRES_ESSAIS_R = ("N°", "Scénario", "Préparer", "Faire", "Constater", "Qui")
 TITRES_ESSAIS_T = ("N°", "Ce que l'on constate", "Quand", "Qui", "Vient de")
 TITRES_LOTS = ("Lot", "Ce qu'il livre", "Scénarios", "Essais", "Décisions")
@@ -199,6 +216,16 @@ QUAND = re.compile(r"(?:Une fois|Une fois par correction|Après chaque [^,|]+), 
 QUI = ("Programme", "Personne", "Programme, personne")
 ESSAIS_D_UN_LOT = re.compile(r"[RT][0-9]+(?:, [RT][0-9]+)*")
 SCENARIOS_D_UN_LOT = re.compile(r"Aucun|Aucun en entier|[0-9]+(?:, [0-9]+)*")
+# Le bandeau de copie : sa partie en gras, puis ce qui se compare une fois les dates et les heures mises a part.
+BANDEAU = re.compile(r"\*\*(Copie du|Copy made on)([^*]*)\*\*")
+JOUR_ECRIT = re.compile(r"[0-9]{1,2}(?:er)? (?:" + "|".join(MOIS) + r")(?: [0-9]{4})?"
+                        r"|[0-9]{1,2} (?:January|February|March|April|May|June|July|August|September|October|November"
+                        r"|December)(?: [0-9]{4})?")
+HEURE = re.compile(r"[0-9]{1,2} h [0-9]{2}|[0-9]{1,2}:[0-9]{2} (?:am|pm)")
+DATE_SEULE = re.compile(r" (?:" + JOUR_ECRIT.pattern + r")\.")
+# Les sections du croquis 02 qui font foi, et celle qui rappelle les redactions d'avant.
+SECTIONS_DU_BANDEAU = ("Les cinq états", "Les mêmes textes")
+SECTION_D_AVANT = "D'où vient cette rédaction"
 
 
 class SansDoublon(yaml.SafeLoader):
@@ -419,6 +446,11 @@ def main():
         for n, ecriture in doc.autrement:
             fautes.append(f"{rel}:{n} : « {ecriture} » hors du code : GitHub ou le site en font autre chose que du texte")
 
+        # 21. une liste numerotee porte les numeros que le lecteur affiche
+        for n, ecrit, affiche in doc.numeros:
+            fautes.append(f"{rel}:{n} : numéro {ecrit} écrit dans une liste numérotée, là où le lecteur affiche "
+                          f"{affiche} : il ne retient que le premier numéro d'une liste, et compte ensuite de un en un")
+
         # 3. liens relatifs
         for n, extrait in doc.restes:
             fautes.append(f"{rel}:{n} : lien écrit qui ne s'affiche pas en lien (« {extrait} »)")
@@ -555,7 +587,7 @@ def main():
                               "changée, retirée ou déplacée")
             compare = f"comparé aux {len(enregistrees)} empreinte(s) du dernier enregistrement du dépôt Git"
 
-    # 19. une reponse du porteur du projet est citee, en entier, par l'hypothese qu'elle tranche
+    # 19. une reponse du porteur du projet est citee, en entier, par les hypotheses qu'elle tranche, et par elles seules
     reponses, lignes_reponses = {}, lu(journal).identifiees(r"Q[0-9]+")
     if [l.brutes[0] for l in lignes_reponses] != [f"Q{n}" for n in range(1, len(lignes_reponses) + 1)]:
         fautes.append("journal.md : réponses numérotées avec trou, doublon ou désordre")
@@ -568,22 +600,47 @@ def main():
             # Ses mots, le jour de son entree, et les hypotheses que sa question nomme.
             reponses[l.brutes[0]] = (entre_guillemets(" ".join(l.visibles[3].split())), ou[0].jour,
                                      set(re.findall(r"\bH[0-9]+\b", l.visibles[1])))
+    # Ce que le journal dit lui-meme des hypotheses qui citent chaque reponse : la derniere ligne ecrite l'emporte.
+    attendues = {}
+    for l in lu(journal).identifiees(r"Réponse Q[0-9]+"):
+        q = l.brutes[0].split()[1]
+        dites = (re.fullmatch(r"H[0-9]+(?:, H[0-9]+)*", " ".join(l.visibles[1].split()))
+                 if l.titres == TITRES_RATTACHEMENTS and l.ecrites == len(TITRES_RATTACHEMENTS) else None)
+        if not dites or not any(e.debut <= l.numero <= e.fin for e in entrees):
+            fautes.append(f"journal.md:{l.numero} : la ligne « {l.brutes[0]} » n'est pas dans un tableau aux titres "
+                          f"attendus ({' | '.join(TITRES_RATTACHEMENTS)}), sous une entrée, ou ne nomme pas ses "
+                          "hypothèses une à une, séparées par une virgule")
+        elif q not in reponses:
+            fautes.append(f"journal.md:{l.numero} : la ligne « {l.brutes[0]} » nomme une réponse que le journal "
+                          "ne porte pas")
+        else:
+            attendues[q] = {f"H{int(h[1:]):02d}" for h in dites.group(0).split(", ")}
     cree = re.search(r"^date_creation: ([0-9]{4})-([0-9]{2})-([0-9]{2})$", textes.get(base / "elicitation" / "hypotheses.md", ""),
                      re.M)
     depuis = tuple(int(x) for x in cree.groups()) if cree else (0, 0, 0)
-    citees = set()
+    citees, citent = set(), {}
+    # Un jour, de quelque facon qu'il soit ponctue : un point apres lui ne le cache pas.
+    un_jour = re.compile(r"([0-9]{1,2})(?:er)? (" + "|".join(MOIS) + r") ([0-9]{4})")
     for l in lignes_hyp:
         if l.titres != TITRES_HYPOTHESES or l.ecrites != len(l.titres) or not dit_quelque_chose(l.visibles[4]):
             continue
         nom, tranche = l.brutes[0].split()[0], " ".join(l.visibles[4].split())
-        jours_ecrits = list(re.finditer(r"([0-9]{1,2})(?:er)? ([a-zéû]+) ([0-9]{4}) : ", tranche))
-        commence_par_un_jour = bool(jours_ecrits) and jours_ecrits[0].start() == 0
+        jours_ecrits = list(un_jour.finditer(tranche))
+        commence_par_un_jour = (bool(jours_ecrits) and jours_ecrits[0].start() == 0
+                                and tranche[jours_ecrits[0].end():].startswith(" : "))
         if not commence_par_un_jour:
             fautes.append(f"hypothèse {nom} : la colonne « Tranché » ne commence pas par le jour de la réponse")
         cites = list(re.finditer(r"Réponse (Q[0-9]+) du journal : « ", tranche))
         if not cites:
             fautes.append(f"hypothèse {nom} : la colonne « Tranché » ne cite pas la réponse qui la tranche, sous la "
                           "forme « Réponse Q… du journal : », suivie de ses mots entre guillemets")
+        # Les mots « Réponse Q… » ne s'ecrivent que pour citer : une forme que le programme ne lit pas est une faute.
+        lues = {c.start() for c in cites}
+        for m in re.finditer(r"Réponse\s+Q[0-9]+", tranche):
+            if m.start() not in lues:
+                fautes.append(f"hypothèse {nom} : la colonne « Tranché » écrit « {m.group(0)} » sans la citer sous "
+                              "la forme attendue, « Réponse Q… du journal : », puis ses mots entre guillemets, une "
+                              "espace après le premier et avant le second")
         # Une colonne peut citer plusieurs reponses : chacune est jugee, et non la premiere seule.
         for cite in cites:
             if cite.group(1) not in reponses:
@@ -598,6 +655,7 @@ def main():
                               "l'autre")
                 continue
             citees.add(cite.group(1))
+            citent.setdefault(cite.group(1), set()).add(f"H{int(nom[1:]):02d}")
             # Le jour sous lequel une reponse est citee est le dernier que la colonne ecrit avant elle.
             avant = [x for x in jours_ecrits if x.end() <= cite.start()]
             if commence_par_un_jour and avant:
@@ -613,6 +671,15 @@ def main():
         if jour > depuis and q not in citees:
             fautes.append(f"journal.md : la réponse {q}, donnée après l'écriture des hypothèses, n'est citée mot "
                           "pour mot dans la colonne « Tranché » d'aucune d'elles")
+        if (jour > depuis or q in citent) and q not in attendues:
+            fautes.append(f"journal.md : aucune ligne « Réponse {q} » ne dit quelles hypothèses citent cette réponse")
+    for q in sorted(attendues, key=lambda x: int(x[1:])):
+        for h in sorted(attendues[q] - citent.get(q, set()), key=lambda x: int(x[1:])):
+            fautes.append(f"hypothèse {h} : le journal dit qu'elle cite la réponse {q}, et sa colonne « Tranché » ne "
+                          "la cite pas")
+        for h in sorted(citent.get(q, set()) - attendues[q], key=lambda x: int(x[1:])):
+            fautes.append(f"hypothèse {h} : sa colonne « Tranché » cite la réponse {q}, que le journal donne à "
+                          f"{', '.join(sorted(attendues[q], key=lambda x: int(x[1:])))}")
 
     # 12. une decision, un scenario : un seul fichier
     fiches_decisions = sorted(p.name for p in (base / "decisions").glob("D[0-9][0-9]-*.md"))
@@ -642,6 +709,49 @@ def main():
             fautes.append(f"décision {d} : l'hypothèse {h} dit peser sur elle, et sa ligne « Fonde » ne la cite pas")
         for h in sorted(fonde - pese.get(d, set()), key=lambda x: int(x[1:])):
             fautes.append(f"décision {d} : sa ligne « Fonde » cite l'hypothèse {h}, qui ne dit pas peser sur elle")
+    # 22. le texte du bandeau de copie n'a qu'une source : les deux tableaux d'etats du croquis 02
+    croquis_bandeau = base / "analyse" / "croquis" / "02-bandeau.md"
+    sections = {}
+    if croquis_bandeau in textes:
+        titres_2 = [(numero, texte) for niveau, texte, numero in lu(croquis_bandeau).titres if niveau == 2]
+        for k, (numero, texte) in enumerate(titres_2):
+            fin = titres_2[k + 1][0] if k + 1 < len(titres_2) else len(lu(croquis_bandeau).lignes) + 1
+            sorte = ("source" if texte.startswith(SECTIONS_DU_BANDEAU)
+                     else "avant" if texte.startswith(SECTION_D_AVANT) else None)
+            sections.update((n, sorte) for n in range(numero, fin))
+
+    def bandeaux(f):
+        """(numero de ligne, partie en gras faite d'une date seule ou non, suite sans ses dates ni ses heures)
+        pour chaque texte de bandeau ecrit hors du code."""
+        d = lu(f)
+        for i, ligne in enumerate(d.lignes):
+            if i in d.en_code:
+                continue
+            for m in BANDEAU.finditer(ligne):
+                suite = ligne[m.end():]
+                fins = [x for x in (suite.find("»"), suite.find('"'), suite.find(" | ")) if x >= 0]
+                suite = suite[:min(fins)] if fins else suite
+                yield (i + 1, DATE_SEULE.fullmatch(m.group(2)) is not None,
+                       HEURE.sub("<heure>", JOUR_ECRIT.sub("<jour>", suite)).strip())
+
+    source = {suite for n, bien, suite in (bandeaux(croquis_bandeau) if croquis_bandeau in textes else [])
+              if sections.get(n) == "source" and bien and suite != "…"}
+    if not source:
+        fautes.append("croquis 02 : aucun texte de bandeau dans ses tableaux d'états : les autres fichiers n'ont "
+                      "plus à quoi se comparer")
+    for f in fichiers:
+        if cite_tel_quel(f) or f == journal or "contre-lecture" in f.parts or f not in textes:
+            continue
+        for n, bien, suite in bandeaux(f):
+            ou = sections.get(n) if f == croquis_bandeau else None
+            if ou == "avant" or (ou == "source" and bien):
+                continue
+            if not bien:
+                fautes.append(f"{f.relative_to(RACINE)}:{n} : texte de bandeau dont la partie en gras porte autre "
+                              "chose qu'une date, après « Copie du » ou « Copy made on »")
+            elif suite != "…" and suite not in source:
+                fautes.append(f"{f.relative_to(RACINE)}:{n} : texte de bandeau « {suite[:70]} », qui n'est aucun de "
+                              "ceux des tableaux d'états du croquis 02")
     scenarios = sorted((base / "analyse" / "scenarios").glob("[0-9]*.md"))
     num_scenarios = {s.name[:2] for s in scenarios}
     for n in sorted(num_scenarios):

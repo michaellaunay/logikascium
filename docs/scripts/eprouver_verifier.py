@@ -8,10 +8,10 @@ dossier provisoire, y fausse une chose a la fois, lance le verificateur de la
 copie, le controle des ordres de passage, celui des deux langues ou le
 programme qui garde les empreintes du journal, et s'assure qu'il sort en erreur
 en nommant la faute. La copie intacte, elle, doit passer les trois premiers.
-Quatorze retouches que rien n'interdit doivent passer aussi : un controle qui
+Vingt retouches que rien n'interdit doivent passer aussi : un controle qui
 refuserait tout ne prouverait rien non plus.
 
-Les cent cinquante-trois specifications faussees :
+Les cent soixante et onze specifications faussees :
 
 1. la ligne de l'essai T1 est ecrite deux fois dans la recette ;
 2. l'essai R02 est rattache au scenario 1 ;
@@ -241,9 +241,33 @@ Les cent cinquante-trois specifications faussees :
      une reponse que le journal donne a une question sur une autre hypothese ;
 157. la seconde reponse que cite H16 est d'un autre jour que la premiere, et
      le jour qui la precedait est retire ;
-158. le jour qui precede la seconde reponse de H16 est change en un autre.
+158. le jour qui precede la seconde reponse de H16 est change en un autre ;
+159. la colonne << Tranche >> de H08 cite, a la suite de la sienne et en entier,
+     la reponse sur l'image corrigee, donnee a une question qui ne nomme aucune
+     hypothese : rien ne disait qui devait la citer ;
+160. de meme, celle de H40 cite la reponse sur la redaction du bandeau ;
+161. dans la colonne << Tranche >> de H98, un << Oui >> cite devient << Non >>, ecrit
+     sans espace apres le premier guillemet : la citation n'etait plus lue, et
+     la reponse restait citee ailleurs ;
+162. la seconde reponse que cite H91 est precedee d'un autre jour, ecrit en
+     gras et suivi d'un point : ce jour-la n'etait pas lu ;
+163. dans la colonne << Tranche >> de H78, la reponse a citer est remplacee par
+     une autre, citee en entier ; d'autres hypotheses citent encore la premiere ;
+164. dans le besoin, la question 25 est numerotee 24 : le lecteur l'affiche 25 ;
+165. une adresse de courriel est ecrite nue dans le besoin : GitHub en fait un
+     lien ;
+166. dans H138, le texte du bandeau d'une copie dit qu'elle est toujours a jour ;
+167. H121 reserve la copie francaise a l'ancienne regle, et donne ensuite la
+     priorite a l'anglais sans redire << a egalite >> ;
+168. une reponse de plus est consignee au journal et citee par une hypothese,
+     sans la ligne qui dit quelles hypotheses la citent ;
+169. la meme, avec une ligne qui nomme une hypothese de plus, qui ne la cite pas ;
+170. dans le scenario 5, le texte du bandeau d'une copie verifiee est dit
+     autrement que dans les tableaux du croquis 02 ;
+171. dans le scenario 1, la partie en gras du bandeau porte, apres la date,
+     d'autres mots.
 
-Les quinze retouches a accepter : un lien vers un titre dont l'accent est ecrit
+Les vingt retouches a accepter : un lien vers un titre dont l'accent est ecrit
 par son code ; un lien vers un dossier, avec sa barre finale ; une image dans
 un paragraphe, dont le texte de remplacement nomme un essai ; un seul dollar
 dans une phrase ; une citation ordinaire ; une puce qui commence par un lien ;
@@ -253,11 +277,16 @@ de plus au journal, avec son empreinte ; un lien vers un programme entier ; une
 adresse ecrite dans du code ; le verdict d'une colonne << Tranche >> retouche
 apres la citation, qui reste entiere ; une hypothese qui dit peser sur une
 decision de plus, que la fiche cite a son tour ; un jour ecrit dans une colonne
-<< Tranche >> apres la derniere reponse qu'elle cite.
+<< Tranche >> apres la derniere reponse qu'elle cite ; une adresse de courriel
+ecrite dans du code ; une liste numerotee qui commence a 7 et compte de un en
+un ; un texte de bandeau cite sous d'autres dates ; le bon jour, ecrit en gras
+et suivi d'un point, devant la seconde reponse de H91 ; une reponse de plus,
+consignee au journal avec la ligne qui dit qui la cite, et citee par
+l'hypothese que cette ligne nomme.
 
 Les cas 22 a 25, 35, 55, 71 et 81 sont juges par le controle des ordres de passage
-(ordres_de_passage.py), les cas 112, 118, 119, 123, 124, 128 a 130, 138 et 139
-par celui des deux langues (deux_langues.py), le cas 147 par le programme qui
+(ordres_de_passage.py), les cas 112, 118, 119, 123, 124, 128 a 130, 138, 139 et
+167 par celui des deux langues (deux_langues.py), le cas 147 par le programme qui
 garde les empreintes du journal (sceller_journal.py), tous les autres par le
 verificateur (verifier.py).
 
@@ -376,6 +405,24 @@ jugeait que la premiere. Les cinq etaient acceptees avant l'extension. Chaque
 reponse citee l'est sous un jour, le dernier que la colonne ecrit avant elle :
 la quinzieme retouche a accepter borne cette regle, un jour ecrit apres la
 derniere reponse citee ne datant aucune reponse.
+
+Les cas 159 a 167 viennent de la onzieme contre-lecture, du 24 decembre 2026.
+Le contre-lecteur avait fausse la specification de douze facons, que les
+controles acceptaient toutes. Neuf sont refusees depuis. Le controle des
+reponses citees compare, dans les deux sens, les colonnes << Tranche >> a un
+tableau du journal qui dit quelles hypotheses citent chaque reponse ; il
+refuse les mots << Reponse Q... >> ecrits sous une forme qu'il ne lit pas, et lit
+un jour quelle que soit sa ponctuation. Deux controles sont nes : une liste
+numerotee porte les numeros que le lecteur affiche, et un texte de bandeau
+n'a qu'une source, les tableaux du croquis 02. Une adresse de courriel nue
+rejoint les ecritures que GitHub lit autrement que du texte. Trois restent
+acceptees, et c'est dit : H137 qui donne l'adresse au plus grand chemin,
+l'essai T14 de meme, et l'essai T10 qui attend deux CV differents. Aucun
+programme ne juge de l'accord de deux phrases, ni de ce qu'un essai
+constate ; le contre-lecteur lui-meme deconseille d'ajouter un motif par
+paraphrase. Les cas 168 a 171 ont ete cherches ensuite, sur les controles
+nouveaux. Les cinq dernieres retouches a accepter les bornent : la derniere
+joue ce que fera la prochaine reponse du porteur du projet.
 
 Rien n'est ecrit dans docs/ : tout se passe dans le dossier provisoire, qui est
 supprime a la fin. Sort avec le code 1 si une specification faussee est
@@ -1461,6 +1508,97 @@ def d05_fonde_sans_h136(base):
 def d11_fonde_avec_h02(base):
     fonde_de(base, "D11", lambda l: l.replace("hypothèses H45,", "hypothèses H02, H45,", 1))
 
+def reponse_de_plus(base, rattachement):
+    """Ajoute au journal une entree, avec son empreinte : une reponse de plus, a une question sur H02, que la
+    colonne << Tranche >> de H02 cite en entier ; et, si on la donne, la ligne qui dit quelles hypotheses la citent."""
+    f = base / "elicitation" / "journal.md"
+    t = lire(f)
+    n = numero_de_la_derniere_entree(t) + 1
+    q = max(int(x) for x in re.findall(r"^\| Q([0-9]+) \|", t, flags=re.M)) + 1
+    entree = (f"## Entrée {n}, 31 décembre 2026 : une réponse de plus\n\n"
+              "| # | Question | Pourquoi elle compte | Réponse |\n| --- | --- | --- | --- |\n"
+              f"| Q{q} | Ce que suppose H02 tient-il toujours ? | Pour l'essai | « oui, pour l'essai » |")
+    if rattachement:
+        entree += f"\n\n| Réponse | Hypothèses qui la citent |\n| --- | --- |\n| Réponse Q{q} | {rattachement} |"
+    ajouter_a_la_fin(f, entree)
+    g = f.with_name("journal.sha256")
+    g.write_text(lire(g).rstrip("\n") + f"\n{n} {hashlib.sha256(entree.encode('utf-8')).hexdigest()}\n",
+                 encoding="utf-8")
+    h = base / "elicitation" / "hypotheses.md"
+    lignes = lire(h).split("\n")
+    i = next(k for k, l in enumerate(lignes) if re.match(r"\| H02( ★)? \|", l))
+    c = decouper(lignes[i])
+    assert len(c) == 5 and not c[4].strip(), "H02 a déjà une colonne « Tranché » remplie"
+    c[4] = f" **31 décembre 2026 : acceptée.** Réponse Q{q} du [journal](journal.md) : « oui, pour l'essai » "
+    lignes[i] = recoller(c)
+    h.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def h08_cite_la_reponse_sur_l_image(base):
+    """La reponse Q30 repond a une question qui ne nomme aucune hypothese : seul le journal dit qui la cite."""
+    tranche_de(base, "H08", lambda t: t.rstrip() + ". Réponse Q30 du [journal](journal.md) : « C'est une correction "
+               "la copie doit être mise à jour » ")
+
+
+def h40_cite_la_reponse_sur_le_bandeau(base):
+    tranche_de(base, "H40", lambda t: t.rstrip() + ". Réponse Q23 du [journal](journal.md) : « la version plus courte » ")
+
+
+def h98_oui_devenu_non_sans_espace(base):
+    """La reponse citee change de sens, et ses guillemets perdent leurs espaces : le motif ne la lisait plus."""
+    tranche_de(base, "H98", lambda t: t.replace("Réponse Q18 du [journal](journal.md) : « Oui »",
+                                                "Réponse Q18 du [journal](journal.md) : «Non»", 1))
+
+
+def h91_seconde_reponse_sous_un_jour_suivi_d_un_point(base):
+    tranche_de(base, "H91", lambda t: t.replace("Réponse Q29 du", "**22 décembre 2026.** Réponse Q29 du", 1))
+
+
+def h78_reponse_remplacee_par_une_autre(base):
+    """Une autre reponse, citee en entier, a la place de celle que H78 cite ; d'autres hypotheses citent encore celle-ci."""
+    tranche_de(base, "H78", lambda t: t.replace("Réponse Q18 du [journal](journal.md) : « Oui »",
+                                                "Réponse Q23 du [journal](journal.md) : « la version plus courte »", 1))
+
+
+def question_25_numerotee_24(base):
+    remplacer_une_fois(base / "elicitation" / "besoin.md", r"^25\. \*\*Corriger", "24. **Corriger")
+
+
+def courriel_nu(base):
+    ajouter_a_la_fin(base / "elicitation" / "besoin.md", "Écrire à contact@example.org.")
+
+
+def h138_copie_toujours_a_jour(base):
+    remplacer_une_fois(base / "elicitation" / "hypotheses.md",
+                       r"(\| H138 .*?\*\*Copie du 1er décembre 2026\.\*\* )Elle peut être périmée\.",
+                       r"\1Elle est toujours à jour.")
+
+
+def h121_francais_reserve_a_l_ancienne_regle(base):
+    remplacer_une_fois(base / "elicitation" / "hypotheses.md", r"À égalité, elle garde la copie française",
+                       "À égalité, elle garde la copie française dans l'ancienne règle uniquement. Désormais, "
+                       "priorité à la version anglaise")
+
+
+def reponse_de_plus_sans_rattachement(base):
+    reponse_de_plus(base, None)
+
+
+def reponse_de_plus_rattachee_a_qui_ne_la_cite_pas(base):
+    reponse_de_plus(base, "H02, H03")
+
+
+def s05_bandeau_dit_autrement(base):
+    remplacer_une_fois(next((base / "analyse" / "scenarios").glob("05-*.md")),
+                       r"Conforme à la version GitHub vérifiée le", "Conforme à la version de GitHub, vérifiée le")
+
+
+def s01_bandeau_au_gras_allonge(base):
+    remplacer_une_fois(next((base / "analyse" / "scenarios").glob("01-*.md")),
+                       r"\*\*Copie du 1er décembre 2026\.\*\* Elle peut être périmée\.",
+                       "**Copie du 1er décembre 2026, peut-être périmée.**")
+
+
 # Les retouches a accepter : un controle qui refuserait tout ne prouverait rien non plus.
 def ancre_ecrite_par_son_code(base):
     ajouter_a_la_fin(base / "recette.md", "[Les lots](lots.md#lots-de-r%C3%A9alisation)")
@@ -1539,6 +1677,32 @@ def h02_pese_sur_d11_et_d11_la_cite(base):
     lignes[i] = recoller(c)
     f.write_text("\n".join(lignes), encoding="utf-8")
 
+
+def courriel_dans_du_code(base):
+    ajouter_a_la_fin(base / "elicitation" / "besoin.md", "Écrire à " + chr(96) + "contact@example.org" + chr(96) + ".")
+
+
+def liste_qui_commence_a_sept(base):
+    """Le lecteur retient le premier numero d'une liste, puis compte de un en un : 7, 8, 9 s'affichent tels quels."""
+    ajouter_a_la_fin(base / "recette.md", "7. Sept.\n8. Huit.\n9. Neuf.")
+
+
+def bandeau_a_d_autres_dates(base):
+    """Un texte de bandeau se compare sans ses dates ni ses heures."""
+    ajouter_a_la_fin(base / "recette.md", "Le bandeau dit alors : « **Copie du 3 janvier 2027.** Conforme à la version "
+                     "GitHub vérifiée le 4 janvier 2027 à 9 h 05. »")
+
+
+def h91_bon_jour_suivi_d_un_point(base):
+    """Le jour de la reponse, ecrit en gras et suivi d'un point : la ponctuation ne change pas ce qu'il date."""
+    tranche_de(base, "H91", lambda t: t.replace("Réponse Q29 du", "**23 décembre 2026.** Réponse Q29 du", 1))
+
+
+def reponse_de_plus_consignee_rattachee_et_citee(base):
+    """Ce que fera la prochaine reponse : une entree, son empreinte, sa ligne de rattachement, sa citation."""
+    reponse_de_plus(base, "H02")
+
+
 A_ACCEPTER = [
     ("un lien vers un titre, l'accent de l'ancre écrit par son code", ancre_ecrite_par_son_code),
     ("un lien vers un dossier, avec sa barre finale", lien_vers_un_dossier),
@@ -1555,6 +1719,11 @@ A_ACCEPTER = [
     ("H35 : le verdict retouché après la citation, restée entière", h35_verdict_retouche),
     ("H02 dit peser sur D11, et la fiche de D11 la cite", h02_pese_sur_d11_et_d11_la_cite),
     ("H40 : un jour écrit après la dernière réponse citée", h40_jour_ecrit_apres_la_citation),
+    ("une adresse de courriel écrite dans du code", courriel_dans_du_code),
+    ("une liste numérotée qui commence à 7 et compte de un en un", liste_qui_commence_a_sept),
+    ("un texte de bandeau cité sous d'autres dates", bandeau_a_d_autres_dates),
+    ("H91 : le bon jour, suivi d'un point, devant la seconde réponse", h91_bon_jour_suivi_d_un_point),
+    ("une réponse de plus, consignée, rattachée et citée", reponse_de_plus_consignee_rattachee_et_citee),
 ]
 
 
@@ -1849,6 +2018,32 @@ CAS = [
      "commence par le 22 décembre 2026, qui n'est pas le jour de l'entrée du journal où se lit la réponse Q24", VERIFICATEUR),
     ("H16 : la seconde réponse sous un autre jour", h16_seconde_reponse_sous_un_autre_jour,
      "écrit, avant de la citer, le 21 décembre 2026, qui n'est pas le jour de l'entrée du journal où se lit la réponse Q24", VERIFICATEUR),
+    ("H08 : la réponse sur l'image corrigée, citée à la suite de la sienne", h08_cite_la_reponse_sur_l_image,
+     "hypothèse H08 : sa colonne « Tranché » cite la réponse Q30, que le journal donne à H118", VERIFICATEUR),
+    ("H40 : la réponse sur la rédaction du bandeau, citée à la suite de la sienne", h40_cite_la_reponse_sur_le_bandeau,
+     "hypothèse H40 : sa colonne « Tranché » cite la réponse Q23, que le journal donne à H14", VERIFICATEUR),
+    ("H98 : un « Oui » cité devenu « Non », sans espace après le guillemet", h98_oui_devenu_non_sans_espace,
+     "hypothèse H98 : la colonne « Tranché » écrit « Réponse Q18 » sans la citer sous", VERIFICATEUR),
+    ("H91 : la seconde réponse sous un autre jour, suivi d'un point", h91_seconde_reponse_sous_un_jour_suivi_d_un_point,
+     "écrit, avant de la citer, le 22 décembre 2026, qui n'est pas le jour de l'entrée du journal où se lit la réponse Q29", VERIFICATEUR),
+    ("H78 : la réponse à citer remplacée par une autre, citée en entier", h78_reponse_remplacee_par_une_autre,
+     "hypothèse H78 : le journal dit qu'elle cite la réponse Q18, et sa colonne « Tranché » ne la cite pas", VERIFICATEUR),
+    ("la question 25 du besoin numérotée 24", question_25_numerotee_24,
+     "numéro 24 écrit dans une liste numérotée, là où le lecteur affiche 25", VERIFICATEUR),
+    ("une adresse de courriel écrite nue", courriel_nu,
+     "« contact@example.org » hors du code", VERIFICATEUR),
+    ("H138 : le bandeau dit la copie toujours à jour", h138_copie_toujours_a_jour,
+     "texte de bandeau « Elle est toujours à jour. », qui n'est aucun de", VERIFICATEUR),
+    ("H121 : la copie française réservée à l'ancienne règle", h121_francais_reserve_a_l_ancienne_regle,
+     "H121 ne dit pas, dans son énoncé, « À égalité, elle garde la copie française », suivi de deux-points", LANGUES),
+    ("une réponse de plus, citée, sans la ligne qui dit qui la cite", reponse_de_plus_sans_rattachement,
+     "ne dit quelles hypothèses citent cette réponse", VERIFICATEUR),
+    ("une réponse de plus, rattachée à une hypothèse qui ne la cite pas", reponse_de_plus_rattachee_a_qui_ne_la_cite_pas,
+     "hypothèse H03 : le journal dit qu'elle cite la réponse", VERIFICATEUR),
+    ("le scénario 5 : le texte du bandeau dit autrement qu'au croquis 02", s05_bandeau_dit_autrement,
+     "texte de bandeau « Conforme à la version de GitHub, vérifiée le", VERIFICATEUR),
+    ("le scénario 1 : d'autres mots que la date dans le gras du bandeau", s01_bandeau_au_gras_allonge,
+     "texte de bandeau dont la partie en gras porte autre chose qu'une date", VERIFICATEUR),
 ]
 
 

@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-23
+date_modification: 2026-12-24
 metadata_verifiees: false
 ---
 # D03 : un seul programme met les notes en forme
 
-**Statut** : proposée. **Fonde** : scénarios 2, 5, 6, 7, 12, 15 ; hypothèses H47, H60, H78, H79, H80, H81, H90, H98, H99, H100, H108, H126, H127 ; réponses Q7 et Q18.
+**Statut** : proposée. **Fonde** : scénarios 2, 5, 6, 7, 12, 15 ; hypothèses H47, H60, H78, H79, H80, H81, H90, H98, H99, H100, H108, H126, H127, H137 ; réponses Q7 et Q18.
 
 ## Contexte
 
@@ -38,6 +38,7 @@ La copie froide doit être ce que le lecteur afficherait. Sinon le remplacement 
 - **Un lien vers une image mène à l'image** (H100), au lieu d'être affiché en grisé comme une note non publiée.
 - **La table des matières change de nom** (H90) : « Sommaire » désigne désormais la liste d'un dossier.
 - **Retrouver une note comme Obsidian le fait** : sans tenir compte des majuscules, et par ses autres noms (H47). Cette correction vaut pour le lecteur comme pour le générateur, puisque c'est le même programme. Dans le navigateur, les autres noms viennent du registre des copies, qui les porte pour toutes les notes publiques (H80) : le lecteur n'a pas à lire l'en-tête de chaque note.
+- **Comparer deux chemins se fait d'une seule façon** (H137) : une fonction du programme commun range les chemins entiers, octet par octet dans leur codage UTF-8, tels que le dépôt public les donne. Le générateur de copies, la page introuvable et le lecteur de notes s'en servent pour dire laquelle de plusieurs notes reçoit une adresse qu'elles donnent toutes. Ce n'est ni le tri des listes du lecteur, qui suit l'ordre alphabétique français, ni la comparaison ordinaire de deux textes en JavaScript, qui s'écarte de l'ordre des octets pour les caractères situés au-delà du plan de base d'Unicode (constat C51) : l'essai T49 de la [recette](../recette.md) le constate sur des noms choisis pour cela.
 
 Essai du 16 décembre 2026 : le traceur de dessins du site, `js/excalidraw-svg.js`, s'exécute sous Node sans modification et trace les 17 dessins du périmètre. Les six croquis de cette spécification sont tracés de cette façon.
 

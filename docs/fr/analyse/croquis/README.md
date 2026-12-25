@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-23
+date_modification: 2026-12-24
 metadata_verifiees: false
 ---
 # Croquis
@@ -20,7 +20,7 @@ Les libellés sont des **propositions**. Ce sont eux que le porteur du projet re
 | N° | Écran | Description | Dessin |
 | --- | --- | --- | --- |
 | 01 | Une copie froide, sans JavaScript | [01-copie-froide.md](01-copie-froide.md) | [source](01-copie-froide.excalidraw.md), [image](01-copie-froide.svg) |
-| 02 | Les cinq textes du bandeau de copie | [02-bandeau.md](02-bandeau.md) | [source](02-bandeau.excalidraw.md), [image](02-bandeau.svg) |
+| 02 | Les textes du bandeau de copie | [02-bandeau.md](02-bandeau.md) | [source](02-bandeau.excalidraw.md), [image](02-bandeau.svg) |
 | 03 | Une copie froide anglaise | [03-copie-anglaise.md](03-copie-anglaise.md) | [source](03-copie-anglaise.excalidraw.md), [image](03-copie-anglaise.svg) |
 | 04 | Les sommaires, en français et en anglais | [04-sommaire.md](04-sommaire.md) | [source](04-sommaire.excalidraw.md), [image](04-sommaire.svg) |
 | 05 | Le compte rendu | [05-compte-rendu.md](05-compte-rendu.md) | [source](05-compte-rendu.excalidraw.md), [image](05-compte-rendu.svg) |
@@ -317,3 +317,17 @@ Le porteur du projet a répondu à quinze questions de plus ([journal](../../eli
 | Deux notes de même adresse n'arrêtent plus la mise à jour (réponse Q21) | Croquis 05 : la ligne 3 ne porte plus cet arrêt, et donne le texte des deux arrêts que l'hypothèse H11 garde ; une ligne 12 ter nomme la note qui n'a pas de copie et celle qui a reçu l'adresse ; l'exemple F du dessin la montre. Croquis 06 : la page introuvable retient la même note que la mise à jour (hypothèse H137 ; question 39) |
 
 Ce que l'auteur a vu en relisant : dans les dessins, le retrait des lignes d'un compte rendu est fait de deux espaces insécables, que le traceur garde ; une ligne ajoutée avec deux espaces ordinaires se traçait sans retrait. Aucun contrôle ne le voit : c'est l'image, relue, qui l'a montré.
+
+## Ce que la onzième contre-lecture a changé
+
+Codex a relu la reprise du 23 décembre 2026, et rendu un [onzième rapport](../../contre-lecture/rapport-codex-onzieme.md). **Un dessin a été repris, pour son titre seul** : celui du croquis 02, qui annonçait cinq textes. Les descriptions des croquis 02, 04, 05 et 06 ont suivi.
+
+| Remarque | Ce qui a changé dans les croquis |
+| --- | --- |
+| Le bandeau d'une copie dont le changement est établi ne disait que son échec | Croquis 02 : l'état 4 a deux textes. Le texte 4 reste celui d'une page qui ne sait pas si l'original a changé ; le texte 4 bis, celui d'une page qui le sait et n'a pas pu se refaire. Il est dans les deux tableaux, et n'est pas dessiné : le dessin montre un texte par état. Le texte anglais de l'état 2 reprend le début que la première contre-lecture avait écrit. La ligne de l'état 4 ne dit plus que le texte de la page est toujours celui de la copie : ce dont le retrait est établi en est ôté |
+| Le texte de l'état 5 prête à l'auteur un geste que la page ne connaît pas | Croquis 02 : le texte ne change pas, et la remarque est soumise au porteur du projet, avec le texte que le contre-lecteur propose ([besoin](../../elicitation/besoin.md), question 40) |
+| À une adresse anglaise que deux notes donnent, la page introuvable pouvait conduire à la traduction de l'autre note | Croquis 06 : la page part de la note française dans les deux langues, et ne cherche que la traduction de cette note, à son chemin exact |
+| Le sommaire qui se corrige ajoute la note qu'une autre prive de son adresse, que l'hypothèse H109 écartait des sommaires | Croquis 04 : le sommaire que le site sert ne la liste pas ; celui qui se corrige l'ajoute, par un lien qui porte son chemin exact et son identifiant |
+| Un lien d'une copie gardée peut mener à une autre note | Croquis 05 : la ligne 5 du compte rendu le signale à part, avec la note visée et celle qui répond (hypothèse H139). Cette ligne n'est pas dessinée. La ligne 12 ter dit que la note retenue est celle dont le chemin est le plus petit |
+
+Ce que l'auteur a vu en relisant : deux fichiers suffisent à dire les textes du bandeau, la description du croquis 02 et son dessin ; tous les autres les citent. Un contrôle compare désormais chaque citation aux deux tableaux de cette description ([contrôles](../controles.md)).

@@ -105,6 +105,10 @@ BARRE = re.compile(r"(?<!\\)\|")
 AUTREMENT = ("~", "{:", "$$", "[^", "*[")
 # Une adresse que GitHub reconnait seule, et dont il fait un lien : aucun controle ne la suit.
 ADRESSE_NUE = re.compile(r"(?<![^\s*_~(])(?:www\.|https?://)[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+")
+# Une adresse de courriel ecrite nue : GitHub en fait un lien aussi, que rien ne suit non plus.
+COURRIEL_NU = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+# Le numero ecrit en tete d'un element de liste numerotee, quand le lecteur de Markdown ne le rend pas.
+NUMERO_DE_LISTE = re.compile(r"\s*(?:>\s*)*([0-9]{1,9})[.)]")
 # Une ligne de tableau ecrite dans une citation ou dans une liste : les marques, puis une barre verticale.
 AILLEURS_QU_EN_TETE = re.compile(r"\s*(?:(?:>|[-*+]|[0-9]{1,9}[.)])[ \t]*)+\|")
 CASE_A_COCHER = re.compile(r"\[[ xX]\](?:\s|$)")
@@ -378,6 +382,9 @@ class Document:
     html        [(numero de ligne, extrait)] pour chaque balise ou commentaire HTML hors du code
     restes      [(numero de ligne, extrait)] pour chaque lien ecrit qui ne s'affiche pas en lien
     autrement   [(numero de ligne, ecriture)] pour chaque ecriture que GitHub ou le site lisent autrement
+    numeros     [(numero de ligne, numero ecrit, numero affiche)] pour chaque element d'une liste numerotee dont
+                le numero ecrit n'est pas celui que le lecteur affiche : il ne retient que le premier numero d'une
+                liste, et compte ensuite de un en un
     texte       tout ce qui s'affiche, code compris : c'est la qu'on cherche les renvois
     """
 
@@ -392,6 +399,7 @@ class Document:
         self.titres, self.tableaux, self.liens, self.liens_vus, self.html, self.restes = [], [], [], [], [], []
         self.autrement, self.remplace, self.images_ou, self.images, self.barres_vues = [], [], [], [], []
         self.en_code, self.en_tableau = set(), set()
+        self.numeros = []
         self._ancres = None
         morceaux, tableau, ligne, dans_les_titres = [], None, None, False
         for i, j in enumerate(self.jetons):
@@ -404,6 +412,19 @@ class Document:
                 self.titres.append((int(j.tag[1]), visible(self.jetons[i + 1].children), j.map[0] + 1))
                 if remplacements(self.jetons[i + 1].children):
                     self.images_ou.append((j.map[0] + 1, "un titre"))
+            elif j.type == "ordered_list_open":
+                affiche = int(j.attrGet("start") or 1)
+                for x in self.jetons[i + 1:]:
+                    if x.type == "ordered_list_close" and x.level == j.level:
+                        break
+                    if x.type == "list_item_open" and x.level == j.level + 1:
+                        ecrit = x.info if x.info and x.info.isdigit() else None
+                        if ecrit is None and x.map:
+                            m = NUMERO_DE_LISTE.match(self.lignes[x.map[0]])
+                            ecrit = m.group(1) if m else None
+                        if ecrit is not None and int(ecrit) != affiche:
+                            self.numeros.append((x.map[0] + 1 if x.map else 0, int(ecrit), affiche))
+                        affiche += 1
             elif j.type == "list_item_open":
                 suite = [x for x in self.jetons[i + 1:i + 3] if x.type == "inline"]
                 if suite and CASE_A_COCHER.match(suite[0].content):
@@ -455,6 +476,7 @@ class Document:
                         dans_un_lien -= 1
                     elif e.type == "text" and not dans_un_lien:
                         self.autrement.extend((numero, m.group(0)) for m in ADRESSE_NUE.finditer(e.content))
+                        self.autrement.extend((numero, m.group(0)) for m in COURRIEL_NU.finditer(e.content))
                 if "$$" not in hors_code and hors_code.count("$") > 1:
                     self.autrement.append((numero, "$ … $"))
                 self.remplace.extend((numero, texte) for texte in remplacements(j.children))

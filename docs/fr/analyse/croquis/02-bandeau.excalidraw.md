@@ -2,14 +2,14 @@
 excalidraw-plugin: parsed
 tags:
 - excalidraw
-titre: "CF Croquis 02 : les cinq textes du bandeau de copie"
+titre: "CF Croquis 02 : les textes du bandeau de copie"
 metadata_verifiees: false
 ---
 ==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠==
 
 
 # Text Elements
-Les cinq textes du bandeau de copie ^cf0001
+Les textes du bandeau de copie ^cf0001
 
 1 ^cf0002
 
@@ -87,7 +87,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 20,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 378,
+   "width": 324,
    "height": 22.5,
    "seed": 5001,
    "groupIds": [],
@@ -99,9 +99,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 18,
    "fontFamily": 3,
-   "text": "Les cinq textes du bandeau de copie",
-   "rawText": "Les cinq textes du bandeau de copie",
-   "originalText": "Les cinq textes du bandeau de copie",
+   "text": "Les textes du bandeau de copie",
+   "rawText": "Les textes du bandeau de copie",
+   "originalText": "Les textes du bandeau de copie",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,

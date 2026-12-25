@@ -8,7 +8,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-23
+date_modification: 2026-12-24
 metadata_verifiees: false
 ---
 # D11 : demander à l'hébergeur de servir le site tel quel
@@ -19,7 +19,7 @@ metadata_verifiees: false
 
 L'hébergeur ne sert pas le dépôt tel quel : il le fait d'abord passer par un outil de construction, Jekyll ([état des lieux](../etat-des-lieux.md), section 1). Trois de ses règles comptent ici :
 
-1. un fichier Markdown du dépôt devient une page du site. Constat du 16 décembre 2026 : `principal.md` est servi tel quel, et aussi sous la forme d'une page, `/principal.html`, que rien ne lie au site. Les fichiers `README.md` font exception : l'outil ne les transforme pas ;
+1. un fichier Markdown du dépôt devient une page du site. Constat du 16 décembre 2026 : `principal.md` est servi tel quel, et aussi sous la forme d'une page, `/principal.html`, que rien ne lie au site. Constat du 24 décembre 2026 : chacun des 122 fichiers Markdown du dossier `docs/` est servi sous la forme d'une page, à son adresse en `.html`, et ne l'est pas tel quel ; ils portent tous un en-tête (constat C48). Le `README.md` de la racine, qui n'en porte pas, fait exception : l'outil ne le transforme pas. La rédaction d'avant le disait de tous les fichiers de ce nom ; celui de `docs/fr/`, qui porte un en-tête, est une page ;
 2. un fichier ou un dossier dont le nom commence par un tiret bas ou un point n'est pas servi ;
 3. dans une page qu'il fabrique, c'est-à-dire un fichier Markdown ou un fichier HTML qui porte un en-tête, certaines suites de caractères (deux accolades ouvrantes, une accolade suivie d'un signe pour cent) sont prises pour des instructions. Une instruction mal formée fait échouer la construction, donc la mise en ligne de **tout** le site.
 
@@ -39,12 +39,12 @@ La première version de cette fiche proposait l'inverse : garder l'outil, et fab
 | --- | --- |
 | Plus de règle 3 | Aucun fichier n'est plus interprété. Les douze cours passent sans risque, cette spécification aussi. Une mise en ligne n'échoue plus parce qu'un texte ressemble à une instruction |
 | Plus de règle 2 | Un fichier dont le nom commence par un tiret bas est servi. Les adresses des copies n'en portent pas quand même ([D02](D02-adresses.md)) |
-| Plus de règle 1 | `/principal.html` disparaît. `principal.md` reste servi tel quel, et la première visionneuse du site (`view_markdown.html`), qui le lit, continue de marcher. Les fichiers de `docs/` ne deviennent pas des pages : ils restent lisibles tels quels, à leur adresse (H45) |
+| Plus de règle 1 | `/principal.html` disparaît, et avec elle les pages que l'outil faisait des fichiers Markdown de `docs/` : 122 le 24 décembre 2026 (constat C48). `principal.md` reste servi tel quel, et la première visionneuse du site (`view_markdown.html`), qui le lit, continue de marcher. Les fichiers de `docs/` deviennent lisibles tels quels, à leur adresse en `.md`, où un navigateur montre leur texte brut ; la spécification se lit mise en forme sur GitHub (H45 ; [besoin](../elicitation/besoin.md), question 42) |
 | La mise en ligne | L'hébergeur recopie, il ne construit plus : c'est plus rapide. Elle peut encore échouer loin des yeux de l'auteur, pour une limite de taille ou de durée, ou une panne chez l'hébergeur : `make copies EN_LIGNE=1` dit s'il a suivi (H96). Quand il n'a pas suivi, l'auteur relance chez lui la mise en ligne, sans rien changer aux fichiers ([mise en place](../mise-en-place.md)). La première version de cette fiche promettait trop sur ce point |
 | Deux fichiers à surveiller | `CV.pdf` et `CV_en.pdf` ne sont pas des fichiers : dans le dépôt, ce sont des liens vers les CV datés du 17 novembre 2026 (constat du 17 décembre 2026). Ils sont servis aujourd'hui, en entier (constat C46, refait le 23 décembre 2026). La documentation de l'hébergeur dit pourtant qu'un dépôt qui contient de tels liens doit être publié par une fabrique, et non depuis une branche : rien ne garantit qu'ils le seront encore quand l'outil ne passera plus. **Le porteur du projet garde ces deux liens** (réponse Q29) : le mécanisme marche, et il ne voit pas de raison d'en changer. La recommandation de les remplacer par de vrais fichiers, que cette fiche portait, est retirée. Ce qui n'est pas su, c'est ce qu'ils deviennent sans l'outil : l'essai du lot 0 le dit |
 | Le générateur et ses essais | Rangés dans un dossier à eux. Ils sont servis comme le reste : ce sont les fichiers publics d'un dépôt public. Ses dépendances ne sont pas enregistrées (H85) |
 
-**À constater au lot 0** : après la pose du fichier, chacune des adresses servies aujourd'hui l'est encore, à l'exception voulue de `/principal.html` ; les deux CV sont servis, octet pour octet, comme avant ; une page qui contient les suites de caractères de la règle 3 est servie intacte. L'essai se fait d'abord sur une copie du dépôt, servie à une autre adresse, puis sur le site réel : poser le fichier, c'est déjà changer la mise en ligne du site. **Si la copie d'essai ne sert plus les deux CV tels quels, le fichier n'est pas posé sur le site réel.** Le porteur du projet choisit alors : garder l'outil, avec ses quatre règles (section suivante) ; ou publier par une fabrique, qui suit les liens en assemblant ce qu'elle sert (options écartées). Dans les deux cas, ses deux liens restent ce qu'ils sont.
+**À constater au lot 0** ([recette](../recette.md), essai T10). Avant la pose du fichier, les adresses servies aujourd'hui sont relevées, et rangées en trois familles : les fichiers du dépôt, servis tels quels ; les deux CV, qui sont des liens ; et les pages que l'outil fabrique, `/principal.html` et celles de `docs/`. Après la pose : chaque adresse de la première famille répond comme avant, octet pour octet ; les deux CV sont servis, octet pour octet, comme les fichiers que leurs liens désignent ; les pages de la troisième ne répondent plus, et c'est voulu (H45) ; une page qui contient les suites de caractères de la règle 3 est servie intacte. La rédaction d'avant attendait que seule `/principal.html` cesse de répondre : un relevé complet l'aurait fait échouer sans que rien soit cassé (onzième contre-lecture). L'essai se fait d'abord sur une copie du dépôt, servie à une autre adresse, puis sur le site réel : poser le fichier, c'est déjà changer la mise en ligne du site. **Trois précautions pour que la copie d'essai prouve quelque chose.** Elle est publiée comme le site, depuis la même branche et le même dossier, mais **sans le fichier `CNAME`** : il porte le nom du site, et l'hébergeur n'admet un nom que pour un seul dépôt (constat C49). Elle porte un fichier témoin, propre à la version essayée, et l'adresse finale de chaque demande est relevée : une demande renvoyée vers le site réel, ou une version plus ancienne encore servie, ne prouve rien. Et les deux CV sont essayés deux fois : tels quels, puis après avoir changé, sur la copie d'essai, les deux fichiers que les liens désignent, sans toucher aux liens ; une réponse restée celle de la veille passerait le premier essai sans que rien de neuf soit servi. **Si la copie d'essai ne sert plus les deux CV tels quels, le fichier n'est pas posé sur le site réel.** Le porteur du projet choisit alors : garder l'outil, avec ses quatre règles (section suivante) ; ou publier par une fabrique, qui suit les liens en assemblant ce qu'elle sert (options écartées). Dans les deux cas, ses deux liens restent ce qu'ils sont. **Sur le site réel**, le retour est préparé avant la pose : retirer le fichier remet l'outil en marche à l'envoi suivant. Le constat y est refait après la pose, et plus de dix minutes après : l'hébergeur demande aux navigateurs de garder ses réponses ce temps-là (constat C48).
 
 ## L'autre voie : garder l'outil
 
@@ -69,7 +69,7 @@ Son prix : une règle d'un tiers à tenir, et une construction qui peut échouer
 
 ## Cette spécification, en attendant
 
-Tant que le fichier n'est pas posé, l'outil ferait des pages des fichiers de `docs/` dès qu'ils seraient enregistrés et envoyés. Ils ont donc été écrits sans les suites de caractères de la règle 3, et un contrôle le vérifie ([mise en place](../mise-en-place.md)). Le dépôt est public : le texte de la spécification l'est de toute façon. Le montrer ou non sous le nom du site est une décision de son propriétaire.
+Tant que le fichier n'est pas posé, l'outil fait des pages des fichiers de `docs/` : ceux de la branche servie le sont déjà (constat C48), et les suivants le seront dès qu'ils y seront enregistrés et envoyés. Ils ont donc été écrits sans les suites de caractères de la règle 3, et un contrôle le vérifie ([mise en place](../mise-en-place.md)). Le dépôt est public : le texte de la spécification l'est de toute façon. Le montrer ou non sous le nom du site est une décision de son propriétaire.
 
 ## Conséquences
 
@@ -81,5 +81,5 @@ Tant que le fichier n'est pas posé, l'outil ferait des pages des fichiers de `d
 ## Ce qui la ferait changer
 
 - Une page du site qui dépendrait de l'outil sans qu'on l'ait vu : le lot 0 le dira.
-- La décision du propriétaire sur `/principal.html` et sur la publication de `docs/`.
+- La décision du propriétaire sur `/principal.html` et sur la publication de `docs/` : la première est prise (réponse Q19), la seconde est à la question 42 du [besoin](../elicitation/besoin.md).
 - Les deux CV qui ne seraient plus servis une fois le fichier posé. Les deux liens restent ce qu'ils sont (réponse Q29) : ce serait alors garder l'outil, ou passer au dossier publiable.

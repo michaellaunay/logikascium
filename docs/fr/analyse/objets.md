@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-23
+date_modification: 2026-12-24
 metadata_verifiees: false
 ---
 # Objets
@@ -90,7 +90,7 @@ Son original ; pour une copie anglaise, sa traduction ; la copie de son autre la
 | L'adresse de son original sur GitHub | Le lien du bandeau ; la déclaration | 01, 04 |
 | Sa date de copie | Le bandeau ; la déclaration | 01, 04, 12 |
 | Le titre, la description, le fil d'Ariane, la fiche de la note, la table des matières, le texte mis en forme, où chaque titre de partie garde son repère | Ce que lisent le visiteur et le robot ; arriver à une partie par un ancien lien | 01, 03, 04 |
-| Son bandeau de copie, avec un texte par cas : copie ; identique ; remplacée ; non vérifiée ; plus publiée à cette adresse | Dire ce qu'elle est, sans jamais prétendre | 01, 05, 06, 07, 08 |
+| Son bandeau de copie, avec un texte par cas : copie ; identique ; remplacée ; non vérifiée, et un second texte quand la page sait que l'original a changé sans avoir pu afficher la nouvelle version (hypothèse H138) ; plus publiée à cette adresse | Dire ce qu'elle est, sans jamais prétendre | 01, 05, 06, 07, 08 |
 | La marque qui écarte des extraits le bandeau, la mention d'un diagramme et le pied de page | Réponse Q4 | 04 |
 | La déclaration : auteur, date de modification de la note, licence, original, date de copie | Situer la page par rapport à son original | 04 |
 | La liste de ses sources : pour chaque fichier public dont elle a été faite, ses rôles, son chemin le jour de la copie, son identifiant s'il a un en-tête, son empreinte et, pour une traduction, sa note française ; ce que chaque lien et chaque inclusion sont devenus, langue d'une inclusion comprise ; autour de chaque passage inclus, de chaque image et de chaque dessin, autant de fois qu'il est montré, la marque des sources dont il vient | La vérification, qui commence par ce que la page montre déjà ; retirer le seul passage, la seule image ou le seul lien dont le retrait est établi, que la copie puisse ou non être refaite (hypothèse H124) ; refaire la copie quand une traduction arrive sans qu'aucune empreinte change (hypothèse H93) | 05, 06 |
@@ -173,12 +173,12 @@ La copie, ou le sommaire, qui a changé d'adresse.
 - Créé par : l'auteur, une fois, à la mise en service.
 - Renvoie à : Sommaire, Registre des copies, Note publique, Traduction.
 
-Avec JavaScript, elle cherche la note publique, ou la traduction, dont le chemin donne l'adresse demandée, et la confie au lecteur de notes (hypothèse H128).
+Avec JavaScript, elle cherche la note publique, ou la traduction, dont le chemin donne l'adresse demandée, et la confie au lecteur de notes (hypothèse H128). Quand plusieurs notes donnent cette adresse, elle part dans les deux langues de la note française que la règle retient, et ne cherche que la traduction de cette note (hypothèse H137).
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
 | Un texte dans les deux langues | Elle ne sait pas quelle langue attendait le visiteur | 10 |
-| La règle des adresses, et le garde-fou de publication | Trouver la note que désigne une adresse sans copie, et ne conduire qu'à une note publique | 10, 16 |
+| La règle des adresses, la comparaison qui choisit entre plusieurs notes de même adresse, et le garde-fou de publication | Trouver la note que désigne une adresse sans copie, la même que le générateur de copies, et ne conduire qu'à une note publique | 10, 16 |
 | Les liens vers les sommaires | Repartir de quelque part | 10, 16 |
 
 ### Compte rendu
@@ -200,7 +200,7 @@ Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en
 | Les notes qui n'ont pas pu être mises en forme, et ce qu'est devenue leur copie : gardée, supprimée, non gardée et pourquoi, absente ; pour une copie gardée, les fichiers qu'elle montre ou désigne encore dans leur ancienne version ; pour une copie anglaise gardée quand la copie française est refaite, le jour dont date son avis de traduction | Les corriger ; savoir qu'une note publique est restée sans copie (hypothèse H109), ou qu'une image corrigée ne l'est pas encore sur le site (hypothèses H115 et H118) | 13 |
 | Les liens qui visent une partie qui n'existe pas dans la note visée | Que l'auteur les corrige dans ses notes (hypothèse H108) | — |
 | Les copies remises en état | Savoir qu'un fichier avait été retouché à la main, ou abîmé | — |
-| Les liens des copies gardées qui mènent à une copie supprimée depuis : leur nombre, et les copies qui les portent | Savoir quelles pages portent un lien qui ne mène plus à rien, d'ici qu'elles soient refaites (hypothèse H115) | — |
+| Les liens des copies gardées qui mènent à une copie supprimée depuis : leur nombre, et les copies qui les portent ; ceux qui mènent maintenant à une autre note que celle qu'ils visaient : leur nombre et, pour chacun, la copie qui le porte, la note visée et celle qui répond | Savoir quelles pages portent un lien qui ne mène plus à rien, ou qui mène ailleurs qu'il ne l'annonce, d'ici qu'elles soient refaites (hypothèses H115 et H139) | — |
 | Qu'un tour précédent ne s'est pas terminé : la commande, l'heure, et, pour les notes puis pour les copies, ce que le poste a noté de leur envoi et ce que la commande vient d'en relire ; chaque envoi encore noté sur le poste, de quelque tour qu'il vienne, et ce qu'il est devenu : fait, sans suite, en suspens | Dire un retard que personne n'avait vu, au moment où il est rattrapé, sans rien affirmer d'un envoi dont la réponse manque (hypothèse H114) | — |
 | Les enregistrements partis pendant la commande : leur nombre, et à part ceux qui ne changent rien | Savoir ce que l'historique du site a reçu, même quand la commande s'arrête ensuite (hypothèse H116) | — |
 | Qu'un envoi au dépôt du site est resté sans réponse : la commande, l'heure, et ce que la branche en porte ; puis, quand la mise à jour le ferme, qu'elle vient d'envoyer un enregistrement sans changement | Savoir qu'un envoi peut encore aboutir, et que la mise à jour suivante commence par le fermer (hypothèse H116) | — |
@@ -216,7 +216,7 @@ Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| Son adresse sur le site ; les copies qui la montrent, ou qui y renvoient par un lien | La servir sans GitHub ; savoir quand la supprimer | 12, 16 |
+| Son adresse sur le site ; les copies qui la montrent, ou qui y renvoient par un lien | La servir sans GitHub ; savoir quand la supprimer : quand plus aucune copie ne la montre. Si son fichier quitte le dépôt public ou y change de nom, les copies qui la montrent sont refaites ou, à défaut, supprimées (hypothèse H136) | 12, 16 |
 
 ### Dessin
 

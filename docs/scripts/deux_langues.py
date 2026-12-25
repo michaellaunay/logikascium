@@ -214,8 +214,10 @@ def main():
         if len(cites) != 1:
             ecarts.append(f"hypotheses.md : H121 cite {len(cites)} fois un nombre de configurations, attendu une "
                           "seule, dans sa justification : un ancien nombre ne tient pas lieu du nombre courant")
-        if choix not in c[1]:
-            ecarts.append(f"hypotheses.md : H121 ne dit pas, dans son énoncé, « {choix} »")
+        # La phrase s'arrete la : une suite qui la reserve a un autre temps, ou a une autre regle, la dement.
+        if not re.search(re.escape(choix) + r"(?= :|\.|;)", c[1]):
+            ecarts.append(f"hypotheses.md : H121 ne dit pas, dans son énoncé, « {choix} », suivi de deux-points, "
+                          "d'un point ou d'un point-virgule")
         dits = EGALITE.findall(partout)
         autres = sorted(set(dits) - {PRIORITAIRE})
         if autres:

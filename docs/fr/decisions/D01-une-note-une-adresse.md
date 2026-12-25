@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-23
+date_modification: 2026-12-24
 metadata_verifiees: false
 ---
 # D01 : une note, une adresse
 
-**Statut** : proposée. **Fonde** : scénarios 1, 4, 5, 6, 20 ; hypothèses H14, H15 ★, H28 ★, H48, H74, H77, H90, H128, H130, H138 ; réponses Q3, Q4, Q9, Q10, Q13 et Q23.
+**Statut** : proposée. **Fonde** : scénarios 1, 4, 5, 6, 20 ; hypothèses H14, H15 ★, H28 ★, H48, H74, H77, H90, H128, H130, H137, H138 ; réponses Q3, Q4, Q9, Q10, Q13 et Q23.
 
 ## Contexte
 
@@ -28,8 +28,9 @@ Le 22 décembre 2026, le porteur du projet a tranché les deux étoiles de cette
 - La copie froide est un fichier HTML complet, servi tel quel par l'hébergeur : le titre, le bandeau de copie, la fiche de la note, la table des matières et le texte y sont écrits.
 - Elle charge le lecteur de notes. S'il s'exécute, il fait la vérification, change le texte du bandeau et, s'il le faut, fait le remplacement ([D06](D06-verification-et-remplacement.md)). S'il ne s'exécute pas, la page reste ce qu'elle est.
 - L'adresse ne change jamais au cours de la visite.
+- **Une exception à « chaque note a une page », voulue** : quand plusieurs notes donnent la même adresse, une seule a cette page. Les autres n'en ont pas, dans aucune des deux langues, tant qu'elles gardent ce nom (H137, réponse Q21 ; [D02](D02-adresses.md)).
 - L'ancienne adresse d'une note dans le lecteur (`notes.html?note=…`) conduit d'office à cette page ([D10](D10-anciennes-adresses.md)).
-- Tant qu'une note publique n'a pas encore sa page, son adresse ne reste pas sans suite quand JavaScript fonctionne : la page introuvable cherche la note et conduit au lecteur de notes, qui l'affiche (réponse Q9, H128, [D10](D10-anciennes-adresses.md)). C'est le seul cas où le lecteur affiche encore une note du périmètre.
+- Tant qu'une note publique n'a pas encore sa page, son adresse ne reste pas sans suite quand JavaScript fonctionne : la page introuvable cherche la note et conduit au lecteur de notes, qui l'affiche (réponse Q9, H128, [D10](D10-anciennes-adresses.md)). Avec la note qu'une autre prive de son adresse (H137), c'est le seul cas où le lecteur affiche encore une note du périmètre.
 
 Ce que contient une copie froide, de haut en bas :
 

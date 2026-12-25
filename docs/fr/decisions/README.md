@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-23
+date_modification: 2026-12-24
 metadata_verifiees: false
 ---
 # Décisions proposées
@@ -135,6 +135,23 @@ Le 23 décembre 2026, le porteur du projet a répondu aux questions 10 à 23 et 
 - **D12** : la copie écrit le nom d'une note non publiée, pour que l'auteur voie un oubli (réponse Q26).
 
 Aucune fiche n'est ajoutée, et toutes restent proposées : les réponses tranchent des hypothèses, pas les moyens. Cinq fiches citent, parmi ce qui les fonde, une hypothèse née de ces réponses, qui dit peser sur elles : D02, D05 et D10 pour H137, D01 et D06 pour H138. Le vérificateur compare les deux listes à chaque contrôle.
+## Ce que la onzième contre-lecture a changé
+
+Le 24 décembre 2026, Codex a rendu son [onzième rapport](../contre-lecture/rapport-codex-onzieme.md), sur ce que les quinze réponses avaient fait reprendre ; le même jour, le porteur du projet a dit avoir mis à jour le statut de ses notes ([journal](../elicitation/journal.md), entrée 22). Onze fiches ont été reprises.
+
+- **D02**, la première. **L'adresse que plusieurs notes donnent va au plus petit des chemins alors candidats** : le chemin est pris en entier et comparé octet par octet dans son codage UTF-8, par une seule fonction du programme commun ; ce n'est ni le tri des listes du lecteur de notes, ni la comparaison ordinaire de deux textes en JavaScript (H137, constat C51). **Le choix se fait entre les notes françaises, et vaut pour les deux langues** : l'adresse anglaise n'appartient qu'à la traduction de la note retenue, et reste sans copie quand cette traduction manque ; la rédaction d'avant laissait la page introuvable passer à la traduction de l'autre note. **Ce n'est pas une place acquise** : une note au chemin plus petit prend l'adresse sans que les autres bougent, et la fiche ne promet plus le contraire. Deux dossiers peuvent donner le même segment d'adresse. Le sommaire tel que le site le sert ne liste que des copies ; celui qui se corrige ajoute la note sans copie, par son chemin exact et son identifiant. Les deux notes de Kunereti ne portent plus le statut `brouillon` : le cas se présente dès la première mise à jour, sous les deux lectures de la question 28.
+- **D11** : l'essai du lot 0 relève d'abord chaque adresse que le site sert, par famille ; il attend que les pages de `docs/`, 122 le 24 décembre 2026, cessent de répondre comme `/principal.html` ; il se joue sur une copie du dépôt publiée sans le fichier `CNAME`, puis sur le site réel, le retour prêt avant la pose (H45, constats C48 et C49 ; [besoin](../elicitation/besoin.md), question 42). La fiche disait qu'aucun fichier `README.md` ne devient une page : celui de `docs/fr/`, qui porte un en-tête, en est une.
+- **D06** : l'état « non vérifiée » a deux textes ; le texte 4 bis dit que la source a changé, quand la page le sait (H138, H54). La page garde, pour chaque lien, la note vers laquelle il a été résolu : c'est ce que la mise à jour relit dans une copie gardée (H139).
+- **D10** : pour une adresse anglaise, la page introuvable part de la note française retenue, et ne cherche que sa traduction ; une ligne de plus dit ce qu'il advient d'un lien d'une copie gardée dont l'adresse est passée à une autre note (H137, H139).
+- **D04** : dans son contrôle, la mise à jour signale à part les liens d'une copie gardée dont l'adresse est passée à une autre note (H139).
+- **D03** : comparer deux chemins se fait d'une seule façon, dans le programme commun (H137).
+- **D01** et **D08** : l'exception à « chaque note a une page », et à une copie par traduction publiée, est dite, et voulue (H137).
+- **D05** : de plusieurs notes pour une adresse, la note retenue reste la même tant que l'ensemble des candidates ne change pas ; rien de plus n'est promis (H137).
+- **D07** : la limite de 2 Mo est celle du robot de Google, quand il explore pour son moteur de recherche ; rien n'est su des autres robots (constat C50). Ce que la question 28 décidait est dit au 19 décembre 2026, et ce qu'il en reste au 24.
+- **D12** : la note sans copie n'est pas dans un sommaire tel que le site le sert ; avec JavaScript, le sommaire qui se corrige l'ajoute (H109).
+
+Une fiche n'a pas changé : D09. Six fiches citent, parmi ce qui les fonde, une hypothèse qui dit peser sur elles depuis cette reprise : D01, D03 et D08 pour H137, récrite ; D04, D06 et D10 pour H139, née de ce rapport. Le vérificateur compare les deux listes à chaque contrôle.
+
 ## Du mot du glossaire au moyen technique
 
 Les scénarios n'emploient que les mots du [glossaire](../analyse/glossaire.md). Les fiches nomment aussi les moyens techniques, pour qui réalisera.

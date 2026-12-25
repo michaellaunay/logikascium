@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-23
+date_modification: 2026-12-24
 metadata_verifiees: false
 ---
 # Glossaire métier
@@ -78,7 +78,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Cours** : Note du dossier `cours` : un support d'enseignement, que l'auteur tient à jour.
 
-- **Projet** : Note du dossier `projets` : la présentation, l'analyse ou les scénarios d'un projet de l'auteur. Beaucoup portent aujourd'hui le statut `brouillon` : cela ne les prive pas de copie froide, selon la définition du brouillon que l'analyse retient, et qui reste à confirmer.
+- **Projet** : Note du dossier `projets` : la présentation, l'analyse ou les scénarios d'un projet de l'auteur. Beaucoup portaient le statut `brouillon` jusqu'à la publication du 24 décembre 2026, et plus aucune ne le porte. Ce statut ne les aurait pas privées de copie froide, selon la définition du brouillon que l'analyse retient, et qui reste à confirmer.
 
 - **Note d'index** : Note que le coffre fabrique pour un dossier (`_INDEX_cours`, `_INDEX_projets`) : elle range les notes du dossier par thèmes. C'est une note comme les autres : elle a sa copie froide. Le sommaire, lui, est fabriqué par le générateur de copies. Variantes : notes d'index.
 
