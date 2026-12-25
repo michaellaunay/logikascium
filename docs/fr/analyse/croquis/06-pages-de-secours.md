@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-24
+date_modification: 2026-12-25
 metadata_verifiees: false
 ---
 # Croquis 06 : les trois pages de secours
@@ -32,8 +32,8 @@ Elle se trouve à l'ancienne adresse d'une note renommée ou déplacée (scénar
 Quatre règles la complètent :
 
 - après plusieurs renommages, chaque page relais conduit directement à l'adresse du jour (scénario 17, étape 9, hypothèse H66) ;
-- elle est gardée sans limite de durée, sauf si une autre note prend un jour cette adresse : la copie de cette note la remplace (hypothèse H66) ;
-- une ancienne adresse anglaise conduit à la nouvelle adresse anglaise si la traduction existe encore, sinon à la nouvelle adresse française (hypothèse H67) ;
+- elle est gardée sans limite de durée, sauf si une autre note prend un jour cette adresse, dans l'une ou l'autre langue : la page relais est alors supprimée dans les deux, et la copie de cette note la remplace là où elle en a une. La reprise est définitive : si cette autre note s'en va à son tour, l'adresse ne revient pas à la première (hypothèses H66 et H142 ; [besoin](../../elicitation/besoin.md), question 50) ;
+- une ancienne adresse anglaise conduit à la nouvelle adresse anglaise si la traduction existe encore, sinon à la nouvelle adresse française (hypothèse H67), et seulement tant qu'aucune autre note ne tient l'ancienne adresse française (hypothèse H142) ;
 - une note qui quitte le périmètre sans quitter le dépôt public n'a pas de page relais : son ancienne adresse mène à la page introuvable. Une page relais conduirait au lecteur de notes, qui n'affiche rien sans JavaScript (hypothèse H75).
 
 ## B. La page introuvable

@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-24
+date_modification: 2026-12-25
 metadata_verifiees: false
 ---
 # D02 : où vivent les copies, et sous quelles adresses
 
-**Statut** : proposée. **Fonde** : scénarios 1, 2, 4, 9, 17, 18, 21 ; hypothèses H03, H06, H09 ★, H10, H11, H49, H76, H84, H126, H128, H137 ; réponses Q9, Q21 et Q35.
+**Statut** : proposée. **Fonde** : scénarios 1, 2, 4, 9, 17, 18, 21 ; hypothèses H03, H06, H09 ★, H10, H11, H49, H76, H84, H126, H128, H137, H142 ; réponses Q9, Q21 et Q35.
 
 ## Contexte
 
@@ -57,7 +57,7 @@ Trois règles de plus :
 - **même nom dans les deux langues** : la copie anglaise prend le nom de sa note source (H10). Le titre d'une traduction est retraduit par un modèle, il peut changer d'une fois sur l'autre ;
 - **pas de numéro ajouté en silence, et pas d'arrêt pour deux notes de même adresse** : quand plusieurs notes donnent la même adresse, une seule la reçoit, celle dont le chemin, pris en entier, est le plus petit dans le dépôt public ; les autres n'ont pas de copie, et le compte rendu les nomme (H137, réponse Q21). La rédaction d'avant arrêtait la mise à jour (H11). Elle s'arrête encore si le nom tiré d'un fichier est vide (`!.md` ne donnerait rien), ou s'il est `index` : ce serait l'adresse du sommaire de son dossier. Aucun fichier du périmètre n'est dans ces deux cas aujourd'hui ;
 - **le périmètre est un réglage** : une liste de dossiers dans un fichier du dépôt du site (H03) ;
-- **la règle se lit dans les deux sens** : elle donne l'adresse d'une note, et sert aussi à retrouver la note d'une adresse. Quand aucun fichier ne répond à une adresse de cette forme, la page introuvable applique la règle au chemin de chaque fichier du dépôt public, et retient celui qui donne cette adresse ([D10](D10-anciennes-adresses.md), H128). Elle est écrite une fois, dans le programme commun ([D03](D03-un-seul-programme-de-mise-en-forme.md)). Dans ce sens-là, plusieurs notes peuvent donner la même adresse : la page les essaie dans l'ordre de leurs chemins, et retient la première que le garde-fou de publication accepte. C'est la note que la mise à jour a retenue (H137). **Elle part toujours de la note française** : pour une adresse anglaise, c'est la traduction de cette note-là qu'elle cherche, à son chemin exact sous `locale/en/`, et aucune autre (onzième contre-lecture).
+- **la règle se lit dans les deux sens** : elle donne l'adresse d'une note, et sert aussi à retrouver la note d'une adresse. Quand aucun fichier ne répond à une adresse de cette forme, la page introuvable applique la règle aux chemins des fichiers du dépôt public, dans la publication qu'elle vient de lire, et retient celui qui donne cette adresse ([D10](D10-anciennes-adresses.md), H128). **Elle compare les mêmes fichiers que la mise à jour** : pour une adresse que donne un dossier du périmètre, ceux du périmètre seulement, qu'elle lit dans le réglage que le site sert ; un fichier rangé ailleurs, comme `Cours/Alpha.md` quand le périmètre porte `cours`, n'est pas candidat, et n'est cherché que pour une adresse qu'aucun dossier du périmètre ne donne (H142). La rédaction d'avant appliquait la règle « au chemin de chaque fichier du dépôt public », et aurait retenu une autre note que la mise à jour (douzième contre-lecture). **Un chemin remis avec son identifiant passe avant tout tri** : le lecteur de notes affiche ce fichier-là si l'identifiant est le bon. **Le registre des copies dit ce que le site porte depuis la dernière mise à jour ; cette recherche dit ce que donne la publication du moment** : entre une publication et la mise à jour qui la suit, les deux peuvent nommer deux notes pour une adresse, et c'est la copie en place, qui se vérifie elle-même, qui répond. Elle est écrite une fois, dans le programme commun ([D03](D03-un-seul-programme-de-mise-en-forme.md)). Dans ce sens-là, plusieurs notes peuvent donner la même adresse : la page les essaie dans l'ordre de leurs chemins, et retient la première que le garde-fou de publication accepte. C'est la note que la mise à jour a retenue (H137). **Elle part toujours de la note française** : pour une adresse anglaise, c'est la traduction de cette note-là qu'elle cherche, à son chemin exact sous `locale/en/`, et aucune autre (onzième contre-lecture).
 
 ## Un cas réel, que le porteur du projet a choisi de ne pas régler
 

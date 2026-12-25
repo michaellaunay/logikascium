@@ -8,7 +8,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-24
+date_modification: 2026-12-25
 metadata_verifiees: false
 ---
 # D03 : un seul programme met les notes en forme
@@ -52,7 +52,7 @@ Essai du 16 décembre 2026 : le traceur de dessins du site, `js/excalidraw-svg.j
 
 ## Conséquences
 
-- **Le lecteur de notes est remanié avant tout le reste.** C'est le risque principal du projet : toucher à un programme qui marche. D'où le premier lot : sortir la mise en forme sans rien changer à ce qu'elle produit, et le prouver par une comparaison à trois, sur les 473 fichiers Markdown du dépôt public, c'est-à-dire ses notes, ses traductions, ses dessins à en-tête et sa présentation ([lots](../lots.md)) : le lecteur d'avant dans un vrai navigateur, le lecteur remanié dans le même navigateur, et le programme commun sous Node. Les trois résultats passent par la même mise au propre. Les corrections voulues viennent ensuite, une par une, chacune avec la liste de ce qu'elle change.
+- **Le lecteur de notes est remanié avant tout le reste.** C'est le risque principal du projet : toucher à un programme qui marche. D'où le premier lot : sortir la mise en forme sans rien changer à ce qu'elle produit, et le prouver par une comparaison à trois, sur tous les fichiers Markdown du dépôt public, c'est-à-dire ses notes, ses traductions, ses dessins à en-tête et sa présentation, à une publication que l'essai fixe en commençant, puis à celle du jour où le lot se termine : 473 fichiers à la publication du 6 décembre 2026, 715 à celle du 24 ([lots](../lots.md) ; essai T1 de la [recette](../recette.md)) : le lecteur d'avant dans un vrai navigateur, le lecteur remanié dans le même navigateur, et le programme commun sous Node. Les trois résultats passent par la même mise au propre. Les corrections voulues viennent ensuite, une par une, chacune avec la liste de ce qu'elle change.
 - **Neuf corrections changent ce que le lecteur actuel affiche** : les liens retrouvés (H47), les dates (H79), le code en couleurs (H78), le garde-fou durci et les dessins nettoyés (H81), le nom de la table des matières (H90), et trois que la contre-lecture du 17 décembre 2026 a fait ajouter : le garde-fou étendu aux dessins et resserré (H98), les liens vers une partie de la même note (H99), le lien vers une image (H100). Aucune n'est dans le brief. **Le porteur du projet les a voulues toutes les neuf, le 23 décembre 2026** (réponse Q18 du [journal](../elicitation/journal.md), entrée 21).
 - Le dépôt du site reçoit un outil Node et la liste de ses bibliothèques. Jusqu'ici il n'avait aucune étape de fabrication.
 - Des 53 liens que le lecteur affiche aujourd'hui en grisé, 44 redeviennent des liens, dans le lecteur comme dans les copies : 43 mènent à une note publique (H47), un à une image (H100). Les 9 autres visent des notes qui ne sont pas publiées, et restent grisés. C'est un changement visible du lecteur actuel, hors du brief, accepté avec les neuf corrections (réponse Q18).

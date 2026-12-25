@@ -93,7 +93,10 @@ Verifie :
     circonflexe, un asterisque suivi d'un crochet, une case a cocher en tete
     d'une puce ; ni une adresse ecrite nue (www. ou http), ni une adresse
     de courriel ecrite nue, dont GitHub fait un lien qu'aucun controle ne
-    suit : elle s'ecrit dans un lien, ou en code ;
+    suit : elle s'ecrit dans un lien, ou en code ; ni le nom d'une image
+    ecrit entre deux deux-points : la documentation de GitHub dit qu'il en fait
+    cette image, sans dire dans quels textes, et rien n'a ete publie pour le
+    voir ;
 18. que le journal ne se reecrit pas : ses entrees sont numerotees sans trou ;
     sous son titre, il ne porte que des entrees, chacune ouverte par un titre
     de la forme attendue ; son chapeau, du titre a la premiere entree, et
@@ -120,7 +123,14 @@ Verifie :
     citent chaque reponse, la derniere ligne ecrite pour une reponse
     l'emportant, et les deux listes se comparent dans les deux sens ; toute
     reponse donnee apres le jour ou le fichier des hypotheses a ete cree a sa
-    ligne, et est citee ainsi par une hypothese au moins ;
+    ligne, et est citee ainsi par une hypothese au moins ; le mot << journal >>
+    d'une citation est un lien vers journal.md, lu tel qu'il est ecrit et non
+    tel qu'il s'affiche ; entre le jour sous lequel une reponse est citee et
+    cette reponse, aucun autre jour n'est ecrit, de quelque facon que ce soit
+    (un mois a majuscule, des chiffres seuls, un jour sans annee) ; et, dans
+    une ligne d'hypothese, des mots entre guillemets amenes par << reponse
+    Q... >> dans la meme proposition, ou suivis de cette reponse nommee entre
+    parentheses, se lisent dans cette reponse au journal ;
 20. qu'une decision et les hypotheses disent la meme chose de ce qui les lie :
     la ligne << Fonde >> d'une fiche de decision cite chaque hypothese dont la
     colonne << Pese sur >> nomme cette decision, et n'en cite aucune autre ;
@@ -131,9 +141,21 @@ Verifie :
     contre-lecture et du journal, tout texte qui commence, en gras, par
     << Copie du >> ou << Copy made on >> porte une date et rien d'autre dans sa
     partie en gras, et se poursuit, dates et heures mises a part, comme l'un
-    des textes des deux tableaux d'etats du croquis 02 ; la section de ce
-    croquis qui rappelle les redactions d'avant n'est pas comparee, ni un
-    texte abrege par des points de suspension.
+    des textes que les tableaux d'etats du croquis 02 donnent dans sa langue ;
+    le gras s'ecrit par deux asterisques ou par deux traits de soulignement,
+    et le meme debut ecrit sans gras est une faute, sauf dans ce qu'une
+    hypothese tranchee supposait ; les mots du lien qui suit un tel texte
+    sont ceux que le croquis 02 donne dans cette langue ; le texte d'une
+    copie masquee et celui d'une note remplacee, qui ne commencent pas par la
+    date de la copie, sont ceux du croquis 02 eux aussi ; chacun des deux
+    tableaux d'etats porte les six etats, une fois chacun et dans l'ordre ;
+    le premier scenario que le croquis nomme pour un etat en montre le
+    texte ; la section de ce croquis qui rappelle les redactions d'avant
+    n'est pas comparee, ni un texte abrege par des points de suspension ;
+23. qu'un lien mene a ce que ses mots nomment : quand ses mots sont un numero
+    (croquis 02, scenario 7, decision D06, ou D06 seul), le nom d'un document
+    de la specification (journal, besoin, recette, lots, hypotheses...) ou le
+    nom d'un fichier, il mene a ce fichier.
 
 Les controles 4 a 8 ne dependent plus de la presence d'essais : une recette
 vide, ou un tableau qui ne se lit plus, est une faute et non un silence.
@@ -167,7 +189,11 @@ rien n'interdit, et s'assure que chacune est acceptee : il en dit le nombre.
 
 Ce que le programme ne verifie pas : qu'un renvoi est pertinent, ni qu'une
 cellule dit quelque chose de juste. Il dit qu'une reponse est citee dans ses
-mots, pas qu'elle est bien lue, ni que le verdict ecrit devant elle est le bon. Il dit que << S02 >> existe, pas que
+mots, pas qu'elle est bien lue, ni que le verdict ecrit devant elle est le bon.
+Les mots pretes a une reponse ne sont juges que dans les lignes d'hypotheses.
+Un texte de bandeau ne se reconnait qu'a son debut, et un texte du croquis 02
+que rien d'autre ne cite peut changer a sa source sans que ce programme le
+voie : c'est la relecture qui le garde. Il dit que << S02 >> existe, pas que
 l'hypothese qui le cite pese vraiment sur lui ; qu'un essai dit quoi faire et
 quoi constater, pas que ce constat prouve ce qu'il annonce ; qu'un lot a une
 demonstration, pas qu'elle montre ce que ses essais constatent. Il ne suit pas
@@ -217,7 +243,22 @@ QUI = ("Programme", "Personne", "Programme, personne")
 ESSAIS_D_UN_LOT = re.compile(r"[RT][0-9]+(?:, [RT][0-9]+)*")
 SCENARIOS_D_UN_LOT = re.compile(r"Aucun|Aucun en entier|[0-9]+(?:, [0-9]+)*")
 # Le bandeau de copie : sa partie en gras, puis ce qui se compare une fois les dates et les heures mises a part.
-BANDEAU = re.compile(r"\*\*(Copie du|Copy made on)([^*]*)\*\*")
+BANDEAU = re.compile(r"(?:\*\*|__)(Copie du|Copy made on)([^*_]*)(?:\*\*|__)")
+# Le meme debut sans gras, suivi d'un point : un texte de bandeau que le motif d'au-dessus ne verrait pas.
+BANDEAU_SANS_GRAS = re.compile(r"(?<![*_])(?:Copie du|Copy made on) [^*_»\"|]*?[0-9]{4}\.(?![*_0-9])")
+# Deux textes ne commencent pas par la date de la copie : celui d'une copie masquee, en gras, et celui d'une
+# note remplacee, qui donne une adresse ecrite en code.
+AUTRES_ETATS = (
+    ("5", "texte d'une copie masquée",
+     re.compile(r"(?:\*\*|__)(Cette note n'est plus|This note is no longer)([^*_]*)(?:\*\*|__)")),
+    ("3", "texte d'une note remplacée",
+     re.compile(r"(Source de cette note sur github\.com|Source of this note on github\.com)( ?: )`[^`]*`")),
+)
+LANGUE_DU_BANDEAU = {"Copie du": "fr", "Copy made on": "en", "Cette note n'est plus": "fr", "This note is no longer": "en",
+                     "Source de cette note sur github.com": "fr", "Source of this note on github.com": "en"}
+# Les mots du lien qui suit un texte de bandeau, quand la phrase les donne.
+LIEN_DU_BANDEAU = re.compile(r"[»\"][,.]? (?:puis le|Le) lien [«\"] ?([^»\"]+?) ?[»\"]")
+ETATS_DU_BANDEAU = ["1", "2", "3", "4", "4 bis", "5"]
 JOUR_ECRIT = re.compile(r"[0-9]{1,2}(?:er)? (?:" + "|".join(MOIS) + r")(?: [0-9]{4})?"
                         r"|[0-9]{1,2} (?:January|February|March|April|May|June|July|August|September|October|November"
                         r"|December)(?: [0-9]{4})?")
@@ -226,6 +267,30 @@ DATE_SEULE = re.compile(r" (?:" + JOUR_ECRIT.pattern + r")\.")
 # Les sections du croquis 02 qui font foi, et celle qui rappelle les redactions d'avant.
 SECTIONS_DU_BANDEAU = ("Les cinq états", "Les mêmes textes")
 SECTION_D_AVANT = "D'où vient cette rédaction"
+# Les mots d'un lien qui nomment un fichier : le lien y mene.
+NOMS_DE_FICHIERS = {"journal": "journal.md", "besoin": "besoin.md", "glossaire": "glossaire.md", "recette": "recette.md",
+                    "lots": "lots.md", "hypothèses": "hypotheses.md", "état des lieux": "etat-des-lieux.md",
+                    "mise en place": "mise-en-place.md", "brief": "brief.md", "contrôles": "controles.md"}
+
+
+def ce_que_nomment(mots):
+    """Le motif que suit le chemin vise par un lien dont les mots nomment un fichier ; None s'ils n'en nomment pas.
+
+    Trois facons de nommer : un numero (croquis 02, scenario 7, decision D06 ou D06 seul), le nom d'un document
+    de la specification (journal, besoin, recette...), ou le nom du fichier lui-meme, avec ou sans son dossier."""
+    m = re.fullmatch(r"(?:le |du |au )?(croquis|scénario) ([0-9]{1,2})", mots, re.I)
+    if m:
+        dossier = "croquis" if m.group(1).lower() == "croquis" else "scenarios"
+        return rf"/{dossier}/{int(m.group(2)):02d}-[^/]*$"
+    m = re.fullmatch(r"(?:(?:la |une )?décision )?(D[0-9]{2})", mots, re.I)
+    if m:
+        return rf"/decisions/{m.group(1).upper()}-[^/]*$"
+    m = re.fullmatch(r"(?:le |la |les |du |au |l')?(" + "|".join(NOMS_DE_FICHIERS) + ")", mots, re.I)
+    if m:
+        return "/" + re.escape(NOMS_DE_FICHIERS[m.group(1).lower()]) + "$"
+    if re.fullmatch(r"[A-Za-z0-9_./-]+\.(?:md|py|sh|js|html|json|sha256)", mots):
+        return "/" + re.escape(mots.lstrip("./")) + "$"
+    return None
 
 
 class SansDoublon(yaml.SafeLoader):
@@ -494,6 +559,21 @@ def main():
             if cible and not AILLEURS.match(cible) and Path(decouper(cible)[0]).suffix.lower() not in IMAGES:
                 fautes.append(f"{rel} : image dont la cible, « {cible} », n'est pas un fichier d'image")
 
+        # 23. un lien mene a ce que ses mots nomment
+        for mots, cible in doc.liens_vus:
+            mots = " ".join(mots.split())
+            annonce = ce_que_nomment(mots) if cible and not AILLEURS.match(cible) else None
+            if annonce is None:
+                continue
+            chemin = decouper(cible)[0]
+            try:
+                vise = ((f.parent / chemin).resolve() if chemin else f.resolve()).as_posix()
+            except (OSError, ValueError):
+                continue  # le controle 3 l'a deja dit
+            if not re.search(annonce, vise):
+                fautes.append(f"{rel} : lien « {mots} » vers « {cible} » : ses mots nomment un autre fichier que "
+                              "celui où il mène")
+
     for rel, cible, vise, titre_vise in ancres_a_voir:
         if titre_vise not in lu(vise).ancres():
             fautes.append(f"{rel} : lien vers « {cible} », dont l'ancre n'est celle d'aucun titre du fichier visé")
@@ -589,6 +669,7 @@ def main():
 
     # 19. une reponse du porteur du projet est citee, en entier, par les hypotheses qu'elle tranche, et par elles seules
     reponses, lignes_reponses = {}, lu(journal).identifiees(r"Q[0-9]+")
+    reponses_entieres = {}  # la cellule de chaque reponse, telle qu'elle s'affiche : ce qu'on peut lui preter
     if [l.brutes[0] for l in lignes_reponses] != [f"Q{n}" for n in range(1, len(lignes_reponses) + 1)]:
         fautes.append("journal.md : réponses numérotées avec trou, doublon ou désordre")
     for l in lignes_reponses:
@@ -600,6 +681,7 @@ def main():
             # Ses mots, le jour de son entree, et les hypotheses que sa question nomme.
             reponses[l.brutes[0]] = (entre_guillemets(" ".join(l.visibles[3].split())), ou[0].jour,
                                      set(re.findall(r"\bH[0-9]+\b", l.visibles[1])))
+            reponses_entieres[l.brutes[0]] = " ".join(l.visibles[3].split())
     # Ce que le journal dit lui-meme des hypotheses qui citent chaque reponse : la derniere ligne ecrite l'emporte.
     attendues = {}
     for l in lu(journal).identifiees(r"Réponse Q[0-9]+"):
@@ -621,6 +703,30 @@ def main():
     citees, citent = set(), {}
     # Un jour, de quelque facon qu'il soit ponctue : un point apres lui ne le cache pas.
     un_jour = re.compile(r"([0-9]{1,2})(?:er)? (" + "|".join(MOIS) + r") ([0-9]{4})")
+    # Un jour ecrit d'une facon que ce programme ne lit pas : une majuscule au mois, des chiffres seuls, ou sans annee.
+    jour_autrement = re.compile(r"[0-9]{1,2}(?:er)?\s+(?:" + "|".join(MOIS) + r")(?![a-zéû])"
+                                r"|[0-9]{1,2}\s?[/.]\s?[0-9]{1,2}\s?[/.]\s?[0-9]{2,4}|[0-9]{4}-[0-9]{2}-[0-9]{2}", re.I)
+    # Des mots pretes a une reponse, quelle que soit la facon de les amener : ils se lisent dans cette reponse.
+    pretes = re.compile(r"[Rr]éponse\s+(Q[0-9]+)\b[^.;«»()]{0,80}«\s*([^«»]*?)\s*»")
+    pretes_apres = re.compile(r"«\s*([^«»]*?)\s*»\s*\(réponse\s+(Q[0-9]+)\b")
+    for l in lignes_hyp:
+        if l.titres != TITRES_HYPOTHESES or l.ecrites != len(l.titres):
+            continue
+        nom = l.brutes[0].split()[0]
+        for rang_de_la_cellule in (1, 2, 4):
+            cellule = " ".join(l.visibles[rang_de_la_cellule].split())
+            dits = []
+            for m in pretes.finditer(cellule):
+                if rang_de_la_cellule == 4 and re.match(r"Réponse Q[0-9]+ du journal : « ", cellule[m.start():]):
+                    continue  # une citation en forme : elle est jugee plus bas, en entier
+                dits.append((m.group(1), m.group(2)))
+            dits.extend((m.group(2), m.group(1)) for m in pretes_apres.finditer(cellule))
+            for q, mots_pretes in dits:
+                if q not in reponses_entieres:
+                    fautes.append(f"hypothèse {nom} : prête des mots à la réponse {q}, que le journal ne porte pas")
+                elif mots_pretes.casefold() not in reponses_entieres[q].casefold():
+                    fautes.append(f"hypothèse {nom} : prête à la réponse {q} les mots « {mots_pretes[:50]} », "
+                                  "qui ne se lisent pas dans cette réponse au journal")
     for l in lignes_hyp:
         if l.titres != TITRES_HYPOTHESES or l.ecrites != len(l.titres) or not dit_quelque_chose(l.visibles[4]):
             continue
@@ -641,6 +747,11 @@ def main():
                 fautes.append(f"hypothèse {nom} : la colonne « Tranché » écrit « {m.group(0)} » sans la citer sous "
                               "la forme attendue, « Réponse Q… du journal : », puis ses mots entre guillemets, une "
                               "espace après le premier et avant le second")
+        # Le mot « journal » d'une citation mene au journal : le lien se lit tel qu'il est ecrit, et non tel qu'il s'affiche.
+        for m in re.finditer(r"Réponse\s+(Q[0-9]+)\s+du\s+", l.brutes[4]):
+            if not l.brutes[4][m.end():].startswith("[journal](journal.md)"):
+                fautes.append(f"hypothèse {nom} : la colonne « Tranché » cite la réponse {m.group(1)} sans que le mot "
+                              "« journal » y soit un lien vers journal.md")
         # Une colonne peut citer plusieurs reponses : chacune est jugee, et non la premiere seule.
         for cite in cites:
             if cite.group(1) not in reponses:
@@ -664,6 +775,12 @@ def main():
                     ou = "commence par le" if avant[-1].start() == 0 else "écrit, avant de la citer, le"
                     fautes.append(f"hypothèse {nom} : la colonne « Tranché » {ou} {j} {mois} {annee}, qui "
                                   f"n'est pas le jour de l'entrée du journal où se lit la réponse {cite.group(1)}")
+                # Entre ce jour et la reponse, aucun autre jour, de quelque facon qu'il soit ecrit.
+                entre = jour_autrement.search(tranche, avant[-1].end(), cite.start())
+                if entre:
+                    fautes.append(f"hypothèse {nom} : la colonne « Tranché » écrit « {entre.group(0)} » entre le jour "
+                                  f"qu'elle donne et la réponse {cite.group(1)} : un jour ne s'y écrit que d'une façon, "
+                                  "comme « 24 décembre 2026 », et un seul précède la réponse qu'il date")
             if nommees and nom not in nommees:
                 fautes.append(f"hypothèse {nom} : la colonne « Tranché » cite la réponse {cite.group(1)}, que le "
                               f"journal donne à une question sur {', '.join(sorted(nommees))}")
@@ -720,38 +837,111 @@ def main():
                      else "avant" if texte.startswith(SECTION_D_AVANT) else None)
             sections.update((n, sorte) for n in range(numero, fin))
 
-    def bandeaux(f):
-        """(numero de ligne, partie en gras faite d'une date seule ou non, suite sans ses dates ni ses heures)
-        pour chaque texte de bandeau ecrit hors du code."""
-        d = lu(f)
-        for i, ligne in enumerate(d.lignes):
-            if i in d.en_code:
-                continue
-            for m in BANDEAU.finditer(ligne):
-                suite = ligne[m.end():]
-                fins = [x for x in (suite.find("»"), suite.find('"'), suite.find(" | ")) if x >= 0]
-                suite = suite[:min(fins)] if fins else suite
-                yield (i + 1, DATE_SEULE.fullmatch(m.group(2)) is not None,
-                       HEURE.sub("<heure>", JOUR_ECRIT.sub("<jour>", suite)).strip())
+    def jusqu_au_guillemet(suite):
+        """Ce qui suit le debut d'un texte jusqu'a la fin de ce qui est cite, puis ce qui vient apres sur la ligne."""
+        fins = [x for x in (suite.find("»"), suite.find('"'), suite.find(" | ")) if x >= 0]
+        return (suite[:min(fins)], suite[min(fins):]) if fins else (suite, "")
 
-    source = {suite for n, bien, suite in (bandeaux(croquis_bandeau) if croquis_bandeau in textes else [])
-              if sections.get(n) == "source" and bien and suite != "…"}
-    if not source:
-        fautes.append("croquis 02 : aucun texte de bandeau dans ses tableaux d'états : les autres fichiers n'ont "
-                      "plus à quoi se comparer")
+    def sans_dates(suite):
+        return HEURE.sub("<heure>", JOUR_ECRIT.sub("<jour>", suite)).strip()
+
+    def bandeaux_de(ligne):
+        """(langue, partie en gras faite d'une date seule ou non, suite sans ses dates ni ses heures, mots du lien
+        qui suit le texte ou None) pour chaque texte de bandeau d'une ligne."""
+        for m in BANDEAU.finditer(ligne):
+            suite, apres = jusqu_au_guillemet(ligne[m.end():])
+            lien = LIEN_DU_BANDEAU.match(apres)
+            yield (LANGUE_DU_BANDEAU[m.group(1)], DATE_SEULE.fullmatch(m.group(2)) is not None, sans_dates(suite),
+                   lien.group(1) if lien else None)
+
+    def autres_de(ligne):
+        """(langue, etat, ce que c'est, texte entier sans ses dates) pour chaque texte d'une copie masquee ou
+        d'une note remplacee que porte une ligne."""
+        for etat, quoi, motif in AUTRES_ETATS:
+            for m in motif.finditer(ligne):
+                suite, _ = jusqu_au_guillemet(ligne[m.end():])
+                debut = m.group(1) + m.group(2) + ("<adresse>" if etat == "3" else "")
+                yield LANGUE_DU_BANDEAU[m.group(1)], etat, quoi, " ".join(sans_dates(debut + suite).split())
+
+    def hors_du_code(f):
+        d = lu(f)
+        return [(i + 1, ligne) for i, ligne in enumerate(d.lignes) if i not in d.en_code]
+
+    # Ce qui fait foi, langue par langue : les textes dates, les mots du lien qui les suit, les deux autres textes.
+    source, liens_source, autres_source = {"fr": set(), "en": set()}, {"fr": set(), "en": set()}, set()
+    for n, ligne in (hors_du_code(croquis_bandeau) if croquis_bandeau in textes else []):
+        if sections.get(n) != "source":
+            continue
+        for parle, bien, suite, lien in bandeaux_de(ligne):
+            if bien and suite != "…":
+                source[parle].add(suite)
+                if lien:
+                    liens_source[parle].add(lien)
+        autres_source.update((parle, etat, texte) for parle, etat, _, texte in autres_de(ligne))
+    if not source["fr"] or not source["en"]:
+        fautes.append("croquis 02 : aucun texte de bandeau dans l'un de ses tableaux d'états : les autres fichiers "
+                      "n'ont plus à quoi se comparer")
+    # Chaque tableau d'etats porte les six etats, une fois chacun et dans l'ordre : deux lignes du meme numero
+    # donneraient deux textes au meme etat, et une ligne de moins en laisserait un sans texte.
+    tableaux_d_etats = [t for t in (lu(croquis_bandeau).tableaux if croquis_bandeau in textes else [])
+                        if t.lignes and sections.get(t.lignes[0].numero) == "source" and tuple(t.titres[:1]) == ("N°",)]
+    if croquis_bandeau in textes and len(tableaux_d_etats) != 2:
+        fautes.append(f"croquis 02 : {len(tableaux_d_etats)} tableau(x) d'états, là où il en faut deux, un par langue")
+    for t in tableaux_d_etats:
+        etats = [l.brutes[0].strip() if l.brutes else "" for l in t.lignes]
+        if etats != ETATS_DU_BANDEAU:
+            fautes.append(f"croquis 02:{t.lignes[0].numero} : ce tableau d'états porte les lignes « {', '.join(etats)} », "
+                          f"et non, une fois chacune et dans l'ordre, « {', '.join(ETATS_DU_BANDEAU)} »")
+    tranchees = {l.numero: l.brutes[4] for l in lignes_hyp if len(l.brutes) == 5 and l.brutes[4].strip()}
     for f in fichiers:
         if cite_tel_quel(f) or f == journal or "contre-lecture" in f.parts or f not in textes:
             continue
-        for n, bien, suite in bandeaux(f):
+        for n, ligne in hors_du_code(f):
             ou = sections.get(n) if f == croquis_bandeau else None
-            if ou == "avant" or (ou == "source" and bien):
+            if ou == "avant":
                 continue
-            if not bien:
-                fautes.append(f"{f.relative_to(RACINE)}:{n} : texte de bandeau dont la partie en gras porte autre "
-                              "chose qu'une date, après « Copie du » ou « Copy made on »")
-            elif suite != "…" and suite not in source:
-                fautes.append(f"{f.relative_to(RACINE)}:{n} : texte de bandeau « {suite[:70]} », qui n'est aucun de "
-                              "ceux des tableaux d'états du croquis 02")
+            ici = f"{f.relative_to(RACINE)}:{n}"
+            for parle, bien, suite, lien in bandeaux_de(ligne):
+                if ou == "source" and bien:
+                    continue
+                if not bien:
+                    fautes.append(f"{ici} : texte de bandeau dont la partie en gras porte autre chose qu'une date, "
+                                  "après « Copie du » ou « Copy made on »")
+                elif suite != "…" and suite not in source[parle]:
+                    fautes.append(f"{ici} : texte de bandeau « {suite[:70]} », qui n'est aucun de ceux que les "
+                                  "tableaux d'états du croquis 02 donnent dans cette langue")
+                if lien is not None and lien not in liens_source[parle]:
+                    fautes.append(f"{ici} : le lien qui suit le texte du bandeau dit « {lien[:60]} », et non ce que "
+                                  "dit la première ligne du tableau d'états de cette langue, au croquis 02")
+            for parle, etat, quoi, texte in autres_de(ligne):
+                if ou != "source" and (parle, etat, texte) not in autres_source:
+                    fautes.append(f"{ici} : {quoi} « {texte[:75]} », qui n'est pas celui de l'état {etat} du "
+                                  "croquis 02 dans cette langue")
+            # Une hypothese tranchee garde ce qu'elle supposait : seule sa colonne « Tranché » dit la regle en vigueur.
+            if BANDEAU_SANS_GRAS.search(tranchees.get(n, ligne) if f == base / "elicitation" / "hypotheses.md" else ligne):
+                fautes.append(f"{ici} : texte de bandeau dont la date n'est pas en gras, après « Copie du » ou "
+                              "« Copy made on » : le contrôle ne le comparerait à rien")
+    # Le premier scenario que le croquis nomme pour un etat en montre le texte, et non celui d'un autre etat.
+    for t in tableaux_d_etats:
+        rang_du_texte = next((k for k, titre in enumerate(t.titres) if titre.startswith("Texte exact")), None)
+        if "Quand" not in t.titres or rang_du_texte is None:
+            continue
+        for l in t.lignes:
+            if l.ecrites != len(t.titres):
+                continue
+            vise = re.search(r"scénario ([0-9]+)", l.visibles[list(t.titres).index("Quand")])
+            du_scenario = sorted((base / "analyse" / "scenarios").glob(f"{int(vise.group(1)):02d}-*.md")) if vise else []
+            if not du_scenario or du_scenario[0] not in textes:
+                continue
+            attendus = ({("daté", parle, suite) for parle, _, suite, _ in bandeaux_de(l.brutes[rang_du_texte])}
+                        | {(etat, parle, texte) for parle, etat, _, texte in autres_de(l.brutes[rang_du_texte])})
+            montres = set()
+            for _, ligne in hors_du_code(du_scenario[0]):
+                montres |= {("daté", parle, suite) for parle, bien, suite, _ in bandeaux_de(ligne) if bien}
+                montres |= {(etat, parle, texte) for parle, etat, _, texte in autres_de(ligne)}
+            if not attendus or not attendus <= montres:
+                fautes.append(f"scénario {int(vise.group(1)):02d} : il ne montre pas le texte de l'état "
+                              f"{l.brutes[0].strip()} du bandeau, pour lequel le croquis 02 le nomme")
     scenarios = sorted((base / "analyse" / "scenarios").glob("[0-9]*.md"))
     num_scenarios = {s.name[:2] for s in scenarios}
     for n in sorted(num_scenarios):

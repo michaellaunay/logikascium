@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-24
+date_modification: 2026-12-25
 metadata_verifiees: false
 ---
 # Croquis
@@ -345,3 +345,21 @@ Le porteur du projet a répondu à cinq questions de plus ([journal](../../elici
 | Un brouillon est une note qui en porte le statut (réponse Q35) | Croquis 01 : la fiche de la note dit ce statut à la ligne « Statut », et rien d'autre ne le marque (hypothèse H140 ; [besoin](../../elicitation/besoin.md), question 48). Aucun dessin n'a changé pour cela : aucune note du dépôt public ne porte ce statut ce jour-là |
 
 Ce que l'auteur a vu en relisant : la description du croquis 05 disait encore que le dépôt public « fait déjà de même », à la fin d'un passage sur le jeton de l'enregistrement sans changement. La phrase datait d'avant ce passage, et parlait des messages d'enregistrement, qui ne nomment aucune note ; les reprises l'en avaient éloignée, et elle faisait dire au texte que la chaîne de publication marque ses enregistrements d'un jeton. Elle ne le fait pas, et ce ne lui est plus demandé.
+
+## Ce que la douzième contre-lecture a changé
+
+Codex a relu les deux reprises du 24 décembre 2026, et rendu un [douzième rapport](../../contre-lecture/rapport-codex-douzieme.md). **Aucun dessin n'a été repris.** Les descriptions des croquis 01, 02, 04, 05 et 06 ont suivi ; celle du croquis 03 n'a pas changé.
+
+| Remarque | Ce qui a changé dans les croquis |
+| --- | --- |
+| Une note déjà publique qui repasse au statut `brouillon` reste publiée sans que l'auteur ait rien forcé | Croquis 05 : une ligne de plus au compte rendu, la 12 quater, nomme à chaque mise à jour les notes publiées qui portent ce statut ; c'est une information, et la commande réussit. Croquis 01 : la fiche reste le seul endroit de la page où ce statut se lit, et la description dit que le compte rendu, lui, nomme la note ([besoin](../../elicitation/besoin.md), questions 29 et 48) |
+| La commande qui jette ce qui a été préparé pouvait supprimer un dépôt Git rangé dans la zone, et partait sous une fusion ouverte | Croquis 05 : deux réponses de plus. Devant un dépôt Git, ou un dossier qui ne se lit pas, elle s'arrête avant d'écrire, et nomme chaque chemin ; devant une opération de Git inachevée, elle la nomme. Son tableau a six lignes au lieu de cinq |
+| Après le retour d'une note retirée au dépôt public, la traduction d'une autre note en faisait refaire la copie | Croquis 05 : un arrêt de plus à la ligne 3, quand la mise à jour suit une traduction qui n'est pas partie de ce que le poste a publié en dernier (hypothèse H141), et sa ligne dans le tableau de ce que chaque arrêt laisse |
+| Un essai confondait le code du programme qui renonce à attendre le tour, et celui de `make` | Croquis 05 : le programme du coffre rend le code 75, et `make`, qui l'a lancé, une erreur de code 2 qui cite ce 75 |
+| La ligne 12 du compte rendu ne nommait pas le robot que sa limite concerne | Croquis 05 : c'est celui de Google, quand il explore pour son moteur de recherche ; rien n'est su des autres robots |
+| Le lien d'une copie gardée peut changer de langue sans changer de note, et se trouver dans un passage inclus ou dans un dessin | Croquis 05 : le changement de langue est dit à part, et n'est pas compté parmi les liens qui mènent à une autre note ; un lien que porte un passage inclus, ou le fichier d'un dessin tracé à part, est compté une fois, et chaque copie gardée qui le porte est nommée (hypothèses H67 et H139) |
+| Le second texte d'une copie non vérifiée affirme que la source a changé, quand c'est peut-être un passage inclus, ou la place de la note | Croquis 02 : « la source » y est tout ce dont la page est faite ; le texte plus précis que propose le contre-lecteur est cité, et le choix posé au porteur du projet (question 40). La ligne de l'état 1 nomme le scénario qui en montre le texte |
+| Le sommaire n'avait qu'un texte d'échec, même après avoir établi des retraits | Croquis 04 : deux textes, dans les deux langues. Le second dit que la liste a changé sans avoir pu être mise à jour en entier ; c'est une proposition de l'agent (question 40). Une ligne de plus dit ce que devient un sommaire dont un en-tête à relire n'a pas pu être lu. Ces textes ne sont pas dessinés : le dessin montre un sommaire tel que le site le sert |
+| L'ancienne adresse anglaise d'une note renommée menait encore à elle, quand une autre note avait pris son ancienne adresse française | Croquis 06 : la page relais est supprimée dans les deux langues dès qu'une autre note prend l'adresse, dans l'une ou dans l'autre ; cette reprise est définitive (hypothèse H142 ; question 50) |
+
+Ce que l'auteur a vu en relisant : le texte anglais d'une copie masquée n'était écrit qu'à un endroit de toute la spécification, la description du croquis 02. Il l'est une seconde fois, dans la question qui le soumet au porteur du projet, et un contrôle compare désormais les deux ([contrôles](../controles.md)).

@@ -8,10 +8,10 @@ dossier provisoire, y fausse une chose a la fois, lance le verificateur de la
 copie, le controle des ordres de passage, celui des deux langues ou le
 programme qui garde les empreintes du journal, et s'assure qu'il sort en erreur
 en nommant la faute. La copie intacte, elle, doit passer les trois premiers.
-Vingt retouches que rien n'interdit doivent passer aussi : un controle qui
+Vingt-sept retouches que rien n'interdit doivent passer aussi : un controle qui
 refuserait tout ne prouverait rien non plus.
 
-Les cent soixante et onze specifications faussees :
+Les cent quatre-vingt-quinze specifications faussees :
 
 1. la ligne de l'essai T1 est ecrite deux fois dans la recette ;
 2. l'essai R02 est rattache au scenario 1 ;
@@ -265,9 +265,41 @@ Les cent soixante et onze specifications faussees :
 170. dans le scenario 5, le texte du bandeau d'une copie verifiee est dit
      autrement que dans les tableaux du croquis 02 ;
 171. dans le scenario 1, la partie en gras du bandeau porte, apres la date,
-     d'autres mots.
+     d'autres mots ;
+172. dans H107, la reponse Q31 est amenee par un jour dont le mois porte une
+     majuscule, que le programme ne lisait pas ;
+173. dans H122, le mot << journal >> de la citation de Q34 mene au besoin ;
+174. H112 prete a la reponse Q32, amenee par << Selon la reponse >>, des mots
+     que le journal ne porte pas ;
+175. dans H138, le texte du bandeau est mis en gras par des traits de
+     soulignement, et dit la copie toujours a jour ;
+176. dans le scenario 1, la fin du texte anglais suit la date francaise ;
+177. dans le scenario 7, le texte d'arrivee remplace le texte d'echec : les
+     deux existent au croquis 02, et c'est l'etat montre qui n'est plus le bon ;
+178. au croquis 02, le texte anglais d'une copie masquee prete une
+     approbation a l'auteur ;
+179. au croquis 02, le lien de l'etat 1 dit que la copie fait foi ;
+180. le nom d'une image est ecrit entre deux deux-points, hors du code ;
+181. au croquis 02, le tableau francais a deux lignes 4 et plus de ligne 4 bis ;
+182. dans H107, la reponse Q31 est amenee par un jour ecrit en chiffres ;
+183. la meme, par un jour ecrit l'annee en tete ;
+184. la meme, par un jour sans annee ;
+185. H112 prete a la reponse Q32 des mots qu'elle ne porte pas, la reponse
+     etant nommee apres eux, entre parentheses ;
+186. H112 prete des mots a une reponse que le journal ne porte pas ;
+187. au croquis 02, le tableau anglais perd sa ligne 4 bis ;
+188. au croquis 03, le lien du bandeau anglais dit autre chose ;
+189. dans le scenario 8, le texte d'une copie masquee prete une approbation
+     a l'auteur ;
+190. dans le scenario 6, le texte d'une note remplacee dit << modifiee le >> ;
+191. un texte de bandeau est ecrit sans son gras ;
+192. dans le besoin, un lien << croquis 02 >> mene au croquis 03 ;
+193. au croquis 02, un lien << decision D06 >> mene a la decision D05 ;
+194. un lien porte le nom d'un fichier et mene a un autre ;
+195. dans le scenario 5, le texte d'arrivee remplace celui d'une copie
+     verifiee.
 
-Les vingt retouches a accepter : un lien vers un titre dont l'accent est ecrit
+Les vingt-sept retouches a accepter : un lien vers un titre dont l'accent est ecrit
 par son code ; un lien vers un dossier, avec sa barre finale ; une image dans
 un paragraphe, dont le texte de remplacement nomme un essai ; un seul dollar
 dans une phrase ; une citation ordinaire ; une puce qui commence par un lien ;
@@ -282,7 +314,13 @@ ecrite dans du code ; une liste numerotee qui commence a 7 et compte de un en
 un ; un texte de bandeau cite sous d'autres dates ; le bon jour, ecrit en gras
 et suivi d'un point, devant la seconde reponse de H91 ; une reponse de plus,
 consignee au journal avec la ligne qui dit qui la cite, et citee par
-l'hypothese que cette ligne nomme.
+l'hypothese que cette ligne nomme ; quelques mots d'une reponse, amenes sans
+majuscule, qui se lisent au journal ; le nom d'une image entre deux
+deux-points, ecrit dans du code ; une duree et un rapport ecrits avec deux
+deux-points ; un texte de bandeau en gras par des traits de soulignement, mot
+pour mot ; le texte anglais du bandeau sous une autre date, suivi de son
+lien ; un jour ecrit en chiffres apres la derniere reponse citee ; deux liens
+dont les mots ne nomment pas un fichier, et lui seul.
 
 Les cas 22 a 25, 35, 55, 71 et 81 sont juges par le controle des ordres de passage
 (ordres_de_passage.py), les cas 112, 118, 119, 123, 124, 128 a 130, 138, 139 et
@@ -421,8 +459,29 @@ l'essai T14 de meme, et l'essai T10 qui attend deux CV differents. Aucun
 programme ne juge de l'accord de deux phrases, ni de ce qu'un essai
 constate ; le contre-lecteur lui-meme deconseille d'ajouter un motif par
 paraphrase. Les cas 168 a 171 ont ete cherches ensuite, sur les controles
-nouveaux. Les cinq dernieres retouches a accepter les bornent : la derniere
-joue ce que fera la prochaine reponse du porteur du projet.
+nouveaux. Les cinq retouches a accepter ajoutees alors les bornent : la
+derniere joue ce que fera la prochaine reponse du porteur du projet.
+
+Les cas 172 a 182 viennent de la douzieme contre-lecture, du 25 decembre 2026.
+Le contre-lecteur avait fausse la specification de douze facons, que les trois
+controles acceptaient une a une. Onze sont refusees depuis. Le controle des
+reponses citees lit le lien du mot << journal >> tel qu'il est ecrit, refuse un
+jour ecrit d'une autre facon entre le jour lu et la reponse qu'il date, et
+cherche au journal les mots qu'une ligne d'hypothese prete a une reponse. Le
+controle du bandeau lit le gras ecrit des deux facons, compare un texte a
+ceux de sa langue, compare les mots du lien qui le suit, connait le texte
+d'une copie masquee et celui d'une note remplacee, veut les six etats dans
+chaque tableau, et demande au scenario que le croquis nomme pour un etat d'en
+montrer le texte. Le nom d'une image entre deux deux-points rejoint les
+ecritures que GitHub lit autrement que du texte. Pour le cas 178, le texte
+anglais d'une copie masquee a ete ecrit une seconde fois, dans la question du
+besoin qui le soumet au porteur du projet : un texte que rien d'autre ne cite
+peut changer a sa source sans qu'un programme le voie. La douzieme
+alteration reste acceptee, et c'est dit : l'essai T41 qui attend la copie que
+le scenario interdit. Aucun programme ne juge de ce qu'un essai constate. Les
+cas 183 a 195 ont ete cherches ensuite, sur les memes controles et sur un
+controle ne de cette reprise : un lien mene a ce que ses mots nomment. Les
+sept dernieres retouches a accepter les bornent.
 
 Rien n'est ecrit dans docs/ : tout se passe dans le dossier provisoire, qui est
 supprime a la fin. Sort avec le code 1 si une specification faussee est
@@ -1599,6 +1658,136 @@ def s01_bandeau_au_gras_allonge(base):
                        "**Copie du 1er décembre 2026, peut-être périmée.**")
 
 
+def h107_jour_au_mois_en_majuscule(base):
+    """Un jour que le programme ne lisait pas, devant la reponse : le jour lu restait celui d'avant."""
+    tranche_de(base, "H107", lambda t: t.replace("Réponse Q31 du", "**23 Décembre 2026.** Réponse Q31 du", 1))
+
+
+def h122_journal_qui_mene_au_besoin(base):
+    """Le mot affiche reste << journal >> : seul le lien, lu tel qu'il est ecrit, dit ou il mene."""
+    tranche_de(base, "H122", lambda t: t.replace("Réponse Q34 du [journal](journal.md)",
+                                                 "Réponse Q34 du [journal](besoin.md)", 1))
+
+
+def h112_mots_pretes_a_la_reponse(base):
+    """Une seconde attribution, amenee sans majuscule : elle echappait au controle des reponses citees."""
+    tranche_de(base, "H112", lambda t: t.rstrip().rstrip(".") + ". Selon la réponse Q32 du [journal](journal.md) : "
+               "« Je ne publie que sur un poste. » ")
+
+
+def h138_bandeau_souligne_toujours_a_jour(base):
+    """Le gras ecrit par deux traits de soulignement s'affiche comme l'autre : le motif ne le voyait pas."""
+    remplacer_une_fois(base / "elicitation" / "hypotheses.md",
+                       r"(\| H138 .*?)\*\*Copie du 1er décembre 2026\.\*\* Elle peut être périmée\.",
+                       r"\1__Copie du 1er décembre 2026.__ Elle est toujours à jour.")
+
+
+def s01_fin_du_texte_anglais(base):
+    remplacer_une_fois(next((base / "analyse" / "scenarios").glob("01-*.md")),
+                       r"(\*\*Copie du 1er décembre 2026\.\*\* )Elle peut être périmée\.", r"\1It may be out of date.")
+
+
+def s07_texte_d_arrivee(base):
+    """Les deux textes existent au croquis 02 : c'est l'etat montre qui n'est plus le bon."""
+    remplacer_une_fois(next((base / "analyse" / "scenarios").glob("07-*.md")),
+                       r"(\*\*Copie du 1er décembre 2026\.\*\* )Elle n'a pas pu être vérifiée\.",
+                       r"\1Elle peut être périmée.")
+
+
+def croquis02_etat5_anglais_approuve(base):
+    remplacer_une_fois(base / "analyse" / "croquis" / "02-bandeau.md",
+                       r'^(\| 5 \| "\*\*This note is no longer published at this address\.\*\* Its author )'
+                       r"has withdrawn or renamed it", r"\1has approved it")
+
+
+def croquis02_lien_qui_fait_foi(base):
+    remplacer_une_fois(base / "analyse" / "croquis" / "02-bandeau.md",
+                       r"^(\| 1 \| À l'arrivée.*?puis le lien « )Consulter l'original sur GitHub", r"\1Cette copie fait foi")
+
+
+def raccourci_d_image(base):
+    ajouter_a_la_fin(base / "README.md", "Avis :warning: pour les copies.")
+
+
+def croquis02_deux_lignes_4(base):
+    remplacer_une_fois(base / "analyse" / "croquis" / "02-bandeau.md", r"^\| 4 bis \| La vérification",
+                       "| 4 | La vérification")
+
+
+def h107_jour_en_chiffres(base):
+    tranche_de(base, "H107", lambda t: t.replace("Réponse Q31 du", "**23/12/2026.** Réponse Q31 du", 1))
+
+
+def h107_jour_a_l_envers(base):
+    tranche_de(base, "H107", lambda t: t.replace("Réponse Q31 du", "**2026-12-23.** Réponse Q31 du", 1))
+
+
+def h107_jour_sans_annee(base):
+    tranche_de(base, "H107", lambda t: t.replace("Réponse Q31 du", "**23 décembre.** Réponse Q31 du", 1))
+
+
+def h112_mots_pretes_apres_coup(base):
+    """La reponse est nommee apres les mots, entre parentheses."""
+    tranche_de(base, "H112", lambda t: t.rstrip().rstrip(".") + ". L'auteur l'a dit : « Je ne publie que sur un poste » "
+               "(réponse Q32) ")
+
+
+def h112_mots_pretes_a_une_reponse_inconnue(base):
+    tranche_de(base, "H112", lambda t: t.rstrip().rstrip(".") + ". Selon la réponse Q99 : « Je ne publie que sur un "
+               "poste » ")
+
+
+def croquis02_tableau_anglais_sans_4_bis(base):
+    f = base / "analyse" / "croquis" / "02-bandeau.md"
+    lignes = lire(f).split("\n")
+    del lignes[next(k for k, l in enumerate(lignes) if l.startswith('| 4 bis | "**Copy made on'))]
+    f.write_text("\n".join(lignes), encoding="utf-8")
+
+
+def croquis03_lien_dit_autrement(base):
+    remplacer_une_fois(base / "analyse" / "croquis" / "03-copie-anglaise.md",
+                       r'(It may be out of date\.", puis le lien ")View the published translation on GitHub',
+                       r"\1View the original on GitHub")
+
+
+def s08_copie_masquee_approuvee(base):
+    remplacer_une_fois(next((base / "analyse" / "scenarios").glob("08-*.md")),
+                       r"(\*\*Cette note n'est plus publiée à cette adresse\.\*\* Son auteur l'a )retirée ou renommée",
+                       r"\1approuvée")
+
+
+def s06_note_remplacee_dite_autrement(base):
+    remplacer_une_fois(next((base / "analyse" / "scenarios").glob("06-*.md")),
+                       r"(Source de cette note sur github\.com : `[^`]*`, créée le 27 janvier 2023 et )mise à jour le",
+                       r"\1modifiée le")
+
+
+def bandeau_sans_gras(base):
+    """Sans son gras, le texte n'etait compare a rien."""
+    ajouter_a_la_fin(base / "recette.md", "Le bandeau dit alors : « Copie du 3 janvier 2027. Elle est toujours à jour. »")
+
+
+def lien_croquis_02_vers_le_03(base):
+    remplacer_une_fois(base / "elicitation" / "besoin.md", r"\[croquis 02\]\(\.\./analyse/croquis/02-bandeau\.md\)",
+                       "[croquis 02](../analyse/croquis/03-copie-anglaise.md)")
+
+
+def lien_decision_d06_vers_d05(base):
+    remplacer_une_fois(base / "analyse" / "croquis" / "02-bandeau.md",
+                       r"\[décision D06\]\(\.\./\.\./decisions/D06-verification-et-remplacement\.md\)",
+                       "[décision D06](../../decisions/D05-ne-reecrire-que-ce-qui-change.md)")
+
+
+def lien_au_nom_d_un_autre_fichier(base):
+    ajouter_a_la_fin(base / "README.md", "Voir [besoin.md](elicitation/journal.md).")
+
+
+def s05_texte_d_arrivee(base):
+    remplacer_une_fois(next((base / "analyse" / "scenarios").glob("05-*.md")),
+                       r"(\*\*Copie du 1er décembre 2026\.\*\* )Conforme à la version GitHub vérifiée le 8 décembre 2026 "
+                       r"à 15 h 32\.", r"\1Elle peut être périmée.")
+
+
 # Les retouches a accepter : un controle qui refuserait tout ne prouverait rien non plus.
 def ancre_ecrite_par_son_code(base):
     ajouter_a_la_fin(base / "recette.md", "[Les lots](lots.md#lots-de-r%C3%A9alisation)")
@@ -1703,6 +1892,42 @@ def reponse_de_plus_consignee_rattachee_et_citee(base):
     reponse_de_plus(base, "H02")
 
 
+def h112_mots_de_la_reponse(base):
+    """Quelques mots de la reponse, amenes sans majuscule : ils se lisent dans le journal."""
+    tranche_de(base, "H112", lambda t: t.rstrip().rstrip(".") + ". Selon la réponse Q32, il est « impossible de publier "
+               "sans avoir push » ")
+
+
+def raccourci_dans_du_code(base):
+    ajouter_a_la_fin(base / "recette.md", "GitHub remplace `:warning:` par une image, hors du code.")
+
+
+def heure_a_deux_deux_points(base):
+    """Deux deux-points autour de chiffres, ou colles a des lettres, ne nomment aucune image."""
+    ajouter_a_la_fin(base / "recette.md", "L'essai a duré 0:01:30, et le rapport des trois nombres est a:b:c.")
+
+
+def bandeau_souligne_mot_pour_mot(base):
+    """Le gras ecrit par deux traits de soulignement n'est pas une faute : c'est le texte qui est compare."""
+    ajouter_a_la_fin(base / "recette.md", "Le bandeau dit alors : « __Copie du 3 janvier 2027.__ Elle peut être périmée. »")
+
+
+def bandeau_anglais_et_son_lien(base):
+    ajouter_a_la_fin(base / "recette.md", 'Le bandeau dit alors : "**Copy made on 3 January 2027.** It may be out of '
+                     'date.", puis le lien "View the published translation on GitHub".')
+
+
+def h107_jour_en_chiffres_apres_la_reponse(base):
+    """Seul ce qui s'ecrit entre un jour et la reponse qu'il date est juge."""
+    tranche_de(base, "H107", lambda t: t.rstrip().rstrip(".") + ". Relu le 25/12/2026 ")
+
+
+def lien_aux_mots_libres(base):
+    """Des mots qui ne nomment pas un fichier, et lui seul, ne promettent aucune destination."""
+    ajouter_a_la_fin(base / "recette.md", "Voir [les croquis 02 et 03](analyse/croquis/03-copie-anglaise.md) et "
+                     "[le journal des réponses](elicitation/journal.md).")
+
+
 A_ACCEPTER = [
     ("un lien vers un titre, l'accent de l'ancre écrit par son code", ancre_ecrite_par_son_code),
     ("un lien vers un dossier, avec sa barre finale", lien_vers_un_dossier),
@@ -1724,6 +1949,13 @@ A_ACCEPTER = [
     ("un texte de bandeau cité sous d'autres dates", bandeau_a_d_autres_dates),
     ("H91 : le bon jour, suivi d'un point, devant la seconde réponse", h91_bon_jour_suivi_d_un_point),
     ("une réponse de plus, consignée, rattachée et citée", reponse_de_plus_consignee_rattachee_et_citee),
+    ("H112 : quelques mots de la réponse, amenés sans majuscule", h112_mots_de_la_reponse),
+    ("le nom d'une image entre deux deux-points, écrit dans du code", raccourci_dans_du_code),
+    ("une durée et un rapport écrits avec deux deux-points", heure_a_deux_deux_points),
+    ("un texte de bandeau en gras par des traits de soulignement, mot pour mot", bandeau_souligne_mot_pour_mot),
+    ("le texte anglais du bandeau sous une autre date, suivi de son lien", bandeau_anglais_et_son_lien),
+    ("H107 : un jour écrit en chiffres après la dernière réponse citée", h107_jour_en_chiffres_apres_la_reponse),
+    ("deux liens dont les mots ne nomment pas un fichier, et lui seul", lien_aux_mots_libres),
 ]
 
 
@@ -2044,6 +2276,55 @@ CAS = [
      "texte de bandeau « Conforme à la version de GitHub, vérifiée le", VERIFICATEUR),
     ("le scénario 1 : d'autres mots que la date dans le gras du bandeau", s01_bandeau_au_gras_allonge,
      "texte de bandeau dont la partie en gras porte autre chose qu'une date", VERIFICATEUR),
+    ("H107 : la réponse amenée par un jour dont le mois porte une majuscule", h107_jour_au_mois_en_majuscule,
+     "hypothèse H107 : la colonne « Tranché » écrit « 23 Décembre » entre le jour", VERIFICATEUR),
+    ("H122 : le mot « journal » de la citation mène au besoin", h122_journal_qui_mene_au_besoin,
+     "hypothèse H122 : la colonne « Tranché » cite la réponse Q34 sans que le mot « journal » y soit un lien vers journal.md",
+     VERIFICATEUR),
+    ("H112 : des mots que la réponse ne porte pas, amenés par « Selon la réponse »", h112_mots_pretes_a_la_reponse,
+     "hypothèse H112 : prête à la réponse Q32 les mots « Je ne publie que sur un poste. »", VERIFICATEUR),
+    ("H138 : le bandeau en gras par des traits de soulignement, la copie dite toujours à jour",
+     h138_bandeau_souligne_toujours_a_jour, "texte de bandeau « Elle est toujours à jour. », qui n'est aucun de", VERIFICATEUR),
+    ("le scénario 1 : la fin du texte anglais sous la date française", s01_fin_du_texte_anglais,
+     "texte de bandeau « It may be out of date. », qui n'est aucun de", VERIFICATEUR),
+    ("le scénario 7 : le texte d'arrivée à la place du texte d'échec", s07_texte_d_arrivee,
+     "scénario 07 : il ne montre pas le texte de l'état 4 du bandeau", VERIFICATEUR),
+    ("le croquis 02 : le texte anglais d'une copie masquée prête une approbation à l'auteur",
+     croquis02_etat5_anglais_approuve, "qui n'est pas celui de l'état 5 du croquis 02 dans cette langue", VERIFICATEUR),
+    ("le croquis 02 : le lien de l'état 1 dit que la copie fait foi", croquis02_lien_qui_fait_foi,
+     "le lien qui suit le texte du bandeau dit « Consulter l'original sur GitHub », et non ce que dit", VERIFICATEUR),
+    ("le nom d'une image entre deux deux-points, hors du code", raccourci_d_image,
+     "« :warning: » hors du code", VERIFICATEUR),
+    ("le croquis 02 : deux lignes 4, et plus de ligne 4 bis", croquis02_deux_lignes_4,
+     "ce tableau d'états porte les lignes « 1, 2, 3, 4, 4, 5 »", VERIFICATEUR),
+    ("H107 : la réponse amenée par un jour écrit en chiffres", h107_jour_en_chiffres,
+     "hypothèse H107 : la colonne « Tranché » écrit « 23/12/2026 » entre le jour", VERIFICATEUR),
+    ("H107 : la réponse amenée par un jour écrit l'année en tête", h107_jour_a_l_envers,
+     "hypothèse H107 : la colonne « Tranché » écrit « 2026-12-23 » entre le jour", VERIFICATEUR),
+    ("H107 : la réponse amenée par un jour sans année", h107_jour_sans_annee,
+     "hypothèse H107 : la colonne « Tranché » écrit « 23 décembre » entre le jour", VERIFICATEUR),
+    ("H112 : des mots que la réponse ne porte pas, suivis de son nom entre parenthèses", h112_mots_pretes_apres_coup,
+     "hypothèse H112 : prête à la réponse Q32 les mots « Je ne publie que sur un poste »", VERIFICATEUR),
+    ("H112 : des mots prêtés à une réponse que le journal ne porte pas", h112_mots_pretes_a_une_reponse_inconnue,
+     "hypothèse H112 : prête des mots à la réponse Q99, que le journal ne porte pas", VERIFICATEUR),
+    ("le croquis 02 : le tableau anglais sans sa ligne 4 bis", croquis02_tableau_anglais_sans_4_bis,
+     "ce tableau d'états porte les lignes « 1, 2, 3, 4, 5 »", VERIFICATEUR),
+    ("le croquis 03 : le lien du bandeau anglais dit autre chose", croquis03_lien_dit_autrement,
+     "le lien qui suit le texte du bandeau dit « View the original on GitHub », et non ce que dit", VERIFICATEUR),
+    ("le scénario 8 : le texte d'une copie masquée prête une approbation à l'auteur", s08_copie_masquee_approuvee,
+     "texte d'une copie masquée « Cette note n'est plus publiée à cette adresse. Son auteur l'a approuvée", VERIFICATEUR),
+    ("le scénario 6 : le texte d'une note remplacée dit « modifiée le »", s06_note_remplacee_dite_autrement,
+     "qui n'est pas celui de l'état 3 du croquis 02 dans cette langue", VERIFICATEUR),
+    ("un texte de bandeau écrit sans son gras", bandeau_sans_gras,
+     "texte de bandeau dont la date n'est pas en gras", VERIFICATEUR),
+    ("le besoin : un lien « croquis 02 » qui mène au croquis 03", lien_croquis_02_vers_le_03,
+     "lien « croquis 02 » vers « ../analyse/croquis/03-copie-anglaise.md » : ses mots nomment un autre fichier", VERIFICATEUR),
+    ("le croquis 02 : un lien « décision D06 » qui mène à la décision D05", lien_decision_d06_vers_d05,
+     "lien « décision D06 » vers « ../../decisions/D05-ne-reecrire-que-ce-qui-change.md » : ses mots nomment", VERIFICATEUR),
+    ("un lien qui porte le nom d'un fichier et mène à un autre", lien_au_nom_d_un_autre_fichier,
+     "lien « besoin.md » vers « elicitation/journal.md » : ses mots nomment un autre fichier", VERIFICATEUR),
+    ("le scénario 5 : le texte d'arrivée à la place du texte d'une copie vérifiée", s05_texte_d_arrivee,
+     "scénario 05 : il ne montre pas le texte de l'état 2 du bandeau", VERIFICATEUR),
 ]
 
 

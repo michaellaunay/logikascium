@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-24
+date_modification: 2026-12-25
 metadata_verifiees: false
 ---
 # Objets
@@ -124,7 +124,7 @@ Il doit pouvoir être lu par une page du site.
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
 | Pour chaque copie : l'identifiant de sa note, sa langue, le chemin de la note et ceux qu'elle a portés, son adresse | Reconnaître une note renommée ou déplacée, une copie orpheline ; conduire un ancien lien à la copie sans interroger GitHub (hypothèse H103) | 03, 16, 17, 21 |
-| Pour chaque copie : ses anciennes adresses | Poser et entretenir les pages relais | 17 |
+| Pour chaque copie : ses anciennes adresses | Poser et entretenir les pages relais. Une adresse qu'une autre note a reprise n'y figure plus, ni le chemin qui la donnait parmi ceux que la note a portés (hypothèse H142) | 17 |
 | Pour chaque copie : sa date de copie, de quoi savoir sans la refaire si elle a changé, et l'empreinte du fichier entier | Ne pas réécrire une copie identique ; dire, avant un envoi, que chaque fichier est bien celui que le dépôt public donne ce jour-là (hypothèse H106) ; pour une copie gardée, s'assurer que le fichier de la branche est le sien jusqu'à sa date (hypothèse H115) | 12, 15 |
 | Pour chaque copie : la liste de ses sources, champ pour champ celle que la page porte : sa note, ce qu'elle inclut directement ou non, les images et les dessins sans en-tête qu'elle montre ou auxquels elle renvoie par un lien, la note française de chaque traduction qu'elle montre ; pour chacune, ses rôles, son chemin le jour de la copie, son identifiant s'il a un en-tête, son empreinte et, pour une traduction, sa note française | Ne pas garder, le jour où elle ne peut pas être refaite, une copie dont une source n'est plus le même fichier public (hypothèse H94) ; pour une copie gardée, c'est le registre de la branche que l'hébergeur sert qui fait foi, et le fichier gardé doit être celui que sa ligne décrit (hypothèse H115) ; dire quel fichier une copie gardée montre encore dans son ancienne version (hypothèse H118). La page porte la même liste : les deux sont comparées avant qu'une copie soit gardée, chaque inclusion que la page dit montrer est comparée à sa marque, et chaque marque rattachée à l'une de ces sources | — |
 | Pour chaque copie : les fichiers de la zone qu'elle montre, ou auxquels elle mène par un lien, chacun avec ses usages, montré, désigné, ou les deux | Les garder avec une copie gardée, s'assurer qu'ils sont intacts, et ne supprimer un fichier qu'avec la dernière copie qui l'utilise (hypothèses H115 et H118) | — |
@@ -145,7 +145,7 @@ La copie, ou le sommaire, qui a changé d'adresse.
 | L'ancienne adresse, où elle se trouve | Y laisser quelque chose | 17, 21 |
 | La nouvelle adresse, déclarée comme adresse de référence | Conduire le visiteur ; faire oublier l'ancienne au moteur de recherche | 17 |
 | Le titre de la note et sa langue | « Cette note a changé d'adresse : … » | 17 |
-| La note à laquelle elle appartient | La supprimer quand la note est retirée | 16 |
+| La note à laquelle elle appartient | La supprimer quand la note est retirée, ou quand une autre note devient titulaire de l'adresse, dans les deux langues (hypothèse H142) | 16 |
 
 ### Plan du site
 
@@ -173,12 +173,12 @@ La copie, ou le sommaire, qui a changé d'adresse.
 - Créé par : l'auteur, une fois, à la mise en service.
 - Renvoie à : Sommaire, Registre des copies, Note publique, Traduction.
 
-Avec JavaScript, elle cherche la note publique, ou la traduction, dont le chemin donne l'adresse demandée, et la confie au lecteur de notes (hypothèse H128). Quand plusieurs notes donnent cette adresse, elle part dans les deux langues de la note française que la règle retient, et ne cherche que la traduction de cette note (hypothèse H137).
+Avec JavaScript, elle cherche la note publique, ou la traduction, dont le chemin donne l'adresse demandée, et la confie au lecteur de notes (hypothèse H128). Quand plusieurs notes donnent cette adresse, elle part dans les deux langues de la note française que la règle retient, et ne cherche que la traduction de cette note (hypothèse H137). Pour une adresse que donne un dossier du périmètre, elle ne compare que les notes du périmètre, celles que compare la mise à jour ; elle lit le périmètre dans le réglage que le site sert, et reste la page introuvable si elle ne peut pas le lire (hypothèse H142).
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
 | Un texte dans les deux langues | Elle ne sait pas quelle langue attendait le visiteur | 10 |
-| La règle des adresses, la comparaison qui choisit entre plusieurs notes de même adresse, et le garde-fou de publication | Trouver la note que désigne une adresse sans copie, la même que le générateur de copies, et ne conduire qu'à une note publique | 10, 16 |
+| La règle des adresses, la comparaison qui choisit entre plusieurs notes de même adresse, le périmètre, et le garde-fou de publication | Trouver la note que désigne une adresse sans copie, la même que le générateur de copies, parmi les mêmes candidates, et ne conduire qu'à une note publique | 10, 16 |
 | Les liens vers les sommaires | Repartir de quelque part | 10, 16 |
 
 ### Compte rendu
@@ -190,9 +190,9 @@ Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| En tête, ce qui demande à l'auteur d'agir : note non publique trouvée dans le dépôt public (son chemin, la propriété fautive) ; retrait qui attend ; arrêt avant une suppression massive (le nombre, le total, la commande qui confirme, avec ses six caractères de contrôle, et le chemin du relevé qui nomme chaque copie) ; site qui a des copies et plus de périmètre, ou dont le réglage ne se lit pas ; copies changées depuis leur préparation, quand l'auteur demandait leur envoi ; dépôt qui a changé pendant l'envoi, ou juste après ; attente dépassée, et la commande à relancer ; note écartée ; envoi refusé, envoi qui n'est pas parti, contrôle de départ qui n'a pas pu être mis en place, envoi en suspens faute de réponse, avec la raison pour laquelle il n'a pas pu être fermé ; constat resté sans réponse, avec ce qui était parti : rien, le seul enregistrement sans changement, ou les copies ; lecture que le poste ne croit pas, avec ce qui a été lu, le dernier état qu'il tient pour acquis et, pour la branche du site, le geste qui l'admet, pour le dépôt public, la publication à faire d'abord ; dans l'exemplaire de l'auteur, conflit resté à résoudre, ou enregistrement de l'auteur qui touche à la zone des copies | Que l'auteur ne puisse pas ne pas le voir | 13, 14, 21, 22 |
+| En tête, ce qui demande à l'auteur d'agir : note non publique trouvée dans le dépôt public (son chemin, la propriété fautive) ; retrait qui attend ; arrêt avant une suppression massive (le nombre, le total, la commande qui confirme, avec ses six caractères de contrôle, et le chemin du relevé qui nomme chaque copie) ; site qui a des copies et plus de périmètre, ou dont le réglage ne se lit pas ; copies changées depuis leur préparation, quand l'auteur demandait leur envoi ; dépôt qui a changé pendant l'envoi, ou juste après ; attente dépassée, et la commande à relancer ; note écartée ; envoi refusé, envoi qui n'est pas parti, contrôle de départ qui n'a pas pu être mis en place, envoi en suspens faute de réponse, avec la raison pour laquelle il n'a pas pu être fermé ; constat resté sans réponse, avec ce qui était parti : rien, le seul enregistrement sans changement, ou les copies ; lecture que le poste ne croit pas, avec ce qui a été lu, le dernier état qu'il tient pour acquis et, pour la branche du site, le geste qui l'admet, pour le dépôt public, la publication à faire d'abord ; traduction publiée dont les copies n'ont pas suivi, parce qu'elle n'est pas partie de ce que le poste a publié en dernier, avec la publication à faire d'abord (hypothèse H141) ; dans l'exemplaire de l'auteur, conflit resté à résoudre, ou enregistrement de l'auteur qui touche à la zone des copies | Que l'auteur ne puisse pas ne pas le voir | 13, 14, 21, 22 |
 | Le nombre de copies créées, refaites, supprimées, inchangées | Ce que la mise à jour a fait | 12, 13, 15, 16, 17, 18, 19, 21, 22 |
-| Les pages nouvelles, par le chemin de leur note | Dernière occasion de voir une note mise en ligne par erreur | 12, 19 |
+| Les pages nouvelles, par le chemin de leur note ; à chaque mise à jour, les notes publiées avec le statut `brouillon`, par leur chemin | Dernière occasion de voir une note mise en ligne par erreur ; voir un brouillon publié sans l'avoir voulu, la chaîne de publication ne lisant pas le statut (hypothèse H140) | 12, 19 |
 | La raison d'une réfection générale | Que la nouvelle date de toutes les copies ne soit pas une surprise | 15 |
 | Par langue, le nombre de notes traduites et le nombre de notes ; le nombre de traductions en retard | Suivre l'avancement de l'anglais ; la fiche 11 a montré que personne ne disait le retard à l'auteur | 16, 18, 22 |
 | Les copies qui ont changé d'adresse | Savoir où des pages relais ont été posées | 17, 21 |
@@ -216,7 +216,7 @@ Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| Son adresse sur le site ; les copies qui la montrent, ou qui y renvoient par un lien | La servir sans GitHub ; savoir quand la supprimer : quand plus aucune copie ne la montre. Si son fichier quitte le dépôt public ou y change de nom, les copies qui la montrent sont refaites ou, à défaut, supprimées (hypothèse H136) | 12, 16 |
+| Son adresse sur le site ; les copies qui la montrent, ou qui y renvoient par un lien | La servir sans GitHub ; savoir quand la supprimer : quand plus aucune copie ne la montre. Si son fichier quitte le dépôt public ou y change de contenu, les copies qui la montrent sont refaites ou, à défaut, supprimées ; le renommer ne retire rien, son adresse sur le site tenant à ses octets (hypothèse H136) | 12, 16 |
 
 ### Dessin
 

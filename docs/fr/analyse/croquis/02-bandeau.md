@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-24
+date_modification: 2026-12-25
 metadata_verifiees: false
 ---
 # Croquis 02 : les textes du bandeau de copie
@@ -34,7 +34,7 @@ Règles communes aux cinq états :
 
 | N° | Quand | Texte exact, en français | Ce que devient le texte de la page |
 | --- | --- | --- | --- |
-| 1 | À l'arrivée, avant toute vérification. C'est ce que lit tout programme qui n'exécute pas JavaScript | « **Copie du 1er décembre 2026.** Elle peut être périmée. », puis le lien « Consulter l'original sur GitHub » | C'est celui de la copie froide |
+| 1 | À l'arrivée, avant toute vérification (scénario 1). C'est ce que lit tout programme qui n'exécute pas JavaScript | « **Copie du 1er décembre 2026.** Elle peut être périmée. », puis le lien « Consulter l'original sur GitHub » | C'est celui de la copie froide |
 | 2 | La vérification a réussi, et la copie est identique à l'original (scénario 5) | « **Copie du 1er décembre 2026.** Conforme à la version GitHub vérifiée le 8 décembre 2026 à 15 h 32. », puis le même lien | Il n'est pas retouché ; la page ne saute pas |
 | 3 | La vérification a réussi, et l'original a changé : remplacement (scénario 6). Ou bien l'original n'est plus à sa place, mais la page l'a retrouvé ailleurs par son nom de fichier, sous le même identifiant (scénario 21, étape 6) | « Source de cette note sur github.com : `https://github.com/michaellaunay/NotesPubliques/blob/master/cours/Docker.md`, créée le 27 janvier 2023 et mise à jour le 14 décembre 2026. » | Il est remplacé par la note à jour. La page reste sur la partie que le visiteur lisait, repérée par son titre et par son rang quand ce titre se répète (hypothèse H99). La fiche de la note est refaite elle aussi, comme le pied de page, qui ne rappelle plus la date de copie, et ce que la page déclare aux moteurs de recherche |
 | 4 | La vérification n'a pas abouti, et la page ne sait pas si l'original a changé : GitHub n'a pas répondu au bout de huit secondes, a refusé de répondre, ou a donné une liste incomplète (scénario 7) | « **Copie du 1er décembre 2026.** Elle n'a pas pu être vérifiée. », puis le même lien | C'est toujours celui de la copie froide. La page ne réessaie pas tant qu'elle reste ouverte (hypothèse H55) |
@@ -56,6 +56,8 @@ Dans le reste de la spécification, les états gardent le nom de ce que la page 
 Jusqu'à cette réponse, l'état 3 disait : « **Note à jour.** Vous lisez la note relue sur GitHub le 15 décembre 2026 à 9 h 12. La copie de cette page datait du 1er décembre 2026. » L'hypothèse H15 y gardait la date de copie ; elle est rejetée sur ce point.
 
 Le texte 4 ne donne pas la raison de l'échec : le visiteur n'y peut rien, et il trouve la note en suivant le lien vers l'original (scénario 7, étape 7). **Le texte 4 bis dit la seule chose que la page sait de plus : que la source a changé.** La rédaction d'avant n'avait qu'un texte pour les deux cas : d'une copie dont le changement était établi, elle disait encore qu'elle « n'a pas pu être vérifiée », et taisait ce que la page savait (onzième contre-lecture). Quand un retrait est établi et que la page ne parvient pas à se refaire, c'est aussi le texte 4 bis : le passage retiré reste masqué. Quand c'est la note elle-même qui est retirée, la page entière est masquée, et c'est l'état 5 qui l'emporte.
+
+**« La source », dans le texte 4 bis, est tout ce dont la page est faite** (douzième contre-lecture) : sa note, les notes, les traductions, les images et les dessins qu'elle inclut ou montre, et la place de chacun dans le dépôt public. Le texte sert dès qu'une liste fraîche a établi que l'un d'eux a changé, de contenu ou de place, ou qu'un autre est venu s'y ajouter, et que la page n'a pas pu se refaire. Deux cas où la note elle-même est peut-être restée la même : sur une copie anglaise, la traduction d'un passage inclus vient d'arriver, et son fichier ne répond pas ; une note a été déplacée sans que son texte change, et sa lecture échoue. La contre-lecture propose pour eux un texte plus précis, « Un élément de cette page a changé. Impossible d'afficher la nouvelle version. » ; l'analyse s'en tient à un texte, et le choix est posé au porteur du projet ([besoin](../../elicitation/besoin.md), question 40).
 
 ## Les mêmes textes sur une copie anglaise
 

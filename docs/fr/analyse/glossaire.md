@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-24
+date_modification: 2026-12-25
 metadata_verifiees: false
 ---
 # Glossaire métier
@@ -88,7 +88,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Garde-fou de publication** : Règle qui dit qu'une note n'est publique que si son en-tête se lit, porte un identifiant et `confidentialite: publique`, si sa propriété `publication` est une liste dont un élément est exactement `notes-publiques`, et si son chemin ne passe par aucun dossier `brouillons`. Elle s'applique note par note, et à un dessin qui porte un en-tête comme à une note, à chaque endroit où l'un ou l'autre est donné à lire. Variantes : garde-fou.
 
-- **Brouillon** : Note dont l'en-tête déclare le statut `brouillon`. Rangé sous un dossier nommé `brouillons`, un brouillon n'est jamais publié : la chaîne de publication n'envoie rien de ce qui s'y trouve, note, dessin ou image, et le garde-fou de publication le refuse, quel que soit son statut. Rangé ailleurs, il n'est publié que si l'auteur le veut : il a alors sa copie froide comme une autre note, et la fiche de la note y dit son statut. C'est la réponse du porteur du projet, le 24 décembre 2026 ; du 22 au 24, l'analyse reconnaissait un brouillon à son dossier. Variantes : brouillons.
+- **Brouillon** : Note dont l'en-tête déclare le statut `brouillon`. Rangé sous un dossier nommé `brouillons`, un brouillon n'est jamais publié : la chaîne de publication n'envoie rien de ce qui s'y trouve, note, dessin ou image, et le garde-fou de publication le refuse, quel que soit son statut. Rangé ailleurs, il n'est publié que si l'auteur le veut : il a alors sa copie froide comme une autre note, la fiche de la note y dit son statut, et le compte rendu de chaque mise à jour le nomme. C'est la réponse du porteur du projet, le 24 décembre 2026 ; du 22 au 24, l'analyse reconnaissait un brouillon à son dossier. Variantes : brouillons.
 
 - **Dépôt public** : Le dépôt `NotesPubliques`, sur GitHub, où la publication range les notes publiques et leurs traductions. Il est reconstruit en entier à chaque publication.
 

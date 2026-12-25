@@ -103,6 +103,9 @@ ENTETE = re.compile(r"\A---\n.*?\n---\n", re.S)
 BARRE = re.compile(r"(?<!\\)\|")
 # Ce que GitHub ou le site lisent autrement que du texte, hors du code.
 AUTREMENT = ("~", "{:", "$$", "[^", "*[")
+# Le nom d'une image entre deux deux-points, un mot en minuscules : la documentation de GitHub dit qu'il en fait
+# cette image, sans dire dans quels textes ; rien n'a ete publie pour le voir.
+RACCOURCI = re.compile(r"(?<![A-Za-z0-9:/]):[a-z][a-z0-9_+-]*:(?![A-Za-z0-9/])")
 # Une adresse que GitHub reconnait seule, et dont il fait un lien : aucun controle ne la suit.
 ADRESSE_NUE = re.compile(r"(?<![^\s*_~(])(?:www\.|https?://)[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+")
 # Une adresse de courriel ecrite nue : GitHub en fait un lien aussi, que rien ne suit non plus.
@@ -468,6 +471,7 @@ class Document:
                 if reste:
                     self.restes.append((numero, hors_code[max(0, reste.start() - 25):reste.end() + 25]))
                 self.autrement.extend((numero, ecriture) for ecriture in AUTREMENT if ecriture in hors_code)
+                self.autrement.extend((numero, m.group(0)) for m in RACCOURCI.finditer(hors_code))
                 dans_un_lien = 0
                 for e in j.children or []:
                     if e.type == "link_open":
