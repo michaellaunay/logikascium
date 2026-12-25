@@ -331,3 +331,17 @@ Codex a relu la reprise du 23 décembre 2026, et rendu un [onzième rapport](../
 | Un lien d'une copie gardée peut mener à une autre note | Croquis 05 : la ligne 5 du compte rendu le signale à part, avec la note visée et celle qui répond (hypothèse H139). Cette ligne n'est pas dessinée. La ligne 12 ter dit que la note retenue est celle dont le chemin est le plus petit |
 
 Ce que l'auteur a vu en relisant : deux fichiers suffisent à dire les textes du bandeau, la description du croquis 02 et son dessin ; tous les autres les citent. Un contrôle compare désormais chaque citation aux deux tableaux de cette description ([contrôles](../controles.md)).
+
+## Ce que les réponses du 24 décembre 2026 ont changé
+
+Le porteur du projet a répondu à cinq questions de plus ([journal](../../elicitation/journal.md), entrée 23). **Un dessin a été repris**, celui du croquis 05, dans deux exemples : il compte 208 textes au lieu de 209. Les descriptions des croquis 01 et 05 ont suivi.
+
+| Réponse | Ce qui a changé dans les croquis |
+| --- | --- |
+| Le coffre tient le tour de publication (réponse Q31) | Croquis 05 : `make publier` et `make traduire` attendent et renoncent avec les mots de la chaîne de publication, que la description donne comme ils ont été relevés dans le coffre ; la seconde commande de l'exemple K les montre, avec le code 75. L'arrêt après dix minutes d'attente n'est plus que celui d'une commande des copies. La date d'un tour interrompu est écrite comme la trace du poste la garde (exemple L) |
+| Plusieurs postes publient, l'un après l'autre (réponse Q32) | Croquis 05 : `make copies EN_LIGNE=1`, devant un dépôt public que ce poste n'a pas publié, répond « Notes : à confirmer. », puis dit de relancer si la lecture est en retard, et de publier d'ici sinon ; elle renvoyait à une commande qui s'arrêtait à son tour sur la même lecture |
+| Aucun envoi des notes n'est suivi (réponse Q33) | Croquis 05 : le tableau de la trace perd ses sept lignes « Notes » ; la ligne 6 perd le bloc « ENVOI DES NOTES : EN SUSPENS » ; la commande qui dit si l'hébergeur a suivi perd un cas ; l'exemple L perd la ligne « Notes » du tour interrompu, et sa phrase d'une mise à jour repartie devient celle du dépôt du site, celle du dépôt public n'ayant plus de cas connu |
+| L'auteur met lui-même son exemplaire à jour (réponse Q34) | Croquis 05 : `make copies JETER=1` a cinq réponses au lieu de dix-huit, et rappelle `git pull --rebase` ; `make copies FUSIONNER=` n'y est plus ; la sortie d'un enregistrement qui touche à la zone tient en trois gestes au lieu de quatre ; la reprise après un envoi refusé ne commence plus par `git fetch` |
+| Un brouillon est une note qui en porte le statut (réponse Q35) | Croquis 01 : la fiche de la note dit ce statut à la ligne « Statut », et rien d'autre ne le marque (hypothèse H140 ; [besoin](../../elicitation/besoin.md), question 48). Aucun dessin n'a changé pour cela : aucune note du dépôt public ne porte ce statut ce jour-là |
+
+Ce que l'auteur a vu en relisant : la description du croquis 05 disait encore que le dépôt public « fait déjà de même », à la fin d'un passage sur le jeton de l'enregistrement sans changement. La phrase datait d'avant ce passage, et parlait des messages d'enregistrement, qui ne nomment aucune note ; les reprises l'en avaient éloignée, et elle faisait dire au texte que la chaîne de publication marque ses enregistrements d'un jeton. Elle ne le fait pas, et ce ne lui est plus demandé.

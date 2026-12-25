@@ -244,7 +244,7 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 - Compte rendu : « Les liens qui visent une partie qui n'existe pas dans la note visée »
 - Compte rendu : « Les copies remises en état »
 - Compte rendu : « Les liens des copies gardées qui mènent à une copie supprimée depuis : leur nombre, et… »
-- Compte rendu : « Qu'un tour précédent ne s'est pas terminé : la commande, l'heure, et, pour les notes pu… »
+- Compte rendu : « Qu'un tour précédent ne s'est pas terminé : la commande et l'heure ; pour les copies, c… »
 - Compte rendu : « Les enregistrements partis pendant la commande : leur nombre, et à part ceux qui ne cha… »
 - Compte rendu : « Qu'un envoi au dépôt du site est resté sans réponse : la commande, l'heure, et ce que l… »
 - Compte rendu : « Que la mise à jour est repartie parce qu'un dépôt avait changé, avant l'envoi ou juste… »

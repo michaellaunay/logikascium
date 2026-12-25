@@ -13,7 +13,7 @@ metadata_verifiees: false
 ---
 # D02 : où vivent les copies, et sous quelles adresses
 
-**Statut** : proposée. **Fonde** : scénarios 1, 2, 4, 9, 17, 18, 21 ; hypothèses H03, H06, H09 ★, H10, H11, H49, H76, H84, H126, H128, H137 ; réponses Q9 et Q21.
+**Statut** : proposée. **Fonde** : scénarios 1, 2, 4, 9, 17, 18, 21 ; hypothèses H03, H06, H09 ★, H10, H11, H49, H76, H84, H126, H128, H137 ; réponses Q9, Q21 et Q35.
 
 ## Contexte
 
@@ -85,7 +85,7 @@ La règle a été appliquée, le 16 décembre 2026, aux 166 notes et dessins à 
 
 **Ce que cela coûte** : une note publique du périmètre, et sa traduction, n'ont pas de page sur le site ; aucun moteur de recherche ne peut les proposer à l'adresse du site. **Ce qui reste possible, à tout moment** : renommer la seconde note dans le coffre, par exemple en `KR Index de l'analyse.md` ; Obsidian met à jour les liens des quatre notes qui la citent, la chaîne de publication range la traduction sous le nouveau nom, et la mise à jour suivante donne à chacune sa page. Rien ne l'exige plus.
 
-Ces deux notes portaient le statut `brouillon` jusqu'à la publication du 24 décembre 2026. **Tant qu'elles le portaient, elles n'étaient candidates à une copie que si la réponse à la question 28 du [besoin](../elicitation/besoin.md) les admettait** (dixième contre-lecture : la rédaction d'avant leur donnait une copie d'office). Sur le dépôt public du 19 décembre, si c'est à son dossier qu'un brouillon se reconnaît, comme l'analyse le lit (H126), les 166 fichiers des deux dossiers recevaient 165 adresses ([état des lieux](../etat-des-lieux.md), section 11), et leurs 150 traductions, 149 ; si c'est à son statut, aucune des deux n'avait de copie, et les 109 fichiers français qui restaient, 93 notes et 16 dessins, recevaient 109 adresses, les 93 traductions autant. **Le porteur du projet a dit, le 24 décembre 2026, avoir mis à jour les statuts des notes rangées hors d'un dossier `brouillons`** ([journal](../elicitation/journal.md), entrée 22), et la publication du même jour le montre (constat C47) : ces deux notes ne portent plus ce statut, et les deux lectures les admettent. Le cas se présente donc dès la première mise à jour, qui fait une copie de moins que de fichiers dans chaque langue, et le dit : 167 fichiers français pour 166 adresses, 151 traductions pour 150 ([état des lieux](../etat-des-lieux.md), section 15).
+Ces deux notes portaient le statut `brouillon` jusqu'à la publication du 24 décembre 2026. Tant qu'elles le portaient, l'analyse ne savait pas dire si elles auraient une copie : la question 28 du [besoin](../elicitation/besoin.md) le demandait (dixième contre-lecture : la rédaction d'avant leur donnait une copie d'office). **La réponse est venue le 24 décembre 2026** : une note de ce statut, rangée hors d'un dossier `brouillons` et présente dans le dépôt public, a sa copie (réponse Q35, H126). Elles l'auraient donc eue de toute façon. Le porteur du projet a dit, le même jour, avoir mis à jour les statuts des notes rangées hors d'un tel dossier ([journal](../elicitation/journal.md), entrée 22), et la publication du jour le montre (constat C47) : elles ne portent plus ce statut. Le cas se présente donc dès la première mise à jour, qui fait une copie de moins que de fichiers dans chaque langue, et le dit : 167 fichiers français pour 166 adresses, 151 traductions pour 150 ([état des lieux](../etat-des-lieux.md), section 15). Ce que chaque lecture donnait sur le dépôt public du 19 décembre est à la section 11 du même relevé.
 
 ## Options écartées
 
