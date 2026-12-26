@@ -62,3 +62,18 @@ dernier
 
 # Employé dans un sens précis, mais défini sous un autre terme du glossaire
 redemande  # la question que la mise à jour repose à GitHub après son envoi : voir « Mise à jour des copies » et l'hypothèse H111
+
+# --- Relus le 26 décembre 2026, après la réponse du porteur du projet à la question 30 et l'ajout du scénario 23 ---
+
+# Objets de tous les jours, employés dans leur sens ordinaire
+chemin programme recherche
+
+# Verbes, adverbes et prépositions ordinaires, passés à quatre scénarios avec le scénario 23 et la reprise du scénario 6
+# (« celui d'aujourd'hui », « garde son texte », « à part », « pendant ce temps », « retrouve la note », « dix minutes plus tard »)
+aujourd garde part pendant retrouve tard
+
+# Mot de la méthode, qui a un second sens : voir le tableau des mots à deux sens du glossaire
+question   # ce que l'analyse demande au porteur du projet ; et ce qu'une page ou une commande demande à GitHub
+
+# Employé dans un sens précis, mais défini sous un autre terme du glossaire
+forme      # « mettre une note en forme » : en faire ce qui s'affiche ; voir « Lecteur de notes » et « Remplacement »

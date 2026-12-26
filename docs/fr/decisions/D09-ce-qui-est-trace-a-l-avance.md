@@ -8,18 +8,20 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-23
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # D09 : ce qui est tracé à l'avance, et ce qui attend le navigateur
 
-**Statut** : proposée. **Fonde** : scénarios 1, 2, 5, 7 ; hypothèses H04 ★, H05, H06, H07, H08, H31, H50, H64, H76, H77, H78, H99, H100, H108, H133 ; réponses Q8 et Q17.
+**Statut** : proposée. **Fonde** : scénarios 1, 2, 5, 7 ; hypothèses H04 ★, H05, H06, H07, H08, H31, H50, H64, H76, H77, H78, H99, H100, H108, H133, H143 ; réponses Q8, Q17 et Q36.
 
 ## Contexte
 
 Une note n'est pas que du texte. Les deux dossiers contiennent 972 diagrammes dans 94 notes, 17 dessins, 41 fichiers d'image dont aucun n'est montré aujourd'hui par une note du périmètre (un seul est visé par un lien), des formules dans 8 notes, du code dans presque toutes ([état des lieux](../etat-des-lieux.md), section 5). Tout tracer à l'avance alourdit les pages et les outils ; ne rien tracer laisse des trous dans la copie.
 
 **Le 22 décembre 2026, le porteur du projet a tranché H04** (réponse Q8 du [journal](../elicitation/journal.md)) : c'est le lecteur de notes qui met les diagrammes en forme, dans le navigateur ; ce qu'il ne sait pas lire, parce que JavaScript est coupé ou que le format lui est inconnu, se lit en texte. La décision ci-dessous le proposait pour les diagrammes ; elle le dit maintenant aussi des formats que le lecteur ne connaît pas. Treize blocs des deux dossiers sont dans ce cas ([état des lieux](../etat-des-lieux.md), section 10).
+
+**Le 25 décembre 2026, il a dit quand une copie cède la place à la note du jour** (réponse Q36) : une fois sa mise en forme entièrement calculée. Cette fiche ne change pas ce qu'une copie porte ; elle dit, plus bas, à quel moment se tracent les diagrammes d'une page refaite (H143).
 
 ## Décision proposée
 
@@ -37,7 +39,7 @@ Une note n'est pas que du texte. Les deux dossiers contiennent 972 diagrammes da
 | Dessins Excalidraw | Tracés dans la page, à sa largeur et sans limite de hauteur, avec un texte de remplacement (H50). Chacun est un lien vers le dessin seul, tracé dans un fichier à lui avec ses dimensions réelles (H76). Au-delà de 300 ko, la copie n'en donne que le lien et le poids (H05) | Le panneau d'agrandissement du lecteur de notes | Seize dessins pèsent de 5 à 41 ko ; le dix-septième, 4,1 Mo. Le lecteur borne aujourd'hui la hauteur d'un dessin à celle de l'écran et compte sur son panneau pour agrandir : sans JavaScript, un grand dessin ne se lirait pas. La réponse Q8 cite Excalidraw parmi ce que le lecteur interprète : l'analyse garde le tracé à l'avance, et pose la question (H133) |
 | Formules | Tracées (H07) | Inchangé | Une formule non tracée est illisible |
 | Code | Lisible, sans couleurs (H07) | Mis en couleurs, une fois la coloration réparée (H78) : elle ne fonctionne pas aujourd'hui | Colorer à l'avance alourdit les pages les plus longues ; un code sans couleurs reste du code |
-| **Diagrammes** | **Leur texte**, précédé de la mention « **Diagramme** : son tracé demande JavaScript. En voici le texte. » (H04 ★, acceptée par la réponse Q8). La mention est écartée des extraits, comme le bandeau | Tracés à la place du texte, **une fois le tracé réussi** : un diagramme dont le texte est fautif, ou une bibliothèque qui ne se charge pas, laisse le texte et sa mention en place, et le reste de la page n'en souffre pas (neuvième contre-lecture ; [D06](D06-verification-et-remplacement.md), étape 7) | Leur tracé demande un navigateur. Le lecteur d'aujourd'hui remplace le bloc de texte avant de tracer, et lance les tracés sans en attendre la fin : un diagramme fautif perd son texte, et la page ne sait ni qu'un tracé a échoué, ni quand sa hauteur a cessé de changer (`js/notes-viewer.js`, fonction `rendreMermaid`, lue le 23 décembre 2026) |
+| **Diagrammes** | **Leur texte**, précédé de la mention « **Diagramme** : son tracé demande JavaScript. En voici le texte. » (H04 ★, acceptée par la réponse Q8). La mention est écartée des extraits, comme le bandeau | Tracés à la place du texte, **une fois le tracé réussi** : un diagramme dont le texte est fautif, ou une bibliothèque qui ne se charge pas, laisse le texte et sa mention en place, et le reste de la page n'en souffre pas (neuvième contre-lecture ; [D06](D06-verification-et-remplacement.md), étape 7). Quand la page se refait parce que la note a changé, les diagrammes de la note du jour sont tracés à part, avant le remplacement (réponse Q36, H143 ; D06, étape 5) | Leur tracé demande un navigateur. Le lecteur d'aujourd'hui remplace le bloc de texte avant de tracer, et lance les tracés sans en attendre la fin : un diagramme fautif perd son texte, et la page ne sait ni qu'un tracé a échoué, ni quand sa hauteur a cessé de changer (`js/notes-viewer.js`, fonction `rendreMermaid`, lue le 23 décembre 2026) |
 | Blocs écrits dans un langage de diagramme que le lecteur ne connaît pas | Leur texte, dans un bloc de code, sans la mention des diagrammes | Inchangé | Réponse Q8 : un format inconnu se lit en texte. Treize blocs aujourd'hui : PlantUML, D2, Graphviz et nomnoml (H133) |
 | Schémas faits de caractères | Tels quels, dans leur bloc de texte | Inchangé | Ce sont déjà des textes : rien n'est à tracer |
 | Caractères et feuilles de style | Servis par le site, y compris ceux des formules (H77) | Inchangé | La page du lecteur de notes les demande aujourd'hui à deux services tiers avant d'exécuter le moindre programme |
@@ -60,9 +62,10 @@ Chaque mise à jour mesure le poids de chaque copie telle qu'elle est servie, av
 - **Sans JavaScript, 94 notes montrent des diagrammes en texte** : 38 cours (911 diagrammes) et 56 notes de projets (61), où le diagramme est le plus souvent celui d'un scénario. Le compte est celui des blocs que le programme de mise en forme reconnaît ; le premier, fait en comptant des lignes, donnait 983 diagrammes dans 96 notes, parce qu'il prenait pour des diagrammes des exemples écrits dans du code (contre-lecture du 17 décembre 2026). Trois cours sont très chargés : « Open Spec » (361 diagrammes), « Les transformers » (220), « Les CNN et RNN » (141). C'est le point faible de la proposition, et la raison de l'étoile de H04. Le porteur du projet l'a accepté le 22 décembre 2026 (réponse Q8).
 - Les bibliothèques qui colorent le code et tracent les diagrammes sont servies par le site ([D03](D03-un-seul-programme-de-mise-en-forme.md)). Tant que JavaScript ne s'exécute pas, la page ne demande rien qu'à l'hébergeur (H77).
 - Un dessin se lit sans JavaScript, mais moins bien qu'avec : pas de panneau, seulement le dessin seul dans le navigateur, qui fait défiler et agrandit.
-- Un diagramme en texte et le même diagramme tracé n'ont pas la même hauteur : avec JavaScript, la page s'allonge ou se raccourcit pendant le chargement. Le lecteur de notes attend la fin du tracé pour remettre la page sur la partie lue.
+- Un diagramme en texte et le même diagramme tracé n'ont pas la même hauteur : avec JavaScript, une copie qui reste à l'écran s'allonge ou se raccourcit pendant que ses diagrammes sont tracés. Le lecteur de notes attend la fin de ces tracés pour remettre la page sur la partie lue ([D06](D06-verification-et-remplacement.md), étape 6) ; celui d'aujourd'hui va à la partie visée sans les attendre (constat C66). Une page refaite ne bouge qu'une fois : ses diagrammes sont tracés avant qu'elle remplace la copie, dans la limite de huit secondes (H143 ; D06, étape 5).
 
 ## Ce qui la ferait changer
 
 - La réponse à H04 ★ est venue le 22 décembre 2026 : sans JavaScript, un diagramme se lit en texte. Si les diagrammes devaient un jour se voir sans JavaScript, le navigateur sans écran entrerait dans l'outillage, et la mise à jour prendrait plus d'une minute la première fois.
 - La réponse à la question 31 du [besoin](../elicitation/besoin.md). Si les dessins doivent eux aussi se lire en texte sans JavaScript, H05, H50 et H76 tombent : le générateur ne trace plus rien, aucun fichier de dessin n'est posé sur le site, et le scénario 2 est à reprendre.
+- La réponse à la question 51 du [besoin](../elicitation/besoin.md). Si les tracés ne comptent pas dans la mise en forme, une page refaite trace de nouveau ses diagrammes après avoir remplacé la copie (H143).

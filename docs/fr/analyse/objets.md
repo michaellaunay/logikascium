@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-25
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # Objets
@@ -51,12 +51,12 @@ Une note en cite ou en inclut d'autres ; elle montre des dessins, des images et 
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| Son chemin dans le dépôt public | Trouver son original ; savoir si elle est dans le périmètre | 08, 12, 21 |
+| Son chemin dans le dépôt public | Trouver son original ; savoir si elle est dans le périmètre ; retrouver la note que désigne une adresse sans copie | 08, 12, 21, 23 |
 | Son identifiant | La reconnaître après un renommage ou un déplacement | 17, 21 |
 | Ses autres noms | Résoudre les liens qui la visent comme Obsidian le fait | 06 |
-| Ses deux propriétés de publication, dans un en-tête qui se lit ; les dossiers par lesquels passe son chemin | Appliquer le garde-fou de publication | 14, 22 |
+| Ses deux propriétés de publication, dans un en-tête qui se lit ; les dossiers par lesquels passe son chemin | Appliquer le garde-fou de publication | 14, 22, 23 |
 | Son titre, son résumé, sa langue, son auteur, ses dates, son type, son statut ; sa licence si elle en a une | Titre et description de la copie, fiche de la note, déclaration ; avec son chemin, ses dates font le texte du bandeau d'une note remplacée (réponse Q10) | 01, 06, 12 |
-| Son texte | La copie | 01, 12 |
+| Son texte | La copie ; ce que le lecteur de notes affiche quand la copie manque | 01, 12, 23 |
 | Son empreinte | Savoir si elle a changé | 05, 06, 11, 12 |
 | Des titres de parties identifiables, et leur rang quand un titre se répète (hypothèse H99) | Garder la place du visiteur lors d'un remplacement | 06 |
 
@@ -173,12 +173,12 @@ La copie, ou le sommaire, qui a changé d'adresse.
 - Créé par : l'auteur, une fois, à la mise en service.
 - Renvoie à : Sommaire, Registre des copies, Note publique, Traduction.
 
-Avec JavaScript, elle cherche la note publique, ou la traduction, dont le chemin donne l'adresse demandée, et la confie au lecteur de notes (hypothèse H128). Quand plusieurs notes donnent cette adresse, elle part dans les deux langues de la note française que la règle retient, et ne cherche que la traduction de cette note (hypothèse H137). Pour une adresse que donne un dossier du périmètre, elle ne compare que les notes du périmètre, celles que compare la mise à jour ; elle lit le périmètre dans le réglage que le site sert, et reste la page introuvable si elle ne peut pas le lire (hypothèse H142).
+Avec JavaScript, elle cherche la note publique, ou la traduction, dont le chemin donne l'adresse demandée, et la confie au lecteur de notes (hypothèse H128, acceptée dans sa règle par la réponse Q36). Quand plusieurs notes donnent cette adresse, elle part dans les deux langues de la note française que la règle retient, et ne cherche que la traduction de cette note (hypothèse H137). Pour une adresse que donne un dossier du périmètre, elle ne compare que les notes du périmètre, celles que compare la mise à jour ; elle lit le périmètre dans le réglage que le site sert, et reste la page introuvable si elle ne peut pas le lire (hypothèse H142).
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
 | Un texte dans les deux langues | Elle ne sait pas quelle langue attendait le visiteur | 10 |
-| La règle des adresses, la comparaison qui choisit entre plusieurs notes de même adresse, le périmètre, et le garde-fou de publication | Trouver la note que désigne une adresse sans copie, la même que le générateur de copies, parmi les mêmes candidates, et ne conduire qu'à une note publique | 10, 16 |
+| La règle des adresses, la comparaison qui choisit entre plusieurs notes de même adresse, le périmètre, et le garde-fou de publication | Trouver la note que désigne une adresse sans copie, la même que le générateur de copies, parmi les mêmes candidates, et ne conduire qu'à une note publique | 10, 16, 23 |
 | Les liens vers les sommaires | Repartir de quelque part | 10, 16 |
 
 ### Compte rendu
@@ -240,7 +240,7 @@ Sa propre copie, s'il porte un en-tête de note.
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| Son texte ; la mention qui le précède | Le lire sans JavaScript | 02 |
+| Son texte ; la mention qui le précède | Le lire sans JavaScript ; le tracer quand JavaScript fonctionne, dans la page affichée, ou à part avant un remplacement (hypothèse H143) | 02, 06, 07, 23 |
 
 ### Lien mort
 

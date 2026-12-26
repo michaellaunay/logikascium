@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-25
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # Croquis
@@ -61,6 +61,7 @@ Chaque scénario a-t-il ses écrans ? Trois réponses possibles : dessiné, écr
 | 20 | Outil d'un moteur de recherche | — | Rien à voir : c'est l'écran d'un tiers |
 | 21 | Compte rendu d'arrêt, puis de reprise ; bandeau, état 3 ; page relais d'un sommaire | [05](05-compte-rendu.md) D, [02](02-bandeau.md), [06](06-pages-de-secours.md) A | Dessiné. La page relais d'un sommaire réutilise l'écran 06 A |
 | 22 | Compte rendu avec note écartée ; sommaire anglais | [05](05-compte-rendu.md) E, G, [04](04-sommaire.md) | Dessiné |
+| 23 | Page introuvable, pendant sa recherche ; lecteur de notes, avec JavaScript ; copie froide | [06](06-pages-de-secours.md) B, [01](01-copie-froide.md) | Écrans réutilisés. La recherche est une ligne de texte à la place de celui de la page introuvable ; le lecteur de notes est un écran existant, qui garde son message de chargement |
 
 ## Écrans existants, retouchés sans croquis
 
@@ -87,8 +88,8 @@ Elle porte aujourd'hui dix-sept liens vers le lecteur de notes ([état des lieux
 | Une note du périmètre est demandée | Il l'affiche | Il conduit d'office à sa copie froide, en gardant la partie visée (hypothèse H28, acceptée par la réponse Q13) |
 | Un dossier du périmètre est demandé | Il en affiche la liste | Il conduit d'office à son sommaire (hypothèse H51) |
 | Une note hors périmètre est demandée | Il l'affiche | Inchangé |
-| Une note publique dont la copie manque, confiée par la page introuvable | Sans objet | Il l'affiche, comme une note hors périmètre, et ne reconduit pas à l'adresse de la copie (hypothèse H128) |
-| Sur une copie froide | Sans objet | Il fait la vérification et, s'il le faut, le remplacement ; il change le texte du bandeau ; il met le code en couleurs et trace les diagrammes |
+| Une note publique dont la copie manque, confiée par la page introuvable | Sans objet | Il l'affiche comme avant les copies froides, sous son message « Chargement… » d'abord, et ne reconduit pas à l'adresse de la copie (hypothèse H128, acceptée dans sa règle par la réponse Q36 ; scénario 23) |
+| Sur une copie froide | Sans objet | Il fait la vérification et, s'il le faut, le remplacement ; il change le texte du bandeau ; il met le code en couleurs et trace les diagrammes. Quand il remplace, la page refaite est calculée à part, tracés compris, avant de prendre la place de la copie (hypothèse H143, réponse Q36) |
 | Sur une copie anglaise | Sans objet | Il relit la traduction dans le dépôt public, écrit ses libellés en anglais (hypothèse H35, acceptée par la réponse Q14) et dit si la traduction est en retard (hypothèse H83) |
 | Un lien vers une note connue sous un autre nom, ou écrite avec d'autres majuscules | Affiché à tort comme un lien mort | Retrouvé (hypothèse H47) |
 | Une note sans en-tête, ou dont l'en-tête ne se lit pas | Il l'affiche | Il la refuse (hypothèse H81) |
@@ -363,3 +364,12 @@ Codex a relu les deux reprises du 24 décembre 2026, et rendu un [douzième rapp
 | L'ancienne adresse anglaise d'une note renommée menait encore à elle, quand une autre note avait pris son ancienne adresse française | Croquis 06 : la page relais est supprimée dans les deux langues dès qu'une autre note prend l'adresse, dans l'une ou dans l'autre ; cette reprise est définitive (hypothèse H142 ; question 50) |
 
 Ce que l'auteur a vu en relisant : le texte anglais d'une copie masquée n'était écrit qu'à un endroit de toute la spécification, la description du croquis 02. Il l'est une seconde fois, dans la question qui le soumet au porteur du projet, et un contrôle compare désormais les deux ([contrôles](../controles.md)).
+
+## Ce que la réponse du 25 décembre 2026 a changé
+
+Le soir du 25 décembre 2026, le porteur du projet a répondu à la question 30 du [besoin](../../elicitation/besoin.md) ([journal](../../elicitation/journal.md), entrée 25). **Aucun dessin n'a été repris.** La description du croquis 06 a suivi ; celles des cinq autres n'ont pas changé.
+
+| Ce que dit la réponse | Ce qui a changé dans les croquis |
+| --- | --- |
+| Une note publique sans copie s'affiche comme avant les copies froides, avec le message qui dit le chargement | Croquis 06 : la recherche de la page introuvable dit ce que le visiteur lit ensuite, « Chargement… », que le lecteur de notes écrit déjà aujourd'hui ; ce n'est pas un texte nouveau. Le tableau des scénarios reçoit le scénario 23, qui réutilise trois écrans |
+| La copie reste à l'écran tant que la note du jour n'est pas entièrement mise en forme | Croquis 02 : aucun texte ne change, et sa description non plus. Pendant que la page se refait, le bandeau garde son premier texte ; le tableau du lecteur de notes, plus haut, dit que la page refaite est calculée à part (hypothèse H143) |

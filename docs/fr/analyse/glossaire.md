@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-25
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # Glossaire métier
@@ -65,6 +65,7 @@ Règles de ce fichier :
 | dessin | Un schéma fait avec Excalidraw ; ce que le navigateur trace à partir du texte d'un diagramme | « Dessin » désigne le schéma Excalidraw. D'un diagramme, on dit « son tracé » |
 | ancienne adresse | L'adresse qu'avait une copie avant un renommage ; l'adresse d'un lien d'avant ce projet ; l'adresse d'une copie supprimée | Le mot garde le premier sens. Le deuxième est un « ancien lien ». Pour le troisième, on dit « l'adresse qu'avait la copie » |
 | brouillon | Une note dont l'en-tête déclare le statut `brouillon` ; un fichier rangé sous un dossier `brouillons`, que la chaîne de publication n'envoie jamais ; un fichier de travail que l'auteur garde dans son exemplaire du dépôt du site, et que Git ne suit pas | Le mot garde le premier sens, depuis la réponse du 24 décembre 2026. Pour le deuxième, on dit « ce qui est rangé sous un dossier `brouillons` » : rien n'en est publié, quel que soit son statut. Pour le troisième, on dit « fichier de travail ». **Exceptions gardées et signalées** : du 22 au 24 décembre 2026, l'analyse a reconnu un brouillon à son dossier, et les passages datés de ces jours-là emploient le mot au deuxième sens : les entrées 18 à 22 du [journal](../elicitation/journal.md), les sections datées de l'[analyse](analyse.md), des [contrôles](controles.md) et de la [contre-lecture](../contre-lecture/README.md), et les rapports de Codex du neuvième au onzième ; le huitième rapport de Codex l'emploie au troisième sens, comme le compte rendu qui en est fait et l'entrée 15 du journal, qui ne se réécrit pas |
+| question | Ce que l'analyse demande au porteur du projet, sous un numéro, dans le [besoin](../elicitation/besoin.md) ; ce qu'une page ou une commande demande à GitHub pour savoir où en est un dépôt, ou pour en lire la liste des fichiers | Le mot garde les deux sens, et ce qui l'entoure les sépare : le premier va avec un numéro ou avec le porteur du projet (« la question 35 »), le second nomme GitHub (« une question de plus à GitHub »). GitHub n'en accepte que soixante par heure d'un même poste ([état des lieux](../etat-des-lieux.md)) |
 
 ### Mots qui manquaient
 
@@ -126,7 +127,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Vérification** : Ce que fait la page, quand JavaScript fonctionne, pour savoir si elle est identique à l'original : elle compare les empreintes qu'elle a retenues (sa note, ce qu'elle inclut, ses dessins) à celles du dépôt public, et regarde si les notes que visent ses liens y sont toujours. Hors le cas où tout est identique, elle ne conclut rien d'une liste qu'elle a gardée : elle en demande une fraîche. Variantes : vérifie, vérifier, vérifié, vérifiée.
 
-- **Remplacement** : Quand la vérification montre que l'original a changé, la page met la note à jour à la place du texte de la copie, sans changer d'adresse. Variantes : remplace, remplacé, remplacée.
+- **Remplacement** : Quand la vérification montre que l'original a changé, la page met la note à jour à la place du texte de la copie, sans changer d'adresse. Elle ne le fait qu'une fois la note à jour entièrement mise en forme, diagrammes tracés compris : jusque-là, la copie reste à l'écran (réponse Q36). Variantes : remplace, remplacé, remplacée.
 
 - **Copie orpheline** : Copie froide dont l'original n'est plus une note publique du périmètre : il a été retiré, il est sorti du périmètre, ou le garde-fou de publication le refuse. La mise à jour des copies la supprime. Variantes : orpheline.
 

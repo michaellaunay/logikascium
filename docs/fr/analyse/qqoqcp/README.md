@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-25
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # Fiches QQOQCP
@@ -35,7 +35,7 @@ La troisième colonne, mise bout à bout, donne [objets.md](../objets.md).
 | [03](03.md) | Ouvrir un ancien lien vers le lecteur de notes | 1 | 3 | H51, H103, H128 |
 | [04](04.md) | Retenir la copie d'un cours | 3 | 4 | H08, H40, H42, H52, H105 |
 | [05](05.md) | Lire une copie identique à l'original | 1 | 2 | H53 |
-| [06](06.md) | Lire une note modifiée depuis sa copie | 1 | 5 | H54, H99, H130 |
+| [06](06.md) | Lire une note modifiée depuis sa copie | 1 | 6 | H54, H99, H130, H143 |
 | [07](07.md) | Lire une copie quand GitHub ne répond pas | 0 | 2 | H55 |
 | [08](08.md) | Ouvrir la copie d'une note retirée entre-temps | 1 | 4 | H16, H20, H110 |
 | [09](09.md) | Lire un cours en anglais | 0 | 3 | H53, H56, H57 |
@@ -52,6 +52,7 @@ La troisième colonne, mise bout à bout, donne [objets.md](../objets.md).
 | [20](20.md) | Constater quelle adresse un moteur de recherche a retenue | 3 | 3 | H44, H92 |
 | [21](21.md) | Arrêter une mise à jour qui supprimerait trop de copies | 1 | 4 | H16, H72 |
 | [22](22.md) | Écarter une traduction dont l'en-tête ne se lit pas | 1 | 4 | H63, H81, H94, H98, H102 |
+| [23](23.md) | Lire une note qui n'a pas encore sa copie | 2 | 4 | H128, H143 |
 
 Les deux colonnes de nombres sont recomptées dans les fiches par `make verifier`, depuis le 17 décembre 2026 : tenues à la main, elles étaient fausses pour deux fiches (11 et 22) dès le premier enregistrement. La dernière colonne n'est pas contrôlée : c'est l'auteur qui dit quelles hypothèses une fiche concerne.
 
@@ -78,7 +79,8 @@ Les deux colonnes de nombres sont recomptées dans les fiches par `make verifier
 - **Aucun point de plus, le 24 décembre 2026**, après la onzième contre-lecture et ce que le porteur du projet a dit de ses statuts : un point existant a été repris. Le brouillon, le jour de la mise en service : les deux notes de l'analyse de Kunereti qui donnent la même adresse portaient ce statut le 19 décembre 2026 ; depuis la publication du 24, plus aucune note du dépôt public ne le porte, et les deux réponses que Michaël peut donner sur ce qui fait un brouillon donnent les mêmes copies froides (fiche 19, hypothèse H126).
 - **Aucun point de plus, le même jour**, après cinq réponses de plus du porteur du projet : sept points existants ont été repris. D'où l'on publie : de plusieurs postes, sans verrou commun (fiche 12, hypothèse H112, réponse Q32). Une commande interrompue, et la publication des notes, acquise ou non : la chaîne de publication ne note pas ses envois, et la mise à jour des copies n'en suit aucun (13, H114 et H120, réponse Q33). Le brouillon : c'est son statut qui le fait, et celui que l'auteur publie a sa copie froide (14 et 19, H126 et H140, réponse Q35) ; le prérequis du scénario 19 qui attendait cette réponse est retiré. Et Michaël met lui-même son exemplaire à jour, avec Git (15 et 19, H122, réponse Q34).
 - **Un point de plus, le 25 décembre 2026**, après la douzième contre-lecture : d'où part la traduction que le scénario 18 livre. Il joue une traduction qui part de ce que le poste a publié en dernier, et rien ne disait ce qui se passe sinon : elle est publiée, les copies ne suivent pas, et la commande dit de publier d'abord (fiche 18, hypothèse H141 ; question 49 du [besoin](../../elicitation/besoin.md)). Un point existant a été repris. D'où l'on publie : que chaque publication soit menée à son terme avant la suivante est une supposition de l'analyse, que la réponse Q32 ne dit pas (fiche 12, hypothèse H112 ; question 46).
+- **Cinq points de plus, le soir du 25 décembre 2026**, après la réponse du porteur du projet à la question 30. Ce qu'est une note prête, pour celle qui remplace une copie (fiche 06, hypothèse H143, réponse Q36). Et les quatre points de la fiche 23, écrite avec le scénario que cette réponse a fait ajouter : l'adresse du lecteur de notes, gardée ; GitHub qui ne répond pas ; la note hors périmètre ; l'ordre de l'affichage (H128, H143). Un point existant a été repris : le temps du remplacement, qui compte maintenant celui des tracés (06, H143).
 
 ## Limite
 
-Ces fiches ont été écrites par l'agent qui a écrit les scénarios. Un auteur qui se relit retrouve ce qu'il a voulu dire, pas ce qu'il a écrit : c'est le rôle de la [contre-lecture](../../contre-lecture/README.md) d'y remédier. Elle a eu lieu : cinq fiches ont été reprises (02, 04, 11, 15, 18). Celle d'un autre modèle, le 17 décembre 2026, en a fait reprendre douze (03, 04, 11 à 14, 16, 18 à 22). Sa contre-lecture de la reprise, traitée le 18, en a fait reprendre dix : 01, 06, 08, 12 à 16, 19 et 21. La troisième, traitée le 19, cinq : 08, 12, 13, 19 et 21. La quatrième, le même jour, trois : 13, 19 et 21. La cinquième, traitée le 20, trois : 13, 15 et 19. La sixième, traitée le 21, les trois mêmes. La septième, traitée le 22, les trois mêmes encore. La huitième, traitée le même jour, les trois mêmes toujours. La neuvième, traitée le 23, trois : 08, 16 et 19. La dixième, traitée le même jour, une seule : la 19. Les quinze réponses du porteur du projet, traitées le même jour encore, trois : 07, 11 et 19. La onzième contre-lecture, traitée le 24, une seule : la 19. Les cinq réponses du même jour, cinq : 12 à 15, et 19. La douzième contre-lecture, traitée le 25, deux : 12 et 18.
+Ces fiches ont été écrites par l'agent qui a écrit les scénarios. Un auteur qui se relit retrouve ce qu'il a voulu dire, pas ce qu'il a écrit : c'est le rôle de la [contre-lecture](../../contre-lecture/README.md) d'y remédier. Elle a eu lieu : cinq fiches ont été reprises (02, 04, 11, 15, 18). Celle d'un autre modèle, le 17 décembre 2026, en a fait reprendre douze (03, 04, 11 à 14, 16, 18 à 22). Sa contre-lecture de la reprise, traitée le 18, en a fait reprendre dix : 01, 06, 08, 12 à 16, 19 et 21. La troisième, traitée le 19, cinq : 08, 12, 13, 19 et 21. La quatrième, le même jour, trois : 13, 19 et 21. La cinquième, traitée le 20, trois : 13, 15 et 19. La sixième, traitée le 21, les trois mêmes. La septième, traitée le 22, les trois mêmes encore. La huitième, traitée le même jour, les trois mêmes toujours. La neuvième, traitée le 23, trois : 08, 16 et 19. La dixième, traitée le même jour, une seule : la 19. Les quinze réponses du porteur du projet, traitées le même jour encore, trois : 07, 11 et 19. La onzième contre-lecture, traitée le 24, une seule : la 19. Les cinq réponses du même jour, cinq : 12 à 15, et 19. La douzième contre-lecture, traitée le 25, deux : 12 et 18. La réponse du porteur du projet à la question 30, traitée dans la nuit du 25 au 26, une : la 06 ; la fiche 23 a été écrite avec son scénario. Ni l'une ni l'autre n'a été contre-lue.

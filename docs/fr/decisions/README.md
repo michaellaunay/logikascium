@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-25
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # Décisions proposées
@@ -32,7 +32,7 @@ Une fiche se lit en deux minutes : le contexte, la décision, les options écart
 | [D11](D11-servir-le-site-tel-quel.md) | Servir le site tel quel | Demander à l'hébergeur de ne plus transformer les fichiers, ce que le porteur du projet accepte ; ses deux CV restent des liens, et un essai dit s'ils sont encore servis ; l'autre voie, garder son outil, reste décrite | — |
 | [D12](D12-ce-que-le-generateur-lit-et-ecrit.md) | Ce que le générateur lit et écrit | Le dépôt public seulement ; garde-fou refait et durci, le même partout, qui refuse aussi ce qui est rangé sous un dossier `brouillons` ; le retrait passe avant la conservation ; une zone réservée ; alertes ; rien de nominatif dans l'historique public | — |
 
-La dernière colonne renvoie aux huit [hypothèses](../elicitation/hypotheses.md) marquées d'une étoile : tant qu'elles n'étaient pas tranchées, la fiche pouvait tomber. Elles ont toutes reçu leur réponse le 22 décembre 2026. Six sont acceptées, dont H09 à une condition, et H28 sous une condition que l'analyse ne remplit pas à la lettre ; H15 est rejetée pour une note remplacée ; et H01, dont la portée attendait la question 28, est acceptée depuis le 24 décembre 2026 : la mise en service n'attend plus cette réponse. Ce que les réponses du 22 ne disaient pas a été supposé dans dix hypothèses, H126 et H128 à H136, que dix questions du [besoin](../elicitation/besoin.md) soumettent au porteur du projet : la 28, qui a reçu sa réponse le 24, et les questions 30 à 38, qui attendent encore. Le 23 décembre 2026, quinze réponses de plus ont tranché vingt hypothèses sans étoile. Deux hypothèses sont nées de ce qu'elles laissaient à régler, H137 et H138 ; trois questions les soumettent, avec la lecture de la réponse sur les robots des assistants : les questions 39, 40 et 41. Le 24, cinq réponses ont tranché six hypothèses de plus et en ont complété deux ; une hypothèse en est née, H140, et trois questions, 46 à 48.
+La dernière colonne renvoie aux huit [hypothèses](../elicitation/hypotheses.md) marquées d'une étoile : tant qu'elles n'étaient pas tranchées, la fiche pouvait tomber. Elles ont toutes reçu leur réponse le 22 décembre 2026. Six sont acceptées, dont H09 à une condition, et H28 sous une condition que l'analyse ne remplit pas à la lettre ; H15 est rejetée pour une note remplacée ; et H01, dont la portée attendait la question 28, est acceptée depuis le 24 décembre 2026 : la mise en service n'attend plus cette réponse. Ce que les réponses du 22 ne disaient pas a été supposé dans dix hypothèses, H126 et H128 à H136, que dix questions du [besoin](../elicitation/besoin.md) soumettent au porteur du projet : la 28, qui a reçu sa réponse le 24, la 30, qui a reçu la sienne le 25, et les questions 31 à 38, qui attendent encore. Le 23 décembre 2026, quinze réponses de plus ont tranché vingt hypothèses sans étoile. Deux hypothèses sont nées de ce qu'elles laissaient à régler, H137 et H138 ; trois questions les soumettent, avec la lecture de la réponse sur les robots des assistants : les questions 39, 40 et 41. Le 24, cinq réponses ont tranché six hypothèses de plus et en ont complété deux ; une hypothèse en est née, H140, et trois questions, 46 à 48. Le 25 au soir, une réponse a tranché H128 dans sa règle ; une hypothèse en est née, H143, et deux questions, 51 et 52.
 
 ## Dans quel ordre les lire
 
@@ -174,6 +174,16 @@ Le 25 décembre 2026, Codex a rendu son [douzième rapport](../contre-lecture/ra
 
 Aucune fiche n'est ajoutée, et toutes restent proposées. Quatre fiches citent, parmi ce qui les fonde, une hypothèse née de ce rapport : D04 pour H141 ; D02, D05 et D10 pour H142. Cinq fiches n'ont pas changé : D01, D08, D09, D11 et D12. Dans le tableau ci-dessous, deux moyens sont repris et un troisième ajouté : jeter les copies préparées, avec les deux examens qui précèdent ; le tour, avec les deux codes d'un tour qui n'est pas rendu et l'examen que fait le générateur ; et le nom que remet la chaîne de traduction.
 
+## Ce que sa réponse du 25 décembre 2026 a changé
+
+Le 25 décembre 2026, après la douzième contre-lecture, le porteur du projet a répondu à la question 30 du [besoin](../elicitation/besoin.md) ([journal](../elicitation/journal.md), entrée 25). Cinq fiches ont été reprises.
+
+- **D06**, la première. **La copie reste affichée tant que la page refaite n'est pas entièrement calculée** (réponse Q36). La fiche remplaçait dès le texte mis en forme, puis mettait le code en couleurs et traçait les diagrammes dans la page affichée. Elle prépare maintenant la page à part, tracés compris, et remplace en une fois ; l'attente est bornée à huit secondes, après quoi la page fait ce qu'elle faisait avant. La borne, ce que couvre « entièrement calculée » et la lecture de « plus récente » sont des lectures de l'agent (H143 ; question 51). Deux options écartées sont ajoutées : la règle d'avant, et l'attente sans borne. **La réponse redit le parcours des réponses Q9 et Q13** : les deux écarts de H129 demeurent, et la question 35 reste posée.
+- **D09** : une page refaite trace ses diagrammes avant de remplacer la copie ; une copie qui reste à l'écran les trace comme avant. Une phrase y dit que le lecteur de notes attend la fin des tracés pour remettre la page sur la partie lue : c'est la règle de D06 (étape 6), et non ce que fait le lecteur d'aujourd'hui, qui ne les attend pas (constat C66) ; elle le précise maintenant.
+- **D10**, **D01** et **D02** : une note publique dont le site n'a pas la copie s'affiche dans le lecteur de notes, comme avant les copies, et la règle vaut pour toute note publique (H128, acceptée dans sa règle). La réponse ne demande pas d'afficher la note dans la page introuvable ; l'adresse où la note se lit, et la question de plus posée à GitHub, sont des lectures que soumet la question 52. D10 fonde un scénario de plus, le 23.
+
+Aucune fiche n'est ajoutée, et toutes restent proposées. Deux fiches citent, parmi ce qui les fonde, l'hypothèse née de cette réponse : D06 et D09, pour H143. Sept fiches n'ont pas changé : D03, D04, D05, D07, D08, D11 et D12. Un moyen est ajouté au tableau ci-dessous : préparer la page refaite à part.
+
 ## Du mot du glossaire au moyen technique
 
 Les scénarios n'emploient que les mots du [glossaire](../analyse/glossaire.md). Les fiches nomment aussi les moyens techniques, pour qui réalisera.
@@ -207,6 +217,7 @@ Les scénarios n'emploient que les mots du [glossaire](../analyse/glossaire.md).
 | Hébergeur | GitHub Pages, et son outil de construction Jekyll |
 | Générateur de copies | Programme Node, dans le dépôt du site |
 | Lecteur de notes | `notes.html` et `js/notes-viewer.js`, plus le programme commun de mise en forme |
+| Remplacement, une fois la page refaite entièrement calculée (H143) | La page refaite est construite dans un élément que la page porte sans le montrer, placé hors de la vue et de la largeur du texte. **Il n'est pas caché par `display: none`** : un élément ainsi caché n'a pas de dimensions, et un diagramme qui s'y trace en sort écrasé ; c'est un défaut connu des bibliothèques de tracé, à vérifier au lot 5 avec celle que le site sert. Chaque diagramme est tracé par un appel dont la page attend la fin, et non lancé sans suite comme le fait le lecteur d'aujourd'hui (`mermaid.run`, dans `rendreMermaid`). La page attend la fin de tous les tracés, ou huit secondes, puis échange les contenus d'un seul geste |
 | Modèle de page | Un fichier du générateur |
 | Réglage du dépôt du site (périmètre) | Un fichier de réglages lu par le générateur |
 

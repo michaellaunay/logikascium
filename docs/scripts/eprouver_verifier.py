@@ -23,7 +23,7 @@ Les cent quatre-vingt-quinze specifications faussees :
 8. le tableau des lots n'a plus de colonne d'essais lisible ;
 9. un fichier contient une suite de caracteres reservee a l'outil de l'hebergeur ;
 10. l'index des fiches QQOQCP annonce, pour la fiche 01, un point repris de trop ;
-11. un essai R23 est ajoute a la recette et a un lot, sans scenario 23 ;
+11. un essai R24 est ajoute a la recette et a un lot, sans scenario 24 ;
 12. la ligne de l'essai T26 garde son numero et perd tout le reste ;
 13. dans l'index des fiches QQOQCP, le libelle 11 mene a la fiche 14 ;
 14. la ligne de l'essai T26 est ecrite deux fois, la seconde avec deux espaces
@@ -32,7 +32,7 @@ Les cent quatre-vingt-quinze specifications faussees :
 16. une ligne de lot ecrite autrement (elle commence par deux espaces) cite un
     essai qu'un autre lot cite deja : c'est la lecture de la ligne qui est
     eprouvee ici, pas le lot de trop, que le cas 21 eprouve ;
-17. une fiche QQOQCP porte le numero 23, sans scenario 23 ;
+17. une fiche QQOQCP porte le numero 24, sans scenario 24 ;
 18. l'hypothese H02 garde son numero et perd son texte ;
 19. la ligne de l'essai T34 est separee de son tableau par une ligne vide, et
     reduite a deux cellules ;
@@ -483,6 +483,12 @@ cas 183 a 195 ont ete cherches ensuite, sur les memes controles et sur un
 controle ne de cette reprise : un lien mene a ce que ses mots nomment. Les
 sept dernieres retouches a accepter les bornent.
 
+Le 26 decembre 2026, apres la reponse du porteur du projet a la question 30 du
+besoin, aucun cas n'a ete ajoute : aucun controle n'a change. Deux cas ont ete
+repris. Les cas 11 et 17 inventaient un essai et une fiche pour un scenario 23
+qui n'existait pas ; ce scenario existe depuis cette reponse, et ils inventent
+le numero 24.
+
 Rien n'est ecrit dans docs/ : tout se passe dans le dossier provisoire, qui est
 supprime a la fin. Sort avec le code 1 si une specification faussee est
 acceptee, si une retouche a accepter est refusee, ou si la specification
@@ -601,16 +607,16 @@ def index_des_fiches_faux(base):
 
 
 def essai_sans_scenario(base):
-    """R23, scenario 23, dans la recette et au dernier lot : il n'y a pas de scenario 23."""
+    """R24, scenario 24, dans la recette et au dernier lot : il n'y a pas de scenario 24."""
     f = base / "recette.md"
     lignes = f.read_text(encoding="utf-8").split("\n")
-    i = next(k for k, l in enumerate(lignes) if l.startswith("| R22 | 22 |"))
-    lignes.insert(i + 1, "| R23 | 23 |" + lignes[i][len("| R22 | 22 |"):])
+    i = next(k for k, l in enumerate(lignes) if l.startswith("| R23 | 23 |"))
+    lignes.insert(i + 1, "| R24 | 24 |" + lignes[i][len("| R23 | 23 |"):])
     f.write_text("\n".join(lignes), encoding="utf-8")
     g = base / "lots.md"
     texte = g.read_text(encoding="utf-8")
     indice, cellules = lignes_de_lots(texte)[-1]
-    cellules[3] = cellules[3].rstrip() + ", R23 "
+    cellules[3] = cellules[3].rstrip() + ", R24 "
     g.write_text(recrire_lot(texte, indice, cellules), encoding="utf-8")
 
 
@@ -662,9 +668,9 @@ def lot_de_trop_ecrit_autrement(base):
 
 
 def fiche_sans_scenario(base):
-    """Une fiche QQOQCP de plus, la 23, copiee de la 22 : il n'y a pas de scenario 23."""
+    """Une fiche QQOQCP de plus, la 24, copiee de la 23 : il n'y a pas de scenario 24."""
     dossier = base / "analyse" / "qqoqcp"
-    shutil.copyfile(dossier / "22.md", dossier / "23.md")
+    shutil.copyfile(dossier / "23.md", dossier / "24.md")
 
 
 def hypothese_vide(base):
@@ -1970,7 +1976,7 @@ CAS = [
     ("un tableau des lots illisible", lots_illisibles, "lots.md : aucun essai dans la colonne", VERIFICATEUR),
     ("une suite de caractères réservée", caracteres_reserves, "suite de caractères réservée", VERIFICATEUR),
     ("un index des fiches qui compte mal", index_des_fiches_faux, "fiche 01 : l'index annonce", VERIFICATEUR),
-    ("un essai R23 sans scénario 23", essai_sans_scenario, "essai R23 : pas de scénario 23", VERIFICATEUR),
+    ("un essai R24 sans scénario 24", essai_sans_scenario, "essai R24 : pas de scénario 24", VERIFICATEUR),
     ("l'essai T26 vidé de son texte", essai_vide, "essai T26 : cellule vide", VERIFICATEUR),
     ("un index des fiches qui se trompe de fiche", index_qui_se_trompe_de_fiche,
      "index des fiches : le libellé 11 mène à 14.md", VERIFICATEUR),
@@ -1980,7 +1986,7 @@ CAS = [
      "hypotheses.md : numérotation avec trou, doublon ou désordre", VERIFICATEUR),
     ("une ligne de lot écrite autrement, qui cite un essai déjà cité", lot_de_trop_ecrit_autrement,
      "dans plusieurs lots", VERIFICATEUR),
-    ("une fiche QQOQCP sans scénario", fiche_sans_scenario, "fiche 23 : pas de scénario 23", VERIFICATEUR),
+    ("une fiche QQOQCP sans scénario", fiche_sans_scenario, "fiche 24 : pas de scénario 24", VERIFICATEUR),
     ("l'hypothèse H02 vidée de son texte", hypothese_vide, "hypothèse H02 : cellule vide", VERIFICATEUR),
     ("l'essai T34 sorti de son tableau", essai_hors_de_son_tableau, "essai T34 : ligne hors de tout tableau",
      VERIFICATEUR),

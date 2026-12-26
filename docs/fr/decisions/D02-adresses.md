@@ -13,7 +13,7 @@ metadata_verifiees: false
 ---
 # D02 : où vivent les copies, et sous quelles adresses
 
-**Statut** : proposée. **Fonde** : scénarios 1, 2, 4, 9, 17, 18, 21 ; hypothèses H03, H06, H09 ★, H10, H11, H49, H76, H84, H126, H128, H137, H142 ; réponses Q9, Q21 et Q35.
+**Statut** : proposée. **Fonde** : scénarios 1, 2, 4, 9, 17, 18, 21 ; hypothèses H03, H06, H09 ★, H10, H11, H49, H76, H84, H126, H128, H137, H142 ; réponses Q9, Q21, Q35 et Q36.
 
 ## Contexte
 
@@ -119,5 +119,5 @@ Ces deux notes portaient le statut `brouillon` jusqu'à la publication du 24 dé
 ## Ce qui la ferait changer
 
 - Le porteur du projet a accepté la forme des adresses le 22 décembre 2026. Un avis contraire reste possible **avant** la mise en service ; après, chaque changement coûte une page relais par copie.
-- La réponse à la question 30 du [besoin](../elicitation/besoin.md), sur ce que fait une adresse dont la copie manque (H128).
+- La réponse à la question 52 du [besoin](../elicitation/besoin.md), sur l'adresse où se lit une note dont la copie manque (H128). La question 30 a reçu sa réponse le 25 décembre 2026 : une telle note s'affiche dans le lecteur de notes, comme avant les copies (réponse Q36).
 - La réponse à la question 39, sur la note qui reçoit une adresse que deux notes donnent (H137) : une autre règle de choix ne change que la fonction commune qui compare les chemins, et les essais T14 et T49.

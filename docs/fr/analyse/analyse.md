@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-25
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # Remarque générale
@@ -21,10 +21,10 @@ Elle a été rédigée par un agent (Claude) à partir du [brief](../brief.md), 
 # Cahier des charges
 
 - [Le brief](../brief.md) : la demande, mot pour mot.
-- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après trente-cinq réponses.
+- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après trente-six réponses.
 - [Les hypothèses](../elicitation/hypotheses.md) : ce qu'il a fallu supposer pour écrire la suite.
 
-En une phrase : chaque note publique des cours et des projets reçoit sur le site une page qui se lit sans JavaScript, que les moteurs de recherche peuvent retenir, qui dit qu'elle est une copie et de quand elle date, et qui s'efface devant la note du jour dès que le navigateur le permet.
+En une phrase : chaque note publique des cours et des projets reçoit sur le site une page qui se lit sans JavaScript, que les moteurs de recherche peuvent retenir, qui dit qu'elle est une copie et de quand elle date, et qui, quand le navigateur le permet, cède la place à la note du jour une fois celle-ci entièrement mise en forme.
 
 # Glossaire métier
 
@@ -87,13 +87,13 @@ flowchart LR
     UC4 -. s'appuie sur .-> UC3
 ```
 
-Chaque cas d'utilisation a au moins un scénario où tout se passe bien et au moins un où quelque chose manque, casse ou se conteste : c'est la règle de la méthode. La première version de cette analyse n'en avait pas pour les cas 2, 6 et 7. La [contre-lecture](../contre-lecture/README.md) l'a relevé ; les scénarios 20, 21 et 22 ont été ajoutés.
+Chaque cas d'utilisation a au moins un scénario où tout se passe bien et au moins un où quelque chose manque, casse ou se conteste : c'est la règle de la méthode. La première version de cette analyse n'en avait pas pour les cas 2, 6 et 7. La [contre-lecture](../contre-lecture/README.md) l'a relevé ; les scénarios 20, 21 et 22 ont été ajoutés. Le scénario 23 est venu le 25 décembre 2026, d'une réponse du porteur du projet : une note publique qui n'a pas encore sa copie s'affiche comme avant les copies froides (réponse Q36).
 
 | Cas d'utilisation | Où tout se passe bien | Où quelque chose manque, casse ou se conteste |
 | --- | --- | --- |
 | 1. Lire une note sans JavaScript | 1, 2 | 3 (le lecteur de notes ne peut rien afficher) |
 | 2. Faire retenir une note par un moteur de recherche | 4 | 20 (le moteur retient une autre adresse) |
-| 3. Lire la note à jour | 5, 6 | 7 (GitHub ne répond pas), 8 (la note a été retirée) |
+| 3. Lire la note à jour | 5, 6 | 7 (GitHub ne répond pas), 8 (la note a été retirée), 23 (la copie manque encore) |
 | 4. Lire en anglais | 9, 10 | 11 (la traduction est en retard) |
 | 5. Mettre à jour les copies | 12, 15, 19 | 13 (l'envoi est refusé), 14 (une note n'est pas publique) |
 | 6. Retirer ou renommer une note | 16, 17 | 21 (la mise à jour supprimerait trop de copies) |
@@ -169,6 +169,11 @@ Tous les scénarios suivent la même forme. Le scénario 2 a servi de modèle au
 - **Acteur** : Visiteur
 - **Scénario** : La note a été retirée, mais la mise à jour des copies n'a pas encore abouti. La page constate que l'original n'existe plus, masque le texte et le dit.
 - **Fiche** : [scénario 08](scenarios/08-ouvrir-une-note-retiree.md)
+
+### 23. **Lire une note qui n'a pas encore sa copie**
+- **Acteur** : Visiteur
+- **Scénario** : Michaël vient de publier un cours et en donne l'adresse à Karim. La copie n'est pas encore servie : la page introuvable retrouve la note, et le lecteur de notes l'affiche comme avant les copies froides.
+- **Fiche** : [scénario 23](scenarios/23-lire-une-note-sans-copie.md)
 
 ## Cas d'utilisation 4 : Lire en anglais
 
@@ -254,7 +259,7 @@ La méthode demande de signaler les scénarios que l'on hésite à inclure. Quat
 | 19. Mettre les copies froides en service | Il ne se joue qu'une fois | Sans lui, personne ne crée le registre des copies, le plan du site, les consignes aux robots ni la page introuvable |
 | 20. Constater quelle adresse un moteur a retenue | Aucun programme du projet n'y agit | C'est le critère de réussite du premier enjeu, et le seul échec possible du cas 2 |
 
-Dix situations n'ont pas de scénario. Chacune a une règle, et la plupart un essai dans la [recette](../recette.md) :
+Neuf situations n'ont pas de scénario. Chacune a une règle, et la plupart un essai dans la [recette](../recette.md) :
 
 | Situation | Où elle est traitée | Pourquoi pas un scénario |
 | --- | --- | --- |
@@ -267,7 +272,6 @@ Dix situations n'ont pas de scénario. Chacune a une règle, et la plupart un es
 | Un robot qui exécute JavaScript | H74 | Il voit ce que voit Karim aux scénarios 5 à 8 |
 | Une classe entière derrière une seule connexion | Scénario 7, D06 | C'est le scénario 7, trente fois |
 | Une fraude | H81, D12 | Tout le contenu vient de l'auteur. Le cas voisin, un dessin qui porterait de quoi agir sur la page, est une règle et un essai |
-| L'adresse d'une note publique qui n'a pas encore sa copie, ouverte avec JavaScript | H128, D10, essai T44 de la recette | Les scénarios 10 et 16 montrent la page introuvable qui cherche et ne trouve rien. Le cas où elle trouve, et conduit au lecteur de notes, est une règle et un essai : il vient d'une lecture de la réponse Q9 qui reste à confirmer ([besoin](../elicitation/besoin.md), question 30). Confirmée, elle en fera un scénario |
 
 # Ce que l'écriture des scénarios a fait apparaître
 
@@ -553,6 +557,19 @@ Le 25 décembre 2026, le contre-lecteur a relu les deux reprises du 24, celle de
 Sept choses que le rapport propose ne sont pas suivies, ou pas d'office. Fermer le cas des deux postes demande une modification du coffre, que la réponse Q33 lui laisse : la question 46 fait confirmer ce que l'analyse suppose. La copie d'une note qui repasse au statut `brouillon` n'est pas retenue : la retenir d'office serait trancher la question 29 à la place du porteur du projet. Deux textes de bandeau ne sont pas changés d'office : la question 40 les présente. Les citations ne sont pas produites depuis le journal par un programme : les colonnes « Tranché » restent des phrases que l'agent propose, et le contrôle des réponses citées cherche au journal les mots qu'elles prêtent. Les deux premières colonnes de l'hypothèse H126 ne sont pas récrites : une hypothèse tranchée garde ce qu'elle supposait, et sa colonne « Tranché » se lit en premier. Et un fichier suivi devenu simple dossier, sans dépôt Git, n'est pas refusé par la commande qui jette : la zone est celle du générateur, et la commande y enlève, par sa règle même, tout ce que le dernier enregistrement n'y met pas.
 
 Deux questions de plus sont posées au porteur du projet, la 49 et la 50, et dix sont reprises ; vingt-deux restent ouvertes, de la 29 à la 50. Le contre-lecteur recommande de trancher d'abord la question 29.
+
+# Ce que la réponse du 25 décembre 2026 a fait apparaître
+
+Le 25 décembre 2026, à 23 h 25, le porteur du projet a répondu à la question 30 du [besoin](../elicitation/besoin.md) ([journal](../elicitation/journal.md), entrée 25). Sa réponse va plus loin que la question : elle dit ce que fait une adresse sans copie, à quoi sert une copie, et quand elle cède la place. Elle s'appuie sur ce que le lecteur de notes faisait avant les copies froides : il a fallu aller le lire.
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **Une note publique sans copie s'affiche comme avant les copies froides**, par le lecteur de notes, avec son message de chargement. La réponse ne pose que deux conditions, et la règle vaut pour toute note publique | [D10](../decisions/D10-anciennes-adresses.md) ; [hypothèses](../elicitation/hypotheses.md), H128 ; [scénario 23](scenarios/23-lire-une-note-sans-copie.md) ; essais R23 et T44 | H128 est acceptée dans sa règle. Le cas, qui n'était qu'une règle et un essai, devient le scénario 23, avec sa fiche et son essai. Deux lectures de l'agent sont soumises : l'adresse où la note se lit, et la question de plus posée à GitHub ; c'est la question 52 |
+| **La copie est là pour accélérer, non pour tenir la place de la note.** Elle reste à l'écran tant que la note du jour n'est pas entièrement mise en forme | [Besoin](../elicitation/besoin.md), lignes 6 et 12 ; [D06](../decisions/D06-verification-et-remplacement.md), étape 5 ; [D09](../decisions/D09-ce-qui-est-trace-a-l-avance.md) ; [scénario 06](scenarios/06-lire-une-note-modifiee.md) ; essai R06 | La page remplaçait dès le texte mis en forme, puis mettait le code en couleurs et traçait les diagrammes sous les yeux du visiteur. Elle prépare maintenant la page à part, tracés compris, et remplace en une fois. Une hypothèse de plus, H143 : ce que couvre « entièrement calculée », une borne de huit secondes, et « plus récente » lu dans les empreintes et non dans une date ; c'est la question 51 |
+| **Le lecteur d'aujourd'hui affiche le texte avant d'avoir fini** : les passages inclus, les dessins, les formules et les diagrammes arrivent ensuite, et un diagramme se trace dans la page affichée, sans que rien en attende la fin | [État des lieux](../etat-des-lieux.md), section 18 ; [journal](../elicitation/journal.md), constat C66 | Pour une note sans copie, le lecteur garde cet ordre : la réponse demande l'affichage d'avant. Pour une page refaite, les tracés se font à part, dans une partie de la page qui existe sans se voir : un moyen de plus au [tableau des moyens](../decisions/README.md) |
+| **La réponse redit, pour la troisième fois, un parcours que l'analyse ne suit pas à la lettre** : la copie s'affiche, le navigateur charge la note, puis la compare. L'analyse compare d'abord des empreintes, ne charge la note que si elle a changé, et ne demande rien pendant cinq minutes | [Hypothèses](../elicitation/hypotheses.md), H129 ; [besoin](../elicitation/besoin.md), question 35 ; [D06](../decisions/D06-verification-et-remplacement.md), première option écartée | Rien n'est changé d'office : la réponse portait sur une autre question, et ne dit rien des cinq minutes ni des soixante questions de l'heure. H129 est complétée sans être tranchée, et la question 35 dit que c'est à elle d'en décider |
+
+Deux questions de plus sont posées au porteur du projet, la 51 et la 52, et la question 35 est complétée. La question 30 est close ; vingt-trois restent ouvertes : la 29, et les questions 31 à 52.
 
 # Contrôles
 

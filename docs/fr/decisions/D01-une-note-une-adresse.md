@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-24
+date_modification: 2026-12-25
 metadata_verifiees: false
 ---
 # D01 : une note, une adresse
 
-**Statut** : proposée. **Fonde** : scénarios 1, 4, 5, 6, 20 ; hypothèses H14, H15 ★, H28 ★, H48, H74, H77, H90, H128, H130, H137, H138 ; réponses Q3, Q4, Q9, Q10, Q13 et Q23.
+**Statut** : proposée. **Fonde** : scénarios 1, 4, 5, 6, 20 ; hypothèses H14, H15 ★, H28 ★, H48, H74, H77, H90, H128, H130, H137, H138 ; réponses Q3, Q4, Q9, Q10, Q13, Q23 et Q36.
 
 ## Contexte
 
@@ -30,7 +30,7 @@ Le 22 décembre 2026, le porteur du projet a tranché les deux étoiles de cette
 - L'adresse ne change jamais au cours de la visite.
 - **Une exception à « chaque note a une page », voulue** : quand plusieurs notes donnent la même adresse, une seule a cette page. Les autres n'en ont pas, dans aucune des deux langues, tant qu'elles gardent ce nom (H137, réponse Q21 ; [D02](D02-adresses.md)).
 - L'ancienne adresse d'une note dans le lecteur (`notes.html?note=…`) conduit d'office à cette page ([D10](D10-anciennes-adresses.md)).
-- Tant qu'une note publique n'a pas encore sa page, son adresse ne reste pas sans suite quand JavaScript fonctionne : la page introuvable cherche la note et conduit au lecteur de notes, qui l'affiche (réponse Q9, H128, [D10](D10-anciennes-adresses.md)). Avec la note qu'une autre prive de son adresse (H137), c'est le seul cas où le lecteur affiche encore une note du périmètre.
+- Tant qu'une note publique n'a pas encore sa page, son adresse ne reste pas sans suite quand JavaScript fonctionne : la page introuvable cherche la note et conduit au lecteur de notes, qui l'affiche (réponses Q9 et Q36, H128, [D10](D10-anciennes-adresses.md)). Le porteur du projet l'a redit le 25 décembre 2026 : la copie est là pour accélérer, et non pour tenir la place de l'affichage des notes publiques ; sans copie, la note s'affiche comme avant. Avec la note qu'une autre prive de son adresse (H137), c'est le seul cas où le lecteur affiche encore une note du périmètre.
 
 Ce que contient une copie froide, de haut en bas :
 

@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-25
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # Croquis 06 : les trois pages de secours
@@ -38,11 +38,11 @@ Quatre règles la complètent :
 
 ## B. La page introuvable
 
-L'hébergeur la sert, avec la réponse « introuvable », pour toute adresse du site qui ne mène à rien : celle d'une note retirée (scénario 16), ou une adresse anglaise qui n'existe pas (scénario 10). Elle est écrite une fois, à la main (scénario 19, étape 5).
+L'hébergeur la sert, avec la réponse « introuvable », pour toute adresse du site qui ne mène à rien : celle d'une note retirée (scénario 16), une adresse anglaise qui n'existe pas (scénario 10), ou celle d'une note publique dont la copie n'est pas encore servie (scénario 23). Elle est écrite une fois, à la main (scénario 19, étape 5).
 
 Elle ne sait pas quelle langue attendait le visiteur : elle est écrite dans les deux.
 
-Sans JavaScript, elle n'est que ce texte. Avec JavaScript, elle fait une chose de plus depuis la réponse Q9 du porteur du projet : pour une adresse de la forme de celle d'une copie, elle cherche la note avant de dire qu'il n'y a rien (hypothèse H128). Le tableau qui suit donne son texte ; celui d'après, cette recherche.
+Sans JavaScript, elle n'est que ce texte. Avec JavaScript, elle fait une chose de plus depuis la réponse Q9 du porteur du projet : pour une adresse de la forme de celle d'une copie, elle cherche la note avant de dire qu'il n'y a rien (hypothèse H128). Le porteur du projet l'a confirmé le 25 décembre 2026 : une note publique dont le site n'a pas la copie s'affiche comme avant les copies froides (réponse Q36). Le tableau qui suit donne son texte ; celui d'après, cette recherche.
 
 | Zone | Texte exact | Ce qui se passe |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ Une adresse a la forme de celle d'une copie quand elle s'écrit `/note/`, une la
 | 1 | Elle reconnaît la forme de l'adresse | « Recherche de la note… », et en anglais "Looking for the note…", à la place du texte de la page introuvable |
 | 2 | Elle demande à GitHub la liste des fichiers du dépôt public, comme le fait la vérification d'une copie. Elle en retire les chemins qui passent par un dossier `brouillons`, puis y cherche la note française dont le chemin donne cette adresse par la règle des adresses ([décision D02](../../decisions/D02-adresses.md)), que l'adresse soit française ou anglaise. Quand plusieurs notes la donnent, elle les prend dans l'ordre de leurs chemins, comparés en entier, octet par octet (hypothèse H137) | Le même texte, huit secondes au plus |
 | 3 | Elle lit l'en-tête de cette note et lui applique le garde-fou de publication. Si elle ne passe pas et qu'une autre donne la même adresse, elle lit l'en-tête de la suivante : c'est une lecture de plus par note essayée. **Pour une adresse anglaise**, elle lit ensuite l'en-tête de la traduction de la note retenue, au même chemin sous `locale/en/`, et vérifie qu'elle désigne cette note et déclare la langue de son dossier (hypothèse H102). Si cette traduction manque ou ne passe pas, elle n'en essaie aucune autre : la traduction d'une autre note n'a pas cette adresse | Le même texte |
-| 4 | La note passe : la page conduit au lecteur de notes, en gardant la partie visée et en prenant la place de sa propre entrée dans l'historique du navigateur. Elle lui remet le chemin exact du fichier, la langue, l'identifiant lu, le nom de la publication, et le fait que la copie manque | Le lecteur de notes vérifie de nouveau, puis affiche la note, lue sur GitHub. La barre d'adresse montre l'adresse du lecteur |
+| 4 | La note passe : la page conduit au lecteur de notes, en gardant la partie visée et en prenant la place de sa propre entrée dans l'historique du navigateur. Elle lui remet le chemin exact du fichier, la langue, l'identifiant lu, le nom de la publication, et le fait que la copie manque | Le lecteur de notes écrit « Chargement… », son message d'aujourd'hui, vérifie de nouveau, puis affiche la note, lue sur GitHub et mise en forme dans le navigateur (réponse Q36). La barre d'adresse montre l'adresse du lecteur |
 | 4 bis | Aucune note ne donne cette adresse ; aucune de celles qui la donnent ne passe le garde-fou ; pour une adresse anglaise, la traduction de la note retenue manque ou ne passe pas ; GitHub n'a pas répondu en huit secondes, ou a refusé | Le texte de la page introuvable, tel qu'il est écrit plus haut. Rien n'est nommé |
 
 Cette recherche n'est pas dessinée : à l'écran, c'est une ligne de texte à la place de celui de la page.
@@ -94,4 +94,4 @@ Avec JavaScript, il n'y a rien à dessiner : le lecteur de notes comprend la dem
 
 ## Scénarios
 
-3 (étapes 2 à 4), 10 (étape 6), 16 (étapes 7 et 8), 17 (étapes 7 à 9), 19 (étapes 5 et 6), 21 (étape 8).
+3 (étapes 2 à 4), 10 (étape 6), 16 (étapes 7 et 8), 17 (étapes 7 à 9), 19 (étapes 5 et 6), 21 (étape 8), 23 (étapes 2 à 5).

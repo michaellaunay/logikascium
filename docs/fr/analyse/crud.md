@@ -11,30 +11,30 @@ langue: fr
 > à partir de `objets.md` et du champ `crud` de l'en-tête de chaque scénario. Pour le changer, on corrige
 > un scénario ou la liste des objets, puis on le régénère. Ce qui en a été tiré est consigné dans [controles.md](controles.md).
 
-18 objets, 22 scénarios. C = créé, R = lu, U = modifié, D = supprimé.
+18 objets, 23 scénarios. C = créé, R = lu, U = modifié, D = supprimé.
 
 ## Matrice
 
-| Objet | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | Bilan |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Note publique | R | · | · | · | R | R | · | R | · | · | R | CRU | U | R | R | D | U | R | R | · | RU | R | CRUD |
-| Traduction | · | · | · | · | · | · | · | · | R | · | RU | · | · | · | · | D | · | CR | · | · | · | CR | CRUD |
-| Copie froide | R | R | R | R | R | R | R | R | R | R | RU | CRU | RU | UD | RU | UD | U | CU | CR | R | RU | CU | CRUD |
-| Sommaire | R | · | R | · | · | · | · | R | R | R | · | U | · | U | U | UD | U | C | CR | · | U | RU | CRUD |
-| Registre des copies | · | · | R | · | · | · | · | · | · | · | · | RU | RU | U | RU | RU | RU | RU | CR | · | RU | U | CRU– |
-| Page relais | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | D | CRU | · | · | · | C | · | CRUD |
-| Plan du site | · | · | · | R | · | · | · | · | · | · | · | U | U | U | U | U | U | U | C | R | U | U | CRU– |
-| Consignes aux robots | · | · | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | · | C | · | · | · | CR–– |
-| Page introuvable | · | · | · | · | · | · | · | · | · | R | · | · | · | · | · | R | · | · | C | · | · | · | CR–– |
-| Compte rendu | · | · | · | · | · | · | · | · | · | · | · | CR | CR | CR | CR | CR | CR | CR | CR | · | CR | CR | CR–– |
-| Image | · | · | · | · | · | · | · | · | · | · | · | C | · | · | · | D | · | · | · | · | · | · | C––D |
-| Dessin | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | R | · | · | · | –R–– |
-| Diagramme | · | R | · | · | · | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | –R–– |
-| Lien mort | · | R | · | · | · | · | · | · | · | · | · | · | · | C | · | C | · | · | · | · | · | · | CR–– |
-| Périmètre | · | · | · | · | · | · | · | · | · | · | · | R | · | · | · | · | · | · | C | · | RU | · | CRU– |
-| Langue d'affichage | · | · | · | · | · | · | · | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | –R–– |
-| Page d'accueil | · | · | · | · | · | · | · | · | R | R | · | · | · | · | · | · | · | R | U | · | · | · | –RU– |
-| Modèle de page | · | · | · | · | · | · | · | · | · | · | · | · | · | · | RU | · | · | · | · | · | · | · | –RU– |
+| Objet | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | Bilan |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Note publique | R | · | · | · | R | R | · | R | · | · | R | CRU | U | R | R | D | U | R | R | · | RU | R | R | CRUD |
+| Traduction | · | · | · | · | · | · | · | · | R | · | RU | · | · | · | · | D | · | CR | · | · | · | CR | · | CRUD |
+| Copie froide | R | R | R | R | R | R | R | R | R | R | RU | CRU | RU | UD | RU | UD | U | CU | CR | R | RU | CU | R | CRUD |
+| Sommaire | R | · | R | · | · | · | · | R | R | R | · | U | · | U | U | UD | U | C | CR | · | U | RU | · | CRUD |
+| Registre des copies | · | · | R | · | · | · | · | · | · | · | · | RU | RU | U | RU | RU | RU | RU | CR | · | RU | U | · | CRU– |
+| Page relais | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | D | CRU | · | · | · | C | · | · | CRUD |
+| Plan du site | · | · | · | R | · | · | · | · | · | · | · | U | U | U | U | U | U | U | C | R | U | U | · | CRU– |
+| Consignes aux robots | · | · | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | · | C | · | · | · | · | CR–– |
+| Page introuvable | · | · | · | · | · | · | · | · | · | R | · | · | · | · | · | R | · | · | C | · | · | · | R | CR–– |
+| Compte rendu | · | · | · | · | · | · | · | · | · | · | · | CR | CR | CR | CR | CR | CR | CR | CR | · | CR | CR | · | CR–– |
+| Image | · | · | · | · | · | · | · | · | · | · | · | C | · | · | · | D | · | · | · | · | · | · | · | C––D |
+| Dessin | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | R | · | · | · | · | –R–– |
+| Diagramme | · | R | · | · | · | R | R | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | R | –R–– |
+| Lien mort | · | R | · | · | · | · | · | · | · | · | · | · | · | C | · | C | · | · | · | · | · | · | · | CR–– |
+| Périmètre | · | · | · | · | · | · | · | · | · | · | · | R | · | · | · | · | · | · | C | · | RU | · | · | CRU– |
+| Langue d'affichage | · | · | · | · | · | · | · | · | R | · | · | · | · | · | · | · | · | · | · | · | · | · | · | –R–– |
+| Page d'accueil | · | · | · | · | · | · | · | · | R | R | · | · | · | · | · | · | · | R | U | · | · | · | · | –RU– |
+| Modèle de page | · | · | · | · | · | · | · | · | · | · | · | · | · | · | RU | · | · | · | · | · | · | · | · | –RU– |
 
 ## Objets jamais créés
 
@@ -174,6 +174,7 @@ elles disent où une relecture est utile.
 - Scénario 21, Périmètre : étape(s) 4, 5
 - Scénario 22, Traduction : étape(s) 4, 8
 - Scénario 22, Copie froide : étape(s) 2, 3, 4, 6, 7, 8
+- Scénario 23, Copie froide : étape(s) 3, 7
 
 ## Ce que portent les objets
 
@@ -229,7 +230,6 @@ qu'un seul scénario demande est peut-être de trop, ou ce scénario est peut-ê
 - Dessin : « Son tracé, dans un fichier à lui, écrit avec ses dimensions réelles » (scénario 02)
 - Dessin : « S'il porte un en-tête de note ; son titre ou, à défaut, le nom de son fichier » (scénario 02)
 - Dessin : « Un texte qui le décrit » (scénario 02)
-- Diagramme : « Son texte ; la mention qui le précède » (scénario 02)
 - Langue d'affichage : « Français ou anglais ; d'où elle vient : ce que demande le navigateur pour la page d'acc… » (scénario 09)
 - Page d'accueil : « Le message qu'elle affiche sans JavaScript, avec les liens vers les sommaires » (scénario 19)
 - Modèle de page : « L'en-tête de page, l'emplacement du bandeau et du fil d'Ariane, le pied de page » (scénario 15)

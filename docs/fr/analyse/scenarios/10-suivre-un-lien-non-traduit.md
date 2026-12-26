@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-26
 metadata_verifiees: false
 crud:
   Copie froide:
@@ -63,6 +63,6 @@ sequenceDiagram
     P-->>S: Garde son texte, et ses liens vers les sommaires
 ```
 
-C'est la réponse Q5 : pas de traduction, pas de page anglaise. On ne fabrique pas de page anglaise à moitié française, et l'on ne cache pas non plus que la note existe : le lien y mène, en prévenant. La page française, elle, ne dit rien en anglais : Sarah n'a que le bouton de retour de son navigateur (hypothèse H88). La première copie froide anglaise n'existera que le jour où une traduction d'un cours ou d'un projet sera publiée : au 6 décembre 2026, il n'y en a aucune. La recherche de l'étape 6 vient de la réponse Q9 : une adresse bâtie comme celle d'une copie ne reste sans suite que si aucune note publique n'y répond (hypothèse H128). Si une traduction de ce cours avait été publiée sans avoir encore sa copie, la page aurait conduit Sarah au lecteur de notes, qui la lui aurait affichée.
+C'est la réponse Q5 : pas de traduction, pas de page anglaise. On ne fabrique pas de page anglaise à moitié française, et l'on ne cache pas non plus que la note existe : le lien y mène, en prévenant. La page française, elle, ne dit rien en anglais : Sarah n'a que le bouton de retour de son navigateur (hypothèse H88). La première copie froide anglaise n'existera que le jour où une traduction d'un cours ou d'un projet sera publiée : au 6 décembre 2026, il n'y en a aucune. La recherche de l'étape 6 vient de la réponse Q9 : une adresse bâtie comme celle d'une copie ne reste sans suite que si aucune note publique n'y répond (hypothèse H128). Si une traduction de ce cours avait été publiée sans avoir encore sa copie, la page aurait conduit Sarah au lecteur de notes, qui la lui aurait affichée : c'est le scénario 23, en français.
 
 Cas d'utilisation : « Lire en anglais ». Retour à l'analyse : [analyse.md](../analyse.md).
