@@ -36,10 +36,10 @@ Karim est au bureau, où le réseau filtre une partie de GitHub. La page ne peut
 1. Karim ouvre l'adresse `/note/fr/cours/les-namespaces-linux.html`.
 2. L'hébergeur lui sert la copie froide. Karim voit le bandeau de copie (« **Copie du 1er décembre 2026.** … ») et le texte : il commence à lire.
 3. Le lecteur de notes demande à GitHub si le dépôt public a changé. Au bout de huit secondes, il n'a pas de réponse et renonce.
-4. Le texte reste celui de la copie froide. Le bandeau change de texte : « **Copie du 1er décembre 2026.** Elle n'a pas pu être vérifiée. » Le lien « Consulter l'original sur GitHub » reste à sa place.
+4. Le texte reste celui de la copie froide. Le bandeau change de texte : « **Copie du 1er décembre 2026.** Elle n'a pas pu être vérifiée. La source de cette note est sur mon dépôt GitHub : `https://github.com/michaellaunay/NotesPubliques/blob/master/cours/Docker.md`. » L'adresse de la source reste à sa place, sans les dates de la note.
 5. Le lecteur de notes met quand même le code en couleurs et trace les diagrammes : ces deux tâches ne dépendent pas de GitHub (hypothèse H78).
 6. Karim ouvre un autre cours. La copie froide s'affiche avec le même bandeau, qui dit qu'elle n'a pas pu être vérifiée ; le lecteur de notes ne réinterroge pas GitHub avant cinq minutes.
-7. Karim clique sur « Consulter l'original sur GitHub » dans le bandeau. Son navigateur lui dit que la page est inaccessible : il sait que le blocage vient de son réseau.
+7. Karim clique, dans le bandeau, sur l'adresse de la source. Son navigateur lui dit que la page est inaccessible : il sait que le blocage vient de son réseau.
 
 ## Diagramme de séquence Mermaid
 ```mermaid
@@ -56,6 +56,6 @@ sequenceDiagram
     L-->>K: Code en couleurs, diagrammes tracés
 ```
 
-La copie froide sert aussi à cela : le site reste lisible quand GitHub ne l'est pas, ce qui n'est pas le cas du lecteur de notes d'aujourd'hui. Le bandeau ne prétend rien : il ne dit pas la copie identique à l'original, il ne dit pas qu'elle est périmée, il dit ce que la page n'a pas pu faire. Ce texte est une proposition de l'agent, sur le modèle de celui que l'auteur a préféré le 23 décembre 2026 (réponse Q23, hypothèse H138). GitHub n'accepte que soixante questions par heure d'un même poste : un visiteur assidu, ou plusieurs derrière la même connexion, tombent dans ce scénario sans aucune panne. Une salle de cours de trente postes y tombe en une minute. Un refus ou une erreur de GitHub n'est jamais lu comme un retrait : seul un dépôt public qui répond, et où la note manque, mène au scénario 8.
+La copie froide sert aussi à cela : le site reste lisible quand GitHub ne l'est pas, ce qui n'est pas le cas du lecteur de notes d'aujourd'hui. Le bandeau ne prétend rien : il ne dit pas la copie identique à l'original, il ne dit pas qu'elle est périmée, il dit ce que la page n'a pas pu faire. Ce texte est une proposition de l'agent, sur le modèle de celui que l'auteur a préféré le 23 décembre 2026 (réponse Q23, hypothèse H138). Depuis le 26 décembre 2026, il finit par la phrase qui donne la source de la note, sans ses dates : la page n'a rien pu vérifier (réponse Q41, hypothèse H146). GitHub n'accepte que soixante questions par heure d'un même poste : un visiteur assidu, ou plusieurs derrière la même connexion, tombent dans ce scénario sans aucune panne. Une salle de cours de trente postes y tombe en une minute. Un refus ou une erreur de GitHub n'est jamais lu comme un retrait : seul un dépôt public qui répond, et où la note manque, mène au scénario 8.
 
 Cas d'utilisation : « Lire la note à jour ». Retour à l'analyse : [analyse.md](../analyse.md).

@@ -83,3 +83,13 @@ forme      # « mettre une note en forme » : en faire ce qui s'affiche ; voir �
 # Mot du bandeau d'une page vérifiée, défini sous un autre terme du glossaire : voir « Original », et les tableaux des mots
 # employés l'un pour l'autre et des mots à deux sens
 source     # « La source de cette note est sur mon dépôt GitHub » : les mots du porteur du projet pour l'original ; « Note source » reste un terme
+
+# --- Relus le 26 décembre 2026, après la réponse du porteur du projet à la question 54 ---
+
+# Mots de la phrase qui donne la source, que le bandeau porte désormais à chaque texte qui montre une note, et définis sous un
+# autre terme du glossaire
+dépôt      # « mon dépôt GitHub » : les mots du porteur du projet pour le dépôt public ; voir « Dépôt public », et le tableau des mots employés l'un pour l'autre
+phrase     # « la phrase qui donne la source de la note » : voir « Bandeau de copie » ; ailleurs, le mot a son sens ordinaire
+
+# Date, comme « jour » : le bandeau d'une copie identique à l'original redonne le jour et l'heure de sa vérification
+heure

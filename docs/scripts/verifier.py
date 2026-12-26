@@ -140,17 +140,21 @@ Verifie :
 22. que le texte du bandeau de copie n'a qu'une source : hors des rapports de
     contre-lecture et du journal, tout texte qui commence, en gras, par
     << Copie du >> ou << Copy made on >> porte une date et rien d'autre dans sa
-    partie en gras, et se poursuit, dates et heures mises a part, comme l'un
-    des textes que les tableaux d'etats du croquis 02 donnent dans sa langue ;
+    partie en gras, et se poursuit, dates, heures et adresse mises a part,
+    comme l'un des textes que les tableaux d'etats du croquis 02 donnent dans
+    sa langue ;
     le gras s'ecrit par deux asterisques ou par deux traits de soulignement,
     et le meme debut ecrit sans gras est une faute, sauf dans ce qu'une
     hypothese tranchee supposait ; les mots du lien qui suit un tel texte
-    sont ceux que le croquis 02 donne dans cette langue ; le texte d'une
-    copie masquee et celui d'une verification reussie, le meme pour une copie
-    identique et pour une note remplacee, qui ne commencent pas par la date
-    de la copie, sont ceux du croquis 02 eux aussi ; les premiers mots que ce
-    second texte portait avant le 26 decembre 2026 se reconnaissent encore,
-    et ne se lisent plus que dans ce qu'une hypothese tranchee supposait ;
+    sont ceux que le croquis 02 donne dans cette langue, et il n'en donne
+    plus depuis le 26 decembre 2026 : la phrase qui donne la source de la
+    note a pris la place du lien ; le texte d'une copie masquee et cette
+    phrase, qu'elle soit seule ou qu'elle termine un autre texte, sont ceux
+    du croquis 02 eux aussi ; les premiers mots que la phrase portait avant
+    le 26 decembre 2026 se reconnaissent encore, et ne se lisent plus que
+    dans ce qu'une hypothese tranchee supposait ; chaque ligne des tableaux
+    d'etats porte la phrase, sauf celle d'une copie masquee, avec les dates
+    de la note quand la page a pu verifier, et sans elles sinon ;
     chacun des deux tableaux d'etats porte ses six lignes, une fois chacune
     et dans l'ordre ;
     le premier scenario que le croquis nomme pour un etat en montre le
@@ -246,22 +250,29 @@ QUAND = re.compile(r"(?:Une fois|Une fois par correction|Après chaque [^,|]+), 
 QUI = ("Programme", "Personne", "Programme, personne")
 ESSAIS_D_UN_LOT = re.compile(r"[RT][0-9]+(?:, [RT][0-9]+)*")
 SCENARIOS_D_UN_LOT = re.compile(r"Aucun|Aucun en entier|[0-9]+(?:, [0-9]+)*")
-# Le bandeau de copie : sa partie en gras, puis ce qui se compare une fois les dates et les heures mises a part.
+# Le bandeau de copie : sa partie en gras, puis ce qui se compare une fois les dates, les heures et l'adresse mises a part.
 BANDEAU = re.compile(r"(?:\*\*|__)(Copie du|Copy made on)([^*_]*)(?:\*\*|__)")
 # Le meme debut sans gras, suivi d'un point : un texte de bandeau que le motif d'au-dessus ne verrait pas.
 BANDEAU_SANS_GRAS = re.compile(r"(?<![*_])(?:Copie du|Copy made on) [^*_»\"|]*?[0-9]{4}\.(?![*_0-9])")
-# Deux textes ne commencent pas par la date de la copie : celui d'une copie masquee, en gras, et celui d'une
-# verification reussie, qui donne une adresse ecrite en code. Depuis le 26 decembre 2026, ce second texte est le
-# meme pour une copie identique a l'original et pour une note remplacee. Ses premiers mots d'avant se
-# reconnaissent encore : hors de ce qu'une hypothese tranchee supposait, ils ne sont plus ceux d'aucun etat.
+# Deux textes se reconnaissent a d'autres mots que la date de la copie : celui d'une copie masquee, en gras, et la
+# phrase qui donne la source de la note, suivie d'une adresse ecrite en code. Depuis le 26 decembre 2026, cette
+# phrase termine chaque texte qui montre une note : a elle seule, avec ses dates, elle est le texte d'une note
+# remplacee ; elle suit le jour de la copie dans les autres, sans dates tant que la page n'a rien verifie. Ses
+# premiers mots d'avant se reconnaissent encore : hors de ce qu'une hypothese tranchee supposait, ils ne sont
+# plus ceux d'aucun etat.
 AUTRES_ETATS = (
     ("5", "texte d'une copie masquée",
      re.compile(r"(?:\*\*|__)(Cette note n'est plus|This note is no longer)([^*_]*)(?:\*\*|__)")),
-    ("3", "texte d'une vérification réussie",
+    ("3", "phrase qui donne la source",
      re.compile(r"(La source de cette note est sur mon dépôt GitHub|The source of this note is in my GitHub repository"
                 r"|Source de cette note sur github\.com|Source of this note on github\.com)( ?: )`[^`]*`")),
 )
-ETATS_D_UN_AUTRE_TEXTE = {"5": "de l'état 5", "3": "des états 2 et 3"}
+ETATS_D_UN_AUTRE_TEXTE = {"5": "celui de l'état 5", "3": "l'une de celles des tableaux d'états"}
+# Les mots par lesquels cette phrase commence aujourd'hui, et ce qu'elle porte quand la page a pu verifier.
+SOURCE_DE_LA_NOTE = {"fr": "La source de cette note est sur mon dépôt GitHub",
+                     "en": "The source of this note is in my GitHub repository"}
+# Une adresse ecrite en code dans un texte de bandeau : elle change d'une note a l'autre, et ne se compare pas.
+ADRESSE_ECRITE = re.compile(r"`[^`]*`")
 LANGUE_DU_BANDEAU = {"Copie du": "fr", "Copy made on": "en", "Cette note n'est plus": "fr", "This note is no longer": "en",
                      "La source de cette note est sur mon dépôt GitHub": "fr",
                      "The source of this note is in my GitHub repository": "en",
@@ -853,11 +864,11 @@ def main():
         return (suite[:min(fins)], suite[min(fins):]) if fins else (suite, "")
 
     def sans_dates(suite):
-        return HEURE.sub("<heure>", JOUR_ECRIT.sub("<jour>", suite)).strip()
+        return HEURE.sub("<heure>", JOUR_ECRIT.sub("<jour>", ADRESSE_ECRITE.sub("<adresse>", suite))).strip()
 
     def bandeaux_de(ligne):
-        """(langue, partie en gras faite d'une date seule ou non, suite sans ses dates ni ses heures, mots du lien
-        qui suit le texte ou None) pour chaque texte de bandeau d'une ligne."""
+        """(langue, partie en gras faite d'une date seule ou non, suite sans ses dates, ses heures ni son adresse,
+        mots du lien qui suit le texte ou None) pour chaque texte de bandeau d'une ligne."""
         for m in BANDEAU.finditer(ligne):
             suite, apres = jusqu_au_guillemet(ligne[m.end():])
             lien = LIEN_DU_BANDEAU.match(apres)
@@ -865,8 +876,8 @@ def main():
                    lien.group(1) if lien else None)
 
     def autres_de(ligne):
-        """(langue, etat, ce que c'est, texte entier sans ses dates) pour chaque texte d'une copie masquee ou
-        d'une note remplacee que porte une ligne."""
+        """(langue, etat, ce que c'est, texte entier sans ses dates) pour chaque texte d'une copie masquee et
+        pour chaque phrase qui donne la source, seule ou a la suite d'un autre texte, que porte une ligne."""
         for etat, quoi, motif in AUTRES_ETATS:
             for m in motif.finditer(ligne):
                 suite, _ = jusqu_au_guillemet(ligne[m.end():])
@@ -902,6 +913,29 @@ def main():
         if etats != ETATS_DU_BANDEAU:
             fautes.append(f"croquis 02:{t.lignes[0].numero} : ce tableau d'états porte les lignes « {', '.join(etats)} », "
                           f"et non, une fois chacune et dans l'ordre, « {', '.join(ETATS_DU_BANDEAU)} »")
+    # Depuis la reponse Q41, chaque texte qui montre une note dit ou est sa source : seule la ligne 5, celle d'une
+    # copie masquee, ne porte pas la phrase. Et la phrase ne donne les dates de la note qu'a une page qui a pu
+    # verifier : les lignes 2 et 3 les portent, les lignes 1, 4 et 4 bis s'arretent apres l'adresse.
+    for t in tableaux_d_etats:
+        rang_du_texte = next((k for k, titre in enumerate(t.titres) if titre.startswith("Texte exact")), None)
+        if rang_du_texte is None:
+            continue
+        parle_ici = "en" if "anglais" in t.titres[rang_du_texte] else "fr"
+        for l in t.lignes:
+            etat_de_la_ligne = l.brutes[0].strip() if l.brutes else ""
+            if l.ecrites != len(t.titres) or etat_de_la_ligne == "5":
+                continue
+            phrases = [texte for parle, etat, _, texte in autres_de(l.brutes[rang_du_texte])
+                       if etat == "3" and parle == parle_ici and texte.startswith(SOURCE_DE_LA_NOTE[parle_ici])]
+            if not phrases:
+                fautes.append(f"croquis 02:{l.numero} : le texte de l'état {etat_de_la_ligne} ne donne pas la source "
+                              "de la note, que chaque texte porte, sauf celui d'une copie masquée")
+            elif etat_de_la_ligne in ("2", "3") and not all("<jour>" in texte for texte in phrases):
+                fautes.append(f"croquis 02:{l.numero} : le texte de l'état {etat_de_la_ligne} donne la source de la "
+                              "note sans ses dates, alors que la page a pu vérifier")
+            elif etat_de_la_ligne not in ("2", "3") and any("<jour>" in texte for texte in phrases):
+                fautes.append(f"croquis 02:{l.numero} : le texte de l'état {etat_de_la_ligne} donne des dates à la "
+                              "note, alors que la page n'a rien pu vérifier")
     tranchees = {l.numero: l.brutes[4] for l in lignes_hyp if len(l.brutes) == 5 and l.brutes[4].strip()}
     for f in fichiers:
         if cite_tel_quel(f) or f == journal or "contre-lecture" in f.parts or f not in textes:
@@ -918,16 +952,20 @@ def main():
                     fautes.append(f"{ici} : texte de bandeau dont la partie en gras porte autre chose qu'une date, "
                                   "après « Copie du » ou « Copy made on »")
                 elif suite != "…" and suite not in source[parle]:
-                    fautes.append(f"{ici} : texte de bandeau « {suite[:70]} », qui n'est aucun de ceux que les "
+                    fautes.append(f"{ici} : texte de bandeau « {suite[:180]} », qui n'est aucun de ceux que les "
                                   "tableaux d'états du croquis 02 donnent dans cette langue")
                 if lien is not None and lien not in liens_source[parle]:
-                    fautes.append(f"{ici} : le lien qui suit le texte du bandeau dit « {lien[:60]} », et non ce que "
-                                  "dit la première ligne du tableau d'états de cette langue, au croquis 02")
+                    # Depuis la reponse Q41, les tableaux ne donnent plus de lien : la phrase qui donne la source en tient lieu.
+                    fautes.append(f"{ici} : le lien qui suit le texte du bandeau dit « {lien[:60]} », "
+                                  + ("et non ce que dit la première ligne du tableau d'états de cette langue, au croquis 02"
+                                     if liens_source[parle] else
+                                     "alors que les tableaux d'états du croquis 02 ne donnent plus de lien dans cette "
+                                     "langue : la phrase qui donne la source en tient lieu"))
             # Une hypothese tranchee garde ce qu'elle supposait : seule sa colonne « Tranché » dit la regle en vigueur.
             en_vigueur = tranchees.get(n, ligne) if f == base / "elicitation" / "hypotheses.md" else ligne
             for parle, etat, quoi, texte in autres_de(en_vigueur):
                 if ou != "source" and (parle, etat, texte) not in autres_source:
-                    fautes.append(f"{ici} : {quoi} « {texte[:75]} », qui n'est pas celui "
+                    fautes.append(f"{ici} : {quoi} « {texte[:130]} », qui n'est pas "
                                   f"{ETATS_D_UN_AUTRE_TEXTE[etat]} du croquis 02 dans cette langue")
             if BANDEAU_SANS_GRAS.search(en_vigueur):
                 fautes.append(f"{ici} : texte de bandeau dont la date n'est pas en gras, après « Copie du » ou "

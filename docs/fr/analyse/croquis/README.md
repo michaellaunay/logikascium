@@ -395,3 +395,17 @@ Le 26 décembre 2026 encore, le porteur du projet a répondu aux questions 31, 3
 | Le pied de page n'est pas nommé par la réponse | Croquis 01 et 03 : sur une copie trouvée identique, il garde le jour de la copie, que le bandeau ne donne plus. C'est une lecture de l'agent (hypothèse H145) |
 | Un SVG ne se donne jamais en texte | Croquis 01 : la zone du dessin dit qu'il est tracé en SVG, que le navigateur affiche sans JavaScript (hypothèse H133, acceptée). Aucun dessin ne change |
 | Les sommaires gardent leurs textes | Croquis 04 : rien ne change. Sa mention de date est désormais le seul texte qui donne le jour et l'heure d'une vérification (hypothèse H53) |
+
+## Ce que la réponse de l'après-midi du 26 décembre 2026 a changé
+
+L'après-midi du 26 décembre 2026, le porteur du projet a répondu à la question 54 du [besoin](../../elicitation/besoin.md), point par point ([journal](../../elicitation/journal.md), entrée 28). **Trois dessins ont été repris**, ceux des croquis 01, 02 et 03, avec leur description ; la description du croquis 04 a suivi, sans que son dessin change.
+
+| Ce que dit la réponse | Ce qui a changé dans les croquis |
+| --- | --- |
+| La source doit toujours être présente | Croquis 02 : les textes des états 1, 4 et 4 bis finissent par la phrase qui donne la source, à la place du lien de cinq mots ; elle s'arrête après l'adresse, sans les dates de la note, ce qui est une lecture de l'agent (hypothèse H146). Le tableau des textes anglais suit. Croquis 01, zone 3, et croquis 03, zone 2 : le même texte d'arrivée, sur trois lignes ; tout ce qui est sous le bandeau descend d'une ligne |
+| Le jour de la copie et le moment de la vérification reviennent sur une copie identique à l'original | Croquis 02 : l'état 2 retrouve un texte à lui, et le bandeau a de nouveau six textes pour cinq états. Ses mots sont de l'agent (hypothèse H146). Le dessin lui donne trois lignes. La section qui dit d'où vient la rédaction garde les textes du matin, dans un troisième tableau |
+| Les deux retouches, la phrase anglaise et l'adresse écrite en entier sont gardées | Croquis 02 : rien ne change dans le texte de l'état 3 ; sa description dit ce que la réponse confirme |
+| Le pied de page n'est pas nommé par la réponse | Croquis 01 et 03 : sur une copie trouvée identique, il garde le jour de la copie, comme le bandeau, qui le donne de nouveau |
+| Les sommaires ne sont pas nommés par la réponse | Croquis 04 : rien ne change. La description dit que la source n'y est pas écrite, et que c'est une lecture de l'agent (hypothèse H146 ; question 55 du besoin) |
+
+Ce que l'auteur a vu en redessinant : la phrase et l'adresse ne tiennent plus sur la ligne du jour de la copie. Sur les croquis 01 et 03, dont le bandeau est plus étroit, l'adresse se coupe après une barre oblique et le nom du fichier passe seul à la troisième ligne. `make croquis` compte six croquis, 397 textes, aucun débordement ; les trois images ont été regardées. Sur un téléphone, le même texte prend de cinq à huit lignes : c'est un calcul, que garde l'[état des lieux](../../etat-des-lieux.md), section 21.

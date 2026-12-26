@@ -21,7 +21,7 @@ Elle a été rédigée par un agent (Claude) à partir du [brief](../brief.md), 
 # Cahier des charges
 
 - [Le brief](../brief.md) : la demande, mot pour mot.
-- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après quarante réponses.
+- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après quarante et une réponses.
 - [Les hypothèses](../elicitation/hypotheses.md) : ce qu'il a fallu supposer pour écrire la suite.
 
 En une phrase : chaque note publique des cours et des projets reçoit sur le site une page qui se lit sans JavaScript, que les moteurs de recherche peuvent retenir, qui dit qu'elle est une copie et de quand elle date, et qui, quand le navigateur le permet, cède la place à la note du jour dès que le texte de celle-ci est mis en forme, avec ses passages inclus et ses formules.
@@ -599,6 +599,20 @@ Le 26 décembre 2026, à 8 h 11, le porteur du projet a répondu aux questions 3
 
 Une question de plus est posée au porteur du projet, la 54 ; la question 40 est réduite, et la question 35 complétée une troisième fois. Les questions 31, 32 et 33 sont closes ; vingt et une restent ouvertes : la 29, les questions 34 à 50, la 52, la 53 et la 54.
 
+# Ce que la réponse à la question 54, le 26 décembre 2026, a fait apparaître
+
+Le 26 décembre 2026, à 14 h 10, le porteur du projet a répondu aux cinq points de la question 54 du [besoin](../elicitation/besoin.md) ([journal](../elicitation/journal.md), entrée 28). Trois points confirment ce que l'analyse avait écrit le matin ; un autre corrige une lecture qu'elle avait faite ; le dernier met la source de la note dans chaque texte du bandeau. Il a fallu calculer ce que ces textes occupent sur un téléphone, et relire ce que Google écrit d'un lien dont le texte est une adresse.
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **La source doit toujours être présente.** La phrase du porteur du projet termine chaque texte qui montre une note : à l'arrivée, après une vérification, et quand la vérification échoue | [Croquis 02](croquis/02-bandeau.md) ; [D06](../decisions/D06-verification-et-remplacement.md) ; [D07](../decisions/D07-moteurs-de-recherche.md) ; scénarios 1, 4, 7, 9 et 11 ; essais R01, R04, R07 et T4 | Le lien de cinq mots vers l'original quitte le bandeau : l'adresse, écrite en entier, est le lien. La phrase est dans le fichier de chaque copie, où la lit un programme qui n'exécute rien. Tant que la page n'a rien vérifié, elle s'arrête après l'adresse, sans les dates de la note : c'est une lecture de l'agent (H146) |
+| **Une copie identique à l'original retrouve un texte à elle.** L'analyse avait lu, dans la réponse du matin, qu'elle prenait la phrase d'une note remplacée telle quelle : le porteur du projet a corrigé cette lecture | [Croquis 02](croquis/02-bandeau.md) ; [scénario 05](scenarios/05-lire-une-copie-identique.md) ; [hypothèses](../elicitation/hypotheses.md), H131, H145 et H53 ; fiches QQOQCP 05 et 09 ; essais R05, R08, R11 et T28 | Le bandeau a de nouveau six textes pour cinq états. Celui d'une copie identique donne le jour de la copie, le jour et l'heure de la vérification, puis la phrase et les deux dates que la copie porte. La page redit qu'elle a été vérifiée, et quand. Les mots qui le disent sont de l'agent (H146) |
+| **Le bandeau s'allonge, et l'estimation donnée avec la question était trop basse.** À quarante caractères par ligne, sur un téléphone, le texte de l'arrivée tenait en trois lignes : il en compte de cinq à huit selon la note, et celui d'une copie identique de huit à onze. La question annonçait cinq ou six lignes pour une note sur deux, sept ou huit pour la plus longue, et pour le seul texte d'une note remplacée | [État des lieux](../etat-des-lieux.md), section 21 ; [journal](../elicitation/journal.md), constat C74 ; essais R05 et T23 | L'adresse reste écrite en entier, comme le porteur du projet l'a choisi. Le calcul est écrit sous sa réponse, à la question 54, et dans H146. Ce n'est pas une mesure : la largeur d'une ligne est supposée, et l'essai T23 compte les lignes sur un téléphone |
+| **Google ne dit pas ce qu'un moteur fait de cette phrase.** Sa documentation dit qu'un texte marqué ne sert pas d'extrait, et rien de plus sur ce texte ; qu'un texte de lien doit décrire et rester court, et que les mots placés avant et après un lien comptent. Elle ne dit rien d'un lien dont le texte est une adresse | [État des lieux](../etat-des-lieux.md), section 21 ; [journal](../elicitation/journal.md), constat C75 ; [D07](../decisions/D07-moteurs-de-recherche.md) | Le bandeau reste marqué pour ne pas servir d'extrait (H18). La phrase fournit les mots placés avant le lien, et le pied de page garde un lien de trois mots vers la même adresse. Ce qu'un moteur en retient reste à mesurer (H74) ; ce qu'un lecteur d'écran lit de l'adresse n'a pas été essayé |
+| **La source n'est pas écrite à deux endroits** : dans le texte d'une copie masquée, où la page ne nomme plus la note, et dans la mention de date d'un sommaire, dont le lien mène au dossier | [Croquis 02](croquis/02-bandeau.md) ; [croquis 04](croquis/04-sommaire.md) ; [hypothèses](../elicitation/hypotheses.md), H146 | Rien n'y est changé. C'est une lecture de l'agent, alors que la réponse dit « toujours » : la question 55 la soumet |
+
+Une question de plus est posée au porteur du projet, la 55 : elle soumet ce que l'agent a écrit au-delà de sa réponse. La question 54 est close. La question 40 est réduite de nouveau : la place du lien n'est plus à confirmer. La question 35 est reprise : une copie rouverte dans les cinq minutes est dite identique à sa source, sous l'heure de la première visite. Vingt et une questions restent ouvertes : la 29, les questions 34 à 50, la 52, la 53 et la 55.
+
 # Contrôles
 
 Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle. Deux fichiers sont fabriqués par un programme et ne s'éditent pas à la main.
@@ -610,7 +624,7 @@ Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle.
 | Chaque objet est-il créé, lu, modifié et supprimé quelque part ? | [crud.md](crud.md) | `make crud` |
 | Chaque scénario a-t-il un écran ? Un texte déborde-t-il d'un croquis ? | [croquis/](croquis/README.md) | un agent, à relire ; `make croquis` pour les débordements |
 | Les liens, les numéros, les tableaux et les en-têtes sont-ils cohérents, tels qu'ils s'affichent ? | Tous | `make verifier` |
-| Les contrôles refusent-ils une spécification faussée, et acceptent-ils ce que rien n'interdit ? | Une copie provisoire, faussée cent quatre-vingt-seize fois, et retouchée vingt-sept fois | `make eprouver` |
+| Les contrôles refusent-ils une spécification faussée, et acceptent-ils ce que rien n'interdit ? | Une copie provisoire, faussée deux cent deux fois, et retouchée vingt-huit fois | `make eprouver` |
 | Les nombres que cite la décision D04 sont-ils ceux que donne le modèle ? | [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | `make ordres` |
 | Les nombres que cite l'hypothèse H121, et la langue qu'elle garde à égalité, sont-ils ceux que donne l'énumération des deux langues ? | [Hypothèses](../elicitation/hypotheses.md) | `make langues` |
 
