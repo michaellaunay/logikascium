@@ -8,7 +8,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-25
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # D03 : un seul programme met les notes en forme
@@ -26,7 +26,7 @@ La copie froide doit être ce que le lecteur afficherait. Sinon le remplacement 
 **La mise en forme est écrite une fois, en JavaScript, et exécutée à deux endroits : dans le navigateur par le lecteur de notes, sur le poste de l'auteur par le générateur de copies.**
 
 - La partie du lecteur qui transforme le texte d'une note en HTML est sortie dans un fichier à part, qui ne dépend ni du réseau ni de la page : on lui donne le texte, la liste des fichiers du dépôt public et de quoi lire un autre fichier ; il rend le HTML et la liste de ce dont la note dépend.
-- Le lecteur garde le reste : interroger GitHub, poser le résultat dans la page, tracer les diagrammes, colorer le code.
+- Le lecteur garde le reste : interroger GitHub, poser le résultat dans la page, tracer les diagrammes, colorer le code. **Il garde aussi le moment où chaque morceau entre dans la page.** Le générateur attend tout avant d'écrire une copie. Dans le navigateur, une page refaite attend le texte, les passages inclus et les formules, et ses dessins sont tracés ensuite ([D06](D06-verification-et-remplacement.md), étapes 5 et 7) ; devant une note sans copie, le lecteur pose le texte dès qu'il est mis en forme, et le reste à mesure ([D10](D10-anciennes-adresses.md)). Ce qui est calculé est le même dans les trois cas : seul l'ordre change.
 - Le générateur de copies est un programme Node. Il charge ce même fichier, et les mêmes bibliothèques que le lecteur, dans les mêmes versions (marked 12.0.2, DOMPurify 3.1.5, js-yaml 4.1.0, KaTeX 0.16.11). Le nettoyage du HTML demande une page : le générateur lui en fournit une simulée, par une bibliothèque rangée et tenue à jour comme les autres. Après le nettoyage, rien de ce qui vient d'une note n'est remis dans la page sans être neutralisé ([D12](D12-ce-que-le-generateur-lit-et-ecrit.md)).
 - **Les bibliothèques sont rangées dans le dépôt du site et servies par lui**, au lieu d'être demandées à un service tiers à chaque visite. Le lecteur et le générateur chargent ainsi les mêmes fichiers : leurs versions ne peuvent pas diverger, et la page ne dépend plus d'un tiers pour s'exécuter. Leur poids est à mesurer au lot 0 ; la plus lourde, celle des diagrammes, n'est chargée que par les pages qui en ont un.
 - **Les dates sont écrites par le programme commun**, en clair et dans la langue de la page (H79). Aujourd'hui le lecteur laisse le navigateur écrire 296 des 300 dates du périmètre sous une forme brute, qui dépend du poste : une copie fabriquée ailleurs ne lui ressemblerait pas.

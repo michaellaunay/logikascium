@@ -223,7 +223,7 @@ Il ne s'affiche qu'à l'écran de l'auteur ; le message de l'enregistrement n'en
 - Créé par : l'auteur ; le générateur de copies le trace.
 - Renvoie à : Copie froide.
 
-Sa propre copie, s'il porte un en-tête de note.
+Sa propre copie, s'il porte un en-tête de note. Quand une page se refait, le lecteur de notes le trace dans la page affichée, après le remplacement, qui ne l'attend pas (réponse Q37 ; décision D06, étape 7).
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
@@ -240,7 +240,7 @@ Sa propre copie, s'il porte un en-tête de note.
 
 | Donnée | Pourquoi | Scénarios |
 | --- | --- | --- |
-| Son texte ; la mention qui le précède | Le lire sans JavaScript ; le tracer quand JavaScript fonctionne, dans la page affichée, ou à part avant un remplacement (hypothèse H143) | 02, 06, 07, 23 |
+| Son texte ; la mention qui le précède | Le lire sans JavaScript ; le tracer quand JavaScript fonctionne, dans la page affichée, que la copie soit restée ou que la page se soit refaite : un remplacement ne l'attend pas (réponse Q37, hypothèse H143) | 02, 06, 07, 23 |
 
 ### Lien mort
 

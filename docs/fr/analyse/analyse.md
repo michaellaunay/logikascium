@@ -21,10 +21,10 @@ Elle a été rédigée par un agent (Claude) à partir du [brief](../brief.md), 
 # Cahier des charges
 
 - [Le brief](../brief.md) : la demande, mot pour mot.
-- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après trente-six réponses.
+- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après trente-sept réponses.
 - [Les hypothèses](../elicitation/hypotheses.md) : ce qu'il a fallu supposer pour écrire la suite.
 
-En une phrase : chaque note publique des cours et des projets reçoit sur le site une page qui se lit sans JavaScript, que les moteurs de recherche peuvent retenir, qui dit qu'elle est une copie et de quand elle date, et qui, quand le navigateur le permet, cède la place à la note du jour une fois celle-ci entièrement mise en forme.
+En une phrase : chaque note publique des cours et des projets reçoit sur le site une page qui se lit sans JavaScript, que les moteurs de recherche peuvent retenir, qui dit qu'elle est une copie et de quand elle date, et qui, quand le navigateur le permet, cède la place à la note du jour dès que le texte de celle-ci est mis en forme, avec ses passages inclus et ses formules.
 
 # Glossaire métier
 
@@ -570,6 +570,19 @@ Le 25 décembre 2026, à 23 h 25, le porteur du projet a répondu à la question
 | **La réponse redit, pour la troisième fois, un parcours que l'analyse ne suit pas à la lettre** : la copie s'affiche, le navigateur charge la note, puis la compare. L'analyse compare d'abord des empreintes, ne charge la note que si elle a changé, et ne demande rien pendant cinq minutes | [Hypothèses](../elicitation/hypotheses.md), H129 ; [besoin](../elicitation/besoin.md), question 35 ; [D06](../decisions/D06-verification-et-remplacement.md), première option écartée | Rien n'est changé d'office : la réponse portait sur une autre question, et ne dit rien des cinq minutes ni des soixante questions de l'heure. H129 est complétée sans être tranchée, et la question 35 dit que c'est à elle d'en décider |
 
 Deux questions de plus sont posées au porteur du projet, la 51 et la 52, et la question 35 est complétée. La question 30 est close ; vingt-trois restent ouvertes : la 29, et les questions 31 à 52.
+
+# Ce que la réponse du 26 décembre 2026 a fait apparaître
+
+Le 26 décembre 2026, à 1 h 06, le porteur du projet a répondu à la question 51 du [besoin](../elicitation/besoin.md) ([journal](../elicitation/journal.md), entrée 26). Sa réponse corrige une lecture que l'agent avait faite la veille, en confirme deux, et nomme un moyen que le dépôt public ne donne pas tel quel : il a fallu aller voir ce que git et GitHub disent d'une note.
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **La copie n'attend que le texte de la note du jour, ses passages inclus et ses formules.** Les dessins, le code en couleurs et les diagrammes peuvent s'afficher à mesure | [D06](../decisions/D06-verification-et-remplacement.md), étapes 5 et 7 ; [D09](../decisions/D09-ce-qui-est-trace-a-l-avance.md) ; [scénario 06](scenarios/06-lire-une-note-modifiee.md) ; essai T51 | L'agent attendait aussi les tracés : c'est corrigé. La page refaite se prépare hors de l'écran, remplace la copie en une fois, puis trace dans la page affichée. Le scénario 6 a une étape de plus. Aucun diagramme ne se trace plus hors de la page affichée : le moyen ajouté la veille est retiré du [tableau des moyens](../decisions/README.md) |
+| **La borne de huit secondes est acceptée** | [Hypothèses](../elicitation/hypotheses.md), H143 ; [D06](../decisions/D06-verification-et-remplacement.md), étape 5 | Elle vaut pour ce qui reste attendu. Ce que la page fait, à la borne, d'un passage inclus ou d'une formule en retard est une lecture de l'agent : c'est le troisième point de la question 53 |
+| **Devant une note sans copie, le lecteur de notes affiche dès qu'il a du texte**, et ne fait pas attendre | [D10](../decisions/D10-anciennes-adresses.md) ; [scénario 23](scenarios/23-lire-une-note-sans-copie.md) ; essai T44 | Rien ne change : le scénario 23 décrivait déjà cet ordre, qui est celui du lecteur d'aujourd'hui. La lecture est confirmée |
+| **« Plus récente » s'entend au sens de git, par un numéro de commit.** Or git numérote les états du dépôt, pas les notes ; la chaîne de publication reconstruit le dépôt public et l'envoie en force, si bien que ces numéros ne durent pas d'une publication à l'autre ; et la copie n'en retient aucun | [État des lieux](../etat-des-lieux.md), section 19 ; [journal](../elicitation/journal.md), constats C67 à C69 ; [hypothèses](../elicitation/hypotheses.md), H144 | Le sens est appliqué, non la lettre : la page compare, comme avant, les empreintes que git donne aux fichiers. Une hypothèse de plus, H144. Ce que la lettre permettrait d'ajouter, un numéro de commit gardé par le site, est proposé : ce sont les deux premiers points de la question 53 |
+
+Une question de plus est posée au porteur du projet, la 53, et la question 35 est complétée une seconde fois. La question 51 est close ; vingt-trois restent ouvertes : la 29, les questions 31 à 50, la 52 et la 53.
 
 # Contrôles
 

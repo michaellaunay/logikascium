@@ -93,7 +93,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Dépôt public** : Le dépôt `NotesPubliques`, sur GitHub, où la publication range les notes publiques et leurs traductions. Il est reconstruit en entier à chaque publication.
 
-- **Original** : La note publique telle qu'elle est dans le dépôt public au moment où on la regarde. C'est lui qui fait foi : une copie froide n'est jamais qu'un état passé de son original. Variantes : originaux.
+- **Original** : La note publique telle qu'elle est dans le dépôt public au moment où on la regarde. C'est lui qui fait foi : une copie froide n'est jamais qu'un état passé de son original. Il est dit plus récent que sa copie quand son empreinte n'est plus celle que la copie a retenue : c'est le sens de git, que demande la réponse Q37, et non une date (hypothèse H144). Variantes : originaux.
 
 - **Note à jour** : Le texte d'une note tel que la page vient de le relire sur GitHub. La page l'affiche à la place du texte de la copie froide quand la vérification a montré que l'original a changé. Variantes : note du jour.
 
@@ -127,7 +127,7 @@ Le brief n'avait pas de mot pour ces choses ; il a fallu les nommer pour écrire
 
 - **Vérification** : Ce que fait la page, quand JavaScript fonctionne, pour savoir si elle est identique à l'original : elle compare les empreintes qu'elle a retenues (sa note, ce qu'elle inclut, ses dessins) à celles du dépôt public, et regarde si les notes que visent ses liens y sont toujours. Hors le cas où tout est identique, elle ne conclut rien d'une liste qu'elle a gardée : elle en demande une fraîche. Variantes : vérifie, vérifier, vérifié, vérifiée.
 
-- **Remplacement** : Quand la vérification montre que l'original a changé, la page met la note à jour à la place du texte de la copie, sans changer d'adresse. Elle ne le fait qu'une fois la note à jour entièrement mise en forme, diagrammes tracés compris : jusque-là, la copie reste à l'écran (réponse Q36). Variantes : remplace, remplacé, remplacée.
+- **Remplacement** : Quand la vérification montre que l'original a changé, la page met la note à jour à la place du texte de la copie, sans changer d'adresse. Elle ne le fait qu'une fois prêts le texte de la note à jour, ses passages inclus et ses formules : jusque-là, la copie reste à l'écran (réponses Q36 et Q37). Les dessins, le code en couleurs et les diagrammes viennent ensuite, dans la page affichée. Variantes : remplace, remplacé, remplacée.
 
 - **Copie orpheline** : Copie froide dont l'original n'est plus une note publique du périmètre : il a été retiré, il est sorti du périmètre, ou le garde-fou de publication le refuse. La mise à jour des copies la supprime. Variantes : orpheline.
 

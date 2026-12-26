@@ -88,8 +88,8 @@ Elle porte aujourd'hui dix-sept liens vers le lecteur de notes ([état des lieux
 | Une note du périmètre est demandée | Il l'affiche | Il conduit d'office à sa copie froide, en gardant la partie visée (hypothèse H28, acceptée par la réponse Q13) |
 | Un dossier du périmètre est demandé | Il en affiche la liste | Il conduit d'office à son sommaire (hypothèse H51) |
 | Une note hors périmètre est demandée | Il l'affiche | Inchangé |
-| Une note publique dont la copie manque, confiée par la page introuvable | Sans objet | Il l'affiche comme avant les copies froides, sous son message « Chargement… » d'abord, et ne reconduit pas à l'adresse de la copie (hypothèse H128, acceptée dans sa règle par la réponse Q36 ; scénario 23) |
-| Sur une copie froide | Sans objet | Il fait la vérification et, s'il le faut, le remplacement ; il change le texte du bandeau ; il met le code en couleurs et trace les diagrammes. Quand il remplace, la page refaite est calculée à part, tracés compris, avant de prendre la place de la copie (hypothèse H143, réponse Q36) |
+| Une note publique dont la copie manque, confiée par la page introuvable | Sans objet | Il l'affiche comme avant les copies froides, sous son message « Chargement… » d'abord, puis le texte dès qu'il est mis en forme et le reste à mesure, sans faire attendre (réponse Q37) ; il ne reconduit pas à l'adresse de la copie (hypothèse H128, acceptée dans sa règle par la réponse Q36 ; scénario 23) |
+| Sur une copie froide | Sans objet | Il fait la vérification et, s'il le faut, le remplacement ; il change le texte du bandeau ; il met le code en couleurs et trace les diagrammes. Quand il remplace, le texte de la page refaite, ses passages inclus et ses formules sont calculés à part avant de prendre la place de la copie ; les dessins, le code en couleurs et les diagrammes viennent ensuite, dans la page affichée (hypothèse H143, réponses Q36 et Q37) |
 | Sur une copie anglaise | Sans objet | Il relit la traduction dans le dépôt public, écrit ses libellés en anglais (hypothèse H35, acceptée par la réponse Q14) et dit si la traduction est en retard (hypothèse H83) |
 | Un lien vers une note connue sous un autre nom, ou écrite avec d'autres majuscules | Affiché à tort comme un lien mort | Retrouvé (hypothèse H47) |
 | Une note sans en-tête, ou dont l'en-tête ne se lit pas | Il l'affiche | Il la refuse (hypothèse H81) |
@@ -373,3 +373,13 @@ Le soir du 25 décembre 2026, le porteur du projet a répondu à la question 30 
 | --- | --- |
 | Une note publique sans copie s'affiche comme avant les copies froides, avec le message qui dit le chargement | Croquis 06 : la recherche de la page introuvable dit ce que le visiteur lit ensuite, « Chargement… », que le lecteur de notes écrit déjà aujourd'hui ; ce n'est pas un texte nouveau. Le tableau des scénarios reçoit le scénario 23, qui réutilise trois écrans |
 | La copie reste à l'écran tant que la note du jour n'est pas entièrement mise en forme | Croquis 02 : aucun texte ne change, et sa description non plus. Pendant que la page se refait, le bandeau garde son premier texte ; le tableau du lecteur de notes, plus haut, dit que la page refaite est calculée à part (hypothèse H143) |
+
+## Ce que la réponse du 26 décembre 2026 a changé
+
+Le 26 décembre 2026, le porteur du projet a répondu à la question 51 du [besoin](../../elicitation/besoin.md) ([journal](../../elicitation/journal.md), entrée 26). **Aucun dessin n'a été repris**, et aucune description : seul le tableau du lecteur de notes, plus haut, a suivi.
+
+| Ce que dit la réponse | Ce qui a changé dans les croquis |
+| --- | --- |
+| La copie n'attend que le texte de la note du jour, ses passages inclus et ses formules ; les dessins, le code en couleurs et les diagrammes s'affichent à mesure | Croquis 02 : aucun texte ne change. Pendant que la page se refait, le bandeau garde son premier texte ; le tableau du lecteur de notes dit ce que la page refaite attend, et ce qui vient ensuite, dans la page affichée (hypothèse H143) |
+| Une note sans copie s'affiche dès qu'il y a du texte, sans faire attendre | Croquis 06 : rien ne change. « Chargement… » reste le seul texte que le visiteur lit avant la note ; le tableau du lecteur de notes dit que le reste vient à mesure |
+| « Plus récente » s'entend au sens de git | Aucun croquis ne le montre : la vérification compare des empreintes, et ses textes sont ceux du croquis 02, qui ne changent pas (hypothèse H144) |
