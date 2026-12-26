@@ -8,12 +8,12 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-25
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # D07 : ce que la copie dit aux moteurs de recherche
 
-**Statut** : proposée. **Fonde** : scénarios 4, 16, 17, 19, 20 ; hypothèses H01 ★, H08, H18, H30, H34, H39 à H43, H52, H71, H74, H92, H101, H105, H109, H115, H121, H126 ; réponses Q4, Q7, Q16, Q17 et Q35.
+**Statut** : proposée. **Fonde** : scénarios 4, 16, 17, 19, 20 ; hypothèses H01 ★, H08, H18, H30, H34, H39 à H43, H52, H71, H74, H92, H101, H105, H109, H115, H121, H126, H145 ; réponses Q4, Q7, Q16, Q17, Q35 et Q39.
 
 ## Contexte
 
@@ -35,7 +35,7 @@ Ce que chaque copie déclare :
 | Adresse de référence | **Sa propre adresse**, en HTTPS | Lien `rel="canonical"` |
 | Autre langue | Quand la copie existe dans les deux langues : sa propre adresse, celle de l'autre langue, et la copie française désignée par défaut (H34). Les deux copies de la paire portent les trois mêmes lignes. Sinon, rien : aucune adresse anglaise qui n'existe pas. Une copie gardée faute de pouvoir être refaite ne l'est que si ces lignes sont encore vraies : si une copie est apparue dans l'autre langue, ou en a disparu, la note reste sans copie plutôt que de déclarer ce qui n'est plus. C'est l'existence d'une copie qui compte, pas l'arrivée d'une traduction dans le dépôt public : une traduction arrivée sans pouvoir être mise en forme ne change rien à ce que la copie française déclare. Les deux langues d'une note se décident ensemble (H115, H121) | Liens `hreflang` ([D08](D08-anglais.md)) |
 | Nature, auteur, dates, licence | Article ; Michaël Launay ; dates de création et de modification de la note, quand elle les porte (H101) ; pour une note qui inclut d'autres notes ou des dessins, la date de modification déclarée est celle que donne le plan du site, absente quand il n'en donne pas (H105) ; la licence que porte la note, à défaut celle du dépôt public (H43) | Données structurées schema.org |
-| **D'où elle vient** | L'adresse de l'original sur GitHub | Le lien du bandeau, que le moteur lit comme tout le texte ; propriété `isBasedOn` des données structurées |
+| **D'où elle vient** | L'adresse de l'original sur GitHub | Le lien du bandeau, que le moteur lit comme tout le texte, et celui du pied de page ; propriété `isBasedOn` des données structurées. **Après une vérification réussie, le bandeau l'écrit en toutes lettres**, dans la phrase que le porteur du projet a donnée (réponses Q39 et Q40) : seul la lit un programme qui exécute JavaScript et à qui GitHub répond (H74, H145) |
 | **De quand elle date** | La date de copie | Le texte du bandeau ; propriété `sdDatePublished`, qui date la déclaration elle-même, écrite le même jour que la copie |
 | Pour une copie anglaise | Qu'elle est la traduction de la copie française ; tant que cette copie manque, de la note française sur GitHub (H109) | Propriété `translationOfWork` |
 
@@ -64,6 +64,7 @@ Ce qui entoure les copies :
 ## Conséquences
 
 - **Un moteur peut préférer la page de GitHub** : c'est le scénario 20. Le même texte existe aux deux endroits, et l'adresse de référence n'est qu'un signal : le cours de l'auteur le rappelle (§ 6.6). Le plan du site, les liens de la page d'accueil et les liens entre copies poussent tous dans le même sens ; rien ne le garantit. La copie ne s'aide pas : elle dit elle-même qu'elle est une copie, peut-être périmée, et mène à l'original, parce que le brief veut qu'elle se présente ainsi. Depuis la réponse Q23, son bandeau ne dit plus que l'original fait foi (H138).
+- **Ce que la réponse Q39 vise, et ce qu'un moteur en lit.** Le porteur du projet veut que le lecteur et l'indexation de Google comprennent le lien entre la page et son dépôt public. Dans le fichier de la copie, ce lien se lit de trois façons : le lien du bandeau, celui du pied de page et `isBasedOn`. La phrase qui le dit en toutes lettres n'y est pas : c'est la page qui l'écrit, après une vérification réussie. Un robot qui exécute JavaScript peut la lire. Rien ne lui interdit d'interroger GitHub : ni `api.github.com` ni `raw.githubusercontent.com` ne publient de consignes aux robots, et celles de `github.com` laissent suivre le lien vers la note ([état des lieux](../etat-des-lieux.md), section 20). Ce qu'il en obtient n'est pas mesuré : GitHub ne répond qu'à soixante questions par heure d'une même adresse, et l'on ne sait pas ce qu'il répond à celles d'un robot (H74, lot 0). Écrire la source dans le premier texte du bandeau la donnerait à tout programme, sans rien exécuter : c'est la question 54 du [besoin](../elicitation/besoin.md) (H145).
 - **Ce que les données structurées valent.** `isBasedOn`, `sdDatePublished` et `translationOfWork` sont définies par schema.org ; aucun moteur ne documente ce qu'il en fait. Elles disent vrai, sans promesse d'effet. Ce qui compte pour le brief est ce qui se lit dans la page.
 - **Ce que le projet livre se constate sans moteur de recherche** : une page qui répond, qui se lit sans rien exécuter, que l'on atteint par des liens qui portent un texte, même quand GitHub ne répond pas. Ce qu'un moteur en fait ne se promet pas. Google sait exécuter JavaScript : la raison pour laquelle il ne propose pas les notes aujourd'hui n'est pas établie (H74, mesure du lot 0).
 - **Le constat se fait à la main**, sur dix notes choisies à l'avance : sept cours et trois notes de projets, plus une note traduite dès qu'il en existe une. Un premier relevé est fait juste avant la mise en service, puis un mois et trois mois après (H92). Pour chaque adresse, il dit si le moteur la connaît, s'il l'a visitée, s'il l'a retenue, et quelle adresse il a choisie pour référence.

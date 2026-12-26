@@ -34,11 +34,11 @@ La troisième colonne, mise bout à bout, donne [objets.md](../objets.md).
 | [02](02.md) | Lire une note illustrée sans JavaScript | 2 | 3 | H04, H05, H50, H133 |
 | [03](03.md) | Ouvrir un ancien lien vers le lecteur de notes | 1 | 3 | H51, H103, H128 |
 | [04](04.md) | Retenir la copie d'un cours | 3 | 4 | H08, H40, H42, H52, H105 |
-| [05](05.md) | Lire une copie identique à l'original | 1 | 2 | H53 |
-| [06](06.md) | Lire une note modifiée depuis sa copie | 1 | 6 | H54, H99, H130, H143 |
+| [05](05.md) | Lire une copie identique à l'original | 1 | 2 | H145 |
+| [06](06.md) | Lire une note modifiée depuis sa copie | 1 | 6 | H54, H99, H130, H143, H145 |
 | [07](07.md) | Lire une copie quand GitHub ne répond pas | 0 | 2 | H55 |
 | [08](08.md) | Ouvrir la copie d'une note retirée entre-temps | 1 | 4 | H16, H20, H110 |
-| [09](09.md) | Lire un cours en anglais | 0 | 3 | H53, H56, H57 |
+| [09](09.md) | Lire un cours en anglais | 0 | 3 | H56, H57, H79, H130, H145 |
 | [10](10.md) | Suivre un lien vers une note non traduite | 1 | 3 | H58, H68, H128 |
 | [11](11.md) | Lire une traduction en retard sur sa note source | 1 | 3 | H59 |
 | [12](12.md) | Publier des notes et mettre à jour leurs copies | 1 | 6 | H25, H60, H61, H62, H107, H111, H112 |
@@ -81,6 +81,7 @@ Les deux colonnes de nombres sont recomptées dans les fiches par `make verifier
 - **Un point de plus, le 25 décembre 2026**, après la douzième contre-lecture : d'où part la traduction que le scénario 18 livre. Il joue une traduction qui part de ce que le poste a publié en dernier, et rien ne disait ce qui se passe sinon : elle est publiée, les copies ne suivent pas, et la commande dit de publier d'abord (fiche 18, hypothèse H141 ; question 49 du [besoin](../../elicitation/besoin.md)). Un point existant a été repris. D'où l'on publie : que chaque publication soit menée à son terme avant la suivante est une supposition de l'analyse, que la réponse Q32 ne dit pas (fiche 12, hypothèse H112 ; question 46).
 - **Cinq points de plus, le soir du 25 décembre 2026**, après la réponse du porteur du projet à la question 30. Ce qu'est une note prête, pour celle qui remplace une copie (fiche 06, hypothèse H143, réponse Q36). Et les quatre points de la fiche 23, écrite avec le scénario que cette réponse a fait ajouter : l'adresse du lecteur de notes, gardée ; GitHub qui ne répond pas ; la note hors périmètre ; l'ordre de l'affichage (H128, H143). Un point existant a été repris : le temps du remplacement, qui compte maintenant celui des tracés (06, H143).
 - **Aucun point de plus, le 26 décembre 2026**, après la réponse du porteur du projet à la question 51 : trois points existants ont été repris. Ce qu'est une note prête : le texte, les passages inclus et les formules, et non plus les tracés (fiche 06, hypothèse H143, réponse Q37). Le temps du remplacement, qui ne compte plus celui des tracés, et dont la borne est acceptée (06, H143). Et l'ordre de l'affichage d'une note sans copie, que la réponse confirme (23, H143). La fiche 06 suit le scénario, qui a une étape de plus : le code en couleurs et les diagrammes viennent après le remplacement.
+- **Aucun point de plus, le même jour**, après ses réponses aux questions 31 à 33 : dans deux fiches, un point en remplace un autre, et quatre sont repris. Dans les fiches 05 et 09, l'heure de la vérification, que le bandeau ne donne plus, laisse sa place aux deux dates qu'il donne maintenant, sans que le scénario dise où la page les prend (hypothèse H145, réponse Q40). Le dessin, que le porteur du projet garde tracé à l'avance (fiche 02, hypothèse H133, réponse Q38). Ce que dit le bandeau d'une note remplacée, dont les premiers mots changent (06, H130 et H145, réponse Q39). Et le mot « conforme », que le bandeau n'écrit plus : les fiches 07 et 11 disent la copie identique à l'original.
 
 ## Limite
 

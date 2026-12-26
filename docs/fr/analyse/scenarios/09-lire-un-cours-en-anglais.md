@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-24
+date_modification: 2026-12-26
 metadata_verifiees: false
 crud:
   Page d'accueil:
@@ -20,7 +20,7 @@ crud:
   Sommaire:
     R: [3]
   Copie froide:
-    R: [4, 5, 7, 9]
+    R: [4, 5, 7, 8, 9]
   Traduction:
     R: [8]
 ---
@@ -46,7 +46,7 @@ Sarah est développeuse à Dublin ; son navigateur est réglé en anglais. Depui
 5. Elle lit le bandeau de copie : « **Copy made on 20 December 2026.** It may be out of date. », puis le lien « View the published translation on GitHub ».
 6. Juste en dessous, elle lit l'avis de traduction : « **Machine translation, not reviewed.** The French original is the reference. »
 7. Elle lit le cours. Le titre, la fiche de la note et le texte sont en anglais ; les commandes des blocs de code sont telles que l'auteur les a écrites.
-8. Le lecteur de notes fait la vérification sur la traduction du dépôt public. Le bandeau change de texte : « **Copy made on 20 December 2026.** Matches the English version checked on GitHub on 22 December 2026 at 3:32 pm. » Le lien et l'avis de traduction restent.
+8. Le lecteur de notes fait la vérification sur la traduction du dépôt public, et trouve la copie identique. Le bandeau change de texte : « The source of this note is in my GitHub repository: `https://github.com/michaellaunay/NotesPubliques/blob/master/locale/en/cours/Docker.md`, created on 27 January 2023 and updated on 31 August 2026. » L'adresse est un lien, qui mène à la traduction publiée. L'avis de traduction reste.
 9. Sarah clique sur « French original », dans l'avis de traduction. Elle arrive sur la copie froide française, à l'adresse `/note/fr/cours/docker.html`. En haut de cette page, un lien « English » la ramènerait à la copie anglaise.
 
 ## Diagramme de séquence Mermaid
@@ -64,11 +64,11 @@ sequenceDiagram
     H-->>S: Copie froide anglaise, bandeau, avis de traduction
     L->>G: Vérification de la traduction
     G-->>L: Empreintes identiques
-    L-->>S: Bandeau « Copy made on 20 December 2026. Matches the English version »
+    L-->>S: Bandeau « The source of this note is in my GitHub repository », ses deux dates
     S->>H: Clique sur « French original »
     H-->>S: Copie froide française
 ```
 
-Deux mentions, parce qu'il y a deux distances : celle de la copie froide à son original, et celle de la traduction à sa note source. La première peut se réduire à rien (« Matches the English version ») ; la seconde, jamais : une traduction vérifiée identique à ce qui est sur GitHub reste une traduction automatique non relue. Le bandeau anglais ne dit pas ce qui fait foi : son lien mène à la traduction publiée. Ses textes sont brefs, comme l'auteur l'a demandé le 23 décembre 2026 (réponse Q23) ; le premier vient de la contre-lecture, et le début du second aussi ; sa fin est une proposition de l'agent (hypothèse H138). Ce qui fait foi, c'est l'avis de traduction qui le dit, et c'est la note française. Une copie est écrite dans une seule langue, celle de son adresse : le site ne conduit jamais d'office d'une copie française à une copie anglaise, ni l'inverse ; pour changer de langue, Sarah suit un lien. Sans JavaScript, elle lirait la copie anglaise de la même façon, sous son premier bandeau ; seule la page d'accueil, qui a besoin de JavaScript, ne l'y conduirait pas (hypothèse H69).
+Deux mentions, parce qu'il y a deux distances : celle de la copie froide à son original, et celle de la traduction à sa note source. La première peut se réduire à rien : le bandeau cesse alors de parler de copie, et dit où est la source de la page. La seconde, jamais : une traduction vérifiée identique à ce qui est sur GitHub reste une traduction automatique non relue. Le bandeau anglais ne dit pas ce qui fait foi : son lien, puis son adresse, mènent à la traduction publiée, et c'est elle qu'il appelle « the source of this note ». Son premier texte est bref, comme l'auteur l'a demandé le 23 décembre 2026 (réponse Q23), et vient de la contre-lecture (hypothèse H138). Le second traduit la phrase que l'auteur a donnée le 26 pour une page vérifiée : cette traduction est une proposition de l'agent (réponses Q39 et Q40, hypothèse H145). Ce qui fait foi, c'est l'avis de traduction qui le dit, et c'est la note française. Une copie est écrite dans une seule langue, celle de son adresse : le site ne conduit jamais d'office d'une copie française à une copie anglaise, ni l'inverse ; pour changer de langue, Sarah suit un lien. Sans JavaScript, elle lirait la copie anglaise de la même façon, sous son premier bandeau ; seule la page d'accueil, qui a besoin de JavaScript, ne l'y conduirait pas (hypothèse H69).
 
 Cas d'utilisation : « Lire en anglais ». Retour à l'analyse : [analyse.md](../analyse.md).

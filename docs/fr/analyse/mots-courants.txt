@@ -77,3 +77,9 @@ question   # ce que l'analyse demande au porteur du projet ; et ce qu'une page o
 
 # Employé dans un sens précis, mais défini sous un autre terme du glossaire
 forme      # « mettre une note en forme » : en faire ce qui s'affiche ; voir « Lecteur de notes » et « Remplacement »
+
+# --- Relu le 26 décembre 2026, après les réponses du porteur du projet aux questions 31 à 33 ---
+
+# Mot du bandeau d'une page vérifiée, défini sous un autre terme du glossaire : voir « Original », et les tableaux des mots
+# employés l'un pour l'autre et des mots à deux sens
+source     # « La source de cette note est sur mon dépôt GitHub » : les mots du porteur du projet pour l'original ; « Note source » reste un terme

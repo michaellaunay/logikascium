@@ -11,7 +11,7 @@ en nommant la faute. La copie intacte, elle, doit passer les trois premiers.
 Vingt-sept retouches que rien n'interdit doivent passer aussi : un controle qui
 refuserait tout ne prouverait rien non plus.
 
-Les cent quatre-vingt-quinze specifications faussees :
+Les cent quatre-vingt-seize specifications faussees :
 
 1. la ligne de l'essai T1 est ecrite deux fois dans la recette ;
 2. l'essai R02 est rattache au scenario 1 ;
@@ -263,7 +263,8 @@ Les cent quatre-vingt-quinze specifications faussees :
      sans la ligne qui dit quelles hypotheses la citent ;
 169. la meme, avec une ligne qui nomme une hypothese de plus, qui ne la cite pas ;
 170. dans le scenario 5, le texte du bandeau d'une copie verifiee est dit
-     autrement que dans les tableaux du croquis 02 ;
+     autrement que dans les tableaux du croquis 02 : la note y est << ecrite
+     le >>, et non << creee le >> ;
 171. dans le scenario 1, la partie en gras du bandeau porte, apres la date,
      d'autres mots ;
 172. dans H107, la reponse Q31 est amenee par un jour dont le mois porte une
@@ -297,7 +298,9 @@ Les cent quatre-vingt-quinze specifications faussees :
 193. au croquis 02, un lien << decision D06 >> mene a la decision D05 ;
 194. un lien porte le nom d'un fichier et mene a un autre ;
 195. dans le scenario 5, le texte d'arrivee remplace celui d'une copie
-     verifiee.
+     verifiee ;
+196. un essai cite le texte d'une verification reussie sous ses premiers mots
+     d'avant le 26 decembre 2026.
 
 Les vingt-sept retouches a accepter : un lien vers un titre dont l'accent est ecrit
 par son code ; un lien vers un dossier, avec sa barre finale ; une image dans
@@ -488,6 +491,15 @@ besoin, aucun cas n'a ete ajoute : aucun controle n'a change. Deux cas ont ete
 repris. Les cas 11 et 17 inventaient un essai et une fiche pour un scenario 23
 qui n'existait pas ; ce scenario existe depuis cette reponse, et ils inventent
 le numero 24.
+
+Le meme jour, ses reponses aux questions 32 et 33 ont change deux textes du
+bandeau : une copie identique a l'original et une note remplacee disent
+desormais la meme phrase, qui commence par d'autres mots. Le controle du
+bandeau connait ces mots, et reconnait encore ceux d'avant, qu'il refuse hors
+de ce qu'une hypothese tranchee supposait : c'est le cas 196. Quatre cas ont
+ete rebatis sur la nouvelle phrase, les cas 170, 190 et 195, et la retouche a
+accepter qui cite un texte sous d'autres dates : elle le cite aussi sous une
+autre adresse.
 
 Rien n'est ecrit dans docs/ : tout se passe dans le dossier provisoire, qui est
 supprime a la fin. Sort avec le code 1 si une specification faussee est
@@ -1655,7 +1667,7 @@ def reponse_de_plus_rattachee_a_qui_ne_la_cite_pas(base):
 
 def s05_bandeau_dit_autrement(base):
     remplacer_une_fois(next((base / "analyse" / "scenarios").glob("05-*.md")),
-                       r"Conforme à la version GitHub vérifiée le", "Conforme à la version de GitHub, vérifiée le")
+                       r"(La source de cette note est sur mon dépôt GitHub : `[^`]*`, )créée le", r"\1écrite le")
 
 
 def s01_bandeau_au_gras_allonge(base):
@@ -1764,8 +1776,8 @@ def s08_copie_masquee_approuvee(base):
 
 def s06_note_remplacee_dite_autrement(base):
     remplacer_une_fois(next((base / "analyse" / "scenarios").glob("06-*.md")),
-                       r"(Source de cette note sur github\.com : `[^`]*`, créée le 27 janvier 2023 et )mise à jour le",
-                       r"\1modifiée le")
+                       r"(La source de cette note est sur mon dépôt GitHub : `[^`]*`, créée le 27 janvier 2023 et )"
+                       r"mise à jour le", r"\1modifiée le")
 
 
 def bandeau_sans_gras(base):
@@ -1790,8 +1802,15 @@ def lien_au_nom_d_un_autre_fichier(base):
 
 def s05_texte_d_arrivee(base):
     remplacer_une_fois(next((base / "analyse" / "scenarios").glob("05-*.md")),
-                       r"(\*\*Copie du 1er décembre 2026\.\*\* )Conforme à la version GitHub vérifiée le 8 décembre 2026 "
-                       r"à 15 h 32\.", r"\1Elle peut être périmée.")
+                       r"La source de cette note est sur mon dépôt GitHub : `[^`]*`, créée le 27 janvier 2023 et mise "
+                       r"à jour le 31 août 2026\.", "**Copie du 1er décembre 2026.** Elle peut être périmée.")
+
+
+def bandeau_aux_mots_d_avant(base):
+    """Les premiers mots d'avant le 26 decembre 2026 : reconnus, et refuses hors de ce qu'une hypothese supposait."""
+    ajouter_a_la_fin(base / "recette.md", "Le bandeau dit alors : « Source de cette note sur github.com : "
+                     "`https://github.com/michaellaunay/NotesPubliques/blob/master/cours/Docker.md`, créée le "
+                     "27 janvier 2023 et mise à jour le 14 décembre 2026. »")
 
 
 # Les retouches a accepter : un controle qui refuserait tout ne prouverait rien non plus.
@@ -1883,9 +1902,10 @@ def liste_qui_commence_a_sept(base):
 
 
 def bandeau_a_d_autres_dates(base):
-    """Un texte de bandeau se compare sans ses dates ni ses heures."""
-    ajouter_a_la_fin(base / "recette.md", "Le bandeau dit alors : « **Copie du 3 janvier 2027.** Conforme à la version "
-                     "GitHub vérifiée le 4 janvier 2027 à 9 h 05. »")
+    """Un texte de bandeau se compare sans ses dates ni son adresse."""
+    ajouter_a_la_fin(base / "recette.md", "Le bandeau dit alors : « La source de cette note est sur mon dépôt GitHub : "
+                     "`https://github.com/michaellaunay/NotesPubliques/blob/master/cours/Git.md`, créée le 3 mars 2024 "
+                     "et mise à jour le 3 janvier 2027. »")
 
 
 def h91_bon_jour_suivi_d_un_point(base):
@@ -2279,7 +2299,8 @@ CAS = [
     ("une réponse de plus, rattachée à une hypothèse qui ne la cite pas", reponse_de_plus_rattachee_a_qui_ne_la_cite_pas,
      "hypothèse H03 : le journal dit qu'elle cite la réponse", VERIFICATEUR),
     ("le scénario 5 : le texte du bandeau dit autrement qu'au croquis 02", s05_bandeau_dit_autrement,
-     "texte de bandeau « Conforme à la version de GitHub, vérifiée le", VERIFICATEUR),
+     "texte d'une vérification réussie « La source de cette note est sur mon dépôt GitHub : <adresse>, écrite le",
+     VERIFICATEUR),
     ("le scénario 1 : d'autres mots que la date dans le gras du bandeau", s01_bandeau_au_gras_allonge,
      "texte de bandeau dont la partie en gras porte autre chose qu'une date", VERIFICATEUR),
     ("H107 : la réponse amenée par un jour dont le mois porte une majuscule", h107_jour_au_mois_en_majuscule,
@@ -2320,7 +2341,7 @@ CAS = [
     ("le scénario 8 : le texte d'une copie masquée prête une approbation à l'auteur", s08_copie_masquee_approuvee,
      "texte d'une copie masquée « Cette note n'est plus publiée à cette adresse. Son auteur l'a approuvée", VERIFICATEUR),
     ("le scénario 6 : le texte d'une note remplacée dit « modifiée le »", s06_note_remplacee_dite_autrement,
-     "qui n'est pas celui de l'état 3 du croquis 02 dans cette langue", VERIFICATEUR),
+     "qui n'est pas celui des états 2 et 3 du croquis 02 dans cette langue", VERIFICATEUR),
     ("un texte de bandeau écrit sans son gras", bandeau_sans_gras,
      "texte de bandeau dont la date n'est pas en gras", VERIFICATEUR),
     ("le besoin : un lien « croquis 02 » qui mène au croquis 03", lien_croquis_02_vers_le_03,
@@ -2331,6 +2352,8 @@ CAS = [
      "lien « besoin.md » vers « elicitation/journal.md » : ses mots nomment un autre fichier", VERIFICATEUR),
     ("le scénario 5 : le texte d'arrivée à la place du texte d'une copie vérifiée", s05_texte_d_arrivee,
      "scénario 05 : il ne montre pas le texte de l'état 2 du bandeau", VERIFICATEUR),
+    ("un essai : le texte d'une vérification réussie sous ses premiers mots d'avant", bandeau_aux_mots_d_avant,
+     "texte d'une vérification réussie « Source de cette note sur github.com : <adresse>, créée le", VERIFICATEUR),
 ]
 
 

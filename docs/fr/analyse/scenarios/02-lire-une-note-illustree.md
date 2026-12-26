@@ -10,7 +10,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-22
+date_modification: 2026-12-26
 metadata_verifiees: false
 crud:
   Copie froide:
@@ -64,6 +64,6 @@ sequenceDiagram
     H-->>I: Copie froide d'un dessin, tracé dans la page
 ```
 
-Le texte d'un diagramme n'est pas son dessin : c'est ce que le scénario concède, et que l'auteur a accepté le 22 décembre 2026 (réponse Q8, hypothèse H04). Les deux dossiers comptent 972 diagrammes, dont 722 dans trois cours. Un dessin, lui, est tracé avant d'arriver sur le site : la réponse Q8 cite aussi les dessins, et l'analyse garde ce tracé en posant la question (hypothèse H133). Ce qu'il perd sans JavaScript, c'est le panneau d'agrandissement du lecteur de notes : Inès agrandit avec son navigateur (hypothèse H76). La copie d'un dessin ne déclare que ce que son dessin porte : sans résumé ni date dans son en-tête, elle n'en invente pas (hypothèse H101). Un lien vers une image, enfin, mène à cette image, que le site sert (hypothèse H100).
+Le texte d'un diagramme n'est pas son dessin : c'est ce que le scénario concède, et que l'auteur a accepté le 22 décembre 2026 (réponse Q8, hypothèse H04). Les deux dossiers comptent 972 diagrammes, dont 722 dans trois cours. Un dessin, lui, est tracé avant d'arriver sur le site, et le navigateur l'affiche sans JavaScript. La réponse Q8 citait aussi les dessins, et la question a été posée. Le 26 décembre 2026, l'auteur a tranché : un navigateur sait montrer le SVG, la forme sous laquelle un dessin est tracé, et rien ne doit l'en empêcher (réponse Q38, hypothèse H133). Ce qu'il perd sans JavaScript, c'est le panneau d'agrandissement du lecteur de notes : Inès agrandit avec son navigateur (hypothèse H76). La copie d'un dessin ne déclare que ce que son dessin porte : sans résumé ni date dans son en-tête, elle n'en invente pas (hypothèse H101). Un lien vers une image, enfin, mène à cette image, que le site sert (hypothèse H100).
 
 Cas d'utilisation : « Lire une note sans JavaScript ». Retour à l'analyse : [analyse.md](../analyse.md).

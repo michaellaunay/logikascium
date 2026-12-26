@@ -55,7 +55,7 @@ Une note en cite ou en inclut d'autres ; elle montre des dessins, des images et 
 | Son identifiant | La reconnaître après un renommage ou un déplacement | 17, 21 |
 | Ses autres noms | Résoudre les liens qui la visent comme Obsidian le fait | 06 |
 | Ses deux propriétés de publication, dans un en-tête qui se lit ; les dossiers par lesquels passe son chemin | Appliquer le garde-fou de publication | 14, 22, 23 |
-| Son titre, son résumé, sa langue, son auteur, ses dates, son type, son statut ; sa licence si elle en a une | Titre et description de la copie, fiche de la note, déclaration ; avec son chemin, ses dates font le texte du bandeau d'une note remplacée (réponse Q10) | 01, 06, 12 |
+| Son titre, son résumé, sa langue, son auteur, ses dates, son type, son statut ; sa licence si elle en a une | Titre et description de la copie, fiche de la note, déclaration ; avec son chemin, ses dates font le texte du bandeau d'une page vérifiée (réponses Q10, Q39 et Q40) | 01, 06, 12 |
 | Son texte | La copie ; ce que le lecteur de notes affiche quand la copie manque | 01, 12, 23 |
 | Son empreinte | Savoir si elle a changé | 05, 06, 11, 12 |
 | Des titres de parties identifiables, et leur rang quand un titre se répète (hypothèse H99) | Garder la place du visiteur lors d'un remplacement | 06 |
@@ -87,10 +87,10 @@ Son original ; pour une copie anglaise, sa traduction ; la copie de son autre la
 | --- | --- | --- |
 | Son adresse, qui est aussi son adresse de référence | Une note, une adresse | 01, 04, 20 |
 | Sa langue | Racine française ou anglaise ; bandeau dans la bonne langue | 09 |
-| L'adresse de son original sur GitHub | Le lien du bandeau ; la déclaration | 01, 04 |
-| Sa date de copie | Le bandeau ; la déclaration | 01, 04, 12 |
+| L'adresse de son original sur GitHub | Le lien du bandeau, puis, après une vérification réussie, l'adresse écrite en entier ; la déclaration | 01, 04 |
+| Sa date de copie | Le bandeau, tant que la copie n'est pas vérifiée ; le pied de page ; la déclaration | 01, 04, 12 |
 | Le titre, la description, le fil d'Ariane, la fiche de la note, la table des matières, le texte mis en forme, où chaque titre de partie garde son repère | Ce que lisent le visiteur et le robot ; arriver à une partie par un ancien lien | 01, 03, 04 |
-| Son bandeau de copie, avec un texte par cas : copie ; identique ; remplacée ; non vérifiée, et un second texte quand la page sait que l'original a changé sans avoir pu afficher la nouvelle version (hypothèse H138) ; plus publiée à cette adresse | Dire ce qu'elle est, sans jamais prétendre | 01, 05, 06, 07, 08 |
+| Son bandeau de copie, avec un texte par cas : copie ; vérifiée, le même que la copie soit identique à l'original ou que la note ait été remplacée (réponses Q39 et Q40) ; non vérifiée, et un second texte quand la page sait que l'original a changé sans avoir pu afficher la nouvelle version (hypothèse H138) ; plus publiée à cette adresse | Dire ce qu'elle est, sans jamais prétendre | 01, 05, 06, 07, 08 |
 | La marque qui écarte des extraits le bandeau, la mention d'un diagramme et le pied de page | Réponse Q4 | 04 |
 | La déclaration : auteur, date de modification de la note, licence, original, date de copie | Situer la page par rapport à son original | 04 |
 | La liste de ses sources : pour chaque fichier public dont elle a été faite, ses rôles, son chemin le jour de la copie, son identifiant s'il a un en-tête, son empreinte et, pour une traduction, sa note française ; ce que chaque lien et chaque inclusion sont devenus, langue d'une inclusion comprise ; autour de chaque passage inclus, de chaque image et de chaque dessin, autant de fois qu'il est montré, la marque des sources dont il vient | La vérification, qui commence par ce que la page montre déjà ; retirer le seul passage, la seule image ou le seul lien dont le retrait est établi, que la copie puisse ou non être refaite (hypothèse H124) ; refaire la copie quand une traduction arrive sans qu'aucune empreinte change (hypothèse H93) | 05, 06 |

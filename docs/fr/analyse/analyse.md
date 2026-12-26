@@ -21,7 +21,7 @@ Elle a été rédigée par un agent (Claude) à partir du [brief](../brief.md), 
 # Cahier des charges
 
 - [Le brief](../brief.md) : la demande, mot pour mot.
-- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après trente-sept réponses.
+- [Le besoin](../elicitation/besoin.md) : sa reformulation en douze lignes, après quarante réponses.
 - [Les hypothèses](../elicitation/hypotheses.md) : ce qu'il a fallu supposer pour écrire la suite.
 
 En une phrase : chaque note publique des cours et des projets reçoit sur le site une page qui se lit sans JavaScript, que les moteurs de recherche peuvent retenir, qui dit qu'elle est une copie et de quand elle date, et qui, quand le navigateur le permet, cède la place à la note du jour dès que le texte de celle-ci est mis en forme, avec ses passages inclus et ses formules.
@@ -152,7 +152,7 @@ Tous les scénarios suivent la même forme. Le scénario 2 a servi de modèle au
 
 ### 5. **Lire une copie identique à l'original**
 - **Acteur** : Visiteur
-- **Scénario** : Karim arrive d'un moteur de recherche. La page fait sa vérification, constate qu'elle est identique à l'original, et le dit. Rien ne bouge à l'écran.
+- **Scénario** : Karim arrive d'un moteur de recherche. La page fait sa vérification, et constate qu'elle est identique à l'original : son bandeau cesse de parler de copie, et donne la source de la note. Le texte ne bouge pas.
 - **Fiche** : [scénario 05](scenarios/05-lire-une-copie-identique.md)
 
 ### 6. **Lire une note modifiée depuis sa copie**
@@ -286,7 +286,7 @@ Aucun de ces points n'était dans le brief ni dans les réponses aux six questio
 | **Le lecteur de notes doit apprendre l'anglais.** Sans cela, une copie anglaise ne peut ni se vérifier ni se remplacer | Scénario 9 | Le lecteur devient bilingue (H35 ★, acceptée par la réponse Q14) |
 | **Un dessin peut être une note.** Seize des dix-sept dessins portent un en-tête, et la page d'accueil pointe sur l'un d'eux | Scénario 2 | Un dessin qui porte un en-tête a sa copie (H02) |
 | **Sans JavaScript, un lien vers une note hors périmètre serait une impasse** | Scénario 1 | Il mène à GitHub (H31) |
-| **Le bandeau doit donner le jour et l'heure de la vérification.** Sans eux, « vérifié » ne veut rien dire sur une page restée ouverte | Scénario 5 | Jour et heure du poste du visiteur (H53). Depuis la réponse Q10, le bandeau ne les donne plus après un remplacement (H130) |
+| **Le bandeau doit donner le jour et l'heure de la vérification.** Sans eux, « vérifié » ne veut rien dire sur une page restée ouverte | Scénario 5 | Jour et heure du poste du visiteur (H53). Depuis la réponse Q10, le bandeau ne les donne plus après un remplacement (H130) ; depuis la réponse Q40, il ne les donne plus du tout, et seule la mention de date d'un sommaire les porte encore (H131) |
 | **Il faut deux commandes de plus** : une pour reprendre après un échec, une pour qui travaille sur le site sans publier | Scénarios 13 et 15 | `make copies POUSSER=1` dans le coffre, `make copies` dans le dépôt du site (H23, H25). La seconde y prend aussi `POUSSER=1`, depuis que l'auteur n'envoie plus lui-même ce qu'il a préparé (H106, acceptée par la réponse Q28) |
 | **Le lecteur d'aujourd'hui grise à tort 44 liens** sur 53, dont 30 sont le même : il ne retrouve une note ni par ses autres noms, ni sans tenir compte des majuscules, et il prend un lien vers une image pour un lien vers une note. Une copie figerait ces faux liens morts et les donnerait tels quels aux moteurs de recherche | Scénario 2, en cherchant un exemple de lien mort | Retrouver une note comme Obsidian le fait (H47) ; mener à l'image (H100). Ce sont deux des neuf corrections que la réponse Q18 accepte |
 | **Le premier jour est un scénario.** Personne ne créait le registre des copies, le plan du site, les consignes aux robots ni la page introuvable | Matrice CRUD | Scénario 19 |
@@ -584,6 +584,21 @@ Le 26 décembre 2026, à 1 h 06, le porteur du projet a répondu à la question 
 
 Une question de plus est posée au porteur du projet, la 53, et la question 35 est complétée une seconde fois. La question 51 est close ; vingt-trois restent ouvertes : la 29, les questions 31 à 50, la 52 et la 53.
 
+# Ce que trois réponses de plus, le 26 décembre 2026, ont fait apparaître
+
+Le 26 décembre 2026, à 8 h 11, le porteur du projet a répondu aux questions 31, 32 et 33 du [besoin](../elicitation/besoin.md) ([journal](../elicitation/journal.md), entrée 27). Une réponse confirme ce que l'analyse proposait pour les dessins ; les deux autres changent les mots du bandeau, et disent à qui sa phrase est destinée : au lecteur, et à l'indexation de Google. Il a fallu aller voir ce qu'un moteur de recherche lit de cette phrase.
+
+| Ce qui est apparu | Où | Ce qui a changé |
+| --- | --- | --- |
+| **Un SVG ne se donne jamais en texte** : le navigateur l'affiche de lui-même, et il doit rester interprétable sans JavaScript | [D09](../decisions/D09-ce-qui-est-trace-a-l-avance.md) ; [scénario 02](scenarios/02-lire-une-note-illustree.md) ; essai R02 | Les dessins restent tracés à l'avance (H133, acceptée). Une ligne de D09 dit ce qu'il advient d'un SVG qu'une note écrirait dans son texte. Aucune note des deux dossiers ne montre d'image SVG ni n'en écrit : l'essai R02 le constate sur une note d'essai |
+| **Après une vérification réussie, le bandeau dit où est la source de la note, dans les mots de l'auteur**, que la note ait été remplacée ou que la copie soit identique à l'original | [Croquis 02](croquis/02-bandeau.md) ; [D06](../decisions/D06-verification-et-remplacement.md) ; scénarios 5, 6, 9 et 11 ; essais R05 et R06 | Le bandeau a cinq textes pour cinq états, au lieu de six. Le texte qui disait la copie conforme n'a plus cours. H130 est acceptée pour ce que sa phrase donne, et rejetée pour ses premiers mots ; H131 est rejetée pour la copie identique |
+| **Le bandeau ne dit plus quand la page a été vérifiée, ni qu'elle l'a été** | [D06](../decisions/D06-verification-et-remplacement.md), règles et dernière conséquence ; [hypothèses](../elicitation/hypotheses.md), H53 ; essais R05, R08, R11 et T28 | L'heure d'une vérification ne se lit plus que dans la mention de date d'un sommaire. Pendant les cinq minutes où une liste gardée confirme une copie, rien ne dit plus de quand date cette liste : la question 35 en est complétée |
+| **La phrase est destinée aussi à l'indexation de Google, et le fichier de la copie ne la porte pas.** La page l'écrit après une vérification réussie ; un programme qui n'exécute rien lit le premier texte du bandeau, qui ne dit la source que par son lien | [D07](../decisions/D07-moteurs-de-recherche.md) ; [état des lieux](../etat-des-lieux.md), section 20 ; [journal](../elicitation/journal.md), constat C70 | Rien n'est changé d'office au premier texte, que la réponse ne nomme pas. Rien n'interdit à un robot qui exécute JavaScript d'interroger GitHub : les deux services que la page interroge ne publient pas de consignes aux robots. Ce qu'il en obtient reste à mesurer (H74). La question 54 demande s'il faut écrire la source dans le premier texte |
+| **Deux adresses sur trois changent quand elles sont codées** : celles de 214 des 318 fichiers, 212 pour une espace ou une lettre accentuée, et deux pour un signe plus. La plus longue compte 174 caractères comme elle se lit ; codée, la plus longue en compte 216 | [État des lieux](../etat-des-lieux.md), section 20 ; [tableau des moyens](../decisions/README.md) | L'adresse est écrite comme elle se lit, et le lien qu'elle porte a la forme codée (H145). L'essai R05 le constate sur une note dont le nom porte un accent, des espaces et des `+` |
+| **Une copie identique n'a pas relu sa note** : elle n'a, pour dates, que celles qu'elle porte | [Croquis 02](croquis/02-bandeau.md) ; [scénario 05](scenarios/05-lire-une-copie-identique.md) ; fiches QQOQCP 05 et 09 | Ses deux dates sont celles de sa fiche, et son pied de page garde le jour de la copie (H145) |
+
+Une question de plus est posée au porteur du projet, la 54 ; la question 40 est réduite, et la question 35 complétée une troisième fois. Les questions 31, 32 et 33 sont closes ; vingt et une restent ouvertes : la 29, les questions 34 à 50, la 52, la 53 et la 54.
+
 # Contrôles
 
 Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle. Deux fichiers sont fabriqués par un programme et ne s'éditent pas à la main.
@@ -595,7 +610,7 @@ Ces fichiers et ces programmes contrôlent les scénarios et ce qui en découle.
 | Chaque objet est-il créé, lu, modifié et supprimé quelque part ? | [crud.md](crud.md) | `make crud` |
 | Chaque scénario a-t-il un écran ? Un texte déborde-t-il d'un croquis ? | [croquis/](croquis/README.md) | un agent, à relire ; `make croquis` pour les débordements |
 | Les liens, les numéros, les tableaux et les en-têtes sont-ils cohérents, tels qu'ils s'affichent ? | Tous | `make verifier` |
-| Les contrôles refusent-ils une spécification faussée, et acceptent-ils ce que rien n'interdit ? | Une copie provisoire, faussée cent quatre-vingt-quinze fois, et retouchée vingt-sept fois | `make eprouver` |
+| Les contrôles refusent-ils une spécification faussée, et acceptent-ils ce que rien n'interdit ? | Une copie provisoire, faussée cent quatre-vingt-seize fois, et retouchée vingt-sept fois | `make eprouver` |
 | Les nombres que cite la décision D04 sont-ils ceux que donne le modèle ? | [D04](../decisions/D04-mise-a-jour-a-la-publication.md) | `make ordres` |
 | Les nombres que cite l'hypothèse H121, et la langue qu'elle garde à égalité, sont-ils ceux que donne l'énumération des deux langues ? | [Hypothèses](../elicitation/hypotheses.md) | `make langues` |
 

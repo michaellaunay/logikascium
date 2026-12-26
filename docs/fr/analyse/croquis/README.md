@@ -383,3 +383,15 @@ Le 26 décembre 2026, le porteur du projet a répondu à la question 51 du [beso
 | La copie n'attend que le texte de la note du jour, ses passages inclus et ses formules ; les dessins, le code en couleurs et les diagrammes s'affichent à mesure | Croquis 02 : aucun texte ne change. Pendant que la page se refait, le bandeau garde son premier texte ; le tableau du lecteur de notes dit ce que la page refaite attend, et ce qui vient ensuite, dans la page affichée (hypothèse H143) |
 | Une note sans copie s'affiche dès qu'il y a du texte, sans faire attendre | Croquis 06 : rien ne change. « Chargement… » reste le seul texte que le visiteur lit avant la note ; le tableau du lecteur de notes dit que le reste vient à mesure |
 | « Plus récente » s'entend au sens de git | Aucun croquis ne le montre : la vérification compare des empreintes, et ses textes sont ceux du croquis 02, qui ne changent pas (hypothèse H144) |
+
+## Ce que les trois réponses du même jour ont changé
+
+Le 26 décembre 2026 encore, le porteur du projet a répondu aux questions 31, 32 et 33 du [besoin](../../elicitation/besoin.md) ([journal](../../elicitation/journal.md), entrée 27). **Un dessin a été repris, celui du croquis 02**, avec sa description ; trois autres descriptions ont suivi, sans que leur dessin change.
+
+| Ce que dit la réponse | Ce qui a changé dans les croquis |
+| --- | --- |
+| Après un remplacement, la phrase du bandeau commence par d'autres mots, et garde ce qui suit ses deux-points | Croquis 02 : le texte de l'état 3 est récrit, en français et en anglais. L'anglais est une proposition de l'agent (hypothèse H145) |
+| Une copie identique à l'original prend la même phrase | Croquis 02 : le texte de l'état 2 devient celui de l'état 3, avec les dates que la copie porte ; le bandeau a cinq textes pour cinq états. Les cinq cadres du dessin sont élargis, pour que la première ligne de la phrase y tienne : `make croquis` compte six croquis, 394 textes, aucun débordement, et l'image a été regardée. La section qui dit d'où vient la rédaction garde les textes d'avant, dans un second tableau |
+| Le pied de page n'est pas nommé par la réponse | Croquis 01 et 03 : sur une copie trouvée identique, il garde le jour de la copie, que le bandeau ne donne plus. C'est une lecture de l'agent (hypothèse H145) |
+| Un SVG ne se donne jamais en texte | Croquis 01 : la zone du dessin dit qu'il est tracé en SVG, que le navigateur affiche sans JavaScript (hypothèse H133, acceptée). Aucun dessin ne change |
+| Les sommaires gardent leurs textes | Croquis 04 : rien ne change. Sa mention de date est désormais le seul texte qui donne le jour et l'heure d'une vérification (hypothèse H53) |

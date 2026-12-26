@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-23
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # Croquis 03 : une copie froide anglaise
@@ -34,7 +34,7 @@ Elle porte deux mentions, l'une sous l'autre, qui ne disent pas la même chose :
 | 4 | Avis de traduction, quand la traduction est en retard | "**Machine translation, not reviewed.** The French original is the reference. The French note has changed since this translation was made." | La troisième phrase est écrite par la mise à jour des copies, qui compare l'empreinte que la traduction a retenue à celle de sa note source (scénario 11). Avec JavaScript, la page ne s'en tient à ce que dit la copie que si ni la traduction ni la note française n'ont changé depuis. Dès que l'une a changé, elle lit l'en-tête de la traduction du jour et la note française, refait le calcul du traducteur automatique, et ajoute la phrase ou la retire : une mise à jour qui a échoué ne laisse pas une traduction en retard se dire à jour, et une traduction refaite ne garde pas sa phrase de retard (hypothèse H83). La phrase disparaît quand la traduction est refaite : avec JavaScript, dès que la nouvelle traduction est publiée ; sans JavaScript, à la mise à jour des copies qui suit |
 | 5 | Fiche de la note | Le résumé traduit, puis "Type", "Status", "Level", "Language", "Created", "Modified", les thèmes, "Author:", "Licence:" | Les libellés sont en anglais. Les valeurs sont celles que porte la traduction : « cours », « actif », « intermediaire » restent en français, parce que le traducteur automatique ne traduit que le titre et le résumé (hypothèse H56). Les dates sont écrites en clair, à l'anglaise (hypothèse H79) |
 | 6 | Lien vers une note sans traduction | « Les namespaces Linux », suivi de "(in French)" | Le lien mène à la copie froide française (scénario 10). Son texte est celui que porte la traduction. La page française ainsi atteinte ne porte aucune mention en anglais : le visiteur a été prévenu avant de cliquer (hypothèse H88) |
-| 7 | Pied de page | "Copy made on 20 December 2026 · Note on GitHub · Courses index · Licence CC BY-SA 4.0" | "Courses index" mène au sommaire anglais des cours. Avec JavaScript, après un remplacement, "Copy made on 20 December 2026" en est retiré, comme en français (hypothèse H130) |
+| 7 | Pied de page | "Copy made on 20 December 2026 · Note on GitHub · Courses index · Licence CC BY-SA 4.0" | "Courses index" mène au sommaire anglais des cours. Avec JavaScript, après un remplacement, "Copy made on 20 December 2026" en est retiré, comme en français (hypothèse H130) ; sur une copie trouvée identique, il y reste (hypothèse H145) |
 
 Le fil d'Ariane, "Notes > Courses > Docker", suit la règle du [croquis 01](01-copie-froide.md) : chaque niveau mène au sommaire anglais de ce niveau.
 

@@ -146,9 +146,13 @@ Verifie :
     et le meme debut ecrit sans gras est une faute, sauf dans ce qu'une
     hypothese tranchee supposait ; les mots du lien qui suit un tel texte
     sont ceux que le croquis 02 donne dans cette langue ; le texte d'une
-    copie masquee et celui d'une note remplacee, qui ne commencent pas par la
-    date de la copie, sont ceux du croquis 02 eux aussi ; chacun des deux
-    tableaux d'etats porte les six etats, une fois chacun et dans l'ordre ;
+    copie masquee et celui d'une verification reussie, le meme pour une copie
+    identique et pour une note remplacee, qui ne commencent pas par la date
+    de la copie, sont ceux du croquis 02 eux aussi ; les premiers mots que ce
+    second texte portait avant le 26 decembre 2026 se reconnaissent encore,
+    et ne se lisent plus que dans ce qu'une hypothese tranchee supposait ;
+    chacun des deux tableaux d'etats porte ses six lignes, une fois chacune
+    et dans l'ordre ;
     le premier scenario que le croquis nomme pour un etat en montre le
     texte ; la section de ce croquis qui rappelle les redactions d'avant
     n'est pas comparee, ni un texte abrege par des points de suspension ;
@@ -247,14 +251,20 @@ BANDEAU = re.compile(r"(?:\*\*|__)(Copie du|Copy made on)([^*_]*)(?:\*\*|__)")
 # Le meme debut sans gras, suivi d'un point : un texte de bandeau que le motif d'au-dessus ne verrait pas.
 BANDEAU_SANS_GRAS = re.compile(r"(?<![*_])(?:Copie du|Copy made on) [^*_»\"|]*?[0-9]{4}\.(?![*_0-9])")
 # Deux textes ne commencent pas par la date de la copie : celui d'une copie masquee, en gras, et celui d'une
-# note remplacee, qui donne une adresse ecrite en code.
+# verification reussie, qui donne une adresse ecrite en code. Depuis le 26 decembre 2026, ce second texte est le
+# meme pour une copie identique a l'original et pour une note remplacee. Ses premiers mots d'avant se
+# reconnaissent encore : hors de ce qu'une hypothese tranchee supposait, ils ne sont plus ceux d'aucun etat.
 AUTRES_ETATS = (
     ("5", "texte d'une copie masquée",
      re.compile(r"(?:\*\*|__)(Cette note n'est plus|This note is no longer)([^*_]*)(?:\*\*|__)")),
-    ("3", "texte d'une note remplacée",
-     re.compile(r"(Source de cette note sur github\.com|Source of this note on github\.com)( ?: )`[^`]*`")),
+    ("3", "texte d'une vérification réussie",
+     re.compile(r"(La source de cette note est sur mon dépôt GitHub|The source of this note is in my GitHub repository"
+                r"|Source de cette note sur github\.com|Source of this note on github\.com)( ?: )`[^`]*`")),
 )
+ETATS_D_UN_AUTRE_TEXTE = {"5": "de l'état 5", "3": "des états 2 et 3"}
 LANGUE_DU_BANDEAU = {"Copie du": "fr", "Copy made on": "en", "Cette note n'est plus": "fr", "This note is no longer": "en",
+                     "La source de cette note est sur mon dépôt GitHub": "fr",
+                     "The source of this note is in my GitHub repository": "en",
                      "Source de cette note sur github.com": "fr", "Source of this note on github.com": "en"}
 # Les mots du lien qui suit un texte de bandeau, quand la phrase les donne.
 LIEN_DU_BANDEAU = re.compile(r"[»\"][,.]? (?:puis le|Le) lien [«\"] ?([^»\"]+?) ?[»\"]")
@@ -881,7 +891,7 @@ def main():
     if not source["fr"] or not source["en"]:
         fautes.append("croquis 02 : aucun texte de bandeau dans l'un de ses tableaux d'états : les autres fichiers "
                       "n'ont plus à quoi se comparer")
-    # Chaque tableau d'etats porte les six etats, une fois chacun et dans l'ordre : deux lignes du meme numero
+    # Chaque tableau d'etats porte ses six lignes, une fois chacune et dans l'ordre : deux lignes du meme numero
     # donneraient deux textes au meme etat, et une ligne de moins en laisserait un sans texte.
     tableaux_d_etats = [t for t in (lu(croquis_bandeau).tableaux if croquis_bandeau in textes else [])
                         if t.lignes and sections.get(t.lignes[0].numero) == "source" and tuple(t.titres[:1]) == ("N°",)]
@@ -913,12 +923,13 @@ def main():
                 if lien is not None and lien not in liens_source[parle]:
                     fautes.append(f"{ici} : le lien qui suit le texte du bandeau dit « {lien[:60]} », et non ce que "
                                   "dit la première ligne du tableau d'états de cette langue, au croquis 02")
-            for parle, etat, quoi, texte in autres_de(ligne):
-                if ou != "source" and (parle, etat, texte) not in autres_source:
-                    fautes.append(f"{ici} : {quoi} « {texte[:75]} », qui n'est pas celui de l'état {etat} du "
-                                  "croquis 02 dans cette langue")
             # Une hypothese tranchee garde ce qu'elle supposait : seule sa colonne « Tranché » dit la regle en vigueur.
-            if BANDEAU_SANS_GRAS.search(tranchees.get(n, ligne) if f == base / "elicitation" / "hypotheses.md" else ligne):
+            en_vigueur = tranchees.get(n, ligne) if f == base / "elicitation" / "hypotheses.md" else ligne
+            for parle, etat, quoi, texte in autres_de(en_vigueur):
+                if ou != "source" and (parle, etat, texte) not in autres_source:
+                    fautes.append(f"{ici} : {quoi} « {texte[:75]} », qui n'est pas celui "
+                                  f"{ETATS_D_UN_AUTRE_TEXTE[etat]} du croquis 02 dans cette langue")
+            if BANDEAU_SANS_GRAS.search(en_vigueur):
                 fautes.append(f"{ici} : texte de bandeau dont la date n'est pas en gras, après « Copie du » ou "
                               "« Copy made on » : le contrôle ne le comparerait à rien")
     # Le premier scenario que le croquis nomme pour un etat en montre le texte, et non celui d'un autre etat.

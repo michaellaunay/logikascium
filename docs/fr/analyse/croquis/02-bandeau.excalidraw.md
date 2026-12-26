@@ -25,9 +25,9 @@ Le texte est celui de la copie froide. ^cf0007
 
 La vérification a réussi : la copie est identique à l'original (scénario 5). ^cf0009
 
-Copie du 1er décembre 2026. Conforme à la version GitHub vérifiée le 8 décembre 2026 à 15 h 32. ^cf0011
+La source de cette note est sur mon dépôt GitHub : https://github.com/michaellaunay/NotesPubliques/blob/ ^cf0011
 
-Consulter l'original sur GitHub ^cf0012
+master/cours/Docker.md, créée le 27 janvier 2023 et mise à jour le 31 août 2026. ^cf0012
 
 Le texte n'est pas retouché ; la page ne saute pas. ^cf0013
 
@@ -35,7 +35,7 @@ Le texte n'est pas retouché ; la page ne saute pas. ^cf0013
 
 L'original a changé, ou il a été déplacé : remplacement (scénarios 6 et 21). ^cf0015
 
-Source de cette note sur github.com : https://github.com/michaellaunay/NotesPubliques/blob/ ^cf0017
+La source de cette note est sur mon dépôt GitHub : https://github.com/michaellaunay/NotesPubliques/blob/ ^cf0017
 
 master/cours/Docker.md, créée le 27 janvier 2023 et mise à jour le 14 décembre 2026. ^cf0018
 
@@ -184,7 +184,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
   },
   {
    "type": "rectangle",
-   "version": 1,
+   "version": 2,
    "versionNonce": 1004,
    "isDeleted": false,
    "id": "cf0004",
@@ -198,7 +198,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 78.75,
    "strokeColor": "#f08c00",
    "backgroundColor": "#fff3bf",
-   "width": 820,
+   "width": 900,
    "height": 59,
    "seed": 5004,
    "groupIds": [],
@@ -398,7 +398,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
   },
   {
    "type": "rectangle",
-   "version": 1,
+   "version": 2,
    "versionNonce": 1010,
    "isDeleted": false,
    "id": "cf0010",
@@ -412,7 +412,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 208.25,
    "strokeColor": "#2f9e44",
    "backgroundColor": "#d3f9d8",
-   "width": 820,
+   "width": 900,
    "height": 59,
    "seed": 5010,
    "groupIds": [],
@@ -427,7 +427,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
   },
   {
    "type": "text",
-   "version": 1,
+   "version": 2,
    "versionNonce": 1011,
    "isDeleted": false,
    "id": "cf0011",
@@ -441,7 +441,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 220.25,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 798,
+   "width": 873.6,
    "height": 17.5,
    "seed": 5011,
    "groupIds": [],
@@ -453,9 +453,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "Copie du 1er décembre 2026. Conforme à la version GitHub vérifiée le 8 décembre 2026 à 15 h 32.",
-   "rawText": "Copie du 1er décembre 2026. Conforme à la version GitHub vérifiée le 8 décembre 2026 à 15 h 32.",
-   "originalText": "Copie du 1er décembre 2026. Conforme à la version GitHub vérifiée le 8 décembre 2026 à 15 h 32.",
+   "text": "La source de cette note est sur mon dépôt GitHub : https://github.com/michaellaunay/NotesPubliques/blob/",
+   "rawText": "La source de cette note est sur mon dépôt GitHub : https://github.com/michaellaunay/NotesPubliques/blob/",
+   "originalText": "La source de cette note est sur mon dépôt GitHub : https://github.com/michaellaunay/NotesPubliques/blob/",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -464,7 +464,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
   },
   {
    "type": "text",
-   "version": 1,
+   "version": 2,
    "versionNonce": 1012,
    "isDeleted": false,
    "id": "cf0012",
@@ -478,7 +478,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 237.75,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 260.4,
+   "width": 672,
    "height": 17.5,
    "seed": 5012,
    "groupIds": [],
@@ -490,9 +490,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "Consulter l'original sur GitHub",
-   "rawText": "Consulter l'original sur GitHub",
-   "originalText": "Consulter l'original sur GitHub",
+   "text": "master/cours/Docker.md, créée le 27 janvier 2023 et mise à jour le 31 août 2026.",
+   "rawText": "master/cours/Docker.md, créée le 27 janvier 2023 et mise à jour le 31 août 2026.",
+   "originalText": "master/cours/Docker.md, créée le 27 janvier 2023 et mise à jour le 31 août 2026.",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -612,7 +612,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
   },
   {
    "type": "rectangle",
-   "version": 1,
+   "version": 2,
    "versionNonce": 1016,
    "isDeleted": false,
    "id": "cf0016",
@@ -626,7 +626,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 337.75,
    "strokeColor": "#2f9e44",
    "backgroundColor": "#d3f9d8",
-   "width": 820,
+   "width": 900,
    "height": 59,
    "seed": 5016,
    "groupIds": [],
@@ -641,7 +641,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
   },
   {
    "type": "text",
-   "version": 1,
+   "version": 2,
    "versionNonce": 1017,
    "isDeleted": false,
    "id": "cf0017",
@@ -655,7 +655,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 349.75,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
-   "width": 764.4,
+   "width": 873.6,
    "height": 17.5,
    "seed": 5017,
    "groupIds": [],
@@ -667,9 +667,9 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "locked": false,
    "fontSize": 14,
    "fontFamily": 3,
-   "text": "Source de cette note sur github.com : https://github.com/michaellaunay/NotesPubliques/blob/",
-   "rawText": "Source de cette note sur github.com : https://github.com/michaellaunay/NotesPubliques/blob/",
-   "originalText": "Source de cette note sur github.com : https://github.com/michaellaunay/NotesPubliques/blob/",
+   "text": "La source de cette note est sur mon dépôt GitHub : https://github.com/michaellaunay/NotesPubliques/blob/",
+   "rawText": "La source de cette note est sur mon dépôt GitHub : https://github.com/michaellaunay/NotesPubliques/blob/",
+   "originalText": "La source de cette note est sur mon dépôt GitHub : https://github.com/michaellaunay/NotesPubliques/blob/",
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
@@ -826,7 +826,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
   },
   {
    "type": "rectangle",
-   "version": 1,
+   "version": 2,
    "versionNonce": 1022,
    "isDeleted": false,
    "id": "cf0022",
@@ -840,7 +840,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 467.25,
    "strokeColor": "#f08c00",
    "backgroundColor": "#fff3bf",
-   "width": 820,
+   "width": 900,
    "height": 59,
    "seed": 5022,
    "groupIds": [],
@@ -1040,7 +1040,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
   },
   {
    "type": "rectangle",
-   "version": 1,
+   "version": 2,
    "versionNonce": 1028,
    "isDeleted": false,
    "id": "cf0028",
@@ -1054,7 +1054,7 @@ Le titre, la fiche de la note, la table des matières et le texte sont masqués.
    "y": 596.75,
    "strokeColor": "#e03131",
    "backgroundColor": "#ffe3e3",
-   "width": 820,
+   "width": 900,
    "height": 76.5,
    "seed": 5028,
    "groupIds": [],

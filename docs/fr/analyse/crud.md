@@ -137,7 +137,6 @@ elles disent où une relecture est utile.
 - Scénario 04, Plan du site : étape(s) 1
 - Scénario 04, Dessin : étape(s) 2
 - Scénario 04, Page d'accueil : étape(s) 2
-- Scénario 05, Copie froide : étape(s) 5
 - Scénario 06, Copie froide : étape(s) 5, 6
 - Scénario 08, Sommaire : étape(s) 4
 - Scénario 09, Traduction : étape(s) 6, 9

@@ -8,18 +8,18 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-25
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # D01 : une note, une adresse
 
-**Statut** : proposée. **Fonde** : scénarios 1, 4, 5, 6, 20 ; hypothèses H14, H15 ★, H28 ★, H48, H74, H77, H90, H128, H130, H137, H138 ; réponses Q3, Q4, Q9, Q10, Q13, Q23 et Q36.
+**Statut** : proposée. **Fonde** : scénarios 1, 4, 5, 6, 20 ; hypothèses H14, H15 ★, H28 ★, H48, H74, H77, H90, H128, H130, H137, H138, H145 ; réponses Q3, Q4, Q9, Q10, Q13, Q23, Q36, Q39 et Q40.
 
 ## Contexte
 
 Le brief pose deux exigences qui tirent en sens contraire : un texte déjà écrit dans la page, pour les robots et les navigateurs sans JavaScript ; et la note du jour, pour le visiteur dont le navigateur le permet (réponse Q3). Le lecteur de notes d'aujourd'hui ne sait faire que la seconde.
 
-Le 22 décembre 2026, le porteur du projet a tranché les deux étoiles de cette fiche ([journal](../elicitation/journal.md), entrée 17). Un ancien lien vers le lecteur conduit d'office à la copie, puisque la copie s'affiche puis se vérifie : « c'est le but du cache », dit sa réponse Q13 (H28, acceptée). Et le bandeau ne disparaît pas, mais il change de sujet après un remplacement : il donne la source de la note et ses dates, sans plus parler de la copie (réponse Q10 ; H15, rejetée sur ce point). Le 23 décembre 2026, il a retenu pour les autres textes du bandeau la rédaction courte que la contre-lecture proposait (réponse Q23 ; H14, rejetée ; H138, pour les textes que cette rédaction ne donnait pas).
+Le 22 décembre 2026, le porteur du projet a tranché les deux étoiles de cette fiche ([journal](../elicitation/journal.md), entrée 17). Un ancien lien vers le lecteur conduit d'office à la copie, puisque la copie s'affiche puis se vérifie : « c'est le but du cache », dit sa réponse Q13 (H28, acceptée). Et le bandeau ne disparaît pas, mais il change de sujet après un remplacement : il donne la source de la note et ses dates, sans plus parler de la copie (réponse Q10 ; H15, rejetée sur ce point). Le 23 décembre 2026, il a retenu pour les autres textes du bandeau la rédaction courte que la contre-lecture proposait (réponse Q23 ; H14, rejetée ; H138, pour les textes que cette rédaction ne donnait pas). Le 26 décembre 2026, il a changé les premiers mots de la phrase qui donne la source, et l'a étendue à la copie que la vérification trouve identique à l'original (réponses Q39 et Q40 ; H130, H131) : après une vérification réussie, le bandeau ne parle plus de copie.
 
 ## Décision proposée
 
@@ -41,7 +41,7 @@ Ce que contient une copie froide, de haut en bas :
 | Bandeau de copie | [Croquis 02](../analyse/croquis/02-bandeau.md) |
 | Avis de traduction | Sur une copie anglaise seulement ([D08](D08-anglais.md)) |
 | Titre, fiche de la note, table des matières, texte | [Croquis 01](../analyse/croquis/01-copie-froide.md) |
-| Pied de page | Date de copie, lien vers l'original, sommaire, licence. Après un remplacement, la date de copie en est retirée (H130) |
+| Pied de page | Date de copie, lien vers l'original, sommaire, licence. Après un remplacement, la date de copie en est retirée (H130) ; sur une copie trouvée identique à l'original, elle y reste, et c'est le seul endroit où la page la donne encore (H145) |
 | Ce que la copie a retenu | Le chemin et l'identifiant de sa note, les empreintes, la façon dont ses liens ont été résolus : de quoi faire la vérification ([D06](D06-verification-et-remplacement.md)) |
 | Appel du lecteur de notes | Chargé après le texte, pour ne pas retarder la lecture. Tant qu'il ne s'exécute pas, la page ne demande rien à un autre service que l'hébergeur : ses caractères et ses feuilles de style viennent du site (H77) |
 
@@ -56,8 +56,8 @@ Ce que contient une copie froide, de haut en bas :
 
 ## Conséquences
 
-- Le visiteur avec JavaScript voit d'abord la copie, puis, une ou deux secondes après, la note du jour si elle a changé. Le texte peut donc changer sous ses yeux : c'est pourquoi la page garde sa place. Le bandeau change de texte au même moment. Depuis la réponse Q10, il ne dit plus en toutes lettres que le texte vient d'être remplacé : il donne la source de la note et le jour de sa mise à jour, et c'est à ce changement que le visiteur le voit (H130).
-- Un robot qui exécute JavaScript voit ce que voit un visiteur : la copie, puis la note à jour si elle a changé (H74). Les deux sont la même note à des dates différentes, sous la même adresse et le même titre ; rien n'est fait pour le reconnaître. S'il n'obtient pas de réponse de GitHub, il lit la copie sous le bandeau qui dit qu'elle n'a pas pu être vérifiée.
+- Le visiteur avec JavaScript voit d'abord la copie, puis, une ou deux secondes après, la note du jour si elle a changé. Le texte peut donc changer sous ses yeux : c'est pourquoi la page garde sa place. Le bandeau change de texte au même moment. Depuis la réponse Q10, il ne dit plus en toutes lettres que le texte vient d'être remplacé : il donne la source de la note et le jour de sa mise à jour, et c'est à ce changement que le visiteur le voit (H130). Depuis la réponse Q40, il donne la même phrase quand rien n'a changé : le visiteur ne lit plus, dans le bandeau, laquelle des deux choses s'est produite ; la date de mise à jour, qui est alors celle que la fiche portait déjà, et le pied de page, qui garde alors la date de copie, sont seuls à le dire (H145).
+- Un robot qui exécute JavaScript voit ce que voit un visiteur : la copie, puis la note à jour si elle a changé (H74). Les deux sont la même note à des dates différentes, sous la même adresse et le même titre ; rien n'est fait pour le reconnaître. S'il n'obtient pas de réponse de GitHub, il lit la copie sous le bandeau qui dit qu'elle n'a pas pu être vérifiée. S'il en obtient une, il lit la phrase qui donne la source de la note : c'est à lui aussi que le porteur du projet la destine (réponse Q39 ; [D07](D07-moteurs-de-recherche.md)).
 - Le lecteur de notes devient un programme à deux usages : afficher une note hors périmètre comme aujourd'hui, et accompagner une copie froide. Il garde le premier pour une note du périmètre dont la copie manque (H128).
 
 ## Ce qui la ferait changer

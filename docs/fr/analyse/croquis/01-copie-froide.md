@@ -6,7 +6,7 @@ auteurs:
   - "Claude (agent)"
 langue: fr
 date_creation: 2026-12-16
-date_modification: 2026-12-25
+date_modification: 2026-12-26
 metadata_verifiees: false
 ---
 # Croquis 01 : une copie froide, sans JavaScript
@@ -35,10 +35,10 @@ La présentation est celle du lecteur de notes d'aujourd'hui : même en-tête, m
 | 6 | Table des matières | « Table des matières », puis les titres de parties | Chaque titre mène à sa partie, dans la page. Le lecteur de notes l'intitule aujourd'hui « Sommaire » : ce mot désigne désormais la liste d'un dossier (hypothèse H90) |
 | 7 | Texte et liens | Le texte de la note | Un lien vers une note qui a une copie froide mène à cette copie (scénario 1, étape 7) |
 | 8 | Bloc de code | Le code, tel que l'auteur l'a écrit | Lisible, sans couleurs (hypothèse H07). Avec JavaScript, le lecteur de notes le met en couleurs, une fois cette fonction réparée (hypothèse H78) |
-| 9 | Image, dessin | Aucun libellé | L'image est servie par le site, pas par GitHub. Le dessin est tracé dans la page ; il s'adapte à sa largeur, sans limite de hauteur, et porte un texte de remplacement fait de son nom et des textes qu'il contient (hypothèse H50). Il est un lien : vers la copie du dessin s'il en a une, sinon vers le dessin seul, tracé à sa taille réelle (hypothèse H76) |
+| 9 | Image, dessin | Aucun libellé | L'image est servie par le site, pas par GitHub. Le dessin est tracé dans la page, en SVG, que le navigateur affiche sans JavaScript : il n'est jamais donné en texte (réponse Q38, hypothèse H133). Il s'adapte à sa largeur, sans limite de hauteur, et porte un texte de remplacement fait de son nom et des textes qu'il contient (hypothèse H50). Il est un lien : vers la copie du dessin s'il en a une, sinon vers le dessin seul, tracé à sa taille réelle (hypothèse H76) |
 | 10 | Diagramme | « **Diagramme** : son tracé demande JavaScript. En voici le texte. », puis le texte du diagramme dans un bloc de code | La mention est marquée, comme le bandeau, pour ne pas servir d'extrait. Avec JavaScript, elle disparaît et le diagramme est tracé à la place de son texte |
 | 11 | Liens particuliers | « Crash github et publication de clé » ; « CoursInformatique (dessin, 4,1 Mo) » ; « Tests » en grisé, avec l'info-bulle « note non publiée » | Le premier vise une note publique hors périmètre : il mène à cette note sur GitHub (hypothèse H31). Le deuxième mène à un dessin trop lourd pour la page, tracé dans un fichier à part (hypothèse H05). Le troisième est un lien mort : il ne se clique pas |
-| 12 | Pied de page | « Copie du 1er décembre 2026 · Original sur GitHub · Sommaire des cours · Licence CC BY-SA 4.0 » | Rappelle le jour de la copie au bas d'une longue page. « Original sur GitHub » mène au même endroit que le lien du bandeau. Le pied de page est marqué comme le bandeau. Avec JavaScript, après un remplacement, « Copie du 1er décembre 2026 » en est retiré : la page ne montre plus la copie (réponse Q10, hypothèse H130) |
+| 12 | Pied de page | « Copie du 1er décembre 2026 · Original sur GitHub · Sommaire des cours · Licence CC BY-SA 4.0 » | Rappelle le jour de la copie au bas d'une longue page. « Original sur GitHub » mène au même endroit que le lien du bandeau. Le pied de page est marqué comme le bandeau. Avec JavaScript, après un remplacement, « Copie du 1er décembre 2026 » en est retiré : la page ne montre plus la copie (réponse Q10, hypothèse H130). Sur une copie trouvée identique à l'original, il y reste : c'est alors le seul endroit de la page qui donne le jour de la copie (réponse Q40, hypothèse H145) |
 
 ## Quand quelque chose manque
 
